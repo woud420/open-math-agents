@@ -3,13 +3,12 @@ import OMAReductions.R_oeis_a290653_R1_H2_R1
 /-!
 # Lower bound for perfect equilateral triangle dissections
 
-Each outer corner belongs to a distinct scaled copy of the outer triangle.
-At least two gaps on the boundary require two further tiles of the same orientation.
-The inner edges of the three corner tiles have at least five distinct endpoints.
-Each endpoint belongs to a tile of a different orientation, and no such tile
-can contain three of the endpoints. This forces at least eight tiles.
-At eight, three distinct interior edge heights force three matching reflected
-neighbors. A neighbor on the outer side would repeat an upright tile width.
+The three corners force upright tiles. Covering the gaps between the corner
+tiles and their internal edges requires at least six upright tiles and three
+inverted tiles. With exactly nine tiles, leaving gaps on all three sides forces
+three matching edge levels. If two corners instead fill an outer side, the
+three inverted tiles have forced positions at its boundary cuts. In each case
+the resulting edge lengths or positions contradict perfection or coverage.
 -/
 
 section
@@ -2388,6 +2387,106 @@ section
 open Set AffineMap OMA.S_oeis_a290653
 namespace TriLower
 
+structure StrictBoundaryConfig (b : AffineBasis (Fin 3) ℝ Plane) (t : Fin 3 → ℝ)
+    (f : Fin 3 ↪ Fin 9) (T : Fin 9 → Set Plane) where
+  p : Fin 3 → Fin 9
+  p_out : ∀ i, p i ∉ range f
+  p_inj : Function.Injective p
+  U : ∀ i, UpTriangle b (T (p i))
+  contact : ∀ i, FaceContact b (T (p i)) i
+  dims : ∀ i j k, i≠j → i≠k → j≠k →
+    (U i).a i=0 ∧ (U i).a k=t j ∧ (U i).a j=t k ∧ (U i).g=1-t j-t k
+  strict : ∀ i j, i≠j → t i+t j<1
+  exhaust : ∀ z, Nonempty (UpTriangle b (T z)) → z∈range f ∨ z∈range p
+
+theorem strict_boundary_config (b : AffineBasis (Fin 3) ℝ Plane) (t : Fin 3 → ℝ)
+    (f : Fin 3 ↪ Fin 9) (T : Fin 9 → Set Plane) (side : Fin 9 → ℕ)
+    (shape : ∀ i, IsEquilateralTriangle (side i : ℝ) (T i))
+    (cov : (⋃ j, T j)=convexHull ℝ (range b))
+    (dis : ∀ i j, i≠j → Disjoint (interior (T i)) (interior (T j)))
+    (per : ∀ i j, i≠j → ∀ w : Plane, T j ≠ (fun x => x+w) '' T i)
+    (corn : ∀ i, 0<t i ∧ t i≤1 ∧ T (f i) = homothety (b i) (t i) '' convexHull ℝ (range b))
+    (unique : ∀ i j, b i ∈ T j → j=f i)
+    {L : ℝ} (hL : 0<L) (sides : ∀ i j, i≠j → dist (b i) (b j)=L)
+    (strict : ∀ i j, i≠j → t i+t j<1) : Nonempty (StrictBoundaryConfig b t f T) := by
+  classical
+  have count := upright_counts b t f T side shape cov dis per corn unique hL sides
+  have total := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin 9)))
+    (p := fun i => Nonempty (UpTriangle b (T i)))
+  simp only [Finset.card_univ,Fintype.card_fin] at total
+  let G := Finset.univ.filter (fun i : Fin 9 => Nonempty (UpTriangle b (T i)))
+  have card : G.card ≤ 6 := by dsimp [G]; omega
+  obtain ⟨_,small,pair⟩ := corner_scales b T f t dis per corn
+  have h0 (i) := (corn i).1
+  have sub (z) : T z ⊆ convexHull ℝ (range b) := cov ▸ subset_iUnion _ z
+  have res := clipped_eq_residual b t f T side shape cov dis corn small pair
+  have rise {z : Fin 9} {i : Fin 3} (hz : FaceContact b (T z) i) :=
+    upright_of_contact b hL sides (shape z) (sub z) hz
+  have sep (z : {z : Fin 9 // z ∉ range f}) {i j : Fin 3} (ij : i≠j) (h : FaceContact b (T z.val) i) :
+      ¬ FaceTouch b (T z.val) j := contact_excludes_other_face b hL sides (shape _) (sub _)
+        (fun i H => z.property ⟨i,(unique i _ H).symm⟩) ij h
+  have touch {D : Set Plane} {i : Fin 3} (h : FaceContact b D i) : FaceTouch b D i := by
+    obtain ⟨x,hx,_,_,xz,_,_⟩ := h
+    exact ⟨x,hx,xz⟩
+  have owners (i : Fin 3) : ∃ z : {z : Fin 9 // z ∉ range f}, FaceContact b (T z.val) i := by
+    obtain ⟨j,k,ij,ik,jk⟩ : ∃ j k : Fin 3, i≠j ∧ i≠k ∧ j≠k := by fin_cases i <;> decide
+    exact gap_owner b t f T h0 small pair res ij ik jk (strict j k jk)
+  choose owner contact using owners
+  let p (i : Fin 3) : Fin 9 := (owner i).val
+  have inj : Function.Injective p := by
+    intro i j eq
+    by_contra h
+    have Q : owner i = owner j := Subtype.ext eq
+    exact sep (owner i) h (contact i) (Q ▸ touch (contact j))
+  have nu (i) : Nonempty (UpTriangle b (T (p i))) := rise (contact i)
+  let U (i : Fin 3) := Classical.choice (nu i)
+  have fc (i) : Nonempty (UpTriangle b (T (f i))) := by
+    rw [(corn i).2.2]; exact ⟨UpTriangle.corner b i _ (h0 i)⟩
+  let F := Finset.univ.image f
+  let P := Finset.univ.image p
+  have disj : Disjoint F P := by
+    apply Finset.disjoint_left.mpr
+    intro z hz hp
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hp
+    exact (owner i).property (by simpa [F] using hz)
+  have Fcard : F.card=3 := by simp [F,Finset.card_image_of_injective _ f.injective]
+  have Pcard : P.card=3 := by simp [P,Finset.card_image_of_injective _ inj]
+  have fpcard : (F ∪ P).card=6 := by rw [Finset.card_union_of_disjoint disj,Fcard,Pcard]
+  have inc : F ∪ P ⊆ G := by
+    intro z hz
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _,?_⟩
+    rcases Finset.mem_union.mp hz with hz|hz
+    · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hz
+      exact fc i
+    · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hz
+      exact ⟨U i⟩
+  have full := Finset.eq_of_subset_of_card_le inc (by rw [fpcard]; exact card)
+  have exhaust (z) (h : Nonempty (UpTriangle b (T z))) : z∈range f ∨ z∈range p := by
+    have hz : z∈G := Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩
+    rw [←full] at hz
+    simpa [F,P] using hz
+  refine ⟨⟨p,fun i => (owner i).property,inj,U,contact,?_,strict,exhaust⟩⟩
+  intro i j k ij ik jk
+  have uniq (z : {z : Fin 9 // z ∉ range f}) (ne : z≠owner i) (hz : FaceContact b (T z.val) i) : False := by
+    obtain ⟨l,le⟩ := (exhaust z.val (rise hz)).resolve_left z.property
+    have eq : owner l = z := Subtype.ext le
+    have li : l ≠ i := fun h => ne (h ▸ eq.symm)
+    exact sep (owner l) li (contact l) (eq ▸ touch hz)
+  have ends := unique_gap_owner_ends b t f T (owner i) h0 small pair res (equilateral_closed (shape _))
+    ij ik jk (strict j k jk) uniq
+  apply gap_owner_dimensions b t h0 (U i) (sub _) ij ik jk ends.1 ends.2
+  intro a
+  rw [←(corn a).2.2]
+  exact dis _ _ fun eq => (owner i).property ⟨a,eq.symm⟩
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
 structure EightBoundaryConfig (b : AffineBasis (Fin 3) ℝ Plane) (t : Fin 3 → ℝ)
     (f : Fin 3 ↪ Fin 8) (T : Fin 8 → Set Plane) where
   i : Fin 3
@@ -2776,6 +2875,130 @@ theorem eight_profile {b : AffineBasis (Fin 3) ℝ Plane} {t : Fin 3 → ℝ}
         change (W 2).g=t G.j
         exact h.symm.trans h2)
       exact per G.q (f G.j) (fun e => G.q_out ⟨_,e.symm⟩) v hv
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+/-- In the three strict gap configuration choose an axis whose opposite corner does not have
+half the outer side. Every positive height on that axis then differs from the width of its tile. -/
+theorem strict_profile_core {n : ℕ} {b : AffineBasis (Fin 3) ℝ Plane} {t : Fin 3 → ℝ}
+    {f : Fin 3 ↪ Fin n} {T : Fin n → Set Plane} (p : Fin 3 → Fin n)
+    (out : ∀ i, p i ∉ range f) (U : ∀ i, UpTriangle b (T (p i)))
+    (lower : ∀ i j k, i ≠ j → i ≠ k → j ≠ k → (U i).a i = 0 ∧ (U i).a k = t j)
+    (strict : ∀ i j, i ≠ j → t i+t j<1)
+    (exhaust : ∀ z, Nonempty (UpTriangle b (T z)) → z ∈ range f ∨ z ∈ range p)
+    (corn : ∀ i, 0<t i ∧ t i≤1 ∧ T (f i)=homothety (b i) (t i) '' convexHull ℝ (range b))
+    (hi : Function.Injective t) (small : ∀ i, t i<1)
+    (per : ∀ i j, i≠j → ∀ w : Plane, T j ≠ (fun x => x+w) '' T i) :
+    ∃ (k : Fin 3) (z : Fin 3 → Fin n) (W : ∀ r, UpTriangle b (T (z r))),
+      (∀ r, 0 < (W r).a k ∧ (W r).a k < 1) ∧ Function.Injective (fun r => (W r).a k) ∧
+      (∀ r j (V : UpTriangle b (T j)), V.a k=(W r).a k → j=z r) ∧
+      (∀ r, (W r).a k ≠ (W r).g) := by
+  obtain ⟨k,hhalf⟩ : ∃ k, t k ≠ 1/2 := by
+    by_contra! all
+    exact (hi.ne (by decide : (0:Fin 3) ≠ 1)) ((all 0).trans (all 1).symm)
+  obtain ⟨i,j,hki,hkj,hij⟩ : ∃ i j : Fin 3, k ≠ i ∧ k ≠ j ∧ i ≠ j := by fin_cases k <;> decide
+  let C (i) := (UpTriangle.corner b i (t i) (corn i).1).castSet (corn i).2.2.symm
+  have ca (i a) : (C i).a a=(1-t i)*(if a=i then 1 else 0) := UpTriangle.castSet_a ..
+  have cg (i) : (C i).g=t i := UpTriangle.castSet_g ..
+  let z : Fin 3 → Fin n := ![f k,p j,p i]
+  let W : (r : Fin 3) → UpTriangle b (T (z r)) := Fin.cases (C k)
+    (Fin.cases (U j) (Fin.cases (U i) (fun r => Fin.elim0 r)))
+  have h0 : (W 0).a k=1-t k := by change (C k).a k=_; simp [ca]
+  have h1 : (W 1).a k=t i := (lower j i k hij.symm hkj.symm hki.symm).2
+  have h2 : (W 2).a k=t j := (lower i j k hij hki.symm hkj.symm).2
+  have w0 : (W 0).g=t k := cg k
+  have vals (r : Fin 3) : r=0 ∨ r=1 ∨ r=2 := by omega
+  have pos (r : Fin 3) : 0<(W r).a k ∧ (W r).a k<1 := by
+    rcases vals r with rfl|rfl|rfl
+    · exact h0 ▸ ⟨by linarith [small k],by linarith [(corn k).1]⟩
+    · exact h1 ▸ ⟨(corn i).1,small i⟩
+    · exact h2 ▸ ⟨(corn j).1,small j⟩
+  have a := strict i k hki.symm
+  have c := strict j k hkj.symm
+  have ij := hi.ne hij
+  have uniq : Function.Injective (fun r => (W r).a k) := by
+    intro u r eq
+    rcases vals u with rfl|rfl|rfl <;> rcases vals r with rfl|rfl|rfl <;> first | rfl |
+      (simp only [h0,h1,h2] at eq; exfalso; apply ij; linarith)
+  refine ⟨k,z,W,pos,uniq,?_,?_⟩
+  · intro r v V eq
+    rcases exhaust v ⟨V⟩ with ⟨m,rfl⟩ | ⟨m,rfl⟩
+    · have hh := V.lower_unique (C m) k
+      rw [ca] at hh
+      by_cases h : k=m
+      · subst m
+        have rr : r=0 := uniq (eq.symm.trans (hh.trans (by simpa [h0])))
+        exact rr ▸ rfl
+      · simp [h] at hh
+        linarith [(pos r).1]
+    · have hh := V.lower_unique (U m) k
+      have cases : m=k ∨ m=i ∨ m=j := by omega
+      rcases cases with rfl|rfl|rfl
+      · have z0 := (lower m i j hki hkj hij).1
+        linarith [(pos r).1]
+      · have rr : r=2 := uniq (eq.symm.trans hh)
+        exact rr ▸ rfl
+      · have rr : r=1 := uniq (eq.symm.trans hh)
+        exact rr ▸ rfl
+  · intro r
+    rcases vals r with rfl|rfl|rfl
+    · rw [h0,w0]; intro eq; apply hhalf; linarith
+    · intro eq
+      obtain ⟨v,hv⟩ := (U j).translate_of_equal_width (C i) (by rw [cg]; exact eq.symm.trans h1)
+      exact per _ _ (fun e => out j ⟨_,e.symm⟩) v hv
+    · intro eq
+      obtain ⟨v,hv⟩ := (U i).translate_of_equal_width (C j) (by rw [cg]; exact eq.symm.trans h2)
+      exact per _ _ (fun e => out i ⟨_,e.symm⟩) v hv
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653 Classical
+namespace TriLower
+
+theorem nine_strict_profile {b : AffineBasis (Fin 3) ℝ Plane} {t : Fin 3 → ℝ}
+    {f : Fin 3 ↪ Fin 9} {T : Fin 9 → Set Plane} (G : StrictBoundaryConfig b t f T)
+    (corn : ∀ i, 0<t i ∧ t i≤1 ∧ T (f i)=homothety (b i) (t i) '' convexHull ℝ (range b))
+    (hi : Function.Injective t) (small : ∀ i, t i<1)
+    (per : ∀ i j, i≠j → ∀ w : Plane, T j ≠ (fun x => x+w) '' T i) :
+    Fintype.card {j : Fin 9 // ¬ Nonempty (UpTriangle b (T j))}=3 ∧
+    ∃ (k : Fin 3) (z : Fin 3 → Fin 9) (W : ∀ r, UpTriangle b (T (z r))),
+      (∀ r, 0 < (W r).a k ∧ (W r).a k < 1) ∧ Function.Injective (fun r => (W r).a k) ∧
+      (∀ r j (V : UpTriangle b (T j)), V.a k=(W r).a k → j=z r) ∧
+      (∀ r, (W r).a k ≠ (W r).g) := by
+  classical
+  constructor
+  · let up := fun j : Fin 9 => Nonempty (UpTriangle b (T j))
+    have cornerUp (i) : up (f i) := ⟨(UpTriangle.corner b i (t i) (corn i).1).castSet (corn i).2.2.symm⟩
+    let F : Fin 3 ⊕ Fin 3 → {j // up j} := Sum.elim (fun i => ⟨f i,cornerUp i⟩) (fun i => ⟨G.p i,⟨G.U i⟩⟩)
+    have inj : Function.Injective F := by
+      intro a c e
+      have h := congrArg Subtype.val e
+      cases a with
+      | inl a => cases c with
+        | inl c => exact congrArg Sum.inl (f.injective h)
+        | inr c => exact (G.p_out c ⟨a,h⟩).elim
+      | inr a => cases c with
+        | inl c => exact (G.p_out a ⟨c,h.symm⟩).elim
+        | inr c => exact congrArg Sum.inr (G.p_inj h)
+    have sur : Function.Surjective F := by
+      rintro ⟨j,hj⟩
+      rcases G.exhaust j hj with ⟨i,rfl⟩|⟨i,rfl⟩
+      · exact ⟨.inl i,rfl⟩
+      · exact ⟨.inr i,rfl⟩
+    have ct := Fintype.card_congr (Equiv.ofBijective F ⟨inj,sur⟩)
+    change Fintype.card {j : Fin 9 // ¬ up j} = 3
+    rw [Fintype.card_subtype_compl,←ct]
+    decide
+  · exact strict_profile_core G.p G.p_out G.U
+      (fun i j k ij ik jk => ⟨(G.dims i j k ij ik jk).1,(G.dims i j k ij ik jk).2.1⟩)
+      G.strict G.exhaust corn hi small per
 
 end TriLower
 end
@@ -3366,38 +3589,1592 @@ end TriLower
 end
 
 section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+/-- In a putative nine-tile perfect dissection, two corner tiles fill an entire outer side. -/
+theorem nine_forces_saturated_side (b : AffineBasis (Fin 3) ℝ Plane) (t : Fin 3 → ℝ)
+    (f : Fin 3 ↪ Fin 9) (T : Fin 9 → Set Plane) (side : Fin 9 → ℕ)
+    (shape : ∀ i, IsEquilateralTriangle (side i : ℝ) (T i))
+    (cov : (⋃ j, T j)=convexHull ℝ (range b))
+    (dis : ∀ i j, i≠j → Disjoint (interior (T i)) (interior (T j)))
+    (per : ∀ i j, i≠j → ∀ w : Plane, T j ≠ (fun x => x+w) '' T i)
+    (corn : ∀ i, 0<t i ∧ t i≤1 ∧ T (f i)=homothety (b i) (t i) '' convexHull ℝ (range b))
+    (unique : ∀ i j, b i ∈ T j → j=f i)
+    {L : ℝ} (hL : 0<L) (sides : ∀ i j, i≠j → dist (b i) (b j)=L) :
+    ∃ i j, i ≠ j ∧ t i + t j = 1 := by
+  classical
+  obtain ⟨inj,small,pair⟩ := corner_scales b T f t dis per corn
+  by_contra! h
+  have strict (i j : Fin 3) (ij : i ≠ j) : t i+t j<1 := lt_of_le_of_ne (pair i j ij) (h i j ij)
+  obtain ⟨G⟩ := strict_boundary_config b t f T side shape cov dis per corn unique hL sides strict
+  obtain ⟨cc,k,z,W,pos,hi,un,ne⟩ := nine_strict_profile G corn inj small per
+  have touch := nonup_touches_face b t T f (fun j => equilateral_closed (shape j)) cov dis
+    (fun i => ⟨(corn i).1,small i,(corn i).2.2⟩) k
+  exact three_levels_impossible b k T side shape cov dis cc touch z W pos hi un ne
+
+end TriLower
+end
+
+section
+open Set OMA.S_oeis_a290653
+namespace TriLower
+
+private theorem dense_compl_line (y z : Plane) : Dense ((line[ℝ,y,z] : Set Plane)ᶜ) := by
+  rw [dense_iff_closure_eq,closure_compl]
+  suffices hempty : interior (line[ℝ,y,z] : Set Plane) = ∅ by rw [hempty,compl_empty]
+  apply not_nonempty_iff_eq_empty.mp
+  intro hn
+  have ha := (line[ℝ,y,z]).convex.interior_nonempty_iff_affineSpan_eq_top.1 hn
+  rw [AffineSubspace.affineSpan_coe] at ha
+  have hv := AffineSubspace.vectorSpan_eq_top_of_affineSpan_eq_top ℝ Plane Plane ha
+  have hd := (collinear_pair ℝ y z).finrank_le_one
+  rw [hv] at hd
+  norm_num [Plane] at hd
+
+private theorem line_closed (y z : Plane) : IsClosed (line[ℝ,y,z] : Set Plane) :=
+  (line[ℝ,y,z]).isClosed_direction_iff.mp (line[ℝ,y,z]).direction.closed_of_finiteDimensional
+
+/-- A convex planar region cannot be split into two closed regions with only countably many contacts. -/
+theorem uncountable_inter_of_convex_union {U V : Set Plane} (hU : IsClosed U) (hV : IsClosed V)
+    (hc : Convex ℝ (U ∪ V)) (ho : (interior U).Nonempty) {y : Plane} (hy : y ∈ V) (hyu : y ∉ U) :
+    ¬ (U ∩ V).Countable := by
+  intro hn
+  let := hn.to_subtype
+  let C (z : ↥(U ∩ V)) : Set Plane := (line[ℝ,y,z.val] : Set Plane)ᶜ
+  have dense : Dense (⋂ z, C z) := dense_iInter_of_isOpen
+    (fun z => (line_closed y z.val).isOpen_compl) (fun z => dense_compl_line y z.val)
+  obtain ⟨x,hx,hxu⟩ := dense.exists_mem_open isOpen_interior ho
+  have hsub := hc.segment_subset (x := y) (y := x) (Or.inr hy) (Or.inl (interior_subset hxu))
+  obtain ⟨z,hz,hu,hv⟩ := isPreconnected_closed_iff.mp (convex_segment (𝕜 := ℝ) y x).isPreconnected
+    U V hU hV hsub ⟨x,right_mem_segment ..,interior_subset hxu⟩ ⟨y,left_mem_segment ..,hy⟩
+  have hzline : z ∈ line[ℝ,y,x] := (line[ℝ,y,x]).convex.segment_subset
+    (left_mem_affineSpan_pair ..) (right_mem_affineSpan_pair ..) hz
+  have hne : z ≠ y := fun e => hyu (e ▸ hu)
+  have hw := affineSpan_pair_eq_of_right_mem_of_ne hzline hne
+  apply (mem_iInter.mp hx (⟨z,hu,hv⟩ : ↥(U ∩ V)))
+  change x ∈ line[ℝ,y,z]
+  rw [hw]
+  exact right_mem_affineSpan_pair ..
+
+/-- Any property propagated by two distinct common points holds throughout a finite triangular tiling. -/
+theorem propagate_across_sides {n : ℕ} {T : Fin n → Set Plane} {s : Fin n → ℝ}
+    (shape : ∀ i, IsEquilateralTriangle (s i) (T i))
+    (hc : Convex ℝ (⋃ i,T i))
+    (dis : ∀ i j, i ≠ j → Disjoint (interior (T i)) (interior (T j)))
+    (P : Fin n → Prop) (start : ∃ i, P i)
+    (step : ∀ i j, P i → (∃ x ∈ T i ∩ T j, ∃ y ∈ T i ∩ T j, x ≠ y) → P j) :
+    ∀ i, P i := by
+  classical
+  intro j
+  by_contra hj
+  let A := {i : Fin n // P i}
+  let B := {i : Fin n // ¬ P i}
+  let U := ⋃ i : A, T i.val
+  let V := ⋃ i : B, T i.val
+  have hu : IsClosed U := isClosed_iUnion_of_finite fun i => equilateral_closed (shape i.val)
+  have hv : IsClosed V := isClosed_iUnion_of_finite fun i => equilateral_closed (shape i.val)
+  have eq : (⋃ i, T i) = U ∪ V := by
+    ext x
+    constructor
+    · rintro hx
+      obtain ⟨m,hm⟩ := mem_iUnion.mp hx
+      by_cases hh : P m
+      · exact Or.inl (mem_iUnion.mpr ⟨⟨m,hh⟩,hm⟩)
+      · exact Or.inr (mem_iUnion.mpr ⟨⟨m,hh⟩,hm⟩)
+    · rintro (h | h) <;> obtain ⟨m,hm⟩ := mem_iUnion.mp h <;> exact mem_iUnion.mpr ⟨m.val,hm⟩
+  obtain ⟨a,ha⟩ := start
+  have hop : (interior U).Nonempty := (equilateral_interior_nonempty (shape a)).mono
+    (interior_mono (subset_iUnion (fun i : A => T i.val) ⟨a,ha⟩))
+  obtain ⟨y,hy⟩ := equilateral_interior_nonempty (shape j)
+  have hyV : y ∈ V := mem_iUnion.mpr ⟨⟨j,hj⟩,interior_subset hy⟩
+  have hyU : y ∉ U := by
+    intro h
+    obtain ⟨i,hi⟩ := mem_iUnion.mp h
+    have hd := (dis i.val j (fun e => hj (e ▸ i.property))).closure_left isOpen_interior
+    have cv : Convex ℝ (T i.val) := by
+      obtain ⟨_,x,y,z,_,_,_,hull⟩ := shape i.val
+      rw [hull]
+      exact convex_convexHull _ _
+    rw [cv.closure_interior_eq_closure_of_nonempty_interior (equilateral_interior_nonempty (shape i.val))] at hd
+    exact disjoint_left.mp hd (subset_closure hi) hy
+  apply uncountable_inter_of_convex_union hu hv (eq ▸ hc) hop hyV hyU
+  have hf (a : A) (b : B) : (T a.val ∩ T b.val).Finite := by
+    apply Subsingleton.finite
+    by_contra! h
+    exact b.property (step a.val b.val a.property h)
+  apply ((finite_iUnion (fun a : A => finite_iUnion (fun b : B => hf a b))).subset ?_).countable
+  rintro x ⟨hxA,hxB⟩
+  obtain ⟨a,ha⟩ := mem_iUnion.mp hxA
+  obtain ⟨b,hb⟩ := mem_iUnion.mp hxB
+  exact mem_iUnion.mpr ⟨a,mem_iUnion.mpr ⟨b,ha,hb⟩⟩
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+theorem full_side_on_common_line {s t : ℝ} {U V : Set Plane}
+    (hU : IsEquilateralTriangle s U) (hV : IsEquilateralTriangle t V)
+    (dis : Disjoint (interior U) (interior V)) {x y : Plane}
+    (hx : x ∈ U ∩ V) (hy : y ∈ U ∩ V) (hne : x ≠ y) :
+    ∃ A ∈ U, ∃ B ∈ U, dist A B = s ∧ line[ℝ,x,y] = line[ℝ,A,B] := by
+  have cv : Convex ℝ V := by
+    obtain ⟨_,a,b,c,_,_,_,rfl⟩ := hV
+    exact convex_convexHull _ _
+  have reg : V ⊆ closure (interior V) := by
+    rw [cv.closure_interior_eq_closure_of_nonempty_interior (equilateral_interior_nonempty hV)]
+    exact subset_closure
+  have d := (dis.closure_right isOpen_interior).mono_right reg
+  obtain ⟨hs,P,Q,R,hPQ,hQR,hRP,hu⟩ := hU
+  let b := triangleBasis (equilateral_independent hs hPQ hQR hRP)
+  have hull : U = convexHull ℝ (range b) := by simpa only [b,triangleBasis_range] using hu
+  let m := lineMap x y (1/2:ℝ)
+  have hmV : m ∈ V := cv.segment_subset hx.2 hy.2 (lineMap_mem_segment ℝ _ _ (by norm_num))
+  have hi : m ∉ interior U := fun h => disjoint_left.mp d h hmV
+  have hex : ∃ i, b.coord i m ≤ 0 := by
+    by_contra! h
+    apply hi
+    rwa [hull,b.interior_convexHull]
+  obtain ⟨i,hi⟩ := hex
+  have hxU := hull ▸ hx.1
+  have hyU := hull ▸ hy.1
+  have pos (z) (h : z ∈ convexHull ℝ (range b)) : 0 ≤ b.coord i z := by
+    rw [b.convexHull_eq_nonneg_coord] at h
+    exact h i
+  have hx0 := pos x hxU
+  have hy0 := pos y hyU
+  have cm : b.coord i m = (b.coord i x + b.coord i y)/2 := by
+    simp [m,apply_lineMap,lineMap_apply_ring]; ring
+  obtain ⟨j,k,hij,hik,hjk⟩ : ∃ j k : Fin 3, i ≠ j ∧ i ≠ k ∧ j ≠ k := by
+    fin_cases i <;> decide
+  have he := triangle_coordinate_face b hij hik hjk
+  have on {p} (hp : p ∈ convexHull ℝ (range b)) (c : b.coord i p=0) : p ∈ line[ℝ,b j,b k] := by
+    have h : p ∈ segment ℝ (b j) (b k) := he ▸ (show p ∈ _ ∩ {z | b.coord i z = 0} from ⟨hp,c⟩)
+    exact (line[ℝ,b j,b k]).convex.segment_subset (left_mem_affineSpan_pair ..) (right_mem_affineSpan_pair ..) h
+  have hv (l : Fin 3) : b l ∈ U := hull ▸ subset_convexHull ℝ (range b) (mem_range_self l)
+  refine ⟨b j,hv j,b k,hv k,?_,affineSpan_pair_eq_of_mem_of_mem_of_ne (on hxU (by linarith))
+    (on hyU (by linarith)) hne⟩
+  have ac := (dist_comm P R).trans hRP
+  fin_cases j <;> fin_cases k <;> simp_all [b,dist_comm]
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+def IsAligned (U V : Set Plane) : Prop :=
+  ∃ (r : ℝ) (w : Plane), r ≠ 0 ∧ V = (fun x => r • x + w) '' U
+
+theorem IsAligned.refl (S : Set Plane) : IsAligned S S := ⟨1,0,by norm_num,by simp⟩
+
+theorem IsAligned.trans {S U V : Set Plane} (h : IsAligned S U) (g : IsAligned U V) :
+    IsAligned S V := by
+  obtain ⟨r,w,hr,rfl⟩ := h
+  obtain ⟨a,v,ha,rfl⟩ := g
+  refine ⟨a*r,a • w+v,mul_ne_zero ha hr,?_⟩
+  rw [image_image]
+  apply image_congr
+  intro x _
+  simp [smul_add,mul_smul,add_assoc]
+
+def scaleAt (r : ℝ) (w : Plane) : Plane →ᵃ[ℝ] Plane where
+  toFun x := r • x+w
+  linear := r • LinearMap.id
+  map_vadd' p v := by
+    change r • (v+p)+w=r • v+(r • p+w)
+    rw [smul_add, add_assoc]
+
+theorem aligned_of_two_contacts {s t : ℝ} {U V : Set Plane}
+    (hU : IsEquilateralTriangle s U) (hV : IsEquilateralTriangle t V)
+    (dis : Disjoint (interior U) (interior V)) {x y : Plane}
+    (hx : x ∈ U ∩ V) (hy : y ∈ U ∩ V) (hne : x ≠ y) : IsAligned U V := by
+  obtain ⟨A,hA,B,hB,hab,lineU⟩ := full_side_on_common_line hU hV dis hx hy hne
+  obtain ⟨P,hP,Q,hQ,hpq,lineV⟩ := full_side_on_common_line hV hU dis.symm ⟨hx.2,hx.1⟩ ⟨hy.2,hy.1⟩ hne
+  have eq := lineV.symm.trans lineU
+  have pL : P ∈ line[ℝ,A,B] := eq ▸ left_mem_affineSpan_pair ℝ P Q
+  have qL : Q ∈ line[ℝ,A,B] := eq ▸ right_mem_affineSpan_pair ℝ P Q
+  obtain ⟨a,ha⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.mp pL
+  obtain ⟨c,hc⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.mp qL
+  let r := c-a
+  have hr : r ≠ 0 := by
+    intro e
+    have h : c=a := sub_eq_zero.mp e
+    have pq : P=Q := ha.symm.trans (h ▸ hc)
+    exact (dist_pos.mp (hpq ▸ hV.1)) pq
+  let w := P - r • A
+  let F := scaleAt r w
+  have fa : F A = P := by change r • A + (P-r • A) = P; abel
+  have fb : F B = Q := by
+    change r • B + (P-r • A) = Q
+    rw [←ha,←hc,lineMap_apply_module,lineMap_apply_module]
+    dsimp [r]; module
+  have distF (p q : Plane) : dist (F p) (F q) = |r| * dist p q := by
+    simp only [dist_eq_norm]
+    change ‖(r • p+w)-(r • q+w)‖ = |r| * ‖p-q‖
+    rw [add_sub_add_right_eq_sub,←smul_sub,norm_smul,Real.norm_eq_abs]
+  obtain ⟨C,hca,hcb,hullU⟩ := full_edge_frame hU hA hB hab
+  obtain ⟨R,hrp,hrq,hullV⟩ := full_edge_frame hV hP hQ hpq
+  have scl := distF A B
+  rw [fa,fb,hpq,hab] at scl
+  have fcp : dist (F C) P=t := by rw [←fa,distF,hca,←scl]
+  have fcq : dist (F C) Q=t := by rw [←fb,distF,hcb,←scl]
+  rcases other_apex hV.1 hpq fcp fcq hrp hrq with tip | tip
+  · refine ⟨r,w,hr,?_⟩
+    change V = F '' U
+    rw [hullU,hullV,AffineMap.image_convexHull,image_insert_eq,image_insert_eq,image_singleton,fa,fb,tip]
+  · let v := P+Q-w
+    let G := scaleAt (-r) v
+    have flip (p : Plane) : G p = P+Q-F p := by
+      change (-r) • p + (P+Q-w) = P+Q-(r • p+w)
+      rw [neg_smul]
+      abel
+    have ga : G A=Q := by rw [flip,fa]; abel
+    have gb : G B=P := by rw [flip,fb]; abel
+    have gc : G C=R := (flip C).trans tip.symm
+    refine ⟨-r,v,neg_ne_zero.mpr hr,?_⟩
+    change V = G '' U
+    rw [hullU,hullV,AffineMap.image_convexHull,image_insert_eq,image_insert_eq,image_singleton,ga,gb,gc,Set.insert_comm Q P]
+
+theorem alignment_propagates {n : ℕ} {T : Fin n → Set Plane} {s : Fin n → ℝ}
+    (shape : ∀ i, IsEquilateralTriangle (s i) (T i))
+    (hc : Convex ℝ (⋃ i,T i))
+    (dis : ∀ i j, i ≠ j → Disjoint (interior (T i)) (interior (T j)))
+    {S : Set Plane} (start : ∃ i, IsAligned S (T i)) : ∀ j, IsAligned S (T j) := by
+  apply propagate_across_sides shape hc dis _ start
+  intro i j hi hxy
+  by_cases hij : i=j
+  · exact hij ▸ hi
+  obtain ⟨x,hx,y,hy,hne⟩ := hxy
+  exact hi.trans (aligned_of_two_contacts (shape i) (shape j) (dis i j hij) hx hy hne)
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+
+namespace TriLower
+
+/-- An inverted triangle with one upper bound on each of the three barycentric coordinates. -/
+structure DownTriangle (b : AffineBasis (Fin 3) ℝ Plane) (T : Set Plane) where
+  v : Fin 3 → Plane
+  a : Fin 3 → ℝ
+  g : ℝ
+  pos : 0 < g
+  hull : T = convexHull ℝ (range v)
+  coords : ∀ i j, b.coord i (v j) = a i + if i=j then -g else 0
+
+theorem orientations_of_aligned (b : AffineBasis (Fin 3) ℝ Plane) {T : Set Plane}
+    (h : IsAligned (convexHull ℝ (range b)) T) :
+    Nonempty (UpTriangle b T) ∨ Nonempty (DownTriangle b T) := by
+  obtain ⟨r,w,hr,he⟩ := h
+  let F := scaleAt r w
+  let a (i : Fin 3) := b.coord i w - r*b.coord i 0
+  let v (i : Fin 3) := F (b i)
+  have hull : T = convexHull ℝ (range v) := by
+    calc
+      T = F '' convexHull ℝ (range b) := he
+      _ = _ := by rw [image_convexHull,←Set.range_comp]; rfl
+  have c (i j : Fin 3) : b.coord i (v j) = a i + if i=j then r else 0 := by
+    have hv := (b.coord i).map_vadd w (r • (b j -ᵥ (0:Plane)))
+    rw [LinearMap.map_smul, (b.coord i).linearMap_vsub] at hv
+    change b.coord i (r • (b j-0)+w) = r*(b.coord i (b j)-b.coord i 0)+b.coord i w at hv
+    change b.coord i (r • b j+w) = _
+    rw [sub_zero,b.coord_apply] at hv
+    rw [hv]
+    dsimp [a]
+    split_ifs <;> ring
+  rcases lt_or_gt_of_ne hr with neg|pos
+  · right
+    exact ⟨⟨v,a,-r,neg_pos.mpr neg,hull,fun i j => by simpa using c i j⟩⟩
+  · left
+    exact ⟨⟨v,a,r,pos,hull,c⟩⟩
+
+theorem orientations_of_tiling {n : ℕ} (b : AffineBasis (Fin 3) ℝ Plane)
+    {T : Fin n → Set Plane} {s : Fin n → ℝ} (shape : ∀ i, IsEquilateralTriangle (s i) (T i))
+    (cov : (⋃ j, T j) = convexHull ℝ (range b))
+    (dis : ∀ i j, i ≠ j → Disjoint (interior (T i)) (interior (T j)))
+    {e : Fin n} {h : ℝ} {p : Plane} (hh : h ≠ 0)
+    (corner : T e = homothety p h '' convexHull ℝ (range b)) (j : Fin n) :
+    Nonempty (UpTriangle b (T j)) ∨ Nonempty (DownTriangle b (T j)) := by
+  have hal : IsAligned (convexHull ℝ (range b)) (T e) := by
+    refine ⟨h,p-h • p,hh,corner.trans ?_⟩
+    apply Set.image_congr
+    intro x _
+    simp only [homothety_apply,vsub_eq_sub,vadd_eq_add,smul_sub]
+    abel
+  exact orientations_of_aligned b ((alignment_propagates shape (cov ▸ convex_convexHull _ _)
+    dis ⟨e,hal⟩) j)
+
+namespace DownTriangle
+variable {b : AffineBasis (Fin 3) ℝ Plane} {T : Set Plane} (D : DownTriangle b T)
+
+theorem sum_upper : ∑ i, D.a i = 1+D.g := by
+  have s := b.sum_coord_apply_eq_one (D.v 0)
+  simp [D.coords,Finset.sum_add_distrib] at s
+  linarith
+
+theorem mem_iff (p : Plane) : p ∈ T ↔ ∀ i, b.coord i p ≤ D.a i := by
+  conv_lhs => rw [D.hull]
+  constructor
+  · intro hp i
+    apply convexHull_min _ (Convex.affine_preimage (b.coord i) (convex_Iic (D.a i))) hp
+    rintro _ ⟨j,rfl⟩
+    change b.coord i (D.v j) ≤ D.a i
+    rw [D.coords]
+    split_ifs <;> linarith [D.pos]
+  · intro hp
+    let w (i : Fin 3) := (D.a i-b.coord i p)/D.g
+    have hw : ∑ i,w i=1 := by
+      simp only [w,←Finset.sum_div, Finset.sum_sub_distrib,b.sum_coord_apply_eq_one,D.sum_upper]
+      field_simp [D.pos.ne']
+      ring
+    have h := affineCombination_mem_convexHull (v:=D.v) (fun i _ => div_nonneg (sub_nonneg.mpr (hp i)) D.pos.le) hw
+    let q := Finset.univ.affineCombination ℝ D.v w
+    have he : q = p := by
+      apply b.ext_elem
+      intro i
+      change b.coord i (Finset.univ.affineCombination ℝ D.v w) = _
+      rw [Finset.univ.map_affineCombination D.v w hw, Finset.univ.affineCombination_eq_linear_combination _ _ hw]
+      simp only [Function.comp_apply,D.coords,smul_eq_mul,mul_add,Finset.sum_add_distrib,
+        ←Finset.sum_mul,hw,one_mul,mul_ite,mul_zero,Finset.sum_ite_eq,Finset.mem_univ,if_true]
+      dsimp [w]
+      field_simp [D.pos.ne']
+      ring
+    exact he ▸ h
+
+theorem interior_of_lt {p : Plane} (hp : ∀ i, b.coord i p < D.a i) : p ∈ interior T := by
+  let O := ⋂ i : Fin 3, (b.coord i) ⁻¹' Iio (D.a i)
+  have hopen : IsOpen O := isOpen_iInter_of_finite fun i =>
+    isOpen_Iio.preimage (continuous_barycentric_coord b i)
+  exact interior_maximal (fun x hx => (D.mem_iff x).2 fun i => (mem_iInter.mp hx i).le)
+    hopen (mem_iInter.mpr hp)
+
+end DownTriangle
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+theorem tile_along_ray {n : ℕ} {T : Fin n → Set Plane}
+    (ht : ∀ i, IsClosed (T i)) {x y : Plane} (hc : openSegment ℝ x y ⊆ ⋃ i, T i) :
+    ∃ i, x ∈ T i ∧ ∃ z ∈ openSegment ℝ x y, z ∈ T i := by
+  classical
+  let I := {i : Fin n // (openSegment ℝ x y ∩ T i).Nonempty}
+  let R := ⋃ i : I, T i.val
+  have hR : IsClosed R := isClosed_iUnion_of_finite fun i => ht i.val
+  have incl : openSegment ℝ x y ⊆ R := by
+    intro z hz
+    obtain ⟨i,hi⟩ := mem_iUnion.mp (hc hz)
+    exact mem_iUnion.mpr ⟨⟨i,z,hz,hi⟩,hi⟩
+  obtain ⟨i,hi⟩ := mem_iUnion.mp (closure_minimal incl hR
+    (segment_subset_closure_openSegment (left_mem_segment ℝ x y)))
+  obtain ⟨z,hz,hzT⟩ := i.property
+  exact ⟨i.val,hi,z,hz,hzT⟩
+
+theorem below_at_strict_base {b : AffineBasis (Fin 3) ℝ Plane} {S T : Set Plane}
+    {k : Fin 3} {x : Plane} (U : UpTriangle b S) {s : ℝ} (hT : IsEquilateralTriangle s T)
+    (dis : Disjoint (interior S) (interior T)) (hx : x ∈ T)
+    (hk : b.coord k x = U.a k) (hs : ∀ i, i ≠ k → U.a i < b.coord i x)
+    (p : Plane) (hp : p ∈ T) : b.coord k p ≤ U.a k := by
+  have cv : Convex ℝ T := by
+    obtain ⟨_,a,c,d,_,_,_,ht⟩ := hT
+    rw [ht]; exact convex_convexHull _ _
+  have reg : T ⊆ closure (interior T) := by
+    rw [cv.closure_interior_eq_closure_of_nonempty_interior (equilateral_interior_nonempty hT)]
+    exact subset_closure
+  let O := ⋂ i : {i : Fin 3 // i ≠ k}, {z | U.a i.val < b.coord i.val z}
+  have op : IsOpen O := isOpen_iInter_of_finite fun i =>
+    isOpen_lt continuous_const (continuous_barycentric_coord b i.val)
+  have xin : x ∈ O := mem_iInter.mpr fun i => hs i.val i.property
+  have xc := segment_subset_closure_openSegment (left_mem_segment ℝ x p)
+  obtain ⟨z,hzO,hz⟩ := (mem_closure_iff.mp xc) O op xin
+  by_contra! hgt
+  apply disjoint_left.mp ((dis.closure_right isOpen_interior).mono_right reg) (U.interior_of_lt ?_)
+    (cv.openSegment_subset hx hp hz)
+  intro i
+  by_cases he : i=k
+  · subst i
+    rw [openSegment_eq_image_lineMap] at hz
+    obtain ⟨t,ht,rfl⟩ := hz
+    rw [apply_lineMap,lineMap_apply_ring,hk]
+    nlinarith [mul_pos ht.1 (sub_pos.mpr hgt)]
+  · exact mem_iInter.mp hzO ⟨i,he⟩
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+theorem DownTriangle.low_coord {b : AffineBasis (Fin 3) ℝ Plane} {T : Set Plane}
+    (D : DownTriangle b T) (k : Fin 3) : ∀ p ∈ T, D.a k - D.g ≤ b.coord k p := by
+  have hh : convexHull ℝ (range D.v) ⊆ (b.coord k) ⁻¹' Ici (D.a k-D.g) := by
+    apply convexHull_min _ ((convex_Ici _).affine_preimage _)
+    rintro _ ⟨j,rfl⟩
+    change D.a k - D.g ≤ b.coord k (D.v j)
+    rw [D.coords]
+    split_ifs <;> linarith [D.pos]
+  exact fun p h => hh ((Set.ext_iff.mp D.hull p).mp h)
+
+theorem DownTriangle.upper_inside {b : AffineBasis (Fin 3) ℝ Plane} {T : Set Plane}
+    (D : DownTriangle b T) (sub : T ⊆ convexHull ℝ (range b)) (k : Fin 3) : 0<D.a k ∧ D.a k<1 := by
+  have lo (j : Fin 3) : D.g ≤ D.a j := by
+    have h := sub ((Set.ext_iff.mp D.hull _).mpr (subset_convexHull ℝ _ (mem_range_self j)))
+    rw [b.convexHull_eq_nonneg_coord] at h
+    have hh := h j
+    rw [D.coords,if_pos rfl] at hh
+    linarith
+  have su := D.sum_upper
+  rw [Fin.sum_univ_three] at su
+  exact ⟨D.pos.trans_le (lo k),by fin_cases k <;> dsimp <;> linarith [lo 0,lo 1,lo 2,D.pos]⟩
+
+private theorem above_at_strict_top {b : AffineBasis (Fin 3) ℝ Plane} {S T : Set Plane}
+    {k : Fin 3} {x : Plane} (D : DownTriangle b S) {s : ℝ} (hT : IsEquilateralTriangle s T)
+    (dis : Disjoint (interior S) (interior T)) (hx : x ∈ T)
+    (hk : b.coord k x = D.a k) (hs : ∀ i, i ≠ k → b.coord i x < D.a i)
+    (p : Plane) (hp : p ∈ T) : D.a k ≤ b.coord k p := by
+  have cv : Convex ℝ T := by
+    obtain ⟨_,a,c,d,_,_,_,ht⟩ := hT
+    rw [ht]; exact convex_convexHull _ _
+  have reg : T ⊆ closure (interior T) := by
+    rw [cv.closure_interior_eq_closure_of_nonempty_interior (equilateral_interior_nonempty hT)]
+    exact subset_closure
+  let O := ⋂ i : {i : Fin 3 // i ≠ k}, {z | b.coord i.val z < D.a i.val}
+  have op : IsOpen O := isOpen_iInter_of_finite fun i =>
+    isOpen_lt (continuous_barycentric_coord b i.val) continuous_const
+  have xin : x ∈ O := mem_iInter.mpr fun i => hs i.val i.property
+  have xc := segment_subset_closure_openSegment (left_mem_segment ℝ x p)
+  obtain ⟨z,hO,hz⟩ := (mem_closure_iff.mp xc) O op xin
+  by_contra! hlt
+  apply disjoint_left.mp ((dis.closure_right isOpen_interior).mono_right reg) (D.interior_of_lt ?_)
+    (cv.openSegment_subset hx hp hz)
+  intro i
+  by_cases eq : i=k
+  · subst i
+    rw [openSegment_eq_image_lineMap] at hz
+    obtain ⟨t,ht,rfl⟩ := hz
+    rw [apply_lineMap,lineMap_apply_ring,hk]
+    nlinarith [mul_pos ht.1 (sub_pos.mpr hlt)]
+  · exact mem_iInter.mp hO ⟨i,eq⟩
+
+private theorem down_low_singleton {b : AffineBasis (Fin 3) ℝ Plane} {T : Set Plane}
+    (D : DownTriangle b T) (k : Fin 3) :
+    (T ∩ {x | b.coord k x=D.a k-D.g}).Subsingleton := by
+  let A : Plane →ᵃ[ℝ] ℝ := b.coord k - AffineMap.const ℝ Plane (D.a k-D.g)
+  have hA (x) : A x=b.coord k x-(D.a k-D.g) := rfl
+  have only := TriangleLower.supporting_point A D.v (D.v k) (by
+    intro j
+    rw [hA,D.coords]
+    by_cases eq : k=j
+    · subst j; simp
+    · simp [eq,D.pos.ne',D.pos.le])
+  intro x hx y hy
+  have use {p : Plane} (hh : p∈T ∩ {x | b.coord k x=D.a k-D.g}) : p=D.v k := by
+    apply only p ((Set.ext_iff.mp D.hull _).mp hh.1)
+    rw [hA,hh.2,sub_self]
+  exact (use hx).trans (use hy).symm
+
+/-- Each complete upper edge of an inverted triangle is covered by upright triangles whose
+lower edge has the same level. -/
+theorem down_edge_covered {n : ℕ} {b : AffineBasis (Fin 3) ℝ Plane}
+    {T : Fin n → Set Plane} {s : Fin n → ℝ} (shape : ∀ i, IsEquilateralTriangle (s i) (T i))
+    (cov : (⋃ i,T i)=convexHull ℝ (range b))
+    (dis : ∀ i j, i ≠ j → Disjoint (interior (T i)) (interior (T j)))
+    (orient : ∀ i, Nonempty (UpTriangle b (T i)) ∨ Nonempty (DownTriangle b (T i)))
+    {d : Fin n} (D : DownTriangle b (T d)) {k i j : Fin 3} (ki : k≠i) (kj : k≠j) (ij : i≠j) :
+    segment ℝ (D.v i) (D.v j) ⊆ ⋃ z : {z // ∃ U : UpTriangle b (T z), U.a k=D.a k}, T z.val := by
+  classical
+  let R := ⋃ z : {z // ∃ U : UpTriangle b (T z), U.a k=D.a k}, T z.val
+  have closed := isClosed_iUnion_of_finite (fun z : {z // ∃ U : UpTriangle b (T z), U.a k=D.a k} =>
+    equilateral_closed (shape z.val))
+  let dn := {z : Fin n // Nonempty (DownTriangle b (T z))}
+  let inv (z : dn) := Classical.choice z.property
+  let B := ⋃ z : dn, T z.val ∩ {x | b.coord k x=(inv z).a k-(inv z).g}
+  have fin : B.Finite := finite_iUnion (fun z : dn => ((down_low_singleton (inv z) k)).finite)
+  have dv (m) : D.v m ∈ T d := (Set.ext_iff.mp D.hull _).mpr (subset_convexHull ℝ _ (mem_range_self m))
+  have sub : T d ⊆ convexHull ℝ (range b) := cov ▸ subset_iUnion _ d
+  have h1 := (D.upper_inside sub k).2
+  have ne : D.v i ≠ D.v j := by
+    intro eq
+    have h := congrArg (b.coord i) eq
+    simp [D.coords,ij] at h; linarith [D.pos]
+  let F : ℝ → Plane := lineMap (D.v i) (D.v j)
+  have fi : Function.Injective F := lineMap_injective ℝ ne
+  have cnt := (fin.preimage fi.injOn).countable.dense_compl ℝ
+  have op := cnt.open_subset_closure_inter (isOpen_Ioo (a:=(0:ℝ)) (b:=1))
+  have cont : Continuous F := by dsimp [F]; fun_prop
+  have Dcl : IsClosed (F ⁻¹' R) := closed.preimage cont
+  have hh : Ioo (0:ℝ) 1 ∩ (F ⁻¹' B)ᶜ ⊆ F ⁻¹' R := by
+    rintro u ⟨hu,nb⟩
+    have vmem : F u ∈ convexHull ℝ (range b) := (convex_convexHull ℝ _).segment_subset
+      (sub (dv i)) (sub (dv j)) (lineMap_mem_segment ℝ _ _ ⟨hu.1.le,hu.2.le⟩)
+    have C (m) : b.coord m (F u) =
+        (1-u)*(D.a m+if m=i then -D.g else 0)+u*(D.a m+if m=j then -D.g else 0) := by
+      simp [F,apply_lineMap,lineMap_apply_ring,D.coords]
+    have hk : b.coord k (F u)=D.a k := by rw [C]; simp [ki,kj]; ring
+    have strict (m) (mk : m≠k) : b.coord m (F u)<D.a m := by
+      have alt : m=i ∨ m=j := by omega
+      rw [C]
+      rcases alt with h|h <;> subst m <;> simp [ij,Ne.symm ij] <;>
+        nlinarith [mul_pos hu.1 D.pos,mul_pos (sub_pos.mpr hu.2) D.pos]
+    have ray : openSegment ℝ (F u) (b k) ⊆ ⋃ i, T i := by
+      rw [cov]
+      exact (convex_convexHull ℝ _).openSegment_subset vmem (subset_convexHull ℝ _ (mem_range_self k))
+    obtain ⟨z,xz,y,rayy,yz⟩ := tile_along_ray (fun z => equilateral_closed (shape z)) ray
+    have ygt : D.a k < b.coord k y := by
+      rw [openSegment_eq_image_lineMap] at rayy
+      obtain ⟨v,hv,rfl⟩ := rayy
+      rw [apply_lineMap,lineMap_apply_ring,hk,b.coord_apply_eq]
+      nlinarith [mul_pos hv.1 (sub_pos.mpr h1)]
+    have zd : d≠z := fun he => ygt.not_ge ((D.mem_iff y).1 (he ▸ yz) k)
+    have low := above_at_strict_top D (shape z) (dis _ _ zd) xz hk strict
+    rcases orient z with up | den
+    · obtain ⟨U⟩ := up
+      have vm : U.v i∈T z := (Set.ext_iff.mp U.hull _).mpr (subset_convexHull ℝ _ (mem_range_self i))
+      have h := low _ vm
+      simp [U.coords,ki] at h
+      have eq := le_antisymm (hk ▸ (U.mem_iff _).1 xz k) h
+      exact mem_iUnion.mpr ⟨⟨z,U,eq⟩,xz⟩
+    · let z' : dn := ⟨z,den⟩
+      let V := inv z'
+      have vm : V.v k∈T z := (Set.ext_iff.mp V.hull _).mpr (subset_convexHull ℝ _ (mem_range_self k))
+      have h := low _ vm
+      simp [V.coords] at h
+      have eq : b.coord k (F u) = V.a k-V.g := by linarith [V.low_coord k _ xz]
+      exact False.elim (nb (mem_iUnion.mpr ⟨z',xz,eq⟩))
+  have all := closure_minimal (op.trans (closure_minimal hh Dcl)) Dcl
+  rw [closure_Ioo (by norm_num : (0:ℝ) ≠ 1)] at all
+  rw [segment_eq_image_lineMap]
+  rintro _ ⟨u,hu,rfl⟩
+  exact all hu
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+structure FiveBoundaryConfig {n : ℕ} (b : AffineBasis (Fin 3) ℝ Plane) (t : Fin 3 → ℝ)
+    (f : Fin 3 ↪ Fin n) (T : Fin n → Set Plane) where
+  i : Fin 3
+  j : Fin 3
+  k : Fin 3
+  ij : i ≠ j
+  ik : i ≠ k
+  jk : j ≠ k
+  sealed : t i+t j=1
+  gapIK : t i+t k<1
+  gapJK : t j+t k<1
+  p : Fin n
+  q : Fin n
+  p_out : p ∉ range f
+  q_out : q ∉ range f
+  pq : p ≠ q
+  U : UpTriangle b (T p)
+  V : UpTriangle b (T q)
+  p_contact : FaceContact b (T p) j
+  q_contact : FaceContact b (T q) i
+  p_coords : U.a j=0 ∧ U.a k=t i ∧ U.a i=t k ∧ U.g=1-t i-t k
+  q_coords : V.a i=0 ∧ V.a k=t j ∧ V.a j=t k ∧ V.g=1-t j-t k
+  exhaust : ∀ z, Nonempty (UpTriangle b (T z)) → z ∈ range f ∨ z=p ∨ z=q
+
+open Classical in
+private theorem five_up_exhaust {n : ℕ} (b : AffineBasis (Fin 3) ℝ Plane) (T : Fin n → Set Plane)
+    (f : Fin 3 ↪ Fin n) (fc : ∀ i, Nonempty (UpTriangle b (T (f i))))
+    (hc : (Finset.univ.filter (fun z => Nonempty (UpTriangle b (T z)))).card ≤ 5)
+    {e d : Fin n} (en : e ∉ range f) (dn : d ∉ range f) (ed : e ≠ d)
+    (eu : Nonempty (UpTriangle b (T e))) (du : Nonempty (UpTriangle b (T d))) :
+    ∀ z, Nonempty (UpTriangle b (T z)) → z ∈ range f ∨ z=e ∨ z=d := by
+  classical
+  let F := Finset.univ.image f
+  let G := Finset.univ.filter (fun z => Nonempty (UpTriangle b (T z)))
+  have en' : e ∉ F := by simpa [F] using en
+  have dn' : d ∉ F := by simpa [F] using dn
+  have card : (insert d (insert e F)).card = 5 := by
+    simp [Finset.card_insert_of_notMem,Ne.symm ed,en',dn',F,Finset.card_image_of_injective _ f.injective]
+  have sub : insert d (insert e F) ⊆ G := by
+    intro z hz
+    simp only [Finset.mem_insert] at hz
+    rw [Finset.mem_filter]
+    refine ⟨Finset.mem_univ _,?_⟩
+    rcases hz with rfl|rfl|h
+    · exact du
+    · exact eu
+    · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp h
+      exact fc i
+  have eq := Finset.eq_of_subset_of_card_le sub (by rw [card]; exact hc)
+  intro z hz
+  have h : z ∈ G := Finset.mem_filter.mpr ⟨Finset.mem_univ _,hz⟩
+  rw [←eq] at h
+  simp only [Finset.mem_insert] at h
+  rcases h with rfl|rfl|h
+  · exact Or.inr (Or.inr rfl)
+  · exact Or.inr (Or.inl rfl)
+  · exact Or.inl (by simpa [F] using h)
+
+open Classical in
+theorem five_boundary_config {n : ℕ} (b : AffineBasis (Fin 3) ℝ Plane) (t : Fin 3 → ℝ)
+    (f : Fin 3 ↪ Fin n) (T : Fin n → Set Plane) (side : Fin n → ℕ)
+    (shape : ∀ i, IsEquilateralTriangle (side i : ℝ) (T i))
+    (cov : (⋃ j, T j)=convexHull ℝ (range b))
+    (dis : ∀ i j, i≠j → Disjoint (interior (T i)) (interior (T j)))
+    (per : ∀ i j, i≠j → ∀ w : Plane, T j ≠ (fun x => x+w) '' T i)
+    (corn : ∀ i, 0<t i ∧ t i≤1 ∧ T (f i) = homothety (b i) (t i) '' convexHull ℝ (range b))
+    (unique : ∀ i j, b i ∈ T j → j=f i)
+    {L : ℝ} (hL : 0<L) (sides : ∀ i j, i≠j → dist (b i) (b j)=L) :
+    (Finset.univ.filter (fun i => Nonempty (UpTriangle b (T i)))).card ≤ 5 →
+    Nonempty (FiveBoundaryConfig b t f T) := by
+  classical
+  intro card
+  obtain ⟨inj,small,pair⟩ := corner_scales b T f t dis per corn
+  have h0 (i) := (corn i).1
+  have sub (z) : T z ⊆ convexHull ℝ (range b) := cov ▸ subset_iUnion _ z
+  have res := clipped_eq_residual b t f T side shape cov dis corn small pair
+  have fc (i) : Nonempty (UpTriangle b (T (f i))) := by
+    rw [(corn i).2.2]; exact ⟨UpTriangle.corner b i _ (h0 i)⟩
+  have rise {z : Fin n} {n : Fin 3} (hz : FaceContact b (T z) n) := upright_of_contact b hL sides (shape z) (sub z) hz
+  have sep (z : {z : Fin n // z ∉ range f}) {n m : Fin 3} (nm : n≠m) (h : FaceContact b (T z.val) n) :
+      ¬ FaceTouch b (T z.val) m := contact_excludes_other_face b hL sides (shape _) (sub _)
+        (fun i H => z.property ⟨i,(unique i _ H).symm⟩) nm h
+  have touch {D : Set Plane} {i : Fin 3} (h : FaceContact b D i) : FaceTouch b D i := by
+    obtain ⟨x,hx,_,_,xz,_,_⟩ := h
+    exact ⟨x,hx,xz⟩
+  have apart {e d : {z : Fin n // z ∉ range f}} {n m : Fin 3} (nm : n ≠ m)
+      (hc : FaceContact b (T e.val) n) (hd : FaceContact b (T d.val) m) : e.val ≠ d.val := by
+    intro h
+    have eq : e=d := Subtype.ext h
+    exact sep e nm hc (eq ▸ touch hd)
+  have obtain_owner {i j k : Fin 3} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) (g : t j + t k < 1) :=
+    gap_owner b t f T h0 small pair res ij ik jk g
+  have hasSealed : ∃ i j k : Fin 3, i≠j ∧ i≠k ∧ j≠k ∧ t i+t j=1 := by
+    by_cases ab : t 0+t 1=1
+    · exact ⟨0,1,2,by decide,by decide,by decide,ab⟩
+    by_cases bc : t 1+t 2=1
+    · exact ⟨1,2,0,by decide,by decide,by decide,bc⟩
+    by_cases ca : t 2+t 0=1
+    · exact ⟨2,0,1,by decide,by decide,by decide,ca⟩
+    obtain ⟨a,ha⟩ := obtain_owner (i:=0) (j:=1) (k:=2) (by decide) (by decide) (by decide)
+      (lt_of_le_of_ne (pair _ _ (by decide)) bc)
+    obtain ⟨d,hd⟩ := obtain_owner (i:=1) (j:=2) (k:=0) (by decide) (by decide) (by decide)
+      (lt_of_le_of_ne (pair _ _ (by decide)) ca)
+    obtain ⟨c,hc⟩ := obtain_owner (i:=2) (j:=0) (k:=1) (by decide) (by decide) (by decide)
+      (lt_of_le_of_ne (pair _ _ (by decide)) ab)
+    have ad := apart (by decide : (0:Fin 3) ≠ 1) ha hd
+    have ac := apart (by decide : (0:Fin 3) ≠ 2) ha hc
+    have dc := apart (by decide : (1:Fin 3) ≠ 2) hd hc
+    have g := five_up_exhaust b T f fc card a.property d.property ad (rise ha) (rise hd) c.val (rise hc)
+    exact False.elim (g.elim c.property (fun h => h.elim ac.symm dc.symm))
+  obtain ⟨i,j,k,ij,ik,jk,sat⟩ := hasSealed
+  have gik : t i+t k<1 := by
+    apply lt_of_le_of_ne (pair _ _ ik)
+    intro h
+    exact inj.ne jk (by linarith)
+  have gjk : t j+t k<1 := by
+    apply lt_of_le_of_ne (pair _ _ jk)
+    intro h
+    exact inj.ne ik (by linarith)
+  obtain ⟨p,hp⟩ := obtain_owner (Ne.symm ij) jk ik gik
+  obtain ⟨q,hq⟩ := obtain_owner ij ik jk gjk
+  have pq := apart (Ne.symm ij) hp hq
+  obtain ⟨U⟩ := rise hp
+  obtain ⟨V⟩ := rise hq
+  have ex := five_up_exhaust b T f fc card p.property q.property pq ⟨U⟩ ⟨V⟩
+  have up {z : {z : Fin n // z ∉ range f}} (h : Nonempty (UpTriangle b (T z.val))) : z=p ∨ z=q := by
+    rcases ex z.val h with a|a|a
+    · exact (z.property a).elim
+    · exact Or.inl (Subtype.ext a)
+    · exact Or.inr (Subtype.ext a)
+  have unP (z : {z : Fin n // z ∉ range f}) (ne : z≠p) (hz : FaceContact b (T z.val) j) : False := by
+    have eq := (up (rise hz)).resolve_left ne
+    exact sep q ij hq (touch (eq ▸ hz))
+  have unQ (z : {z : Fin n // z ∉ range f}) (ne : z≠q) (hz : FaceContact b (T z.val) i) : False := by
+    have eq := (up (rise hz)).resolve_right ne
+    exact sep p (Ne.symm ij) hp (touch (eq ▸ hz))
+  have pends := unique_gap_owner_ends b t f T p h0 small pair res (equilateral_closed (shape _))
+    (Ne.symm ij) jk ik gik unP
+  have qends := unique_gap_owner_ends b t f T q h0 small pair res (equilateral_closed (shape _))
+    ij ik jk gjk unQ
+  have disc (z : {z : Fin n // z ∉ range f}) (n : Fin 3) :
+      Disjoint (interior (T z.val)) (interior (homothety (b n) (t n) '' convexHull ℝ (range b))) := by
+    rw [←(corn n).2.2]
+    exact dis _ _ fun e => z.property ⟨n,e.symm⟩
+  have pc := gap_owner_dimensions b t h0 U (sub _) ij.symm jk ik pends.1 pends.2 (disc p)
+  have qc := gap_owner_dimensions b t h0 V (sub _) ij ik jk qends.1 qends.2 (disc q)
+  exact ⟨⟨i,j,k,ij,ik,jk,sat,gik,gjk,p.val,q.val,p.property,q.property,pq,U,V,hp,hq,pc,qc,ex⟩⟩
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+theorem five_boundary_profile {n : ℕ} {b : AffineBasis (Fin 3) ℝ Plane} {t : Fin 3 → ℝ}
+    {f : Fin 3 ↪ Fin n} {T : Fin n → Set Plane} (G : FiveBoundaryConfig b t f T)
+    (corn : ∀ i, 0<t i ∧ t i≤1 ∧ T (f i)=homothety (b i) (t i) '' convexHull ℝ (range b))
+    (hi : Function.Injective t) (small : ∀ i, t i<1)
+    (per : ∀ i j, i≠j → ∀ w : Plane, T j ≠ (fun x => x+w) '' T i)
+    (res : clipped b t = ⋃ j : {z : Fin n // z ∉ range f}, T j.val) :
+    ∃ (z : Fin 3 → Fin n) (W : ∀ r, UpTriangle b (T (z r))),
+      (∀ r, 0 < (W r).a G.k ∧ (W r).a G.k < 1) ∧
+      Function.Injective (fun r => (W r).a G.k) ∧
+      (∀ r j (V : UpTriangle b (T j)), V.a G.k=(W r).a G.k → j=z r) ∧
+      (∀ r, (W r).g < (W r).a G.k) ∧
+      (∀ j (V : UpTriangle b (T j)), 0<V.a G.k → ∃ r, j=z r) := by
+  let C (i) := (UpTriangle.corner b i (t i) (corn i).1).castSet (corn i).2.2.symm
+  have ca (i a) : (C i).a a=(1-t i)*(if a=i then 1 else 0) := UpTriangle.castSet_a ..
+  have cg (i) : (C i).g=t i := UpTriangle.castSet_g ..
+  let z : Fin 3 → Fin n := ![f G.k,G.p,G.q]
+  let W : (r : Fin 3) → UpTriangle b (T (z r)) := Fin.cases (C G.k)
+    (Fin.cases G.U (Fin.cases G.V (fun j => Fin.elim0 j)))
+  have h0 : (W 0).a G.k=1-t G.k := by change (C G.k).a G.k=_; simp [ca]
+  have h1 : (W 1).a G.k=t G.i := G.p_coords.2.1
+  have h2 : (W 2).a G.k=t G.j := G.q_coords.2.1
+  have w0 : (W 0).g=t G.k := cg G.k
+  have gi := G.gapIK
+  have gj := G.gapJK
+  have eq := G.sealed
+  have ti := (corn G.i).1
+  have tj := (corn G.j).1
+  have tk := (corn G.k).1
+  have ij := hi.ne G.ij
+  have vals (r : Fin 3) : r=0 ∨ r=1 ∨ r=2 := by omega
+  have pos (r : Fin 3) : 0 < (W r).a G.k ∧ (W r).a G.k < 1 := by
+    rcases vals r with rfl|rfl|rfl
+    · exact h0 ▸ ⟨by linarith [small G.k],by linarith⟩
+    · exact h1 ▸ ⟨ti,small G.i⟩
+    · exact h2 ▸ ⟨tj,small G.j⟩
+  have inject : Function.Injective (fun r => (W r).a G.k) := by
+    intro r u hh
+    rcases vals r with rfl|rfl|rfl <;> rcases vals u with rfl|rfl|rfl <;> first | rfl |
+      (simp only [h0,h1,h2] at hh; exfalso; apply ij; linarith)
+  refine ⟨z,W,pos,inject,?_,?_,?_⟩
+  · intro r j V he
+    rcases G.exhaust j ⟨V⟩ with ⟨a,rfl⟩ | rfl | rfl
+    · have hx := V.lower_unique (C a) G.k
+      rw [ca] at hx
+      by_cases h : G.k=a
+      · subst a
+        have rr : r=0 := inject (he.symm.trans (hx.trans (by simpa [h0])))
+        exact rr ▸ rfl
+      · simp [h] at hx
+        linarith [(pos r).1]
+    · have hh : r=1 := inject (he.symm.trans (V.lower_unique G.U G.k))
+      exact hh ▸ rfl
+    · have hh : r=2 := inject (he.symm.trans (V.lower_unique G.V G.k))
+      exact hh ▸ rfl
+  · have upper {z : Fin n} (h : z ∉ range f) (V : UpTriangle b (T z)) (a : Fin 3) : V.a a+V.g ≤ 1-t a := by
+      have mem := (Set.ext_iff.mp V.hull _).mpr (subset_convexHull ℝ _ (mem_range_self a))
+      have hc : V.v a ∈ clipped b t := res ▸ mem_iUnion.mpr ⟨⟨z,h⟩,mem⟩
+      simpa [V.coords] using (hc a).2
+    intro r
+    rcases vals r with rfl|rfl|rfl
+    · rw [h0,w0]; linarith
+    · change G.U.g < (W 1).a G.k
+      rw [h1]
+      apply lt_of_le_of_ne
+      · have u := upper G.p_out G.U G.j
+        rw [G.p_coords.1] at u
+        linarith
+      · intro h
+        obtain ⟨v,hv⟩ := G.U.translate_of_equal_width (C G.i) (h.trans (cg _).symm)
+        exact per G.p (f G.i) (fun e => G.p_out ⟨_,e.symm⟩) v hv
+    · change G.V.g < (W 2).a G.k
+      rw [h2]
+      apply lt_of_le_of_ne
+      · have u := upper G.q_out G.V G.i
+        rw [G.q_coords.1] at u
+        linarith
+      · intro h
+        obtain ⟨v,hv⟩ := G.V.translate_of_equal_width (C G.j) (h.trans (cg _).symm)
+        exact per G.q (f G.j) (fun e => G.q_out ⟨_,e.symm⟩) v hv
+  · intro j V hp
+    rcases G.exhaust j ⟨V⟩ with ⟨a,rfl⟩ | rfl | rfl
+    · have hx := V.lower_unique (C a) G.k
+      rw [ca] at hx
+      by_cases h : G.k=a
+      · subst a; exact ⟨0,rfl⟩
+      · simp [h] at hx
+        linarith
+    · exact ⟨1,rfl⟩
+    · exact ⟨2,rfl⟩
+
+end TriLower
+end
+
+section
 open Set AffineMap OMA.S_oeis_a290653 Classical
 namespace TriLower
 
-theorem not_eight : ¬ HasPerfectDissection 8 := by
+theorem UpTriangle.upper_bound {b : AffineBasis (Fin 3) ℝ Plane} {T : Set Plane}
+    (U : UpTriangle b T) (k : Fin 3) : ∀ p∈T, b.coord k p ≤ U.a k+U.g := by
+  have hh : convexHull ℝ (range U.v) ⊆ (b.coord k) ⁻¹' Iic (U.a k+U.g) := by
+    apply convexHull_min _ ((convex_Iic _).affine_preimage _)
+    rintro _ ⟨j,rfl⟩
+    change b.coord k (U.v j) ≤ U.a k+U.g
+    rw [U.coords]
+    split_ifs <;> linarith [U.pos]
+  exact fun p h => hh ((Set.ext_iff.mp U.hull _).mp h)
+
+/-- A perfect equilateral tiling uses at least six tiles in the orientation of the outer triangle. -/
+theorem six_uprights_required {n : ℕ} (b : AffineBasis (Fin 3) ℝ Plane) (t : Fin 3 → ℝ)
+    (f : Fin 3 ↪ Fin n) (T : Fin n → Set Plane) (side : Fin n → ℕ)
+    (shape : ∀ i, IsEquilateralTriangle (side i : ℝ) (T i))
+    (cov : (⋃ j, T j)=convexHull ℝ (range b))
+    (dis : ∀ i j, i≠j → Disjoint (interior (T i)) (interior (T j)))
+    (per : ∀ i j, i≠j → ∀ w : Plane, T j ≠ (fun x => x+w) '' T i)
+    (corn : ∀ i, 0<t i ∧ t i≤1 ∧ T (f i) = homothety (b i) (t i) '' convexHull ℝ (range b))
+    (unique : ∀ i j, b i ∈ T j → j=f i)
+    {L : ℝ} (hL : 0<L) (sides : ∀ i j, i≠j → dist (b i) (b j)=L) :
+    6 ≤ (Finset.univ.filter (fun i => Nonempty (UpTriangle b (T i)))).card := by
   classical
-  intro h
-  obtain ⟨b,side,T,f,t,shape,cov,dis,per,corn,un,L,hL,sides⟩ :=
-    dissection_corners_equilateral (by decide : 2 ≤ 8) h
-  obtain ⟨G⟩ := eight_boundary_config b t f T side shape cov dis per corn un hL sides
-  obtain ⟨inj,small,_⟩ := corner_scales b T f t dis per corn
-  obtain ⟨z,W,h01,hi,uq,ne⟩ := eight_profile G corn inj small per
-  obtain ⟨up,dn⟩ := upright_counts b t f T side shape cov dis per corn un hL sides
-  have total := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin 8)))
+  by_contra! less
+  obtain ⟨G⟩ := five_boundary_config b t f T side shape cov dis per corn unique hL sides (by omega)
+  obtain ⟨inj,small,pair⟩ := corner_scales b T f t dis per corn
+  have res := clipped_eq_residual b t f T side shape cov dis corn small pair
+  obtain ⟨idx,W,pos,_,uniq,width,all⟩ := five_boundary_profile G corn inj small per res
+  have orien := orientations_of_tiling b shape cov dis (corn 0).1.ne' (corn 0).2.2
+  obtain ⟨d,nu,hd⟩ := cutPoint_in_nonup b t T f (fun z => equilateral_closed (shape z)) cov dis
+    (fun i => ⟨(corn i).1,small i,(corn i).2.2⟩) G.i G.j G.ij
+  obtain ⟨D⟩ := (orien d).resolve_left nu
+  have sub : T d ⊆ convexHull ℝ (range b) := cov ▸ subset_iUnion _ d
+  have dv (i) : D.v i ∈ T d := (Set.ext_iff.mp D.hull _).mpr (subset_convexHull ℝ _ (mem_range_self i))
+  have level : D.a G.k=D.g := by
+    have h := D.low_coord G.k _ hd
+    simp [cut_coord,G.ik.symm,G.jk.symm] at h
+    have h' := sub (dv G.k)
+    rw [b.convexHull_eq_nonneg_coord] at h'
+    have l := h' G.k
+    rw [D.coords,if_pos rfl] at l
+    linarith
+  have cover := down_edge_covered shape cov dis orien D G.ik.symm G.jk.symm G.ij
+  obtain ⟨z,hz⟩ := mem_iUnion.mp (cover (left_mem_segment ℝ _ _))
+  obtain ⟨V,vh⟩ := z.property
+  obtain ⟨r,ridx⟩ := all z.val V (by rw [vh]; exact (D.upper_inside sub G.k).1)
+  have wh : (W r).a G.k=D.a G.k := by
+    have ww := V.lower_unique ((W r).castSet (congrArg T ridx.symm)) G.k
+    exact ((UpTriangle.castSet_a ..).symm.trans ww.symm).trans vh
+  have covered {x : Plane} (hx : x∈segment ℝ (D.v G.i) (D.v G.j)) : x ∈ T (idx r) := by
+    obtain ⟨l,hl⟩ := mem_iUnion.mp (cover hx)
+    obtain ⟨S,sh⟩ := l.property
+    exact uniq r l.val S (sh.trans wh.symm) ▸ hl
+  have l := ((W r).mem_iff _).1 (covered (left_mem_segment ℝ _ _)) G.i
+  have u := (W r).upper_bound G.i _ (covered (right_mem_segment ℝ _ _))
+  rw [D.coords,if_pos rfl] at l
+  rw [D.coords,if_neg G.ij] at u
+  have w := width r
+  linarith
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower.DownTriangle
+
+variable {b : AffineBasis (Fin 3) ℝ Plane} {T : Set Plane}
+
+theorem width_le_cap (D : DownTriangle b T) (sub : T ⊆ convexHull ℝ (range b)) (i : Fin 3) :
+    D.g ≤ D.a i := by
+  have mem : D.v i ∈ T := (Set.ext_iff.mp D.hull _).mpr (subset_convexHull ℝ _ (mem_range_self i))
+  have nn := sub mem
+  rw [b.convexHull_eq_nonneg_coord] at nn
+  have v := nn i
+  rw [D.coords] at v
+  simp at v
+  linarith
+
+theorem boundary_caps (D : DownTriangle b T) (sub : T ⊆ convexHull ℝ (range b)) {z : Plane}
+    (mem : z ∈ T) {i : Fin 3} (h0 : b.coord i z = 0) :
+    D.a i = D.g ∧ ∀ k, k ≠ i → D.a k = b.coord k z := by
+  let w (k : Fin 3) : ℝ := if k=i then D.g else 0
+  have sum : ∑ k, w k = ∑ k, (D.a k - b.coord k z) := by
+    rw [Finset.sum_sub_distrib,D.sum_upper,b.sum_coord_apply_eq_one]
+    simp [w]
+  have le (k) : w k ≤ D.a k - b.coord k z := by
+    by_cases hi : k=i
+    · simpa [w,hi,h0] using D.width_le_cap sub i
+    · simpa [w,hi] using (D.mem_iff z).mp mem k
+  have eq (k) := (Finset.sum_eq_sum_iff_of_le (fun k _ => le k)).mp sum k (Finset.mem_univ _)
+  constructor
+  · simpa [w,h0] using (eq i).symm
+  · intro k kneq
+    have v := eq k
+    simp [w,kneq] at v
+    linarith
+
+theorem translate_of_equal_width {S : Set Plane} (D : DownTriangle b T) (E : DownTriangle b S)
+    (eq : D.g = E.g) : ∃ w : Plane, S = (fun x => x+w) '' T := by
+  let w := E.v 0 - D.v 0
+  have move (i : Fin 3) (x : Plane) : b.coord i (x+w) = b.coord i x + (E.a i - D.a i) := by
+    have vv := (b.coord i).map_vadd x (E.v 0 -ᵥ D.v 0)
+    rw [(b.coord i).linearMap_vsub] at vv
+    change b.coord i ((E.v 0-D.v 0)+x) = (b.coord i (E.v 0) - b.coord i (D.v 0))+b.coord i x at vv
+    rw [show x+w = (E.v 0-D.v 0)+x by dsimp [w]; abel,vv,D.coords,E.coords,eq]
+    ring
+  refine ⟨w,?_⟩
+  ext y
+  constructor
+  · intro hy
+    refine ⟨y-w,(D.mem_iff _).mpr ?_,sub_add_cancel _ _⟩
+    intro i
+    have m := move i (y-w)
+    rw [sub_add_cancel] at m
+    linarith [(E.mem_iff y).mp hy i]
+  · rintro ⟨x,hx,rfl⟩
+    apply (E.mem_iff _).mpr
+    intro i
+    rw [move]
+    linarith [(D.mem_iff x).mp hx i]
+
+end TriLower.DownTriangle
+end
+
+section
+open Set OMA.S_oeis_a290653
+namespace TriLower
+
+/-- The three inverted tiles at the cut points of a sealed side. The larger sealed-side
+corner is `i`, the smaller is `j`, and `k` is opposite the sealed side. -/
+structure SealedDownProfile {E : Type*} {b : AffineBasis (Fin 3) ℝ Plane} {S : E → Set Plane}
+    (W : ∀ e, DownTriangle b (S e)) (t : Fin 3 → ℝ) (i j k : Fin 3) where
+  atA : E
+  atB : E
+  atC : E
+  ab : atA ≠ atB
+  ac : atA ≠ atC
+  bc : atB ≠ atC
+  exhaust : ∀ e, e = atA ∨ e = atB ∨ e = atC
+  aCaps : (W atA).a i = t j ∧ (W atA).a j = (W atA).g ∧ (W atA).a k = t i
+  aWidth : (W atA).g < t j
+  bCaps : (W atB).a i = t j ∧ (W atB).a j = t i ∧ (W atB).a k = t j ∧ (W atB).g = t j
+  cCaps : (W atC).a i = t k ∧ (W atC).a j = t k ∧ (W atC).a k = 1-t k ∧ (W atC).g = t k
+
+theorem sealed_down_profile {E : Type*} [Fintype E] (card : Fintype.card E=3)
+    (b : AffineBasis (Fin 3) ℝ Plane) (t : Fin 3 → ℝ) (S : E → Set Plane)
+    (W : ∀ e, DownTriangle b (S e)) (sub : ∀ e, S e ⊆ convexHull ℝ (range b))
+    (per : ∀ e d, e ≠ d → ∀ v : Plane, S d ≠ (fun x => x+v) '' S e)
+    (hit : ∀ i j, i ≠ j → ∃ e, cutPoint b t i j ∈ S e) (i j k : Fin 3)
+    (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) (sealed : t i+t j=1) (larger : t j<t i)
+    (gik : t i+t k<1) (gjk : t j+t k<1) : Nonempty (SealedDownProfile W t i j k) := by
+  classical
+  have data (x y z : Fin 3) (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z) :
+      ∃ e, (W e).a z = (W e).g ∧ (W e).a x = 1-t x ∧ (W e).a y = t x := by
+    obtain ⟨e,he⟩ := hit x y xy
+    obtain ⟨w,c⟩ := (W e).boundary_caps (sub e) he (by simp [cut_coord,xz.symm,yz.symm] : b.coord z (cutPoint b t x y)=0)
+    exact ⟨e,w,by simpa [cut_coord,xy] using c x xz,by simpa [cut_coord,xy.symm] using c y yz⟩
+  obtain ⟨A,Ag,Ai,Ak⟩ := data i k j ik ij jk.symm
+  obtain ⟨B,Bg,Bj,Bk⟩ := data j k i jk ij.symm ik.symm
+  obtain ⟨C,Cg,Ck,Ci⟩ := data k i j ik.symm jk.symm ij
+  have ab : A ≠ B := by intro e; have E := congrArg (fun d => (W d).a k) e; linarith
+  have ac : A ≠ C := by intro e; have E := congrArg (fun d => (W d).a k) e; linarith
+  have bc : B ≠ C := by intro e; have E := congrArg (fun d => (W d).a k) e; linarith
+  let g : Fin 3 → E := ![A,B,C]
+  have inj : Function.Injective g := by intro x y he; fin_cases x <;> fin_cases y <;> simp_all [g]
+  have sur : Function.Surjective g := ((Fintype.bijective_iff_injective_and_card g).mpr ⟨inj,by simp [card]⟩).2
+  have all (d : E) : d = A ∨ d = B ∨ d = C := by
+    obtain ⟨m,rfl⟩ := sur d
+    fin_cases m <;> simp [g]
+  have hb : (W B).g = t j := by
+    obtain ⟨e,ew,ei,ej⟩ := data i j k ij ik jk
+    rcases all e with rfl|rfl|rfl
+    · have h := (W e).width_le_cap (sub e) i
+      linarith
+    · linarith
+    · linarith
+  have hc : (W C).g = t k := by
+    obtain ⟨e,ew,ek,ej⟩ := data k j i jk.symm ik.symm ij.symm
+    rcases all e with rfl|rfl|rfl <;> linarith
+  have ha : (W A).g < t j := by
+    have ub := (W A).width_le_cap (sub A) i
+    have diff : (W A).g ≠ (W B).g := by
+      intro eq
+      obtain ⟨v,hv⟩ := (W A).translate_of_equal_width (W B) eq
+      exact per A B ab v hv
+    rw [hb] at diff
+    exact lt_of_le_of_ne (by linarith) diff
+  exact ⟨⟨A,B,C,ab,ac,bc,all,⟨by linarith,Ag,Ak⟩,ha,⟨by linarith,by linarith,Bk,hb⟩,
+    ⟨Ci,by linarith,Ck,hc⟩⟩⟩
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653 Classical
+namespace TriLower
+
+theorem tiling_sealed_three_down {n : ℕ} (b : AffineBasis (Fin 3) ℝ Plane) (t : Fin 3 → ℝ)
+    (f : Fin 3 ↪ Fin n) (T : Fin n → Set Plane) (side : Fin n → ℕ)
+    (shape : ∀ i, IsEquilateralTriangle (side i : ℝ) (T i))
+    (cov : (⋃ j, T j) = convexHull ℝ (range b))
+    (dis : ∀ i j, i ≠ j → Disjoint (interior (T i)) (interior (T j)))
+    (per : ∀ i j, i ≠ j → ∀ w : Plane, T j ≠ (fun x => x+w) '' T i)
+    (corn : ∀ i, 0 < t i ∧ t i < 1 ∧ T (f i) = homothety (b i) (t i) '' convexHull ℝ (range b))
+    (card : Fintype.card {j : Fin n // ¬ Nonempty (UpTriangle b (T j))} = 3)
+    (i j k : Fin 3) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k)
+    (sealed : t i+t j=1) (larger : t j<t i) (gik : t i+t k<1) (gjk : t j+t k<1) :
+    ∃ W : ∀ j : {j : Fin n // ¬ Nonempty (UpTriangle b (T j))}, DownTriangle b (T j.val),
+      Nonempty (SealedDownProfile W t i j k) := by
+  classical
+  let D := {d : Fin n // ¬ Nonempty (UpTriangle b (T d))}
+  have ex (d : D) : Nonempty (DownTriangle b (T d.val)) :=
+    (orientations_of_tiling b shape cov dis (corn i).1.ne' (corn i).2.2 d.val).resolve_left d.property
+  let W (d : D) := Classical.choice (ex d)
+  refine ⟨W,sealed_down_profile card b t (fun d : D => T d.val) W (fun d => cov ▸ subset_iUnion T d.val)
+    (fun a b hab => per a.val b.val (fun e => hab (Subtype.ext e))) ?_ i j k ij ik jk sealed larger gik gjk⟩
+  intro a c ac
+  obtain ⟨d,nd,hd⟩ := cutPoint_in_nonup b t T f (fun v => equilateral_closed (shape v)) cov dis corn a c ac
+  exact ⟨⟨d,nd⟩,hd⟩
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653 Classical
+namespace TriLower
+
+/-- The saturated side can be ordered by its two unequal corner sizes.
+A nine-tile dissection has six upright tiles and three inverted tiles. -/
+theorem nine_ordered_sealed (b : AffineBasis (Fin 3) ℝ Plane) (t : Fin 3 → ℝ)
+    (f : Fin 3 ↪ Fin 9) (T : Fin 9 → Set Plane) (side : Fin 9 → ℕ)
+    (shape : ∀ i, IsEquilateralTriangle (side i : ℝ) (T i))
+    (cov : (⋃ j, T j)=convexHull ℝ (range b))
+    (dis : ∀ i j, i≠j → Disjoint (interior (T i)) (interior (T j)))
+    (per : ∀ i j, i≠j → ∀ w : Plane, T j ≠ (fun x => x+w) '' T i)
+    (corn : ∀ i, 0<t i ∧ t i≤1 ∧ T (f i) = homothety (b i) (t i) '' convexHull ℝ (range b))
+    (unique : ∀ i j, b i ∈ T j → j=f i)
+    {L : ℝ} (hL : 0<L) (sides : ∀ i j, i≠j → dist (b i) (b j)=L) :
+    (Finset.univ.filter (fun i => Nonempty (UpTriangle b (T i)))).card=6 ∧
+    Fintype.card {i : Fin 9 // ¬Nonempty (UpTriangle b (T i))}=3 ∧
+    ∃ i j k : Fin 3, i≠j ∧ i≠k ∧ j≠k ∧ t i+t j=1 ∧ t j<t i ∧ t i+t k<1 ∧ t j+t k<1 := by
+  classical
+  have hu := six_uprights_required b t f T side shape cov dis per corn unique hL sides
+  have hd := (upright_counts b t f T side shape cov dis per corn unique hL sides).2
+  have total := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin 9)))
     (p := fun i => Nonempty (UpTriangle b (T i)))
   simp only [Finset.card_univ,Fintype.card_fin] at total
-  have hc : Fintype.card {j : Fin 8 // ¬ Nonempty (UpTriangle b (T j))}=3 := by
-    rw [Fintype.card_subtype]
+  refine ⟨by omega,?_,?_⟩
+  · rw [Fintype.card_subtype]
     omega
-  apply three_levels_impossible b G.k T side shape cov dis hc _ z W h01 hi uq ne
-  exact nonup_touches_face b t T f (fun j => equilateral_closed (shape j)) cov dis
-    (fun i => ⟨(corn i).1,small i,(corn i).2.2⟩) G.k
+  obtain ⟨inj,_,pair⟩ := corner_scales b T f t dis per corn
+  obtain ⟨a,c,ac,sat⟩ := nine_forces_saturated_side b t f T side shape cov dis per corn unique hL sides
+  obtain ⟨i,j,ij,eq,lt⟩ : ∃ i j : Fin 3, i ≠ j ∧ t i+t j=1 ∧ t j<t i := by
+    rcases lt_or_gt_of_ne (inj.ne ac) with h|h
+    · exact ⟨c,a,ac.symm,by linarith,h⟩
+    · exact ⟨a,c,ac,sat,h⟩
+  obtain ⟨k,ki,kj⟩ : ∃ k : Fin 3, k≠i ∧ k≠j := by fin_cases i <;> fin_cases j <;> decide
+  refine ⟨i,j,k,ij,ki.symm,kj.symm,eq,lt,?_,?_⟩
+  · apply lt_of_le_of_ne (pair i k ki.symm)
+    intro h; exact inj.ne kj (by linarith)
+  · apply lt_of_le_of_ne (pair j k kj.symm)
+    intro h; exact inj.ne ki (by linarith)
+end TriLower
+end
 
-theorem nine_le_of_dissection {n : ℕ} (hn : 2≤n) (h : HasPerfectDissection n) : 9≤n := by
-  have low := eight_le_of_dissection hn h
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+theorem up_at_boundary {n : ℕ} (b : AffineBasis (Fin 3) ℝ Plane) (k : Fin 3)
+    {T : Fin n → Set Plane} (cl : ∀ j, IsClosed (T j))
+    (cov : (⋃ j, T j) = convexHull ℝ (range b))
+    (orient : ∀ j, Nonempty (UpTriangle b (T j)) ∨ Nonempty (DownTriangle b (T j)))
+    {x : Plane} (zer : b.coord k x = 0) (pos : ∀ j, j ≠ k → 0 < b.coord j x)
+    (nodown : ∀ j, Nonempty (DownTriangle b (T j)) → x ∉ T j) :
+    ∃ j, ∃ U : UpTriangle b (T j), U.a k = 0 ∧ ∀ i, i ≠ k → U.a i < b.coord i x := by
+  have hx : x ∈ convexHull ℝ (range b) := by
+    rw [b.convexHull_eq_nonneg_coord]
+    intro j
+    by_cases h : j=k
+    · exact h ▸ zer.ge
+    · exact (pos j h).le
+  have hv := subset_convexHull ℝ (range b) (mem_range_self k)
+  obtain ⟨j,hxj,z,hz,hzj⟩ := tile_along_ray cl (cov ▸ (convex_convexHull ℝ _).openSegment_subset hx hv)
+  obtain ⟨U⟩ := (orient j).resolve_right (fun h => nodown j h hxj)
+  rw [openSegment_eq_image_lineMap] at hz
+  obtain ⟨t,ht,rfl⟩ := hz
+  have low : 0 ≤ U.a k := by
+    obtain ⟨l,hl⟩ := exists_ne k
+    have hv' : U.v l ∈ T j := (Set.ext_iff.mp U.hull _).mpr (subset_convexHull ℝ _ (mem_range_self l))
+    have hs := (cov ▸ subset_iUnion T j : T j ⊆ convexHull ℝ (range b)) hv'
+    rw [b.convexHull_eq_nonneg_coord] at hs
+    simpa [U.coords,Ne.symm hl] using hs k
+  refine ⟨j,U,le_antisymm (zer ▸ (U.mem_iff x).1 hxj k) low, ?_⟩
+  intro i hi
+  have h := (U.mem_iff _).1 hzj i
+  rw [apply_lineMap,lineMap_apply_ring,b.coord_apply,if_neg hi,mul_zero,add_zero] at h
+  nlinarith [mul_pos ht.1 (pos i hi)]
+
+theorem single_open_owner {D : Type*} (O : D → Set ℝ) (op : ∀ d, IsOpen (O d))
+    (dis : ∀ i j, i ≠ j → Disjoint (O i) (O j)) {a b : ℝ} (h : a < b)
+    (cover : Ioo a b ⊆ ⋃ i,O i) : ∃ i, Ioo a b ⊆ O i := by
+  obtain ⟨x,hx⟩ := (Set.nonempty_Ioo.mpr h)
+  obtain ⟨i,hi⟩ := mem_iUnion.mp (cover hx)
+  let R := ⋃ j : {j : D // j ≠ i}, O j.val
+  have opR : IsOpen R := isOpen_iUnion fun j => op j.val
+  have dr : Disjoint (O i) R := by
+    apply Set.disjoint_left.mpr
+    intro z hzi hz
+    obtain ⟨j,hj⟩ := mem_iUnion.mp hz
+    exact Set.disjoint_left.mp (dis i j.val j.property.symm) hzi hj
+  have cov : Ioo a b ⊆ O i ∪ R := by
+    intro z hz
+    obtain ⟨j,hj⟩ := mem_iUnion.mp (cover hz)
+    by_cases h : j=i
+    · exact Or.inl (h ▸ hj)
+    · exact Or.inr (mem_iUnion.mpr ⟨⟨j,h⟩,hj⟩)
+  exact ⟨i, (convex_Ioo a b).isPreconnected.subset_left_of_subset_union (op i) opR dr cov ⟨x,hx,hi⟩⟩
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+theorem one_tile_of_local_coverage {D : Type*} (T : D → Set Plane) {F : ℝ → Plane}
+    (hF : Function.Injective F) (hs : ∀ i j, i ≠ j → (T i ∩ T j).Subsingleton)
+    (hc : Ioo (0:ℝ) 1 ⊆ ⋃ i, interior (F ⁻¹' T i)) : ∃ i, Ioo (0:ℝ) 1 ⊆ F ⁻¹' T i := by
+  let O i := interior (F ⁻¹' T i)
+  have dis (i j : D) (hne : i ≠ j) : Disjoint (O i) (O j) := by
+    by_contra! h
+    obtain ⟨a,c,hac,hsub⟩ := (show IsOpen (O i ∩ O j) from isOpen_interior.inter isOpen_interior).exists_Ioo_subset
+      (Set.not_disjoint_iff_nonempty_inter.mp h)
+    have bound : F '' Ioo a c ⊆ T i ∩ T j := by
+      rintro _ ⟨r,hr,rfl⟩
+      exact ⟨(interior_subset (s := F ⁻¹' T i) (hsub hr).1), (interior_subset (s := F ⁻¹' T j) (hsub hr).2)⟩
+    exact (Ioo_infinite hac).image hF.injOn ((hs i j hne).finite.subset bound)
+  obtain ⟨d,hd⟩ := single_open_owner O (fun _ => isOpen_interior) dis (by norm_num) hc
+  exact ⟨d,hd.trans interior_subset⟩
+
+/-- If a boundary segment has no inverted tile at any interior point, one upright tile contains both ends. -/
+theorem one_upright_on_clear_boundary {n : ℕ} (b : AffineBasis (Fin 3) ℝ Plane) (k : Fin 3)
+    {T : Fin n → Set Plane} (cl : ∀ j, IsClosed (T j))
+    (cov : (⋃ j,T j) = convexHull ℝ (range b))
+    (dis : ∀ i j, i ≠ j → Disjoint (interior (T i)) (interior (T j)))
+    (orient : ∀ j, Nonempty (UpTriangle b (T j)) ∨ Nonempty (DownTriangle b (T j)))
+    {p q : Plane} (hpq : p ≠ q) (pk : b.coord k p=0) (qk : b.coord k q=0)
+    (hpos : ∀ x ∈ openSegment ℝ p q, ∀ i, i ≠ k → 0 < b.coord i x)
+    (clear : ∀ x ∈ openSegment ℝ p q, ∀ j, Nonempty (DownTriangle b (T j)) → x ∉ T j) :
+    ∃ j, Nonempty (UpTriangle b (T j)) ∧ segment ℝ p q ⊆ T j := by
+  classical
+  let D := {i : Fin n // Nonempty (UpTriangle b (T i))}
+  let F : ℝ → Plane := lineMap p q
+  have fz (t : ℝ) : b.coord k (F t)=0 := by
+    simp [F,apply_lineMap,pk,qk]
+  have hi (u v : D) (h : u≠v) : (T u.val ∩ T v.val).Subsingleton := by
+    exact u.property.some.inter_subsingleton v.property.some (dis u.val v.val (fun e => h (Subtype.ext e)))
+  have cover : Ioo (0:ℝ) 1 ⊆ ⋃ i : D, interior (F ⁻¹' T i.val) := by
+    intro t ht
+    have hopen : F t ∈ openSegment ℝ p q := lineMap_mem_openSegment _ _ _ ht
+    obtain ⟨j,U,uk,hs⟩ := up_at_boundary b k cl cov orient (fz t) (hpos _ hopen) (clear _ hopen)
+    let O := ⋂ i : {i : Fin 3 // i ≠ k}, {r : ℝ | U.a i.val < b.coord i.val (F r)}
+    have op : IsOpen O := isOpen_iInter_of_finite fun i => isOpen_lt continuous_const
+      ((continuous_barycentric_coord b i.val).comp (lineMap p q : ℝ →ᵃ[ℝ] Plane).continuous_of_finiteDimensional)
+    have sub : O ⊆ F ⁻¹' T j := by
+      intro r hr
+      apply (U.mem_iff _).2
+      intro i
+      by_cases eq : i=k
+      · simp [eq,uk,fz]
+      · exact (mem_iInter.mp hr ⟨i,eq⟩).le
+    exact mem_iUnion.mpr ⟨⟨j,⟨U⟩⟩,interior_maximal sub op (mem_iInter.mpr fun i => hs i.val i.property)⟩
+  obtain ⟨d,h⟩ := one_tile_of_local_coverage (fun j : D => T j.val) (AffineMap.lineMap_injective ℝ hpq) hi cover
+  have sub : openSegment ℝ p q ⊆ T d.val := by
+    rw [openSegment_eq_image_lineMap]
+    rintro _ ⟨r,hr,rfl⟩
+    exact h hr
+  exact ⟨d.val,d.property,segment_subset_closure_openSegment.trans (closure_minimal sub (cl d.val))⟩
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+/-- If inverted tiles can meet an outside side only at its two corner cut points,
+the whole gap between them belongs to one noncorner upright tile. -/
+theorem only_gap_owner_from_down_points {n : ℕ} (b : AffineBasis (Fin 3) ℝ Plane)
+    (t : Fin 3 → ℝ) (f : Fin 3 ↪ Fin n) (T : Fin n → Set Plane)
+    (cl : ∀ j, IsClosed (T j)) (cov : (⋃ j,T j) = convexHull ℝ (range b))
+    (dis : ∀ i j, i≠j → Disjoint (interior (T i)) (interior (T j)))
+    (orient : ∀ e, Nonempty (UpTriangle b (T e)) ∨ Nonempty (DownTriangle b (T e)))
+    (h0 : ∀ i,0<t i) (h1 : ∀ i,t i<1)
+    (corn : ∀ i, T (f i) = homothety (b i) (t i) '' convexHull ℝ (range b))
+    {i j k : Fin 3} (ij : i≠j) (ik : i≠k) (jk : j≠k) (gap : t j+t k<1)
+    (points : ∀ e, Nonempty (DownTriangle b (T e)) → ∀ x ∈ T e, b.coord i x=0 →
+      x=cutPoint b t j k ∨ x=cutPoint b t k j) :
+    ∃ e, ∃ U : UpTriangle b (T e), e ∉ range f ∧
+      U.a i=0 ∧ U.a k=t j ∧ U.a j=t k ∧ U.g=1-t j-t k := by
+  let p := cutPoint b t j k
+  let q := cutPoint b t k j
+  have pi : b.coord i p=0 := by simp [p,cut_coord,ij,ik]
+  have qi : b.coord i q=0 := by simp [q,cut_coord,ij,ik]
+  have pj : b.coord j p=1-t j := by simp [p,cut_coord,jk]
+  have qj : b.coord j q=t k := by simp [q,cut_coord,jk]
+  have pk : b.coord k p=t j := by simp [p,cut_coord,Ne.symm jk]
+  have qk : b.coord k q=1-t k := by simp [q,cut_coord,Ne.symm jk]
+  have pq : p≠q := by intro h; have u := congrArg (b.coord k) h; linarith
+  have pos (x) (hx : x ∈ openSegment ℝ p q) (l : Fin 3) (hl : l≠i) : 0<b.coord l x := by
+    rw [openSegment_eq_image_lineMap] at hx
+    obtain ⟨r,hr,rfl⟩ := hx
+    rw [apply_lineMap,lineMap_apply_ring]
+    have u : l=j ∨ l=k := by omega
+    rcases u with rfl|rfl
+    · rw [pj,qj]
+      exact add_pos (mul_pos (sub_pos.mpr hr.2) (sub_pos.mpr (h1 _))) (mul_pos hr.1 (h0 _))
+    · rw [pk,qk]
+      exact add_pos (mul_pos (sub_pos.mpr hr.2) (h0 _)) (mul_pos hr.1 (sub_pos.mpr (h1 _)))
+  have clear (x) (hx : x ∈ openSegment ℝ p q) (e) (he : Nonempty (DownTriangle b (T e))) :
+      x ∉ T e := by
+    intro hxT
+    have cx : b.coord i x=0 := by
+      rw [openSegment_eq_image_lineMap] at hx
+      obtain ⟨r,_,rfl⟩ := hx
+      simp [apply_lineMap,pi,qi]
+    rcases points e he x hxT cx with hp|hq
+    · change x=p at hp
+      rw [hp] at hx
+      exact pq (left_mem_openSegment_iff.mp hx)
+    · change x=q at hq
+      rw [hq] at hx
+      exact pq (right_mem_openSegment_iff.mp hx)
+  obtain ⟨e,⟨U⟩,owner⟩ := one_upright_on_clear_boundary b i cl cov dis orient pq pi qi pos clear
+  have hp := owner (left_mem_segment ℝ p q)
+  have hq := owner (right_mem_segment ℝ p q)
+  have ho : e ∉ range f := by
+    rintro ⟨a,rfl⟩
+    have lp := corner_lower b a (h0 a).le (corn a ▸ hp)
+    have lq := corner_lower b a (h0 a).le (corn a ▸ hq)
+    have cases : a=i ∨ a=j ∨ a=k := by omega
+    rcases cases with rfl|rfl|rfl <;> linarith [h1 a]
+  refine ⟨e,U,ho, gap_owner_dimensions b t h0 U (cov ▸ subset_iUnion T e) ij ik jk hp hq ?_⟩
+  intro a
+  rw [←corn a]
+  exact dis e (f a) (fun h => ho ⟨a,h.symm⟩)
+
+end TriLower
+end
+
+section
+open Set OMA.S_oeis_a290653
+namespace TriLower
+
+theorem DownTriangle.eq_tip_of_min {b : AffineBasis (Fin 3) ℝ Plane} {T : Set Plane}
+    (D : DownTriangle b T) (k : Fin 3) {p : Plane} (hp : p ∈ T)
+    (hm : b.coord k p ≤ b.coord k (D.v k)) : p = D.v k := by
+  let d (i : Fin 3) := b.coord i (D.v k)-b.coord i p
+  have nn (i : Fin 3) : 0 ≤ d i := by
+    apply sub_nonneg.mpr
+    by_cases h : i=k
+    · exact h ▸ hm
+    · simpa [D.coords,h] using (D.mem_iff p).1 hp i
+  have zero : ∑ i,d i=0 := by simp only [d,Finset.sum_sub_distrib,b.sum_coord_apply_eq_one,sub_self]
+  apply b.ext_elem
+  intro i
+  exact (sub_eq_zero.mp ((Finset.sum_eq_zero_iff_of_nonneg (fun j _ => nn j)).1 zero i (Finset.mem_univ i))).symm
+
+theorem DownTriangle.outer_face {b : AffineBasis (Fin 3) ℝ Plane} {T : Set Plane}
+    (D : DownTriangle b T) (sub : T ⊆ convexHull ℝ (range b)) (k : Fin 3) :
+    T ∩ {p | b.coord k p=0} ⊆ {D.v k} := by
+  rintro p ⟨hp,h0⟩
+  have hv : D.v k ∈ T := (Set.ext_iff.mp D.hull _).mpr (subset_convexHull ℝ _ (mem_range_self k))
+  have hc := sub hv
+  rw [b.convexHull_eq_nonneg_coord] at hc
+  apply D.eq_tip_of_min k hp
+  exact (show b.coord k p=0 from h0) ▸ hc k
+
+end TriLower
+end
+
+section
+open Set OMA.S_oeis_a290653
+namespace TriLower
+
+private theorem eq_cut_of_coords {b : AffineBasis (Fin 3) ℝ Plane} {t : Fin 3 → ℝ}
+    {i j k : Fin 3} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) {x : Plane}
+    (hi : b.coord i x = 1 - t i) (hj : b.coord j x = t i) (hk : b.coord k x = 0) :
+    x = cutPoint b t i j := by
+  apply b.ext_elem
+  intro u
+  have cases : u=i ∨ u=j ∨ u=k := by omega
+  rcases cases with h|h|h <;> subst u <;> simp [cut_coord,ij,ij.symm,ik.symm,jk.symm,hi,hj,hk]
+
+theorem SealedDownProfile.side_cuts {E : Type*} {b : AffineBasis (Fin 3) ℝ Plane}
+    {t : Fin 3 → ℝ} {S : E → Set Plane} {W : ∀ e, DownTriangle b (S e)} {i j k : Fin 3}
+    (G : SealedDownProfile W t i j k) (sub : ∀ e, S e ⊆ convexHull ℝ (range b))
+    (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) (sealed : t i+t j=1) (larger : t j<t i) :
+    (∀ e x, x ∈ S e → b.coord j x=0 → x=cutPoint b t i k ∨ x=cutPoint b t k i) ∧
+    (∀ e x, x ∈ S e → b.coord i x=0 → x=cutPoint b t j k ∨ x=cutPoint b t k j) := by
+  obtain ⟨ai,aj,ak⟩ := G.aCaps
+  obtain ⟨bi,bj,bk,bg⟩ := G.bCaps
+  obtain ⟨ci,cj,ck,_⟩ := G.cCaps
+  constructor
+  · intro e x hx h0
+    obtain ⟨height,coords⟩ := (W e).boundary_caps (sub e) hx h0
+    rcases G.exhaust e with rfl|rfl|rfl
+    · exact Or.inl (eq_cut_of_coords ik ij jk.symm (by linarith [coords i ij]) (by linarith [coords k jk.symm]) h0)
+    · exfalso; linarith
+    · exact Or.inr (eq_cut_of_coords ik.symm jk.symm ij (by linarith [coords k jk.symm]) (by linarith [coords i ij]) h0)
+  · intro e x hx h0
+    obtain ⟨height,coords⟩ := (W e).boundary_caps (sub e) hx h0
+    rcases G.exhaust e with rfl|rfl|rfl
+    · exfalso; linarith [G.aWidth]
+    · exact Or.inl (eq_cut_of_coords jk ij.symm ik.symm (by linarith [coords j ij.symm]) (by linarith [coords k ik.symm]) h0)
+    · exact Or.inr (eq_cut_of_coords jk.symm ik.symm ij.symm (by linarith [coords k ik.symm]) (by linarith [coords j ij.symm]) h0)
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653 Classical
+namespace TriLower
+
+theorem DownTriangle.not_upright {b : AffineBasis (Fin 3) ℝ Plane} {T : Set Plane}
+    (D : DownTriangle b T) : ¬ Nonempty (UpTriangle b T) := by
+  rintro ⟨U⟩
+  have d0 : D.v 0 ∈ T := (Set.ext_iff.mp D.hull _).mpr (subset_convexHull ℝ _ (mem_range_self 0))
+  have mem (i) : U.v i ∈ T := (Set.ext_iff.mp U.hull _).mpr (subset_convexHull ℝ _ (mem_range_self i))
+  have q (i : Fin 3) (hi : (0:Fin 3) ≠ i) : U.v i = D.v 0 := by
+    apply D.eq_tip_of_min 0 (mem i)
+    simpa [U.coords,hi] using (U.mem_iff (D.v 0)).mp d0 0
+  have eq := (q 1 (by decide)).trans (q 2 (by decide)).symm
+  have u := congrArg (b.coord 1) eq
+  simp +decide [U.coords] at u
+  linarith [U.pos]
+
+/-- Exactly three inverted tiles force single upright owners of both open boundary gaps. -/
+theorem sealed_three_gap_owners {n : ℕ} (b : AffineBasis (Fin 3) ℝ Plane) (t : Fin 3 → ℝ)
+    (f : Fin 3 ↪ Fin n) (T : Fin n → Set Plane) (side : Fin n → ℕ)
+    (shape : ∀ l, IsEquilateralTriangle (side l : ℝ) (T l))
+    (cov : (⋃ l, T l) = convexHull ℝ (range b))
+    (dis : ∀ e d, e ≠ d → Disjoint (interior (T e)) (interior (T d)))
+    (corn : ∀ l, 0<t l ∧ t l<1 ∧ T (f l)=homothety (b l) (t l) '' convexHull ℝ (range b))
+    (i j k : Fin 3) (ij : i≠j) (ik : i≠k) (jk : j≠k) (sealed : t i+t j=1)
+    (larger : t j<t i) (gik : t i+t k<1) (gjk : t j+t k<1)
+    (W : ∀ d : {d : Fin n // ¬Nonempty (UpTriangle b (T d))}, DownTriangle b (T d.val))
+    (G : SealedDownProfile W t i j k) :
+    ∃ p q, ∃ U : UpTriangle b (T p), ∃ V : UpTriangle b (T q), p ∉ range f ∧ q ∉ range f ∧ p ≠ q ∧
+      (U.a j=0 ∧ U.a k=t i ∧ U.a i=t k ∧ U.g=1-t i-t k) ∧
+      (V.a i=0 ∧ V.a k=t j ∧ V.a j=t k ∧ V.g=1-t j-t k) := by
+  classical
+  have sub (d : Fin n) : T d ⊆ convexHull ℝ (range b) := cov ▸ subset_iUnion T d
+  obtain ⟨ac,bc⟩ := G.side_cuts (fun d => sub d.val) ij ik jk sealed larger
+  have cl (d) := equilateral_closed (shape d)
+  have o := orientations_of_tiling b shape cov dis (corn i).1.ne' (corn i).2.2
+  obtain ⟨p,U,pout,pu⟩ := only_gap_owner_from_down_points b t f T cl cov dis o
+    (fun d => (corn d).1) (fun d => (corn d).2.1) (fun d => (corn d).2.2)
+    ij.symm jk ik gik (fun d dw => ac ⟨d,dw.some.not_upright⟩)
+  obtain ⟨q,V,qout,qv⟩ := only_gap_owner_from_down_points b t f T cl cov dis o
+    (fun d => (corn d).1) (fun d => (corn d).2.1) (fun d => (corn d).2.2)
+    ij ik jk gjk (fun d dw => bc ⟨d,dw.some.not_upright⟩)
+  refine ⟨p,q,U,V,pout,qout,?_,pu,qv⟩
+  rintro rfl
+  have e := U.lower_unique V j
+  linarith [pu.1,qv.2.2.1,(corn k).1]
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+theorem base_widths {b : AffineBasis (Fin 3) ℝ Plane} {S T : Set Plane}
+    (U : UpTriangle b S) (D : DownTriangle b T) {k j : Fin 3} (jk : j≠k)
+    (height : U.a k=D.a k)
+    (eq : S ∩ {x | b.coord k x=U.a k} = T ∩ {x | b.coord k x=U.a k}) :
+    U.a j=D.a j-D.g ∧ U.a j+U.g=D.a j := by
+  obtain ⟨m,mj,mk⟩ : ∃ m : Fin 3, m≠j ∧ m≠k := by fin_cases j <;> fin_cases k <;> decide
+  have u (r : Fin 3) (rk : r≠k) : U.v r ∈ T := by
+    have h : U.v r ∈ S ∩ {x | b.coord k x=U.a k} :=
+      ⟨(Set.ext_iff.mp U.hull _).mpr (subset_convexHull ℝ _ (mem_range_self r)),by simp [U.coords,Ne.symm rk]⟩
+    exact (eq ▸ h).1
+  have d (r : Fin 3) (rk : r≠k) : D.v r ∈ S := by
+    have h : D.v r ∈ T ∩ {x | b.coord k x=U.a k} :=
+      ⟨(Set.ext_iff.mp D.hull _).mpr (subset_convexHull ℝ _ (mem_range_self r)),by simp [D.coords,Ne.symm rk,height]⟩
+    exact (eq.symm ▸ h).1
+  have lower : T ⊆ (b.coord j) ⁻¹' Ici (D.a j-D.g) := by
+    apply (subset_of_eq D.hull).trans (convexHull_min _ (Convex.affine_preimage _ (convex_Ici _)))
+    rintro _ ⟨r,rfl⟩
+    change _ ≤ b.coord j (D.v r)
+    rw [D.coords]; split_ifs <;> linarith [D.pos]
+  have upper : S ⊆ (b.coord j) ⁻¹' Iic (U.a j+U.g) := by
+    apply (subset_of_eq U.hull).trans (convexHull_min _ (Convex.affine_preimage _ (convex_Iic _)))
+    rintro _ ⟨r,rfl⟩
+    change b.coord j (U.v r) ≤ _
+    rw [U.coords]; split_ifs <;> linarith [U.pos]
+  have a := (U.mem_iff _).mp (d j jk) j
+  have c : D.a j-D.g ≤ b.coord j (U.v m) := lower (u m mk)
+  have e := (D.mem_iff _).mp (u j jk) j
+  have f : b.coord j (D.v m) ≤ U.a j+U.g := upper (d m mk)
+  simp [U.coords,D.coords,Ne.symm mj] at a c e f
+  exact ⟨by linarith,by linarith⟩
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653 Classical
+namespace TriLower
+
+theorem DownTriangle.capContact {b : AffineBasis (Fin 3) ℝ Plane} {S : Set Plane}
+    (D : DownTriangle b S) (k : Fin 3) : UpperContact b k S (D.a k) := by
+  obtain ⟨i,j,ki,kj,ij⟩ : ∃ i j : Fin 3, k≠i ∧ k≠j ∧ i≠j := by fin_cases k <;> decide
+  have v (m) : D.v m ∈ S := (Set.ext_iff.mp D.hull _).mpr (subset_convexHull ℝ _ (mem_range_self m))
+  refine ⟨fun x hx => (D.mem_iff _).mp hx k,_,v i,_,v j,?_,by simp [D.coords,ki],by simp [D.coords,kj]⟩
+  intro e
+  have h := congrArg (b.coord i) e
+  simp [D.coords,ij] at h
+  linarith [D.pos]
+
+theorem at_most_one {n : ℕ} (F A : Finset (Fin n)) (hf : F.card=5) (ha : A.card≤6) (sub : F⊆A)
+    {x y : Fin n} (hx : x∈A) (hy : y∈A) (xf : x∉F) (yf : y∉F) : x=y := by
+  by_contra ne
+  have h := Finset.card_le_card (show insert x (insert y F) ⊆ A from
+    Finset.insert_subset hx (Finset.insert_subset hy sub))
+  rw [Finset.card_insert_of_notMem (by simp [ne,xf]),Finset.card_insert_of_notMem yf,hf] at h
+  omega
+
+theorem sealed_six_up_impossible {n : ℕ} (b : AffineBasis (Fin 3) ℝ Plane) (t : Fin 3 → ℝ)
+    (f : Fin 3 ↪ Fin n) (T : Fin n → Set Plane) (side : Fin n → ℕ)
+    (shape : ∀ i, IsEquilateralTriangle (side i : ℝ) (T i))
+    (cov : (⋃ j, T j) = convexHull ℝ (range b))
+    (dis : ∀ i j, i ≠ j → Disjoint (interior (T i)) (interior (T j)))
+    (per : ∀ i j, i ≠ j → ∀ v : Plane, T j ≠ (fun x => x+v) '' T i)
+    (corn : ∀ i, 0<t i ∧ t i<1 ∧ T (f i)=homothety (b i) (t i) '' convexHull ℝ (range b))
+    (num : (Finset.univ.filter (fun z => Nonempty (UpTriangle b (T z)))).card≤6)
+    {i j k : Fin 3} (ij : i≠j) (ik : i≠k) (jk : j≠k)
+    (sealed : t i+t j=1) (larger : t j<t i)
+    (W : ∀ e : {z : Fin n // ¬Nonempty (UpTriangle b (T z))}, DownTriangle b (T e.val))
+    (G : SealedDownProfile (S:=fun e : {z : Fin n // ¬Nonempty (UpTriangle b (T z))} => T e.val) W t i j k)
+    {p q : Fin n} (pn : p ∉ range f) (qn : q ∉ range f) (pq : p≠q)
+    (P : UpTriangle b (T p)) (Q : UpTriangle b (T q))
+    (pj : P.a j=0) (pw : P.g=1-t i-t k) (qj : Q.a j=t k) : False := by
+  classical
+  let D := W G.atA
+  let w := D.g
+  have hi : D.a i=t j := G.aCaps.1
+  have hj : D.a j=w := G.aCaps.2.1
+  have hp : 0<w := D.pos
+  have lt : w<t j := G.aWidth
+  have wk : w≠t k := by
+    intro h
+    obtain ⟨v,ev⟩ := D.translate_of_equal_width (W G.atC) (h.trans G.cCaps.2.2.2.symm)
+    exact per G.atA.val G.atC.val (fun e => G.ac (Subtype.ext e)) v ev
+  let F := insert p (insert q (Finset.univ.image f))
+  let A := Finset.univ.filter (fun z => Nonempty (UpTriangle b (T z)))
+  let C (i) := (UpTriangle.corner b i (t i) (corn i).1).castSet (corn i).2.2.symm
+  have cardF : F.card=5 := by
+    dsimp [F]
+    rw [Finset.card_insert_of_notMem (by simpa [pq] using pn),
+      Finset.card_insert_of_notMem (by simpa using qn), Finset.card_image_of_injective _ f.injective]
+    decide
+  have Fclass {u} (uF : u∈F) : u=p ∨ u=q ∨ u∈range f := by simpa [F] using uF
+  have Fsub : F⊆A := by
+    intro z hz
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _,?_⟩
+    rcases Fclass hz with rfl|rfl|⟨a,rfl⟩
+    · exact ⟨P⟩
+    · exact ⟨Q⟩
+    · exact ⟨C a⟩
+  have out (u) (V : UpTriangle b (T u)) (vv : V.a j=w) : u∉F := by
+    intro uf
+    rcases Fclass uf with rfl | rfl | ⟨a,rfl⟩
+    · linarith [V.lower_unique P j]
+    · exact wk (vv.symm.trans ((V.lower_unique Q j).trans qj))
+    · have ca : (C a).a j=(1-t a)*(if j=a then 1 else 0) := UpTriangle.castSet_a ..
+      have m := V.lower_unique (C a) j
+      by_cases ja : j=a
+      · subst a; rw [ca,if_pos rfl,mul_one] at m; linarith
+      · rw [ca,if_neg ja,mul_zero] at m; linarith
+  have orient (z) := orientations_of_tiling b shape cov dis (corn i).1.ne' (corn i).2.2 z
+  have cover := down_edge_covered shape cov dis orient D (k:=j) (Ne.symm ij) jk ik
+  obtain ⟨z,hz⟩ := mem_iUnion.mp (cover (left_mem_segment ..))
+  obtain ⟨U,uh⟩ := z.property
+  have uh' : U.a j=w := uh.trans hj
+  have uniqueU (l) (V : UpTriangle b (T l)) (vh : V.a j=w) : l=z.val :=
+    at_most_one F A cardF num Fsub (Finset.mem_filter.mpr ⟨Finset.mem_univ _,⟨V⟩⟩)
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ _,⟨U⟩⟩) (out _ V vh) (out _ U uh')
+  have upperAll (l : Fin n) (h : ¬ Nonempty (UpTriangle b (T l))) :
+      ∃ a, UpperContact b j (T l) a := ⟨_,(W ⟨l,h⟩).capContact j⟩
+  have upperOne (l : Fin n) (h : ¬ Nonempty (UpTriangle b (T l)))
+      (con : UpperContact b j (T l) w) : l=G.atA.val := by
+    let e := (⟨l,h⟩ : {z : Fin n // ¬Nonempty (UpTriangle b (T z))})
+    have ce : (W e).a j=w := upperContact_unique ((W e).capContact j) con
+    rcases G.exhaust e with h|h|h
+    · exact congrArg Subtype.val h
+    · rw [h,G.bCaps.2.1] at ce; linarith
+    · rw [h,G.cCaps.2.1] at ce; exact (wk ce.symm).elim
+  have uc : UpperContact b j (T G.atA.val) w := hj ▸ D.capContact j
+  have face := match_upright_level b j hp (lt.trans (corn j).2.1) shape cov dis
+    z.val G.atA.val U uh' uc uniqueU upperAll upperOne
+  rw [← uh'] at face
+  obtain ⟨low,high⟩ := base_widths U D ij (uh'.trans hj.symm) face
+  have upos : 0<U.a i := by linarith
+  obtain ⟨e,ce⟩ := up_opposite_exists b T side shape cov dis U upos
+  have eh : (W e).a i=U.a i := upperContact_unique ((W e).capContact i) ce
+  have emit : U.a i=t k := by
+    rcases G.exhaust e with rfl|rfl|rfl
+    · rw [G.aCaps.1] at eh; linarith [D.pos]
+    · rw [G.bCaps.1] at eh; linarith [D.pos]
+    · exact eh.symm.trans G.cCaps.1
+  have gw : U.g=P.g := by linarith
+  obtain ⟨v,ve⟩ := U.translate_of_equal_width P gw
+  have xp : z.val≠p := fun e => out _ U uh' (by simp [F,e])
+  exact per z.val p xp v ve
+
+end TriLower
+end
+
+section
+open Set AffineMap OMA.S_oeis_a290653
+namespace TriLower
+
+/-- The three inverted tiles forced by a nine-tile dissection cannot fit its boundary cuts. -/
+theorem not_nine : ¬ HasPerfectDissection 9 := by
+  intro h
+  obtain ⟨b,side,T,f,t,shape,cov,dis,per,corn,unique,L,hL,sides⟩ :=
+    dissection_corners_equilateral (by decide : 2 ≤ 9) h
+  obtain ⟨num,card,i,j,k,ij,ik,jk,sat,lt,gik,gjk⟩ :=
+    nine_ordered_sealed b t f T side shape cov dis per corn unique hL sides
+  obtain ⟨_,small,_⟩ := corner_scales b T f t dis per corn
+  have cs (a) := And.intro (corn a).1 (And.intro (small a) (corn a).2.2)
+  obtain ⟨W,⟨G⟩⟩ := tiling_sealed_three_down b t f T side shape cov dis per cs card i j k ij ik jk sat lt gik gjk
+  obtain ⟨p,q,P,Q,pn,qn,pq,pdims,qdims⟩ := sealed_three_gap_owners b t f T side shape cov dis cs
+    i j k ij ik jk sat lt gik gjk W G
+  exact sealed_six_up_impossible b t f T side shape cov dis per cs num.le ij ik jk sat lt W G
+    pn qn pq P Q pdims.1 pdims.2.2.2 qdims.2.2.1
+
+/-- A nontrivial perfect equilateral dissection into integer-sided tiles uses at least ten tiles. -/
+theorem ten_le_of_dissection {n : ℕ} (hn : 2 ≤ n) (h : HasPerfectDissection n) : 10 ≤ n := by
+  classical
+  obtain ⟨b,side,T,f,t,shape,cov,dis,per,corn,unique,L,hL,sides⟩ := dissection_corners_equilateral hn h
+  have six := six_uprights_required b t f T side shape cov dis per corn unique hL sides
+  have three := (upright_counts b t f T side shape cov dis per corn unique hL sides).2
+  have total := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin n)))
+    (p := fun i => Nonempty (UpTriangle b (T i)))
+  simp only [Finset.card_univ,Fintype.card_fin] at total
   by_contra! lt
-  have eq : n=8 := by omega
-  exact not_eight (eq ▸ h)
+  have eq : n=9 := by omega
+  exact not_nine (eq ▸ h)
 
 end TriLower
 end
 
 theorem OMA.solution : OMA.R_oeis_a290653_R1_H2_R1.H1 := by
   intro n hn hmax candidate
-  have bound := TriLower.nine_le_of_dissection hn candidate
+  have bound := TriLower.ten_le_of_dissection hn candidate
   omega
