@@ -3458,6 +3458,111 @@ theorem eight_target_from_seven (h7 : 64 ≤ a 7)
   exact h m (by omega) (by omega) S hc hb hg
 
 
+
+theorem means_of_translate (T : Finset ℕ) (d : ℕ)
+    (hg : hasDistinctMeans (T.map ((⟨fun x => x + d, fun _ _ h => Nat.add_right_cancel h⟩ : ℕ ↪ ℕ)))) : hasDistinctMeans T := by
+  intro u v hu hv hu0 hv0 heq
+  let e := (⟨fun x => x + d, fun _ _ h => Nat.add_right_cancel h⟩ : ℕ ↪ ℕ)
+  have hset (a : Finset ℕ) (ha : a ⊆ T) : a.map e ⊆ T.map e := by
+    exact Finset.map_subset_map.mpr ha
+  have hsum (a : Finset ℕ) : (∑ x ∈ a.map e, x) = (∑ x ∈ a, x) + a.card * d := by
+    rw [Finset.sum_map]
+    have heval (x : ℕ) : e x = x + d := rfl
+    simp_rw [heval]
+    simp [Finset.sum_add_distrib]
+  have he : u.map e = v.map e := hg (u.map e) (v.map e) (hset u hu) (hset v hv)
+    (Finset.map_nonempty.mpr hu0) (Finset.map_nonempty.mpr hv0) (by
+      rw [hsum, hsum, Finset.card_map, Finset.card_map, Nat.add_mul, Nat.add_mul, heq]
+      have hbase : u.card * d * v.card = v.card * d * u.card := by ac_rfl
+      rw [hbase])
+  exact Finset.map_injective e he
+
+theorem normalize_min_one (S : Finset ℕ) (hn : S.Nonempty)
+    (hp : ∀ x ∈ S, 0 < x) (hg : hasDistinctMeans S) (m : ℕ)
+    (hm : ∀ x ∈ S, x ≤ m) :
+    ∃ T : Finset ℕ, T.card = S.card ∧ 1 ∈ T ∧
+      (∀ x ∈ T, 0 < x ∧ x ≤ m) ∧ hasDistinctMeans T := by
+  let d := S.min' hn - 1
+  have hmin : 1 ≤ S.min' hn := hp _ (Finset.min'_mem S hn)
+  have hle (x : ℕ) (hx : x ∈ S) : d ≤ x := by
+    have := S.min'_le x hx
+    dsimp [d]
+    omega
+  let T := S.image (fun x => x - d)
+  have hcard : T.card = S.card := by
+    apply Finset.card_image_of_injOn
+    intro x hx y hy heq
+    change x - d = y - d at heq
+    have hxle := hle x hx
+    have hyle := hle y hy
+    omega
+  have hone : 1 ∈ T := by
+    apply Finset.mem_image.mpr
+    refine ⟨S.min' hn, Finset.min'_mem S hn, ?_⟩
+    dsimp [d]
+    omega
+  have hbound : ∀ x ∈ T, 0 < x ∧ x ≤ m := by
+    intro x hx
+    obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hx
+    have hminle := S.min'_le y hy
+    have hym := hm y hy
+    dsimp [d]
+    omega
+  let e : ℕ ↪ ℕ := ⟨fun x => x + d, fun _ _ h => Nat.add_right_cancel h⟩
+  have hmap : T.map e = S := by
+    rw [Finset.map_eq_image]
+    change (S.image (fun x => x - d)).image (fun x => x + d) = S
+    rw [Finset.image_image]
+    calc
+      _ = S.image id := Finset.image_congr (by
+        intro x hx
+        dsimp
+        exact Nat.sub_add_cancel (hle x hx))
+      _ = S := Finset.image_id
+  refine ⟨T, hcard, hone, hbound, ?_⟩
+  apply means_of_translate T d
+  change hasDistinctMeans (T.map e)
+  rw [hmap]
+  exact hg
+
+
+
+theorem discharge_normalized (n lo hi : ℕ) (hn : 0 < n)
+    (h : ∀ m : ℕ, lo ≤ m → m ≤ hi → ∀ S : Finset ℕ,
+      S.card = n → 1 ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S) :
+    ∀ m : ℕ, lo ≤ m → m ≤ hi → ∀ S : Finset ℕ,
+      S.card = n → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S := by
+  intro m hlo hhi S hc hb hg
+  have hnonempty : S.Nonempty := Finset.card_pos.mp (by omega)
+  obtain ⟨T, htcard, htone, htbound, htgood⟩ :=
+    normalize_min_one S hnonempty (by intro x hx; exact (hb x hx).1) hg m
+      (by intro x hx; exact (hb x hx).2)
+  apply h m hlo hhi T (by omega) htone htbound htgood
+
+
+
+theorem discharge_normalized_max (n lo hi : ℕ) (hn : 0 < n) (hlower : lo ≤ a n)
+    (h : ∀ m : ℕ, lo ≤ m → m ≤ hi → ∀ S : Finset ℕ,
+      S.card = n → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S) :
+    ∀ m : ℕ, lo ≤ m → m ≤ hi → ∀ S : Finset ℕ,
+      S.card = n → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S := by
+  intro m hlo hhi S hc hb hg
+  have hnonempty : S.Nonempty := Finset.card_pos.mp (by omega)
+  obtain ⟨T, htcard, htone, htbound, htgood⟩ :=
+    normalize_min_one S hnonempty (by intro x hx; exact (hb x hx).1) hg m
+      (by intro x hx; exact (hb x hx).2)
+  have htcard' : T.card = n := by omega
+  have htn : T.Nonempty := Finset.card_pos.mp (by omega)
+  let M := T.max' htn
+  have hMmem : M ∈ T := Finset.max'_mem T htn
+  have hMb : ∀ x ∈ T, 0 < x ∧ x ≤ M := by
+    intro x hx
+    exact ⟨(htbound x hx).1, Finset.le_max' T x hx⟩
+  have ha : a n ≤ M := Nat.sInf_le ⟨T, htcard', hMb, htgood⟩
+  have hMhi : M ≤ hi := by have := (htbound M hMmem).2; omega
+  exact h M (by omega) hMhi T htcard' htone hMmem hMb htgood
+
+
 end SevenBoundaryCertificate
 
 namespace OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1_H1_R1
@@ -3465,16 +3570,20 @@ namespace OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1_H1_R1
 open OMA.S_oeis_a259544 SevenBoundaryCertificate
 
 def H1 : Prop := ∀ m : ℕ, 36 ≤ m → m ≤ 63 → ∀ S : Finset ℕ,
-  S.card = 7 → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S
+  S.card = 7 → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S
 
 def H2 : Prop := ∀ m : ℕ, 65 ≤ m → m ≤ 127 → ∀ S : Finset ℕ,
-  S.card = 8 → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S
+  S.card = 8 → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S
 
 theorem main : H1 → H2 → OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1.H1 := by
   intro h1 h2 n hn hn8
+  have h1' := discharge_normalized_max 7 36 63 (by omega) seven_lower36 h1
+  have hseven := seven_bound_from_remaining36 h1'
+  have h65 := eight_lower65_of_seven hseven
+  have h2' := discharge_normalized_max 8 65 127 (by omega) h65 h2
   have h7 : n = 7 ∨ n = 8 := by omega
   rcases h7 with rfl | rfl
-  · simpa using seven_bound_from_remaining36 h1
-  · simpa using eight_target_from_seven (seven_bound_from_remaining36 h1) h2
+  · simpa using hseven
+  · simpa using eight_target_from_seven hseven h2'
 
 end OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1_H1_R1
