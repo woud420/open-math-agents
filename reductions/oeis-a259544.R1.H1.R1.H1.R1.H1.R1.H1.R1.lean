@@ -3770,7 +3770,7 @@ theorem survivor_passes_small :
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 1000000000 in
-theorem prefix_136_138_full (q r s t w : ℕ) (hq : q = 6 ∨ q = 7 ∨ q = 8)
+theorem prefix_136_138_full (q r s t w : ℕ) (hq : q = 6 ∨ q = 7 ∨ q = 8 ∨ 20 ≤ q)
     (hr : q < r) (hrs : r < s) (hst : s < t) (htw : t < w) (hw : w ≤ 63) :
     ¬ (∀ u v : Finset ℕ, u ⊆ ({1, 3, q, r, s, t, w} : Finset ℕ) →
       v ⊆ ({1, 3, q, r, s, t, w} : Finset ℕ) → u.Nonempty → v.Nonempty →
@@ -4294,7 +4294,7 @@ theorem prefix_136_138_full (q r s t w : ℕ) (hq : q = 6 ∨ q = 7 ∨ q = 8)
       have ht : seen.testBit k = true := (htracks k).mpr ⟨a, hb, ha0, rfl⟩
       have hf := newKeys_fresh_of_small S x hx hg subs seen hreal htracks k hk
       rw [ht] at hf
-      contradiction
+      cases hf
 
 
   have extend_invariants (S : Finset ℕ) (x seen : ℕ) (subs : List (ℕ × ℕ))
@@ -4379,7 +4379,7 @@ theorem prefix_136_138_full (q r s t w : ℕ) (hq : q = 6 ∨ q = 7 ∨ q = 8)
     have hn := positive_prefix_search
     change searchPrefixes 63 4 6 [(7,2),(6,1),(9,2),(10,3),(4,2),(3,1),(0,0),(1,1)] 4722384502834449092608 = false at hn
     rw [hn] at hy
-    contradiction
+    cases hy
 
 
 
@@ -4468,7 +4468,7 @@ theorem prefix_136_138_full (q r s t w : ℕ) (hq : q = 6 ∨ q = 7 ∨ q = 8)
     have hn := prefix_137_search
     change searchPrefixes 63 4 7 [(8,2),(7,1),(10,2),(11,3),(4,2),(3,1),(0,0),(1,1)] 19342814267054707301158912 = false at hn
     rw [hn] at hy
-    contradiction
+    cases hy
 
   have prefix_137_exclusion_internal (r s t w : ℕ)
       (hr : 7 < r) (hrs : r < s) (hst : s < t) (htw : t < w) (hw : w ≤ 63) :
@@ -4536,7 +4536,7 @@ theorem prefix_136_138_full (q r s t w : ℕ) (hq : q = 6 ∨ q = 7 ∨ q = 8)
     have hn := prefix_138_search
     change searchPrefixes 63 4 8 [(9,2),(8,1),(11,2),(12,3),(4,2),(3,1),(0,0),(1,1)] 79228162588069609830604607488 = false at hn
     rw [hn] at hy
-    contradiction
+    cases hy
 
   have prefix_138_exclusion_internal (r s t w : ℕ)
       (hr : 8 < r) (hrs : r < s) (hst : s < t) (htw : t < w) (hw : w ≤ 63) :
@@ -4586,10 +4586,84 @@ theorem prefix_136_138_full (q r s t w : ℕ) (hq : q = 6 ∨ q = 7 ∨ q = 8)
     exact prefix_138_no_path [r,s,t,w] (by rfl) hpath
 
 
-  rcases hq with rfl | rfl | rfl
+  let positivePrefixSearchQ (q : Nat) : Bool :=
+    match prefixStatePositive [3,q] [(0,0),(1,1)] 4096 with
+    | none => false
+    | some (subs, seen) => searchPrefixes 63 4 q subs seen
+
+  have generic_positive_search (q r s t w : ℕ)
+      (hq : 3 < q) (hr : q < r) (hrs : r < s) (hst : s < t) (htw : t < w) (hw : w ≤ 63)
+      (hg : smallDistinct ({1,3,q,r,s,t,w} : Finset ℕ)) : positivePrefixSearchQ q = true := by
+    let G : Finset ℕ := {1,3,q,r,s,t,w}
+    have hsmall3 : smallDistinct (insert 3 ({1} : Finset ℕ)) := by
+      apply smallDistinct_mono ?_ hg
+      intro x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl <;> simp [G]
+    have hnew3 : addNew 3 [(0,0),(1,1)] 4096 [] = some (68736258048, [(4,2),(3,1)]) := by decide
+    have hrep3 := represents_after_extension ({1} : Finset ℕ) 3 4096 68736258048 [(0,0),(1,1)] [(4,2),(3,1)] initial_rep_one hnew3
+    have hreal3 := onlyReal_after_extension ({1} : Finset ℕ) 3 4096 68736258048 [(0,0),(1,1)] [(4,2),(3,1)] (by decide) initial_real_one hnew3
+    have hnd3 := nodup_after_valid_extension ({1} : Finset ℕ) 3 4096 68736258048 [(0,0),(1,1)] [(4,2),(3,1)] (by decide) hsmall3 (by decide) initial_real_one initial_tracks_one hnew3
+    have htracks3 := tracks_after_extension 3 4096 68736258048 [(0,0),(1,1)] [(4,2),(3,1)] initial_tracks_one hnew3
+    have hsmallq : smallDistinct (insert q (insert 3 ({1} : Finset ℕ))) := by
+      apply smallDistinct_mono ?_ hg
+      intro x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl <;> simp [G]
+    have hqnew : q ∉ insert 3 ({1} : Finset ℕ) := by simp; omega
+    obtain ⟨next, fresh, hnewq, hrepq, hrealq, hndq, htracksq⟩ :=
+      extend_invariants (insert 3 ({1} : Finset ℕ)) q 68736258048 [(4,2),(3,1),(0,0),(1,1)] hqnew hsmallq hrep3 hreal3 hnd3 htracks3
+    have hsub : insert q (insert 3 ({1} : Finset ℕ)) ⊆ G := by
+      intro x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl <;> simp [G]
+    have hxs : ∀ x ∈ [r,s,t,w], x ∈ G := by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl <;> simp [G]
+    have hbuild : buildable 63 q (insert q (insert 3 ({1} : Finset ℕ))) [r,s,t,w] := by
+      simp only [buildable, List.length_cons, List.length_nil, Finset.mem_insert, Finset.mem_singleton, not_or, and_true, zero_add]
+      repeat' apply And.intro <;> omega
+    have hsearch := valid_buildable_searches 63 G [r,s,t,w] hg q (insert q (insert 3 ({1} : Finset ℕ)))
+      (fresh ++ [(4,2),(3,1),(0,0),(1,1)]) next hsub hxs hbuild hrepq hrealq hndq htracksq
+    simp only [List.length_cons, List.length_nil] at hsearch
+    simp [positivePrefixSearchQ, prefixStatePositive, hnew3, hnewq, hsearch]
+
+  have high_search_certificate : (List.range 30).all (fun i => !positivePrefixSearchQ (30+i)) = true := by
+    set_option maxRecDepth 16384 in
+      set_option maxHeartbeats 1000000000 in
+        decide +kernel
+  have mid_search_certificate : (List.range 10).all (fun i => !positivePrefixSearchQ (20+i)) = true := by
+    set_option maxRecDepth 16384 in
+      set_option maxHeartbeats 1000000000 in
+        decide +kernel
+
+  have high_search_false (q : ℕ) (hlo : 20 ≤ q) (hhi : q ≤ 59) : positivePrefixSearchQ q = false := by
+    by_cases h30 : 30 ≤ q
+    · have hi : q - 30 ∈ List.range 30 := by simp; omega
+      have hf := (List.all_eq_true.mp high_search_certificate) (q-30) hi
+      have hqeq : 30 + (q - 30) = q := by omega
+      simpa [hqeq] using hf
+    · have hi : q - 20 ∈ List.range 10 := by simp; omega
+      have hf := (List.all_eq_true.mp mid_search_certificate) (q-20) hi
+      have hqeq : 20 + (q - 20) = q := by omega
+      simpa [hqeq] using hf
+
+  have high_prefix_exclusion (q r s t w : ℕ) (hlo : 20 ≤ q) (hr : q < r)
+      (hrs : r < s) (hst : s < t) (htw : t < w) (hw : w ≤ 63) :
+      ¬ smallDistinct ({1,3,q,r,s,t,w} : Finset ℕ) := by
+    intro hg
+    have hhi : q ≤ 59 := by omega
+    have hf := high_search_false q hlo hhi
+    have ht := generic_positive_search q r s t w (by omega) hr hrs hst htw hw hg
+    rw [hf] at ht
+    cases ht
+
+  rcases hq with rfl | rfl | rfl | hq
   · exact prefix_136_exclusion_internal r s t w hr hrs hst htw hw
   · exact prefix_137_exclusion_internal r s t w hr hrs hst htw hw
   · exact prefix_138_exclusion_internal r s t w hr hrs hst htw hw
+  · exact high_prefix_exclusion q r s t w hq hr hrs hst htw hw
 
 
 theorem prefix_136_sieve (S : Finset ℕ) (hc : S.card = 7) (h1 : 1 ∈ S)
@@ -4597,7 +4671,7 @@ theorem prefix_136_sieve (S : Finset ℕ) (hc : S.card = 7) (h1 : 1 ∈ S)
     (hsmall : ∀ u v : Finset ℕ, u ⊆ S → v ⊆ S → u.Nonempty → v.Nonempty →
       u.card ≤ 4 → v.card ≤ 4 →
       (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v) :
-    (S.orderEmbOfFin hc) 1 ≠ 3 ∨ ((S.orderEmbOfFin hc) 2 ≠ 6 ∧ (S.orderEmbOfFin hc) 2 ≠ 7 ∧ (S.orderEmbOfFin hc) 2 ≠ 8) := by
+    (S.orderEmbOfFin hc) 1 ≠ 3 ∨ ((S.orderEmbOfFin hc) 2 ≠ 6 ∧ (S.orderEmbOfFin hc) 2 ≠ 7 ∧ (S.orderEmbOfFin hc) 2 ≠ 8 ∧ (S.orderEmbOfFin hc) 2 < 20) := by
   by_contra hn
   push Not at hn
   let e := S.orderEmbOfFin hc
@@ -4613,12 +4687,15 @@ theorem prefix_136_sieve (S : Finset ℕ) (hc : S.card = 7) (h1 : 1 ∈ S)
     omega
   have hv0 : v 0 = 1 := by omega
   have hv1 : v 1 = 3 := hn.1
-  have hv2 : v 2 = 6 ∨ v 2 = 7 ∨ v 2 = 8 := by
+  have hv2 : v 2 = 6 ∨ v 2 = 7 ∨ v 2 = 8 ∨ 20 ≤ v 2 := by
     by_cases h : v 2 = 6
     · exact Or.inl h
     · by_cases h7 : v 2 = 7
       · exact Or.inr (Or.inl h7)
-      · exact Or.inr (Or.inr (hn.2 h h7))
+      · by_cases h8 : v 2 = 8
+        · exact Or.inr (Or.inr (Or.inl h8))
+        · have h20 := hn.2 h h7 h8
+          exact Or.inr (Or.inr (Or.inr (by omega)))
   have hr : v 2 < v 3 := e.strictMono (by decide)
   have hrs : v 3 < v 4 := e.strictMono (by decide)
   have hst : v 4 < v 5 := e.strictMono (by decide)
@@ -4647,7 +4724,7 @@ theorem discharge_prefix136
       (∀ u v : Finset ℕ, u ⊆ S → v ⊆ S → u.Nonempty → v.Nonempty →
         u.card ≤ 4 → v.card ≤ 4 →
         (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v) →
-      ((S.orderEmbOfFin hc) 1 ≠ 3 ∨ ((S.orderEmbOfFin hc) 2 ≠ 6 ∧ (S.orderEmbOfFin hc) 2 ≠ 7 ∧ (S.orderEmbOfFin hc) 2 ≠ 8)) →
+      ((S.orderEmbOfFin hc) 1 ≠ 3 ∨ ((S.orderEmbOfFin hc) 2 ≠ 6 ∧ (S.orderEmbOfFin hc) 2 ≠ 7 ∧ (S.orderEmbOfFin hc) 2 ≠ 8 ∧ (S.orderEmbOfFin hc) 2 < 20)) →
       S = {1, 2, 5, 13, 26, 55, 61}) :
     ∀ m : ℕ, 36 ≤ m → m ≤ 63 → ∀ S : Finset ℕ,
       S.card = 7 → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) →
@@ -4677,7 +4754,7 @@ def H1 : Prop := ∀ m : ℕ, 36 ≤ m → m ≤ 63 → ∀ (S : Finset ℕ) (hc
   (∀ u v : Finset ℕ, u ⊆ S → v ⊆ S → u.Nonempty → v.Nonempty →
     u.card ≤ 4 → v.card ≤ 4 →
     (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v) →
-  ((S.orderEmbOfFin hc) 1 ≠ 3 ∨ ((S.orderEmbOfFin hc) 2 ≠ 6 ∧ (S.orderEmbOfFin hc) 2 ≠ 7 ∧ (S.orderEmbOfFin hc) 2 ≠ 8)) →
+  ((S.orderEmbOfFin hc) 1 ≠ 3 ∨ ((S.orderEmbOfFin hc) 2 ≠ 6 ∧ (S.orderEmbOfFin hc) 2 ≠ 7 ∧ (S.orderEmbOfFin hc) 2 ≠ 8 ∧ (S.orderEmbOfFin hc) 2 < 20)) →
   S = {1, 2, 5, 13, 26, 55, 61}
 
 def H2 : Prop := ∀ m : ℕ, 65 ≤ m → m ≤ 127 → ∀ S : Finset ℕ,
