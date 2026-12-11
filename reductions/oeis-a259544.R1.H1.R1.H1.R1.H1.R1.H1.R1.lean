@@ -3682,6 +3682,91 @@ theorem discharge_reflection (n lo hi : ℕ)
     exact h m hlo hhi T (by omega) ht1 htm htb htorient htgood
 
 
+
+theorem discharge_small_subsets (n lo hi : ℕ)
+    (h : ∀ m : ℕ, lo ≤ m → m ≤ hi → ∀ S : Finset ℕ,
+      S.card = n → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) →
+      2 * (∑ x ∈ S, x) ≤ S.card * (m + 1) →
+      (∀ u v : Finset ℕ, u ⊆ S → v ⊆ S → u.Nonempty → v.Nonempty →
+        u.card ≤ 4 → v.card ≤ 4 →
+        (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v) →
+      ¬ hasDistinctMeans S) :
+    ∀ m : ℕ, lo ≤ m → m ≤ hi → ∀ S : Finset ℕ,
+      S.card = n → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) →
+      2 * (∑ x ∈ S, x) ≤ S.card * (m + 1) → ¬ hasDistinctMeans S := by
+  intro m hlo hhi S hc h1 hm hb hs hg
+  apply h m hlo hhi S hc h1 hm hb hs ?_ hg
+  intro u v hu hv hu0 hv0 _ _ heq
+  exact hg u v hu hv hu0 hv0 heq
+
+theorem four_sieve_survivor_collision :
+    ¬ hasDistinctMeans ({1, 2, 5, 13, 26, 55, 61} : Finset ℕ) := by
+  intro h
+  have he := h {1, 5, 13, 61} {1, 5, 13, 26, 55}
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+  exact (by decide : ({1, 5, 13, 61} : Finset ℕ) ≠ {1, 5, 13, 26, 55}) he
+
+
+
+theorem discharge_seven_unique
+    (h : ∀ m : ℕ, 36 ≤ m → m ≤ 63 → ∀ S : Finset ℕ,
+      S.card = 7 → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) →
+      2 * (∑ x ∈ S, x) ≤ S.card * (m + 1) →
+      (∀ u v : Finset ℕ, u ⊆ S → v ⊆ S → u.Nonempty → v.Nonempty →
+        u.card ≤ 4 → v.card ≤ 4 →
+        (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v) →
+      S = {1, 2, 5, 13, 26, 55, 61}) :
+    ∀ m : ℕ, 36 ≤ m → m ≤ 63 → ∀ S : Finset ℕ,
+      S.card = 7 → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) →
+      2 * (∑ x ∈ S, x) ≤ S.card * (m + 1) →
+      (∀ u v : Finset ℕ, u ⊆ S → v ⊆ S → u.Nonempty → v.Nonempty →
+        u.card ≤ 4 → v.card ≤ 4 →
+        (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v) →
+      ¬ hasDistinctMeans S := by
+  intro m hlo hhi S hc h1 hm hb hs hsmall hg
+  have he := h m hlo hhi S hc h1 hm hb hs hsmall
+  rw [he] at hg
+  exact four_sieve_survivor_collision hg
+
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 100000000 in
+lemma survivor_small_1 : ∀ u ∈ ({1, 2, 5, 13, 26, 55, 61} : Finset ℕ).powersetCard 1,
+    ∀ v ∈ ({1, 2, 5, 13, 26, 55, 61} : Finset ℕ).powerset.filter (fun t => t.Nonempty ∧ t.card ≤ 4),
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 100000000 in
+lemma survivor_small_2 : ∀ u ∈ ({1, 2, 5, 13, 26, 55, 61} : Finset ℕ).powersetCard 2,
+    ∀ v ∈ ({1, 2, 5, 13, 26, 55, 61} : Finset ℕ).powerset.filter (fun t => t.Nonempty ∧ t.card ≤ 4),
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 100000000 in
+lemma survivor_small_3 : ∀ u ∈ ({1, 2, 5, 13, 26, 55, 61} : Finset ℕ).powersetCard 3,
+    ∀ v ∈ ({1, 2, 5, 13, 26, 55, 61} : Finset ℕ).powerset.filter (fun t => t.Nonempty ∧ t.card ≤ 4),
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 100000000 in
+lemma survivor_small_4 : ∀ u ∈ ({1, 2, 5, 13, 26, 55, 61} : Finset ℕ).powersetCard 4,
+    ∀ v ∈ ({1, 2, 5, 13, 26, 55, 61} : Finset ℕ).powerset.filter (fun t => t.Nonempty ∧ t.card ≤ 4),
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  decide +kernel
+theorem survivor_passes_small :
+    ∀ u v : Finset ℕ, u ⊆ ({1, 2, 5, 13, 26, 55, 61} : Finset ℕ) → v ⊆ ({1, 2, 5, 13, 26, 55, 61} : Finset ℕ) →
+      u.Nonempty → v.Nonempty → u.card ≤ 4 → v.card ≤ 4 →
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  intro u v hu hv hu0 hv0 huc hvc heq
+  have hup : 1 ≤ u.card := Finset.card_pos.mpr hu0
+  have cases : u.card = 1 ∨ u.card = 2 ∨ u.card = 3 ∨ u.card = 4 := by omega
+  rcases cases with h | h | h | h
+  · exact survivor_small_1 u (Finset.mem_powersetCard.mpr ⟨hu, h⟩) v (by simp [hv, hv0, hvc]) heq
+  · exact survivor_small_2 u (Finset.mem_powersetCard.mpr ⟨hu, h⟩) v (by simp [hv, hv0, hvc]) heq
+  · exact survivor_small_3 u (Finset.mem_powersetCard.mpr ⟨hu, h⟩) v (by simp [hv, hv0, hvc]) heq
+  · exact survivor_small_4 u (Finset.mem_powersetCard.mpr ⟨hu, h⟩) v (by simp [hv, hv0, hvc]) heq
+
+
 end SevenBoundaryCertificate
 
 namespace OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1_H1_R1
@@ -3691,19 +3776,30 @@ open scoped BigOperators
 
 def H1 : Prop := ∀ m : ℕ, 36 ≤ m → m ≤ 63 → ∀ S : Finset ℕ,
   S.card = 7 → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) →
-  2 * (∑ x ∈ S, x) ≤ S.card * (m + 1) → ¬ hasDistinctMeans S
+  2 * (∑ x ∈ S, x) ≤ S.card * (m + 1) →
+  (∀ u v : Finset ℕ, u ⊆ S → v ⊆ S → u.Nonempty → v.Nonempty →
+    u.card ≤ 4 → v.card ≤ 4 →
+    (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v) →
+  S = {1, 2, 5, 13, 26, 55, 61}
 
 def H2 : Prop := ∀ m : ℕ, 65 ≤ m → m ≤ 127 → ∀ S : Finset ℕ,
   S.card = 8 → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) →
-  2 * (∑ x ∈ S, x) ≤ S.card * (m + 1) → ¬ hasDistinctMeans S
+  2 * (∑ x ∈ S, x) ≤ S.card * (m + 1) →
+  (∀ u v : Finset ℕ, u ⊆ S → v ⊆ S → u.Nonempty → v.Nonempty →
+    u.card ≤ 4 → v.card ≤ 4 →
+    (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v) →
+  ¬ hasDistinctMeans S
 
 theorem main : H1 → H2 → OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1.H1 := by
   intro h1 h2 n hn hn8
-  have hs1 := discharge_reflection 7 36 63 h1
+  have hu1 := discharge_seven_unique h1
+  have hp1 := discharge_small_subsets 7 36 63 hu1
+  have hs1 := discharge_reflection 7 36 63 hp1
   have h1' := discharge_normalized_max 7 36 63 (by omega) seven_lower36 hs1
   have hseven := seven_bound_from_remaining36 h1'
   have h65 := eight_lower65_of_seven hseven
-  have hs2 := discharge_reflection 8 65 127 h2
+  have hp2 := discharge_small_subsets 8 65 127 h2
+  have hs2 := discharge_reflection 8 65 127 hp2
   have h2' := discharge_normalized_max 8 65 127 (by omega) h65 hs2
   have h7 : n = 7 ∨ n = 8 := by omega
   rcases h7 with rfl | rfl
