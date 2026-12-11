@@ -1159,13 +1159,1057 @@ theorem seven_bound_from_remaining
   exact h m (by have := seven_lower34; omega) (by omega) S hc hb hg
 
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 100000000 in
+theorem diameter32_certificate :
+  let f : ℕ → ℕ → ℕ → ℕ → Bool := fun p q r s =>
+    let t := 32
+    (2 * p == q) ||
+    (2 * r == q + s) ||
+    (2 * s == r + t) ||
+    (2 * r + 2 * s == 2 * q + 2 * t) ||
+    (2 * q == p + r) ||
+    (2 * p + 2 * q == 2 * r) ||
+    (2 * p + 2 * r == 2 * s) ||
+    (2 * q + 2 * r == 2 * p + 2 * s) ||
+    (2 * p + 2 * s == 2 * t) ||
+    (2 * q + 2 * s == 2 * p + 2 * t) ||
+    (2 * q == s) ||
+    (2 * q + 2 * r == 2 * t) ||
+    (4 * q + 2 * s == 2 * r + 2 * t) ||
+    (2 * r == p + t) ||
+    (2 * p + 4 * r == 2 * q + 2 * t) ||
+    (4 * s == 2 * p + 2 * q + 2 * t) ||
+    (4 * p + 2 * t == 2 * r + 2 * s) ||
+    (2 * q + 2 * r == 2 * s) ||
+    (2 * q + 2 * r == 2 * p + 2 * t) ||
+    (2 * p + 2 * r == 2 * t) ||
+    (2 * q + 2 * s == 2 * t) ||
+    (2 * p + 2 * q == 2 * s) ||
+    (2 * r + 2 * s == 2 * p + 2 * t) ||
+    (2 * q == r) ||
+    (2 * r == q + t) ||
+    (3 * r + 3 * s == 3 * p + 3 * q + 3 * t) ||
+    (2 * p == r) ||
+    (2 * r == p + s) ||
+    (4 * r == 2 * p + 2 * q + 2 * s) ||
+    (3 * p + 3 * q + 3 * s == 3 * r + 3 * t) ||
+    (2 * q == p + s) ||
+    (2 * s == q + t) ||
+    (3 * p + 3 * r + 3 * s == 3 * q + 3 * t) ||
+    (4 * p + 2 * s == 2 * q + 2 * r) ||
+    (4 * p + 2 * t == 2 * q + 2 * s) ||
+    (2 * p + 4 * r == 2 * q + 2 * s) ||
+    (4 * s == 2 * p + 2 * r + 2 * t) ||
+    (4 * p + 2 * r == 2 * q + 2 * s) ||
+    (2 * q + 4 * s == 2 * p + 2 * r + 2 * t) ||
+    (4 * q + 2 * s == 2 * p + 2 * r + 2 * t) ||
+    (2 * p + 4 * s == 2 * q + 2 * r + 2 * t) ||
+    (4 * q + 2 * t == 2 * p + 2 * r + 2 * s) ||
+    (2 * p + 4 * s == 2 * r + 2 * t) ||
+    (4 * p + 2 * s == 2 * q + 2 * t) ||
+    (2 * p + 2 * q == 2 * t) ||
+    (2 * r + 2 * s == 2 * t) ||
+    (2 * q == t) ||
+    (2 * r == t) ||
+    (2 * q == p + t) ||
+    (2 * r == s) ||
+    (4 * s == 2 * q + 2 * r + 2 * t) ||
+    (4 * p + 2 * t == 2 * q + 2 * r) ||
+    (2 * p == s) ||
+    (2 * s == p + t) ||
+    (4 * r == 2 * p + 2 * q + 2 * t) ||
+    (4 * q + 2 * t == 2 * r + 2 * s) ||
+    (2 * p + 4 * q == 2 * r + 2 * s) ||
+    (4 * r + 2 * s == 2 * p + 2 * q + 2 * t) ||
+    (2 * s == 2 * p + 2 * q + 2 * r) ||
+    (2 * q + 2 * r + 2 * s == 2 * p + 4 * t) ||
+    (4 * q + 2 * r == 2 * p + 2 * s) ||
+    (2 * q + 4 * r == 2 * p + 2 * s + 2 * t) ||
+    (2 * p + 2 * q + 2 * r == 4 * s) ||
+    (4 * p + 2 * t == 2 * q + 2 * r + 2 * s) ||
+    (4 * q + 2 * r == 2 * p + 2 * t) ||
+    (2 * q + 4 * r == 2 * s + 2 * t) ||
+    (2 * q + 4 * r == 2 * p + 2 * t) ||
+    (4 * q + 2 * r == 2 * s + 2 * t) ||
+    (2 * p + 4 * r == 2 * s + 2 * t) ||
+    (4 * q + 2 * s == 2 * p + 2 * t) ||
+    (2 * p + 2 * q + 2 * r == 3 * s) ||
+    (3 * p + 3 * q + 3 * r == 3 * s + 3 * t) ||
+    (2 * t == 2 * p + 2 * q + 2 * r) ||
+    (4 * p + 2 * r == 2 * q + 2 * t) ||
+    (3 * q + 3 * r + 3 * s == 3 * p + 3 * t) ||
+    (2 * t == 2 * p + 2 * q + 2 * s) ||
+    (2 * p == t) ||
+    (2 * p + 2 * r + 2 * s == 4 * t) ||
+    (2 * q + 2 * r + 2 * s == 4 * t) ||
+    (2 * q + 4 * s == 2 * r + 2 * t) ||
+    (2 * s == t) ||
+    (4 * p + 4 * s == 2 * q + 2 * r + 2 * t) ||
+    (2 * q + 2 * r + 2 * s == 3 * p + 3 * t) ||
+    (2 * p + 4 * s == 2 * q + 2 * t) ||
+    (4 * p + 2 * s == 2 * r + 2 * t) ||
+    (3 * p + 3 * r == 2 * q + 2 * s) ||
+    (3 * q + 3 * s == 2 * p + 2 * r + 2 * t) ||
+    (2 * p + 2 * q + 2 * s == 3 * t) ||
+    (2 * p + 2 * r + 2 * s == 3 * t) ||
+    (s == 2 * p + 2 * r) ||
+    (4 * s == 2 * p + 2 * q + 2 * r + 2 * t) ||
+    (2 * q + 2 * s == p + 3 * t) ||
+    (2 * q + 2 * r + 2 * s == 4 * p + 4 * t) ||
+    (4 * q == p + r + t) ||
+    (4 * q == p + s + t) ||
+    (3 * r == 2 * p + 2 * s) ||
+    (2 * q + 4 * r == 2 * p + 2 * s) ||
+    (4 * q + 2 * r == 2 * p + 2 * s + 2 * t) ||
+    (2 * t == 2 * p + 2 * r + 2 * s) ||
+    (3 * q + t == 2 * p + 2 * s) ||
+    (3 * q == r + t) ||
+    (2 * p + 4 * q == 2 * s + 2 * t) ||
+    (3 * r == q + t) ||
+    (4 * r == p + s + t) ||
+    (p + 4 * r == 3 * q + 3 * s) ||
+    (p + 3 * s == 2 * q + 2 * t) ||
+    (2 * p + 2 * q + 2 * s == 4 * t) ||
+    (4 * r + 2 * s == 2 * p + 2 * t) ||
+    (2 * r + 2 * s == p + 3 * t) ||
+    (3 * q == p + t) ||
+    (3 * q == p + r + t) ||
+    (2 * p + 4 * q == 2 * r + 2 * t) ||
+    (3 * r == q + s) ||
+    (2 * p + 2 * q + 2 * r == 3 * t) ||
+    (3 * q + 3 * r == p + 4 * t) ||
+    (3 * s == 2 * q + 2 * t) ||
+    (3 * p + s == 2 * r) ||
+    (4 * q + 4 * s == 3 * p + 3 * r + 3 * t) ||
+    (4 * r + 2 * s == 2 * q + 2 * t) ||
+    (r + s == 3 * p + 3 * q) ||
+    (3 * q + 3 * r + 3 * s == 4 * p + 4 * t) ||
+    (5 * q + r + s == 4 * p + 4 * t) ||
+    (3 * p + 3 * q + 3 * r == 4 * s + t) ||
+    (p + q + 5 * r + t == 4 * s) ||
+    (3 * (r) == 1 * (p + q + s)) ||
+    (3 * (q) == 1 * (p + r + s)) ||
+    (3 * (r) == 1 * (p + q + t)) ||
+    (4 * (0 + q + t) == 3 * (0 + p + r + t)) ||
+    (4 * (0 + r + t) == 3 * (0 + q + s + t)) ||
+    (3 * (p + s) == 2 * (0 + q + t)) ||
+    (3 * (p + s) == 2 * (0 + r + t)) ||
+    (3 * (q + t) == 2 * (0 + s + t)) ||
+    (3 * (q) == 1 * (0 + r + s)) ||
+    (3 * (q) == 1 * (0 + p + r)) ||
+    (4 * (q + r + s) == 3 * (0 + r + s + t)) ||
+    (4 * (p + q + r) == 3 * (0 + p + s + t)) ||
+    (2 * (0 + p + q + r) == 4 * (0 + t)) ||
+    (4 * (p + r + t) == 3 * (p + q + s + t)) ||
+    (3 * (p + s) == 2 * (p + r + t)) ||
+    (4 * (r) == 1 * (p + q + s + t)) ||
+    (3 * (p + s) == 2 * (0 + q + s)) ||
+    (4 * (0 + t) == 2 * (q + r + s + t)) ||
+    (3 * (0 + s) == 2 * (0 + r + t)) ||
+    (4 * (p + q + r) == 3 * (0 + p + q + t)) ||
+    (3 * (q + r) == 2 * (0 + p + s)) ||
+    (3 * (p + t) == 2 * (0 + r + t)) ||
+    (3 * (0 + r) == 2 * (0 + p + t)) ||
+    (4 * (p + q + s) == 3 * (0 + q + r + t)) ||
+    (4 * (p + r + s) == 3 * (0 + q + r + t)) ||
+    (4 * (p + q + t) == 3 * (0 + p + s + t)) ||
+    (3 * (q + r) == 2 * (p + q + t)) ||
+    (2 * (0 + q + r) == 3 * (0 + s)) ||
+    (3 * (q + s) == 2 * (0 + s + t)) ||
+    (4 * (p + r + s) == 3 * (p + q + s + t)) ||
+    (5 * (0 + s) == 2 * (0 + p + q + r + t)) ||
+    (2 * (q + r + s) == 3 * (0 + t)) ||
+    (3 * (0 + s) == 2 * (p + q + t)) ||
+    (4 * (q + s) == 2 * (0 + p + r + t)) ||
+    (3 * (0 + r) == 2 * (0 + q + s)) ||
+    (3 * (q + r) == 2 * (0 + r + s)) ||
+    (4 * (p + q + s) == 3 * (0 + p + r + s)) ||
+    (3 * (r) == 1 * (0 + p + t)) ||
+    (3 * (q + t) == 2 * (p + r + t)) ||
+    (2 * (0 + r + s) == 3 * (p + t)) ||
+    (4 * (p + q) == 2 * (0 + q + r + s)) ||
+    (3 * (p + q) == 2 * (0 + s + t))
+  ∀ p ∈ Finset.Icc 1 28, ∀ q ∈ Finset.Icc (p+1) 29, ∀ r ∈ Finset.Icc (q+1) 30,
+    ∀ s ∈ Finset.Icc (r+1) 31, f p q r s = true := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 100000000 in
+lemma diameter32_sound (p q r s : ℕ)
+    (h : (let t := 32
+    (2 * p == q) ||
+    (2 * r == q + s) ||
+    (2 * s == r + t) ||
+    (2 * r + 2 * s == 2 * q + 2 * t) ||
+    (2 * q == p + r) ||
+    (2 * p + 2 * q == 2 * r) ||
+    (2 * p + 2 * r == 2 * s) ||
+    (2 * q + 2 * r == 2 * p + 2 * s) ||
+    (2 * p + 2 * s == 2 * t) ||
+    (2 * q + 2 * s == 2 * p + 2 * t) ||
+    (2 * q == s) ||
+    (2 * q + 2 * r == 2 * t) ||
+    (4 * q + 2 * s == 2 * r + 2 * t) ||
+    (2 * r == p + t) ||
+    (2 * p + 4 * r == 2 * q + 2 * t) ||
+    (4 * s == 2 * p + 2 * q + 2 * t) ||
+    (4 * p + 2 * t == 2 * r + 2 * s) ||
+    (2 * q + 2 * r == 2 * s) ||
+    (2 * q + 2 * r == 2 * p + 2 * t) ||
+    (2 * p + 2 * r == 2 * t) ||
+    (2 * q + 2 * s == 2 * t) ||
+    (2 * p + 2 * q == 2 * s) ||
+    (2 * r + 2 * s == 2 * p + 2 * t) ||
+    (2 * q == r) ||
+    (2 * r == q + t) ||
+    (3 * r + 3 * s == 3 * p + 3 * q + 3 * t) ||
+    (2 * p == r) ||
+    (2 * r == p + s) ||
+    (4 * r == 2 * p + 2 * q + 2 * s) ||
+    (3 * p + 3 * q + 3 * s == 3 * r + 3 * t) ||
+    (2 * q == p + s) ||
+    (2 * s == q + t) ||
+    (3 * p + 3 * r + 3 * s == 3 * q + 3 * t) ||
+    (4 * p + 2 * s == 2 * q + 2 * r) ||
+    (4 * p + 2 * t == 2 * q + 2 * s) ||
+    (2 * p + 4 * r == 2 * q + 2 * s) ||
+    (4 * s == 2 * p + 2 * r + 2 * t) ||
+    (4 * p + 2 * r == 2 * q + 2 * s) ||
+    (2 * q + 4 * s == 2 * p + 2 * r + 2 * t) ||
+    (4 * q + 2 * s == 2 * p + 2 * r + 2 * t) ||
+    (2 * p + 4 * s == 2 * q + 2 * r + 2 * t) ||
+    (4 * q + 2 * t == 2 * p + 2 * r + 2 * s) ||
+    (2 * p + 4 * s == 2 * r + 2 * t) ||
+    (4 * p + 2 * s == 2 * q + 2 * t) ||
+    (2 * p + 2 * q == 2 * t) ||
+    (2 * r + 2 * s == 2 * t) ||
+    (2 * q == t) ||
+    (2 * r == t) ||
+    (2 * q == p + t) ||
+    (2 * r == s) ||
+    (4 * s == 2 * q + 2 * r + 2 * t) ||
+    (4 * p + 2 * t == 2 * q + 2 * r) ||
+    (2 * p == s) ||
+    (2 * s == p + t) ||
+    (4 * r == 2 * p + 2 * q + 2 * t) ||
+    (4 * q + 2 * t == 2 * r + 2 * s) ||
+    (2 * p + 4 * q == 2 * r + 2 * s) ||
+    (4 * r + 2 * s == 2 * p + 2 * q + 2 * t) ||
+    (2 * s == 2 * p + 2 * q + 2 * r) ||
+    (2 * q + 2 * r + 2 * s == 2 * p + 4 * t) ||
+    (4 * q + 2 * r == 2 * p + 2 * s) ||
+    (2 * q + 4 * r == 2 * p + 2 * s + 2 * t) ||
+    (2 * p + 2 * q + 2 * r == 4 * s) ||
+    (4 * p + 2 * t == 2 * q + 2 * r + 2 * s) ||
+    (4 * q + 2 * r == 2 * p + 2 * t) ||
+    (2 * q + 4 * r == 2 * s + 2 * t) ||
+    (2 * q + 4 * r == 2 * p + 2 * t) ||
+    (4 * q + 2 * r == 2 * s + 2 * t) ||
+    (2 * p + 4 * r == 2 * s + 2 * t) ||
+    (4 * q + 2 * s == 2 * p + 2 * t) ||
+    (2 * p + 2 * q + 2 * r == 3 * s) ||
+    (3 * p + 3 * q + 3 * r == 3 * s + 3 * t) ||
+    (2 * t == 2 * p + 2 * q + 2 * r) ||
+    (4 * p + 2 * r == 2 * q + 2 * t) ||
+    (3 * q + 3 * r + 3 * s == 3 * p + 3 * t) ||
+    (2 * t == 2 * p + 2 * q + 2 * s) ||
+    (2 * p == t) ||
+    (2 * p + 2 * r + 2 * s == 4 * t) ||
+    (2 * q + 2 * r + 2 * s == 4 * t) ||
+    (2 * q + 4 * s == 2 * r + 2 * t) ||
+    (2 * s == t) ||
+    (4 * p + 4 * s == 2 * q + 2 * r + 2 * t) ||
+    (2 * q + 2 * r + 2 * s == 3 * p + 3 * t) ||
+    (2 * p + 4 * s == 2 * q + 2 * t) ||
+    (4 * p + 2 * s == 2 * r + 2 * t) ||
+    (3 * p + 3 * r == 2 * q + 2 * s) ||
+    (3 * q + 3 * s == 2 * p + 2 * r + 2 * t) ||
+    (2 * p + 2 * q + 2 * s == 3 * t) ||
+    (2 * p + 2 * r + 2 * s == 3 * t) ||
+    (s == 2 * p + 2 * r) ||
+    (4 * s == 2 * p + 2 * q + 2 * r + 2 * t) ||
+    (2 * q + 2 * s == p + 3 * t) ||
+    (2 * q + 2 * r + 2 * s == 4 * p + 4 * t) ||
+    (4 * q == p + r + t) ||
+    (4 * q == p + s + t) ||
+    (3 * r == 2 * p + 2 * s) ||
+    (2 * q + 4 * r == 2 * p + 2 * s) ||
+    (4 * q + 2 * r == 2 * p + 2 * s + 2 * t) ||
+    (2 * t == 2 * p + 2 * r + 2 * s) ||
+    (3 * q + t == 2 * p + 2 * s) ||
+    (3 * q == r + t) ||
+    (2 * p + 4 * q == 2 * s + 2 * t) ||
+    (3 * r == q + t) ||
+    (4 * r == p + s + t) ||
+    (p + 4 * r == 3 * q + 3 * s) ||
+    (p + 3 * s == 2 * q + 2 * t) ||
+    (2 * p + 2 * q + 2 * s == 4 * t) ||
+    (4 * r + 2 * s == 2 * p + 2 * t) ||
+    (2 * r + 2 * s == p + 3 * t) ||
+    (3 * q == p + t) ||
+    (3 * q == p + r + t) ||
+    (2 * p + 4 * q == 2 * r + 2 * t) ||
+    (3 * r == q + s) ||
+    (2 * p + 2 * q + 2 * r == 3 * t) ||
+    (3 * q + 3 * r == p + 4 * t) ||
+    (3 * s == 2 * q + 2 * t) ||
+    (3 * p + s == 2 * r) ||
+    (4 * q + 4 * s == 3 * p + 3 * r + 3 * t) ||
+    (4 * r + 2 * s == 2 * q + 2 * t) ||
+    (r + s == 3 * p + 3 * q) ||
+    (3 * q + 3 * r + 3 * s == 4 * p + 4 * t) ||
+    (5 * q + r + s == 4 * p + 4 * t) ||
+    (3 * p + 3 * q + 3 * r == 4 * s + t) ||
+    (p + q + 5 * r + t == 4 * s) ||
+    (3 * (r) == 1 * (p + q + s)) ||
+    (3 * (q) == 1 * (p + r + s)) ||
+    (3 * (r) == 1 * (p + q + t)) ||
+    (4 * (0 + q + t) == 3 * (0 + p + r + t)) ||
+    (4 * (0 + r + t) == 3 * (0 + q + s + t)) ||
+    (3 * (p + s) == 2 * (0 + q + t)) ||
+    (3 * (p + s) == 2 * (0 + r + t)) ||
+    (3 * (q + t) == 2 * (0 + s + t)) ||
+    (3 * (q) == 1 * (0 + r + s)) ||
+    (3 * (q) == 1 * (0 + p + r)) ||
+    (4 * (q + r + s) == 3 * (0 + r + s + t)) ||
+    (4 * (p + q + r) == 3 * (0 + p + s + t)) ||
+    (2 * (0 + p + q + r) == 4 * (0 + t)) ||
+    (4 * (p + r + t) == 3 * (p + q + s + t)) ||
+    (3 * (p + s) == 2 * (p + r + t)) ||
+    (4 * (r) == 1 * (p + q + s + t)) ||
+    (3 * (p + s) == 2 * (0 + q + s)) ||
+    (4 * (0 + t) == 2 * (q + r + s + t)) ||
+    (3 * (0 + s) == 2 * (0 + r + t)) ||
+    (4 * (p + q + r) == 3 * (0 + p + q + t)) ||
+    (3 * (q + r) == 2 * (0 + p + s)) ||
+    (3 * (p + t) == 2 * (0 + r + t)) ||
+    (3 * (0 + r) == 2 * (0 + p + t)) ||
+    (4 * (p + q + s) == 3 * (0 + q + r + t)) ||
+    (4 * (p + r + s) == 3 * (0 + q + r + t)) ||
+    (4 * (p + q + t) == 3 * (0 + p + s + t)) ||
+    (3 * (q + r) == 2 * (p + q + t)) ||
+    (2 * (0 + q + r) == 3 * (0 + s)) ||
+    (3 * (q + s) == 2 * (0 + s + t)) ||
+    (4 * (p + r + s) == 3 * (p + q + s + t)) ||
+    (5 * (0 + s) == 2 * (0 + p + q + r + t)) ||
+    (2 * (q + r + s) == 3 * (0 + t)) ||
+    (3 * (0 + s) == 2 * (p + q + t)) ||
+    (4 * (q + s) == 2 * (0 + p + r + t)) ||
+    (3 * (0 + r) == 2 * (0 + q + s)) ||
+    (3 * (q + r) == 2 * (0 + r + s)) ||
+    (4 * (p + q + s) == 3 * (0 + p + r + s)) ||
+    (3 * (r) == 1 * (0 + p + t)) ||
+    (3 * (q + t) == 2 * (p + r + t)) ||
+    (2 * (0 + r + s) == 3 * (p + t)) ||
+    (4 * (p + q) == 2 * (0 + q + r + s)) ||
+    (3 * (p + q) == 2 * (0 + s + t))) = true) :
+    let z : Fin 6 → ℕ := fun i =>
+      if i = 0 then 0 else if i = 1 then p else if i = 2 then q else if i = 3 then r else if i = 4 then s else 32
+    ∃ u v : Finset (Fin 6), u.Nonempty ∧ v.Nonempty ∧ u ≠ v ∧
+      (∑ i ∈ u, z i) * v.card = (∑ i ∈ v, z i) * u.card := by
+  dsimp only at h ⊢
+  simp only [Bool.or_eq_true, beq_iff_eq, or_assoc] at h
+  rcases h with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
+  · refine ⟨{1}, {0, 2}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {2, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{4}, {3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3, 4}, {2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {1, 3}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2}, {0, 3}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3}, {0, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {1, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 4}, {1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {0, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 4}, {0, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3}, {0, 1, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 4}, {0, 1, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 5}, {0, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {0, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 4}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2}, {0, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3, 4}, {1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {0, 3}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 3, 4}, {1, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1}, {0, 3}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {1, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 3}, {0, 1, 2, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 4}, {0, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {1, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{4}, {2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3, 4}, {0, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {0, 2, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 5}, {0, 2, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3}, {0, 1, 2, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 4}, {0, 1, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3}, {0, 2, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 4}, {1, 2, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 4}, {1, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {1, 2, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 5}, {1, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {0, 1, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {0, 2, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3, 4}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {0, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 4}, {0, 2, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 5}, {0, 2, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1}, {0, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{4}, {1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 3}, {0, 1, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 5}, {0, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2}, {0, 1, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3, 4}, {1, 2, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 4}, {1, 2, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 3, 4}, {1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {0, 1, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {1, 2, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 1, 2, 3}, {0, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 5}, {2, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {0, 1, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {0, 2, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {0, 1, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {0, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3}, {0, 1, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 4}, {0, 1, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 3}, {0, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 3}, {0, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 5}, {1, 2, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3}, {0, 2, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3, 4}, {0, 1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 5}, {1, 2, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 1, 3, 4}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 2, 3, 4}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 4}, {0, 2, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{4}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {0, 2, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3, 4}, {1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {0, 1, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {0, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3}, {0, 2, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 4}, {1, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 4}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3, 4}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 4}, {1, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 4}, {1, 2, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 4}, {1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 2, 3, 4}, {1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {0, 1, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {0, 1, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 3}, {0, 1, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {0, 1, 2, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {1, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 5}, {1, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 5}, {1, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {0, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2}, {0, 1, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {0, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {0, 1, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 1, 3}, {0, 1, 2, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {1, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 1, 2, 4}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3, 4}, {0, 1, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3, 4}, {1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {0, 1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {1, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2}, {0, 1, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {0, 2, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 3}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 1, 2, 3}, {0, 1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 4}, {0, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {0, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 2, 4}, {0, 1, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3, 4}, {0, 2, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 3, 4}, {1, 2, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 2, 3, 4}, {0, 1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 2, 3, 4}, {0, 1, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 3, 5}, {0, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 3, 5}, {0, 1, 2, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {1, 2, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {1, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {1, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 2, 5}, {0, 1, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 3, 5}, {0, 2, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {0, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {0, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 5}, {0, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {0, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2}, {0, 1, 3}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3, 4}, {0, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 3}, {0, 1, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 1, 2, 3}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3, 5}, {1, 2, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {1, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {1, 2, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 4}, {0, 2, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 5}, {2, 3, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 4}, {0, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 3}, {0, 1, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {0, 1, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 5}, {0, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 3}, {0, 1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 4}, {0, 2, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3, 4}, {0, 2, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 5}, {0, 1, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {1, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 2, 3}, {0, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 4}, {0, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 3, 4}, {1, 2, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 4}, {0, 1, 2, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3, 4}, {0, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 4}, {1, 2, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 4}, {0, 1, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 3}, {0, 2, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 3}, {0, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2, 4}, {0, 1, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{3}, {0, 1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{2, 5}, {1, 3, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{0, 3, 4}, {1, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2}, {0, 2, 3, 4}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+  · refine ⟨{1, 2}, {0, 4, 5}, by decide, by decide, by decide, ?_⟩
+    simp [Finset.sum_insert, Finset.card_insert_of_notMem]
+    omega
+
+
+theorem diameter32_collision (p q r s : ℕ)
+    (h01 : 0 < p) (h12 : p < q) (h23 : q < r) (h34 : r < s) (h45 : s < 32) :
+    let z : Fin 6 → ℕ := fun i =>
+      if i = 0 then 0 else if i = 1 then p else if i = 2 then q else if i = 3 then r else if i = 4 then s else 32
+    ∃ u v : Finset (Fin 6), u.Nonempty ∧ v.Nonempty ∧ u ≠ v ∧
+      (∑ i ∈ u, z i) * v.card = (∑ i ∈ v, z i) * u.card := by
+  apply diameter32_sound
+  exact diameter32_certificate p (by simp only [Finset.mem_Icc]; omega)
+    q (by simp only [Finset.mem_Icc]; omega)
+    r (by simp only [Finset.mem_Icc]; omega)
+    s (by simp only [Finset.mem_Icc]; omega)
+
+
+lemma prefix_no_collision (S : Finset ℕ) (hg : hasDistinctMeans S)
+    (e : Fin 6 ↪ ℕ) (he : ∀ i, e i ∈ S) (base : ℕ) (z : Fin 6 → ℕ)
+    (hz : ∀ i, e i = base + z i) :
+    ¬ ∃ u w : Finset (Fin 6), u.Nonempty ∧ w.Nonempty ∧ u ≠ w ∧
+      (∑ i ∈ u, z i) * w.card = (∑ i ∈ w, z i) * u.card := by
+  rintro ⟨u, w, hu, hw, hne, heq⟩
+  have hsum (a : Finset (Fin 6)) :
+      (∑ x ∈ a.map e, x) = a.card * base + ∑ i ∈ a, z i := by
+    rw [Finset.sum_map]
+    calc
+      _ = ∑ i ∈ a, (base + z i) := Finset.sum_congr rfl (fun i _ => hz i)
+      _ = _ := by simp [Finset.sum_add_distrib]
+  have hset (a : Finset (Fin 6)) : a.map e ⊆ S := by
+    intro x hx
+    obtain ⟨i, _, rfl⟩ := Finset.mem_map.mp hx
+    exact he i
+  apply hne
+  apply Finset.map_injective e
+  apply hg (u.map e) (w.map e) (hset u) (hset w)
+    (Finset.map_nonempty.mpr hu) (Finset.map_nonempty.mpr hw)
+  rw [hsum, hsum, Finset.card_map, Finset.card_map, Nat.add_mul, Nat.add_mul, heq]
+  have hbase : u.card * base * w.card = w.card * base * u.card := by ac_rfl
+  rw [hbase]
+
+theorem no_seven_below35 (S : Finset ℕ) (hc : S.card = 7)
+    (hb : S ⊆ Finset.Icc 1 34) : ¬ hasDistinctMeans S := by
+  intro hg
+  let e := S.orderEmbOfFin hc
+  let v : Fin 7 → ℕ := e
+  have hmem (i : Fin 7) : v i ∈ S := S.orderEmbOfFin_mem hc i
+  have h01 : v 0 < v 1 := e.strictMono (by decide)
+  have h12 : v 1 < v 2 := e.strictMono (by decide)
+  have h23 : v 2 < v 3 := e.strictMono (by decide)
+  have h34 : v 3 < v 4 := e.strictMono (by decide)
+  have h45 : v 4 < v 5 := e.strictMono (by decide)
+  have h56 : v 5 < v 6 := e.strictMono (by decide)
+  have hlo : 1 ≤ v 0 := (Finset.mem_Icc.mp (hb (hmem 0))).1
+  have hhi : v 6 ≤ 34 := (Finset.mem_Icc.mp (hb (hmem 6))).2
+  let e6 : Fin 6 ↪ ℕ := (Fin.castLEEmb (by decide : 6 ≤ 7)).trans e.toEmbedding
+  let T : Finset ℕ := Finset.univ.map e6
+  have hTcard : T.card = 6 := by simp [T]
+  have hTsub : T ⊆ S := by
+    intro x hx
+    obtain ⟨i, _, rfl⟩ := Finset.mem_map.mp hx
+    exact hmem ⟨i.val, by omega⟩
+  have hTgood : hasDistinctMeans T := by
+    intro u w hu hw hu0 hw0 heq
+    exact hg u w (hu.trans hTsub) (hw.trans hTsub) hu0 hw0 heq
+  have hTlow (x : ℕ) (hx : x ∈ T) : v 0 ≤ x := by
+    obtain ⟨i, _, rfl⟩ := Finset.mem_map.mp hx
+    fin_cases i <;> simp [e6, v, e, Fin.castLEEmb]
+  have hThigh (x : ℕ) (hx : x ∈ T) : x ≤ v 5 := by
+    obtain ⟨i, _, rfl⟩ := Finset.mem_map.mp hx
+    fin_cases i <;> simp [e6, v, e, Fin.castLEEmb]
+  let eT := T.orderEmbOfFin hTcard
+  have hTlo : v 0 ≤ eT 0 := hTlow _ (T.orderEmbOfFin_mem hTcard 0)
+  have hThi : eT 5 ≤ v 5 := hThigh _ (T.orderEmbOfFin_mem hTcard 5)
+  have hTd := six_diameter T hTcard hTgood
+  change eT 0 + 31 ≤ eT 5 at hTd
+  have hmax (x : ℕ) (hx : x ∈ S) : x ≤ v 6 := by
+    have hxrange : x ∈ Set.range e := by rw [Finset.range_orderEmbOfFin]; exact hx
+    obtain ⟨i, hi⟩ := hxrange
+    have hle : i ≤ (6 : Fin 7) := by omega
+    have hmono := e.monotone hle
+    change v i ≤ v 6 at hmono
+    change v i = x at hi
+    omega
+  have ha : a 7 ≤ v 6 := Nat.sInf_le ⟨S, hc, (by
+    intro x hx
+    exact ⟨(Finset.mem_Icc.mp (hb hx)).1, hmax x hx⟩), hg⟩
+  have hv6 : v 6 = 34 := by have := seven_lower34; omega
+  have hdiam : v 0 + 31 ≤ v 5 := by omega
+  have hsmall : v 5 ≤ v 0 + 32 := by omega
+  let p := v 1 - v 0
+  let q := v 2 - v 0
+  let r := v 3 - v 0
+  let s := v 4 - v 0
+  let t := v 5 - v 0
+  have hp : 0 < p := by dsimp [p]; omega
+  have hpq : p < q := by dsimp [p, q]; omega
+  have hqr : q < r := by dsimp [q, r]; omega
+  have hrs : r < s := by dsimp [r, s]; omega
+  have hst : s < t := by dsimp [s, t]; omega
+  have ht31 : t = 31 ∨ t = 32 := by dsimp [t]; omega
+  let z : Fin 6 → ℕ := fun i =>
+    if i = 0 then 0 else if i = 1 then p else if i = 2 then q else if i = 3 then r else if i = 4 then s else t
+  have hz (i : Fin 6) : e6 i = v 0 + z i := by
+    change v ⟨i.val, by omega⟩ = v 0 + z i
+    fin_cases i <;> simp [z, p, q, r, s, t] <;> omega
+  have he (i : Fin 6) : e6 i ∈ S := hmem ⟨i.val, by omega⟩
+  have hnocol := prefix_no_collision S hg e6 he (v 0) z hz
+  rcases ht31 with ht | ht
+  · have hs31 : s < 31 := by omega
+    rcases diameter31_classification p q r s hp hpq hqr hrs hs31 with hc | hf | hs
+    · apply hnocol
+      simpa [z, ht] using hc
+    · obtain ⟨hp1, hq3, hr7, hs15⟩ := hf
+      have hv1r : v 1 = v 0 + 1 := by dsimp [p] at hp1; omega
+      have hv2r : v 2 = v 0 + 3 := by dsimp [q] at hq3; omega
+      have hv5r : v 5 = v 0 + 31 := by dsimp [t] at ht; omega
+      by_cases hbase : v 0 = 1
+      · have hv0 : v 0 = 1 := hbase
+        have hv0 : v 0 = 1 := by omega
+        have hv1 : v 1 = 2 := by omega
+        have hv2 : v 2 = 4 := by omega
+        have hv5 : v 5 = 32 := by omega
+        have hm1 : 1 ∈ S := hv0 ▸ hmem 0
+        have hm2 : 2 ∈ S := hv1 ▸ hmem 1
+        have hm4 : 4 ∈ S := hv2 ▸ hmem 2
+        have hm32 : 32 ∈ S := hv5 ▸ hmem 5
+        have hm34 : 34 ∈ S := hv6 ▸ hmem 6
+        have heq := hg {4, 32} {2, 34} (by intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; rcases hx with rfl | rfl <;> assumption) (by intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; rcases hx with rfl | rfl <;> assumption) (by decide) (by decide) (by decide)
+        exact (by decide : ({4, 32} : Finset ℕ) ≠ {2, 34}) heq
+      · have hv0 : v 0 = 2 := by omega
+        have hv0 : v 0 = 2 := by omega
+        have hv1 : v 1 = 3 := by omega
+        have hv5 : v 5 = 33 := by omega
+        have hm2 : 2 ∈ S := hv0 ▸ hmem 0
+        have hm3 : 3 ∈ S := hv1 ▸ hmem 1
+        have hm33 : 33 ∈ S := hv5 ▸ hmem 5
+        have hm34 : 34 ∈ S := hv6 ▸ hmem 6
+        have heq := hg {2, 34} {3, 33} (by intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; rcases hx with rfl | rfl <;> assumption) (by intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; rcases hx with rfl | rfl <;> assumption) (by decide) (by decide) (by decide)
+        exact (by decide : ({2, 34} : Finset ℕ) ≠ {3, 33}) heq
+    · obtain ⟨hp16, hq24, hr28, hs30⟩ := hs
+      have hv1r : v 1 = v 0 + 16 := by dsimp [p] at hp16; omega
+      have hv2r : v 2 = v 0 + 24 := by dsimp [q] at hq24; omega
+      have hv3r : v 3 = v 0 + 28 := by dsimp [r] at hr28; omega
+      have hv4r : v 4 = v 0 + 30 := by dsimp [s] at hs30; omega
+      have hv5r : v 5 = v 0 + 31 := by dsimp [t] at ht; omega
+      by_cases hbase : v 0 = 1
+      · have hv0 : v 0 = 1 := hbase
+        have hv0 : v 0 = 1 := by omega
+        have hv1 : v 1 = 17 := by omega
+        have hv2 : v 2 = 25 := by omega
+        have hv3 : v 3 = 29 := by omega
+        have hv4 : v 4 = 31 := by omega
+        have hm1 : 1 ∈ S := hv0 ▸ hmem 0
+        have hm17 : 17 ∈ S := hv1 ▸ hmem 1
+        have hm25 : 25 ∈ S := hv2 ▸ hmem 2
+        have hm29 : 29 ∈ S := hv3 ▸ hmem 3
+        have hm31 : 31 ∈ S := hv4 ▸ hmem 4
+        have hm34 : 34 ∈ S := hv6 ▸ hmem 6
+        have heq := hg {17, 25, 29, 31} {17, 34} (by intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; rcases hx with rfl | rfl | rfl | rfl <;> assumption) (by intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; rcases hx with rfl | rfl <;> assumption) (by decide) (by decide) (by decide)
+        exact (by decide : ({17, 25, 29, 31} : Finset ℕ) ≠ {17, 34}) heq
+      · have hv0 : v 0 = 2 := by omega
+        have hv0 : v 0 = 2 := by omega
+        have hv1 : v 1 = 18 := by omega
+        have hm2 : 2 ∈ S := hv0 ▸ hmem 0
+        have hm18 : 18 ∈ S := hv1 ▸ hmem 1
+        have hm34 : 34 ∈ S := hv6 ▸ hmem 6
+        have heq := hg {2, 34} {18} (by intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; rcases hx with rfl | rfl <;> assumption) (by intro x hx; simp only [Finset.mem_singleton] at hx; subst x; assumption) (by decide) (by decide) (by decide)
+        exact (by decide : ({2, 34} : Finset ℕ) ≠ {18}) heq
+  · have hs32 : s < 32 := by omega
+    have hc := diameter32_collision p q r s hp hpq hqr hrs hs32
+    apply hnocol
+    simpa [z, ht] using hc
+
+theorem seven_lower35 : 35 ≤ a 7 := by
+  refine le_csInf ⟨75, {1, 3, 13, 16, 51, 71, 75}, by decide, by decide, witness_seven⟩ ?_
+  intro m ⟨S, hc, hb, hg⟩
+  by_contra hn
+  have hsub : S ⊆ Finset.Icc 1 34 := by
+    intro x hx
+    have hxbound := hb x hx
+    simp only [Finset.mem_Icc]
+    omega
+  exact no_seven_below35 S hc hsub hg
+
+
+theorem seven_bound_from_remaining35
+    (h : ∀ m : ℕ, 35 ≤ m → m ≤ 63 → ∀ S : Finset ℕ,
+      S.card = 7 → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S) :
+    64 ≤ a 7 := by
+  refine le_csInf ⟨75, {1, 3, 13, 16, 51, 71, 75}, by decide, by decide, witness_seven⟩ ?_
+  intro m ⟨S, hc, hb, hg⟩
+  by_contra hn
+  have ha : a 7 ≤ m := Nat.sInf_le ⟨S, hc, hb, hg⟩
+  exact h m (by have := seven_lower35; omega) (by omega) S hc hb hg
+
 end SevenBoundaryCertificate
 
 namespace OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1_H1_R1
 
 open OMA.S_oeis_a259544 SevenBoundaryCertificate
 
-def H1 : Prop := ∀ m : ℕ, 34 ≤ m → m ≤ 63 → ∀ S : Finset ℕ,
+def H1 : Prop := ∀ m : ℕ, 35 ≤ m → m ≤ 63 → ∀ S : Finset ℕ,
   S.card = 7 → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S
 
 def H2 : Prop := 2 ^ (8 - 1) ≤ a 8
@@ -1174,7 +2218,7 @@ theorem main : H1 → H2 → OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1.H1 := by
   intro h1 h2 n hn hn8
   have h7 : n = 7 ∨ n = 8 := by omega
   rcases h7 with rfl | rfl
-  · simpa using seven_bound_from_remaining h1
+  · simpa using seven_bound_from_remaining35 h1
   · exact h2
 
 end OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1_H1_R1
