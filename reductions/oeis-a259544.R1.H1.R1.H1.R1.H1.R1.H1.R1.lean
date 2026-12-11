@@ -3563,24 +3563,148 @@ theorem discharge_normalized_max (n lo hi : ℕ) (hn : 0 < n) (hlower : lo ≤ a
   exact h M (by omega) hMhi T htcard' htone hMmem hMb htgood
 
 
+
+theorem means_reflect (S : Finset ℕ) (m : ℕ)
+    (hb : ∀ x ∈ S, 0 < x ∧ x ≤ m) (hg : hasDistinctMeans S) :
+    hasDistinctMeans (S.image (fun x => m + 1 - x)) := by
+  let f := fun x : ℕ => m + 1 - x
+  let T := S.image f
+  have hS (x : ℕ) (hx : x ∈ S) : 0 < x ∧ x ≤ m := hb x hx
+  have hT (x : ℕ) (hx : x ∈ T) : 0 < x ∧ x ≤ m := by
+    obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hx
+    have := hb y hy
+    dsimp [f]
+    omega
+  have hinj (a : Finset ℕ) (ha : a ⊆ T) : Set.InjOn f ↑a := by
+    intro x hx y hy heq
+    have hx' := hT x (ha hx)
+    have hy' := hT y (ha hy)
+    dsimp [f] at heq
+    omega
+  have hback (a : Finset ℕ) (ha : a ⊆ T) : a.image f ⊆ S := by
+    intro x hx
+    obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨z, hz, hzy⟩ := Finset.mem_image.mp (ha hy)
+    subst y
+    have hz' := hb z hz
+    have hff : f (f z) = z := by dsimp [f]; omega
+    rw [hff]
+    exact hz
+  have hcard (a : Finset ℕ) (ha : a ⊆ T) : (a.image f).card = a.card :=
+    Finset.card_image_of_injOn (hinj a ha)
+  have hsum (a : Finset ℕ) (ha : a ⊆ T) :
+      (∑ x ∈ a.image f, x) + (∑ x ∈ a, x) = a.card * (m + 1) := by
+    rw [Finset.sum_image (hinj a ha)]
+    rw [← Finset.sum_add_distrib]
+    calc
+      _ = ∑ x ∈ a, (m + 1) := by
+        apply Finset.sum_congr rfl
+        intro x hx
+        have := hT x (ha hx)
+        dsimp [f]
+        omega
+      _ = _ := by simp
+  intro u v hu hv hu0 hv0 heq
+  have he : u.image f = v.image f := hg (u.image f) (v.image f) (hback u hu) (hback v hv)
+    (Finset.image_nonempty.mpr hu0) (Finset.image_nonempty.mpr hv0) (by
+      rw [hcard v hv, hcard u hu]
+      have hu' := hsum u hu
+      have hv' := hsum v hv
+      have h1 := congrArg (fun z : ℕ => z * v.card) hu'
+      have h2 := congrArg (fun z : ℕ => z * u.card) hv'
+      nlinarith)
+  apply Finset.Subset.antisymm
+  · intro x hx
+    have hfx : f x ∈ v.image f := he ▸ Finset.mem_image_of_mem f hx
+    obtain ⟨y, hy, hxy⟩ := Finset.mem_image.mp hfx
+    have hx' := hT x (hu hx)
+    have hy' := hT y (hv hy)
+    dsimp [f] at hxy
+    have : y = x := by omega
+    simpa [this] using hy
+  · intro x hx
+    have hfx : f x ∈ u.image f := he.symm ▸ Finset.mem_image_of_mem f hx
+    obtain ⟨y, hy, hxy⟩ := Finset.mem_image.mp hfx
+    have hx' := hT x (hv hx)
+    have hy' := hT y (hu hy)
+    dsimp [f] at hxy
+    have : y = x := by omega
+    simpa [this] using hy
+
+
+theorem discharge_reflection (n lo hi : ℕ)
+    (h : ∀ m : ℕ, lo ≤ m → m ≤ hi → ∀ S : Finset ℕ,
+      S.card = n → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) →
+      2 * (∑ x ∈ S, x) ≤ S.card * (m + 1) → ¬ hasDistinctMeans S) :
+    ∀ m : ℕ, lo ≤ m → m ≤ hi → ∀ S : Finset ℕ,
+      S.card = n → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S := by
+  intro m hlo hhi S hc h1 hm hb hg
+  by_cases horient : 2 * (∑ x ∈ S, x) ≤ S.card * (m + 1)
+  · exact h m hlo hhi S hc h1 hm hb horient hg
+  · let f := fun x : ℕ => m + 1 - x
+    let T := S.image f
+    have hmpos : 1 ≤ m := (hb 1 h1).2
+    have hinj : Set.InjOn f ↑S := by
+      intro x hx y hy heq
+      have hx' := hb x hx
+      have hy' := hb y hy
+      dsimp [f] at heq
+      omega
+    have hcard : T.card = S.card := Finset.card_image_of_injOn hinj
+    have ht1 : 1 ∈ T := by
+      apply Finset.mem_image.mpr
+      exact ⟨m, hm, by dsimp [f]; omega⟩
+    have htm : m ∈ T := by
+      apply Finset.mem_image.mpr
+      exact ⟨1, h1, by dsimp [f]⟩
+    have htb : ∀ x ∈ T, 0 < x ∧ x ≤ m := by
+      intro x hx
+      obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hx
+      have := hb y hy
+      dsimp [f]
+      omega
+    have htsum : (∑ x ∈ T, x) + (∑ x ∈ S, x) = S.card * (m + 1) := by
+      change (∑ x ∈ S.image f, x) + (∑ x ∈ S, x) = _
+      rw [Finset.sum_image hinj]
+      rw [← Finset.sum_add_distrib]
+      calc
+        _ = ∑ x ∈ S, (m + 1) := by
+          apply Finset.sum_congr rfl
+          intro x hx
+          have := hb x hx
+          dsimp [f]
+          omega
+        _ = _ := by simp
+    have htorient : 2 * (∑ x ∈ T, x) ≤ T.card * (m + 1) := by
+      rw [hcard]
+      omega
+    have htgood : hasDistinctMeans T := means_reflect S m hb hg
+    exact h m hlo hhi T (by omega) ht1 htm htb htorient htgood
+
+
 end SevenBoundaryCertificate
 
 namespace OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1_H1_R1
 
 open OMA.S_oeis_a259544 SevenBoundaryCertificate
+open scoped BigOperators
 
 def H1 : Prop := ∀ m : ℕ, 36 ≤ m → m ≤ 63 → ∀ S : Finset ℕ,
-  S.card = 7 → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S
+  S.card = 7 → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) →
+  2 * (∑ x ∈ S, x) ≤ S.card * (m + 1) → ¬ hasDistinctMeans S
 
 def H2 : Prop := ∀ m : ℕ, 65 ≤ m → m ≤ 127 → ∀ S : Finset ℕ,
-  S.card = 8 → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S
+  S.card = 8 → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) →
+  2 * (∑ x ∈ S, x) ≤ S.card * (m + 1) → ¬ hasDistinctMeans S
 
 theorem main : H1 → H2 → OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1.H1 := by
   intro h1 h2 n hn hn8
-  have h1' := discharge_normalized_max 7 36 63 (by omega) seven_lower36 h1
+  have hs1 := discharge_reflection 7 36 63 h1
+  have h1' := discharge_normalized_max 7 36 63 (by omega) seven_lower36 hs1
   have hseven := seven_bound_from_remaining36 h1'
   have h65 := eight_lower65_of_seven hseven
-  have h2' := discharge_normalized_max 8 65 127 (by omega) h65 h2
+  have hs2 := discharge_reflection 8 65 127 h2
+  have h2' := discharge_normalized_max 8 65 127 (by omega) h65 hs2
   have h7 : n = 7 ∨ n = 8 := by omega
   rcases h7 with rfl | rfl
   · simpa using hseven
