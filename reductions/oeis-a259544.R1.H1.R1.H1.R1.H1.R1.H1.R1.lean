@@ -3439,6 +3439,25 @@ theorem eight_bound_from_remaining37
   have ha : a 8 ≤ m := Nat.sInf_le ⟨S, hc, hb, hg⟩
   exact h m (by have := eight_lower37; omega) (by omega) S hc hb hg
 
+
+theorem eight_lower65_of_seven (h7 : 64 ≤ a 7) : 65 ≤ a 8 := by
+  have h := a_succ_gt_of_exists 7
+    ⟨276, {1, 3, 13, 16, 51, 71, 75, 276}, by decide, by decide, witness_eight⟩
+  change a 7 + 1 ≤ a 8 at h
+  omega
+
+theorem eight_target_from_seven (h7 : 64 ≤ a 7)
+    (h : ∀ m : ℕ, 65 ≤ m → m ≤ 127 → ∀ S : Finset ℕ,
+      S.card = 8 → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S) :
+    128 ≤ a 8 := by
+  refine le_csInf ⟨276, {1, 3, 13, 16, 51, 71, 75, 276}, by decide, by decide, witness_eight⟩ ?_
+  intro m ⟨S, hc, hb, hg⟩
+  by_contra hn
+  have ha : a 8 ≤ m := Nat.sInf_le ⟨S, hc, hb, hg⟩
+  have h8 := eight_lower65_of_seven h7
+  exact h m (by omega) (by omega) S hc hb hg
+
+
 end SevenBoundaryCertificate
 
 namespace OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1_H1_R1
@@ -3448,7 +3467,7 @@ open OMA.S_oeis_a259544 SevenBoundaryCertificate
 def H1 : Prop := ∀ m : ℕ, 36 ≤ m → m ≤ 63 → ∀ S : Finset ℕ,
   S.card = 7 → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S
 
-def H2 : Prop := ∀ m : ℕ, 37 ≤ m → m ≤ 127 → ∀ S : Finset ℕ,
+def H2 : Prop := ∀ m : ℕ, 65 ≤ m → m ≤ 127 → ∀ S : Finset ℕ,
   S.card = 8 → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S
 
 theorem main : H1 → H2 → OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1.H1 := by
@@ -3456,6 +3475,6 @@ theorem main : H1 → H2 → OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1.H1 := by
   have h7 : n = 7 ∨ n = 8 := by omega
   rcases h7 with rfl | rfl
   · simpa using seven_bound_from_remaining36 h1
-  · simpa using eight_bound_from_remaining37 h2
+  · simpa using eight_target_from_seven (seven_bound_from_remaining36 h1) h2
 
 end OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1_H1_R1
