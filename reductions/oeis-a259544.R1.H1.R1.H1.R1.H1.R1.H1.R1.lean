@@ -2203,6 +2203,90 @@ theorem seven_bound_from_remaining35
   have ha : a 7 ≤ m := Nat.sInf_le ⟨S, hc, hb, hg⟩
   exact h m (by have := seven_lower35; omega) (by omega) S hc hb hg
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 400000000 in
+lemma eight_witness_1 : ∀ u ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powersetCard 1,
+    ∀ v ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powerset.filter (fun t => t.Nonempty),
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 400000000 in
+lemma eight_witness_2 : ∀ u ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powersetCard 2,
+    ∀ v ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powerset.filter (fun t => t.Nonempty),
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 400000000 in
+lemma eight_witness_3 : ∀ u ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powersetCard 3,
+    ∀ v ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powerset.filter (fun t => t.Nonempty),
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 400000000 in
+lemma eight_witness_4 : ∀ u ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powersetCard 4,
+    ∀ v ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powerset.filter (fun t => t.Nonempty),
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 400000000 in
+lemma eight_witness_5 : ∀ u ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powersetCard 5,
+    ∀ v ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powerset.filter (fun t => t.Nonempty),
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 400000000 in
+lemma eight_witness_6 : ∀ u ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powersetCard 6,
+    ∀ v ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powerset.filter (fun t => t.Nonempty),
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 400000000 in
+lemma eight_witness_7 : ∀ u ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powersetCard 7,
+    ∀ v ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powerset.filter (fun t => t.Nonempty),
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 400000000 in
+lemma eight_witness_8 : ∀ u ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powersetCard 8,
+    ∀ v ∈ ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ).powerset.filter (fun t => t.Nonempty),
+      (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v := by
+  decide +kernel
+lemma witness_eight : hasDistinctMeans ({1, 3, 13, 16, 51, 71, 75, 276} : Finset ℕ) := by
+  intro u v hu hv hu0 hv0 heq
+  have hup : 1 ≤ u.card := Finset.card_pos.mpr hu0
+  have hub : u.card ≤ 8 := by
+    have := Finset.card_le_card hu
+    norm_num at this
+    exact this
+  have cases : u.card = 1 ∨ u.card = 2 ∨ u.card = 3 ∨ u.card = 4 ∨ u.card = 5 ∨ u.card = 6 ∨ u.card = 7 ∨ u.card = 8 := by omega
+  rcases cases with h | h | h | h | h | h | h | h
+  · exact eight_witness_1 u (Finset.mem_powersetCard.mpr ⟨hu, h⟩) v (by simp [hv, hv0]) heq
+  · exact eight_witness_2 u (Finset.mem_powersetCard.mpr ⟨hu, h⟩) v (by simp [hv, hv0]) heq
+  · exact eight_witness_3 u (Finset.mem_powersetCard.mpr ⟨hu, h⟩) v (by simp [hv, hv0]) heq
+  · exact eight_witness_4 u (Finset.mem_powersetCard.mpr ⟨hu, h⟩) v (by simp [hv, hv0]) heq
+  · exact eight_witness_5 u (Finset.mem_powersetCard.mpr ⟨hu, h⟩) v (by simp [hv, hv0]) heq
+  · exact eight_witness_6 u (Finset.mem_powersetCard.mpr ⟨hu, h⟩) v (by simp [hv, hv0]) heq
+  · exact eight_witness_7 u (Finset.mem_powersetCard.mpr ⟨hu, h⟩) v (by simp [hv, hv0]) heq
+  · exact eight_witness_8 u (Finset.mem_powersetCard.mpr ⟨hu, h⟩) v (by simp [hv, hv0]) heq
+theorem eight_lower36 : 36 ≤ a 8 := by
+  have h := a_succ_gt_of_exists 7
+    ⟨276, {1, 3, 13, 16, 51, 71, 75, 276}, by decide, by decide, witness_eight⟩
+  change a 7 + 1 ≤ a 8 at h
+  have h7 := seven_lower35
+  omega
+
+
+theorem eight_bound_from_remaining
+    (h : ∀ m : ℕ, 36 ≤ m → m ≤ 127 → ∀ S : Finset ℕ,
+      S.card = 8 → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S) :
+    128 ≤ a 8 := by
+  refine le_csInf ⟨276, {1, 3, 13, 16, 51, 71, 75, 276}, by decide, by decide, witness_eight⟩ ?_
+  intro m ⟨S, hc, hb, hg⟩
+  by_contra hn
+  have ha : a 8 ≤ m := Nat.sInf_le ⟨S, hc, hb, hg⟩
+  exact h m (by have := eight_lower36; omega) (by omega) S hc hb hg
+
+
 end SevenBoundaryCertificate
 
 namespace OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1_H1_R1
@@ -2212,13 +2296,14 @@ open OMA.S_oeis_a259544 SevenBoundaryCertificate
 def H1 : Prop := ∀ m : ℕ, 35 ≤ m → m ≤ 63 → ∀ S : Finset ℕ,
   S.card = 7 → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S
 
-def H2 : Prop := 2 ^ (8 - 1) ≤ a 8
+def H2 : Prop := ∀ m : ℕ, 36 ≤ m → m ≤ 127 → ∀ S : Finset ℕ,
+  S.card = 8 → (∀ x ∈ S, 0 < x ∧ x ≤ m) → ¬ hasDistinctMeans S
 
 theorem main : H1 → H2 → OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1.H1 := by
   intro h1 h2 n hn hn8
   have h7 : n = 7 ∨ n = 8 := by omega
   rcases h7 with rfl | rfl
   · simpa using seven_bound_from_remaining35 h1
-  · exact h2
+  · simpa using eight_bound_from_remaining h2
 
 end OMA.R_oeis_a259544_R1_H1_R1_H1_R1_H1_R1_H1_R1
