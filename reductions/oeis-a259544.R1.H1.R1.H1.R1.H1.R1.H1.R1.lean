@@ -3770,7 +3770,7 @@ theorem survivor_passes_small :
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 1000000000 in
-theorem prefix_136_137_full (q r s t w : ℕ) (hq : q = 6 ∨ q = 7)
+theorem prefix_136_138_full (q r s t w : ℕ) (hq : q = 6 ∨ q = 7 ∨ q = 8)
     (hr : q < r) (hrs : r < s) (hst : s < t) (htw : t < w) (hw : w ≤ 63) :
     ¬ (∀ u v : Finset ℕ, u ⊆ ({1, 3, q, r, s, t, w} : Finset ℕ) →
       v ⊆ ({1, 3, q, r, s, t, w} : Finset ℕ) → u.Nonempty → v.Nonempty →
@@ -4518,9 +4518,78 @@ theorem prefix_136_137_full (q r s t w : ℕ) (hq : q = 6 ∨ q = 7)
     exact prefix_137_no_path [r,s,t,w] (by rfl) hpath
 
 
-  rcases hq with rfl | rfl
+  let positivePrefixSearch8 : Bool :=
+    match prefixStatePositive [3,8] [(0,0),(1,1)] 4096 with
+    | none => false
+    | some (subs, seen) => searchPrefixes 63 4 8 subs seen
+
+  have prefix_138_search : positivePrefixSearch8 = false := by
+    set_option maxRecDepth 16384 in
+      set_option maxHeartbeats 1000000000 in
+        decide +kernel
+
+  have prefix_138_no_path (xs : List ℕ) (hlen : xs.length = 4) :
+      ¬ follows 63 8 [(9,2),(8,1),(11,2),(12,3),(4,2),(3,1),(0,0),(1,1)] 79228162588069609830604607488 xs := by
+    intro h
+    have hy := search_complete 63 xs 8 [(9,2),(8,1),(11,2),(12,3),(4,2),(3,1),(0,0),(1,1)] 79228162588069609830604607488 h
+    rw [hlen] at hy
+    have hn := prefix_138_search
+    change searchPrefixes 63 4 8 [(9,2),(8,1),(11,2),(12,3),(4,2),(3,1),(0,0),(1,1)] 79228162588069609830604607488 = false at hn
+    rw [hn] at hy
+    contradiction
+
+  have prefix_138_exclusion_internal (r s t w : ℕ)
+      (hr : 8 < r) (hrs : r < s) (hst : s < t) (htw : t < w) (hw : w ≤ 63) :
+      ¬ smallDistinct ({1, 3, 8, r, s, t, w} : Finset ℕ) := by
+    intro hg
+    let G : Finset ℕ := {1, 3, 8, r, s, t, w}
+    have hG : smallDistinct G := hg
+    have hsmall3 : smallDistinct (insert 3 ({1} : Finset ℕ)) := by
+      apply smallDistinct_mono ?_ hG
+      intro x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl <;> simp [G]
+    have hnew3 : addNew 3 [(0,0),(1,1)] 4096 [] = some (68736258048, [(4,2),(3,1)]) := by decide
+    have hrep3 := represents_after_extension ({1} : Finset ℕ) 3 4096 68736258048 [(0,0),(1,1)] [(4,2),(3,1)] initial_rep_one hnew3
+    have hreal3 := onlyReal_after_extension ({1} : Finset ℕ) 3 4096 68736258048 [(0,0),(1,1)] [(4,2),(3,1)] (by decide) initial_real_one hnew3
+    have hnd3 := nodup_after_valid_extension ({1} : Finset ℕ) 3 4096 68736258048 [(0,0),(1,1)] [(4,2),(3,1)] (by decide) hsmall3 (by decide) initial_real_one initial_tracks_one hnew3
+    have htracks3 := tracks_after_extension 3 4096 68736258048 [(0,0),(1,1)] [(4,2),(3,1)] initial_tracks_one hnew3
+    have hsmall8 : smallDistinct (insert 8 (insert 3 ({1} : Finset ℕ))) := by
+      apply smallDistinct_mono ?_ hG
+      intro x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl <;> simp [G]
+    have hnew8 : addNew 8 [(4,2),(3,1),(0,0),(1,1)] 68736258048 [] =
+        some (79228162588069609830604607488, [(9,2),(8,1),(11,2),(12,3)]) := by decide
+    have hrep8 := represents_after_extension (insert 3 ({1} : Finset ℕ)) 8 68736258048 79228162588069609830604607488
+      [(4,2),(3,1),(0,0),(1,1)] [(9,2),(8,1),(11,2),(12,3)] hrep3 hnew8
+    have hreal8 := onlyReal_after_extension (insert 3 ({1} : Finset ℕ)) 8 68736258048 79228162588069609830604607488
+      [(4,2),(3,1),(0,0),(1,1)] [(9,2),(8,1),(11,2),(12,3)] (by decide) hreal3 hnew8
+    have hnd8 := nodup_after_valid_extension (insert 3 ({1} : Finset ℕ)) 8 68736258048 79228162588069609830604607488
+      [(4,2),(3,1),(0,0),(1,1)] [(9,2),(8,1),(11,2),(12,3)] (by decide) hsmall8 hnd3 hreal3 htracks3 hnew8
+    have htracks8 := tracks_after_extension 8 68736258048 79228162588069609830604607488
+      [(4,2),(3,1),(0,0),(1,1)] [(9,2),(8,1),(11,2),(12,3)] htracks3 hnew8
+    have hsub : insert 8 (insert 3 ({1} : Finset ℕ)) ⊆ G := by
+      intro x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl <;> simp [G]
+    have hxs : ∀ x ∈ [r,s,t,w], x ∈ G := by
+      intro x hx
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl <;> simp [G]
+    have hbuild : buildable 63 8 (insert 8 (insert 3 ({1} : Finset ℕ))) [r,s,t,w] := by
+      simp only [buildable, List.length_cons, List.length_nil, Finset.mem_insert, Finset.mem_singleton, not_or, and_true, zero_add]
+      repeat' apply And.intro <;> omega
+    have hpath := buildable_small_follows 63 G [r,s,t,w] hG 8 (insert 8 (insert 3 ({1} : Finset ℕ)))
+      [(9,2),(8,1),(11,2),(12,3),(4,2),(3,1),(0,0),(1,1)] 79228162588069609830604607488
+      hsub hxs hbuild hrep8 hreal8 hnd8 htracks8
+    exact prefix_138_no_path [r,s,t,w] (by rfl) hpath
+
+
+  rcases hq with rfl | rfl | rfl
   · exact prefix_136_exclusion_internal r s t w hr hrs hst htw hw
   · exact prefix_137_exclusion_internal r s t w hr hrs hst htw hw
+  · exact prefix_138_exclusion_internal r s t w hr hrs hst htw hw
 
 
 theorem prefix_136_sieve (S : Finset ℕ) (hc : S.card = 7) (h1 : 1 ∈ S)
@@ -4528,7 +4597,7 @@ theorem prefix_136_sieve (S : Finset ℕ) (hc : S.card = 7) (h1 : 1 ∈ S)
     (hsmall : ∀ u v : Finset ℕ, u ⊆ S → v ⊆ S → u.Nonempty → v.Nonempty →
       u.card ≤ 4 → v.card ≤ 4 →
       (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v) :
-    (S.orderEmbOfFin hc) 1 ≠ 3 ∨ ((S.orderEmbOfFin hc) 2 ≠ 6 ∧ (S.orderEmbOfFin hc) 2 ≠ 7) := by
+    (S.orderEmbOfFin hc) 1 ≠ 3 ∨ ((S.orderEmbOfFin hc) 2 ≠ 6 ∧ (S.orderEmbOfFin hc) 2 ≠ 7 ∧ (S.orderEmbOfFin hc) 2 ≠ 8) := by
   by_contra hn
   push Not at hn
   let e := S.orderEmbOfFin hc
@@ -4544,10 +4613,12 @@ theorem prefix_136_sieve (S : Finset ℕ) (hc : S.card = 7) (h1 : 1 ∈ S)
     omega
   have hv0 : v 0 = 1 := by omega
   have hv1 : v 1 = 3 := hn.1
-  have hv2 : v 2 = 6 ∨ v 2 = 7 := by
+  have hv2 : v 2 = 6 ∨ v 2 = 7 ∨ v 2 = 8 := by
     by_cases h : v 2 = 6
     · exact Or.inl h
-    · exact Or.inr (hn.2 h)
+    · by_cases h7 : v 2 = 7
+      · exact Or.inr (Or.inl h7)
+      · exact Or.inr (Or.inr (hn.2 h h7))
   have hr : v 2 < v 3 := e.strictMono (by decide)
   have hrs : v 3 < v 4 := e.strictMono (by decide)
   have hst : v 4 < v 5 := e.strictMono (by decide)
@@ -4564,7 +4635,7 @@ theorem prefix_136_sieve (S : Finset ℕ) (hc : S.card = 7) (h1 : 1 ∈ S)
     · exact hmem 4
     · exact hmem 5
     · exact hmem 6
-  apply prefix_136_137_full (v 2) (v 3) (v 4) (v 5) (v 6) hv2 hr hrs hst htw hw
+  apply prefix_136_138_full (v 2) (v 3) (v 4) (v 5) (v 6) hv2 hr hrs hst htw hw
   intro u v hu hv hu0 hv0 huc hvc heq
   exact hsmall u v (hu.trans hsub) (hv.trans hsub) hu0 hv0 huc hvc heq
 
@@ -4576,7 +4647,7 @@ theorem discharge_prefix136
       (∀ u v : Finset ℕ, u ⊆ S → v ⊆ S → u.Nonempty → v.Nonempty →
         u.card ≤ 4 → v.card ≤ 4 →
         (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v) →
-      ((S.orderEmbOfFin hc) 1 ≠ 3 ∨ ((S.orderEmbOfFin hc) 2 ≠ 6 ∧ (S.orderEmbOfFin hc) 2 ≠ 7)) →
+      ((S.orderEmbOfFin hc) 1 ≠ 3 ∨ ((S.orderEmbOfFin hc) 2 ≠ 6 ∧ (S.orderEmbOfFin hc) 2 ≠ 7 ∧ (S.orderEmbOfFin hc) 2 ≠ 8)) →
       S = {1, 2, 5, 13, 26, 55, 61}) :
     ∀ m : ℕ, 36 ≤ m → m ≤ 63 → ∀ S : Finset ℕ,
       S.card = 7 → 1 ∈ S → m ∈ S → (∀ x ∈ S, 0 < x ∧ x ≤ m) →
@@ -4606,7 +4677,7 @@ def H1 : Prop := ∀ m : ℕ, 36 ≤ m → m ≤ 63 → ∀ (S : Finset ℕ) (hc
   (∀ u v : Finset ℕ, u ⊆ S → v ⊆ S → u.Nonempty → v.Nonempty →
     u.card ≤ 4 → v.card ≤ 4 →
     (∑ x ∈ u, x) * v.card = (∑ x ∈ v, x) * u.card → u = v) →
-  ((S.orderEmbOfFin hc) 1 ≠ 3 ∨ ((S.orderEmbOfFin hc) 2 ≠ 6 ∧ (S.orderEmbOfFin hc) 2 ≠ 7)) →
+  ((S.orderEmbOfFin hc) 1 ≠ 3 ∨ ((S.orderEmbOfFin hc) 2 ≠ 6 ∧ (S.orderEmbOfFin hc) 2 ≠ 7 ∧ (S.orderEmbOfFin hc) 2 ≠ 8)) →
   S = {1, 2, 5, 13, 26, 55, 61}
 
 def H2 : Prop := ∀ m : ℕ, 65 ≤ m → m ≤ 127 → ∀ S : Finset ℕ,
