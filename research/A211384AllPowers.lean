@@ -1,3 +1,4 @@
+import A211384Single
 import A211384Uniform
 
 /-!
@@ -5,9 +6,9 @@ import A211384Uniform
 
 Every index n > 1 whose term is a prime power has a prime factor p.
 Once p is fixed, the prime base r is uniquely determined by a(p), and
-a(n/p) is a power of r. The uniform sieve controls the reciprocal sum
-over n/p independently of this base. Summing over p costs at most
-a factor of order log log N.
+a(n/p) is a power of r. For composite n choose the least prime factor.
+The uniform fixed-base bound controls the count of n/p independently
+of the base and summing over p costs at most a factor of log log N.
 -/
 
 namespace A211384AllPowers
@@ -95,21 +96,49 @@ private theorem decompose (N : ℕ) :
 private theorem log_tends : Tendsto (fun n : ℕ => Real.log n) atTop atTop :=
   Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
 
+theorem fixed_loglog :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ r : ℕ, r.Prime →
+      PrimeSieve.harmonic (A211384LogCount.indices r N) ≤ C * Real.log (Real.log N) := by
+  obtain ⟨C,hC,h⟩ := A211384Strong.fixed
+  refine ⟨7*C+1,by positivity,?_⟩
+  filter_upwards [A211384LogCount.mertens,
+    (Real.tendsto_log_atTop.comp log_tends).eventually (eventually_ge_atTop 1)] with N hm hl
+  change 1 ≤ Real.log (Real.log N) at hl
+  intro r hr
+  refine (h _ _ hr).trans ?_
+  have ht := mul_le_mul_of_nonneg_left hm hC
+  linarith [mul_le_mul_of_nonneg_left hl hC]
+
 theorem uniform_fixed {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ N : ℕ in atTop, ∀ r : ℕ, r.Prime →
       PrimeSieve.harmonic (A211384LogCount.indices r N) ≤ (Real.log N)^δ := by
-  obtain ⟨M,hm,hM⟩ := A211384Uniform.uniform_harmonic (by positivity : 0 < δ/24)
-  have ht := Real.tendsto_log_atTop.comp log_tends
-  filter_upwards [A211384LogCount.mertens,log_tends.eventually (eventually_gt_atTop 0),
-    ht.eventually (eventually_ge_atTop ((4*M+2)/δ))] with N hN hl hll
-  intro r hr
-  have h₁ := hM _ (independent_factor hr.one_lt) N
-  have h₂ := mul_le_mul_of_nonneg_left hN (by positivity : 0 ≤ δ/24)
-  have h₃ := (div_le_iff₀ hδ).mp hll
-  change 4*M+2 ≤ Real.log (Real.log N) * δ at h₃
-  refine (A211384LogCount.majorize hr N).trans ?_
-  rw [Real.rpow_def_of_pos hl,Real.exp_le_exp]
-  linarith
+  obtain ⟨C,hC,h⟩ := fixed_loglog
+  have hlim := (isLittleO_log_rpow_atTop hδ).tendsto_div_nhds_zero.comp log_tends
+  filter_upwards [h,log_tends.eventually (eventually_gt_atTop 0),
+    hlim.eventually (gt_mem_nhds (show 0 < 1/C from by positivity))] with N hN hl hll
+  change Real.log (Real.log N) / (Real.log N)^δ < 1/C at hll
+  rw [div_lt_div_iff₀ (by positivity) hC,one_mul,mul_comm] at hll
+  exact fun r hr => (hN r hr).trans hll.le
+
+theorem loglog_square :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, PrimeSieve.harmonic (terms N) ≤
+      C * Real.log (Real.log N)^2 := by
+  obtain ⟨C,hC,h⟩ := fixed_loglog
+  refine ⟨6*C+1,by positivity,?_⟩
+  filter_upwards [A211384LogCount.mertens,h,
+    (Real.tendsto_log_atTop.comp log_tends).eventually (eventually_ge_atTop 1)] with N hm hN hl
+  let L := Real.log (Real.log N)
+  change 1 ≤ L at hl
+  refine (decompose N).trans ?_
+  have hsum : ∑ p ∈ Pr N,
+      1/(p:ℝ) * PrimeSieve.harmonic (A211384LogCount.indices (base p) N) ≤
+      PrimeSieve.harmonic (Pr N) * (C*L) := by
+    rw [PrimeSieve.harmonic,sum_mul]
+    exact sum_le_sum fun p hp => mul_le_mul_of_nonneg_left
+      (hN _ (prime_base (mem_filter.mp hp).2)) (by positivity)
+  change PrimeSieve.harmonic (Pr N) ≤ 6 * L at hm
+  change _ ≤ (6*C+1) * L^2
+  nlinarith [mul_le_mul_of_nonneg_right hm (mul_nonneg hC.le (by linarith : 0 ≤ L))]
 
 theorem harmonic_bound {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ N : ℕ in atTop, PrimeSieve.harmonic (terms N) ≤ (Real.log N)^δ := by
@@ -211,6 +240,32 @@ private theorem count_weighted (N : ℕ) :
   unfold PrimeSieve.harmonic at h₂ ⊢
   linarith
 
+private theorem card_le (N : ℕ) : #(PrimeSieve.powers N) ≤ #(terms N) := by
+  have hs : (PrimeSieve.powers N).image (fun i => i+1) ⊆ terms N := by
+    intro n hn
+    obtain ⟨i,hi,rfl⟩ := mem_image.mp hn
+    obtain ⟨hi,hp⟩ := mem_filter.mp hi
+    exact mem_terms.mpr ⟨by omega,mem_range.mp hi,Or.inr hp⟩
+  have hc := card_le_card hs
+  rw [card_image_of_injective _ (by intro i j h; exact Nat.succ.inj h)] at hc
+  exact hc
+
+/-- Uniform over the prime base and without any condition on the step
+or the multiplier. -/
+theorem prime_power_count :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop,
+      (#(PrimeSieve.powers N):ℝ) ≤ C * N * (Real.log (Real.log N))^2 / Real.log N := by
+  obtain ⟨C,hC,h⟩ := loglog_square
+  let B := 2 * (Real.log 4 + 4)+1
+  have hB : 0 < B := by unfold B; positivity
+  refine ⟨B*C,by positivity,?_⟩
+  filter_upwards [h,log_tends.eventually (eventually_gt_atTop 0)] with N hN hl
+  apply (le_div_iff₀ hl).mpr
+  refine (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_le N)) hl.le).trans
+    ((count_weighted N).trans ?_)
+  have h₁ := mul_le_mul_of_nonneg_left hN (by positivity : 0 ≤ B*N)
+  exact h₁.trans (le_of_eq (by ring))
+
 /-- The count of positive indices whose terms are 1 or any prime power
 is o(N / (log N)^(1−ε)) for every ε > 0. -/
 theorem frequency {ε : ℝ} (he : 0 < ε) :
@@ -248,14 +303,94 @@ theorem prime_power_frequency {ε : ℝ} (he : 0 < ε) :
   · filter_upwards [log_tends.eventually (eventually_gt_atTop 0)] with N hN
     positivity
   filter_upwards [log_tends.eventually (eventually_gt_atTop 0)] with N hN
-  have hs : (PrimeSieve.powers N).image (fun i => i+1) ⊆ terms N := by
-    intro n hn
-    obtain ⟨i,hi,rfl⟩ := mem_image.mp hn
-    obtain ⟨hi,hp⟩ := mem_filter.mp hi
-    exact mem_terms.mpr ⟨by omega,mem_range.mp hi,Or.inr hp⟩
-  have hc := card_le_card hs
-  rw [card_image_of_injective _ (by intro i j h; exact Nat.succ.inj h)] at hc
   exact div_le_div_of_nonneg_right
-    (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hc) (by positivity)) (by positivity)
+    (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_le N)) (by positivity)) (by positivity)
+
+private theorem composite_terms (N : ℕ) :
+    #(terms N) ≤ 1 + #(Pr N) +
+      ∑ p ∈ Pr N with p ≤ N/p, #(A211384LogCount.indices (base p) (N/p)) := by
+  let S := ((Pr N).filter (fun p => p ≤ N/p)).sigma
+    (fun p => A211384LogCount.indices (base p) (N/p))
+  let f : (Σ _ : ℕ, ℕ) → ℕ := fun z => z.1*z.2
+  have hs : terms N ⊆ insert 1 (Pr N) ∪ S.image f := by
+    intro n hn
+    obtain ⟨hn0,hu,_⟩ := mem_terms.mp hn
+    by_cases hne : n = 1
+    · exact mem_union_left _ (mem_insert.mpr (Or.inl hne))
+    by_cases hpr : n.Prime
+    · exact mem_union_left _ (mem_insert.mpr (Or.inr
+        (mem_filter.mpr ⟨mem_Ioc.mpr ⟨hn0,hu⟩,hpr⟩)))
+    have hp := Nat.minFac_prime hne
+    have hd := Nat.minFac_dvd n
+    have hu' : n.minFac ≤ N/n.minFac :=
+      (Nat.minFac_le_div hn0 hpr).trans (Nat.div_le_div_right hu)
+    have hmem : n.minFac ∈ Pr N :=
+      mem_filter.mpr ⟨mem_Ioc.mpr ⟨hp.pos,(Nat.le_of_dvd hn0 hd).trans hu⟩,hp⟩
+    refine mem_union_right _ (mem_image.mpr ⟨⟨n.minFac,n/n.minFac⟩,
+      mem_sigma.mpr ⟨mem_filter.mpr ⟨hmem,hu'⟩,?_⟩,Nat.mul_div_cancel' hd⟩)
+    classical
+    have hm := factor hn hp hd
+    rw [A211384LogCount.indices,mem_filter,mem_Ioc] at hm ⊢
+    exact ⟨⟨hm.1.1,Nat.div_le_div_right hu⟩,hm.2⟩
+  have h := (card_le_card hs).trans (card_union_le ..)
+  have hu : #(insert 1 (Pr N)) ≤ #(Pr N) + 1 := card_insert_le ..
+  have hh : #(S.image f) ≤ #S := card_image_le
+  unfold S at hh h
+  rw [card_sigma] at hh
+  omega
+
+private theorem term_count :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop,
+      (#(terms N):ℝ)*Real.log N ≤ C*N*Real.log (Real.log N) := by
+  obtain ⟨A,hA,ha⟩ := A211384Strong.prime_upper
+  obtain ⟨B,hB,hb⟩ := A211384Strong.base_count
+  refine ⟨1+A+18*B,by positivity,?_⟩
+  filter_upwards [A211384LogCount.mertens,eventually_ge_atTop 1,
+    (Real.tendsto_log_atTop.comp log_tends).eventually (eventually_ge_atTop 1)]
+    with N hm hN hll
+  have hp : (0:ℝ) < N := by exact_mod_cast hN
+  change 1 ≤ Real.log (Real.log N) at hll
+  let P := (Pr N).filter (fun p => p ≤ N/p)
+  let f := fun p => #(A211384LogCount.indices (base p) (N/p))
+  have hterm (p : ℕ) (h : p ∈ P) : (f p:ℝ) * Real.log N ≤ 3*B*N*(1/(p:ℝ)) := by
+    obtain ⟨hm,hq⟩ := mem_filter.mp h
+    have hpp := (mem_filter.mp hm).2
+    let q := N/p
+    have hq' : 2 ≤ q := hpp.two_le.trans hq
+    have hl : N ≤ q^3 := by
+      have h₁ : N < q*p+p := Nat.lt_div_mul_add hpp.pos
+      have h₂ : q*p ≤ q*q := Nat.mul_le_mul_left _ hq
+      have h₃ : q ≤ q*q := Nat.le_mul_of_pos_right _ (by omega)
+      have h₄ : 2*(q*q) ≤ q*(q*q) := Nat.mul_le_mul_right _ hq'
+      rw [pow_succ',sq]
+      omega
+    have hv := Real.log_le_log hp (by exact_mod_cast hl : (N:ℝ) ≤ (q:ℝ)^3)
+    rw [Real.log_pow,Nat.cast_ofNat] at hv
+    have hh := hb (base p) q (prime_base hpp)
+    have hh' := hh.trans (mul_le_mul_of_nonneg_left (Nat.cast_div_le (α:=ℝ)) hB.le)
+    refine (mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg (α:=ℝ) (f p))).trans ?_
+    unfold f q at *
+    linarith [show (3:ℝ)*B*N*(1/(p:ℝ)) = 3 * (B*(N/(p:ℝ))) by ring]
+  have hsum := sum_le_sum hterm
+  rw [← sum_mul,← mul_sum] at hsum
+  have hmem : PrimeSieve.harmonic P ≤ PrimeSieve.harmonic (Pr N) :=
+    sum_le_sum_of_subset_of_nonneg (filter_subset ..) (by intros; positivity)
+  have hb' := hsum.trans (mul_le_mul_of_nonneg_left (hmem.trans hm)
+    (by positivity : 0 ≤ 3 * B * N))
+  have hc : (#(terms N):ℝ) ≤ 1 + #(Pr N) + ∑ p ∈ P, (f p:ℝ) := by
+    exact_mod_cast composite_terms N
+  refine (mul_le_mul_of_nonneg_right hc (Real.log_natCast_nonneg _)).trans ?_
+  have hz := mul_le_mul_of_nonneg_left hll (by positivity : 0 ≤ (1+A)*N)
+  linarith [ha N,Real.log_le_sub_one_of_pos hp]
+
+/-- The count through N, allowing any prime base, is O(N log log N / log N). -/
+theorem prime_power_single_log :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop,
+      (#(PrimeSieve.powers N):ℝ) ≤ C*N*Real.log (Real.log N)/Real.log N := by
+  obtain ⟨C,hC,h⟩ := term_count
+  refine ⟨C,hC,?_⟩
+  filter_upwards [h,log_tends.eventually (eventually_gt_atTop 0)] with N hN hl
+  apply (le_div_iff₀ hl).mpr
+  exact (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_le N)) hl.le).trans hN
 
 end A211384AllPowers
