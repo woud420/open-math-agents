@@ -15,6 +15,12 @@ over the reduced residue classes modulo six bound the rest by 0.125.
 
 The conclusion is 64 j³ ≤ n⁴ whenever a(n) = 4ʲ. At prime indices we can
 therefore rule out a power using only a divisor of a single earlier term.
+
+At all indices where the exponent is a powerful number times a bounded
+cofactor, the sum of n^(-t) converges for every t > 2/3. This includes
+all exponents of the form u^m with m ≥ 2. The proof writes the powerful
+part as x²y³ and uses strict growth of the sequence to count each possible
+triple of factors at most once.
 -/
 
 namespace A211384Sharp
@@ -730,5 +736,151 @@ theorem exclude {p d m : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p)
   intro j hj
   obtain ⟨ht,_,hu⟩ := order_bound hp hp3 hd hm hj
   omega
+
+/-- Every prime dividing a powerful integer divides it at least twice. -/
+def Powerful (j : ℕ) := ∀ p : ℕ, p.Prime → p ∣ j → p^2 ∣ j
+
+/-- Write a powerful positive integer as a square times a cube. -/
+theorem powerful_shape {j : ℕ} (hj : 0 < j) (h : Powerful j) :
+    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ j = x^2*y^3 := by
+  let m (p : ℕ) := j.factorization p
+  let u (p : ℕ) := (m p - 3*(m p % 2))/2
+  let v (p : ℕ) := m p % 2
+  let X := ∏ p ∈ j.primeFactors, p ^ u p
+  let Y := ∏ p ∈ j.primeFactors, p ^ v p
+  have he : j = X^2*Y^3 := by
+    unfold X Y
+    rw [← prod_pow,← prod_pow,← prod_mul_distrib]
+    refine (Nat.prod_primeFactors_pow_factorization hj.ne').trans ?_
+    apply prod_congr rfl
+    intro p hp
+    obtain ⟨hp,hd,_⟩ := Nat.mem_primeFactors.mp hp
+    have h2 : 2 ≤ m p := (hp.pow_dvd_iff_le_factorization hj.ne').mp (h p hp hd)
+    rw [← pow_mul,← pow_mul,← pow_add]
+    congr 1
+    change m p = u p *2 + v p*3
+    unfold u v
+    omega
+  have hxy : 0 < X^2*Y^3 := he ▸ hj
+  exact ⟨X,Y,by by_contra! hz; simp [show X = 0 by omega] at hxy,
+    by by_contra! hz; simp [show Y = 0 by omega] at hxy,he⟩
+
+theorem power_is_powerful {u m : ℕ} (hm : 2 ≤ m) : Powerful (u^m) := by
+  intro p hp hd
+  exact (pow_dvd_pow_of_dvd (hp.dvd_of_dvd_pow hd) 2).trans (pow_dvd_pow u hm)
+
+noncomputable def twosum (s : ℝ) (z : ℕ × ℕ) :=
+  (z.1:ℝ) ^ (-(2*s)) * (z.2:ℝ) ^ (-(3*s))
+
+private theorem twosum_summable {s : ℝ} (hs : 1/2 < s) : Summable (twosum s) := by
+  have h2 := Real.summable_nat_rpow.mpr (show -(2*s) < -1 by linarith)
+  have h3 := Real.summable_nat_rpow.mpr (show -(3*s) < -1 by linarith)
+  exact h2.mul_of_nonneg h3 (fun n => by positivity) (fun n => by positivity)
+
+def Indices (B : ℕ) := {n : ℕ | ∃ j : ℕ, 0 < j ∧ a n = 4^j ∧
+  ∃ d : ℕ, 0 < d ∧ d ≤ B ∧ ∃ u : ℕ, Powerful u ∧ j = d*u}
+
+private theorem encode {B : ℕ} (n : Indices B) :
+    ∃ z : Fin B × ℕ × ℕ, 0 < z.2.1 ∧ 0 < z.2.2 ∧
+      a n = 4^((z.1.val+1)*(z.2.1^2*z.2.2^3)) := by
+  obtain ⟨j,hj,he,d,hd,hd',u,hu,rfl⟩ := n.property
+  have hu' : 0 < u := Nat.pos_of_mul_pos_left hj
+  obtain ⟨x,y,hx,hy,hxy⟩ := powerful_shape hu' hu
+  refine ⟨(⟨d-1,by omega⟩,x,y),hx,hy,?_⟩
+  change a n = 4^((d-1+1)*(x^2*y^3))
+  rw [Nat.sub_add_cancel hd,← hxy,he]
+
+private theorem compare_sums {n x y d : ℕ} {t : ℝ} (ht : 2/3 < t)
+    (hx : 0 < x) (hy : 0 < y) (he : a n = 4^((d+1)*(x^2*y^3))) :
+    (n:ℝ)^(-t) ≤ twosum (3*t/4) (x,y) := by
+  let s := 3*t/4
+  have hxy : (x^2*y^3)^3 ≤ n^4 := calc
+    _ ≤ ((d+1)*(x^2*y^3))^3 :=
+      Nat.pow_le_pow_left (Nat.le_mul_of_pos_left _ (Nat.succ_pos d)) 3
+    _ ≤ 64*((d+1)*(x^2*y^3))^3 := Nat.le_mul_of_pos_left _ (by decide)
+    _ ≤ n^4 := exponent_bound he
+  have hh := Real.rpow_le_rpow_of_nonpos
+    (by positivity : (0:ℝ) < ((x:ℝ)^2*(y:ℝ)^3)^3)
+    (show ((x:ℝ)^2*(y:ℝ)^3)^3 ≤ (n:ℝ)^4 by exact_mod_cast hxy)
+    (show -t/4 ≤ 0 by linarith)
+  rw [← Real.rpow_natCast_mul (by positivity) 4,
+      ← Real.rpow_natCast_mul (by positivity) 3] at hh
+  rw [show (↑(4:ℕ):ℝ) * (-t/4) = -t by push_cast; ring,
+      show (↑(3:ℕ):ℝ) * (-t/4) = -s by unfold s; push_cast; ring,
+      Real.mul_rpow (by positivity) (by positivity),
+      ← Real.rpow_natCast_mul (by positivity) 2,
+      ← Real.rpow_natCast_mul (by positivity) 3] at hh
+  rw [show (↑(2:ℕ):ℝ) * -s = -(2*s) by push_cast; ring,
+      show (↑(3:ℕ):ℝ) * -s = -(3*s) by push_cast; ring] at hh
+  exact hh
+
+/-- If the exponent is a powerful number times a bounded cofactor,
+the sum of n^(-t) over all such indices converges for every t > 2/3. -/
+theorem powerful_summable (B : ℕ) {t : ℝ} (ht : 2/3 < t) :
+    Summable (fun n : Indices B => (n.val:ℝ)^(-t)) := by
+  choose f hf using (fun n : Indices B => encode n)
+  have hi : Function.Injective f := by
+    intro n m he
+    apply Subtype.ext
+    apply increasing.injective
+    have hn := (hf n).2.2
+    rw [he] at hn
+    exact hn.trans (hf m).2.2.symm
+  let g := fun z : Fin B × ℕ × ℕ => twosum (3*t/4) z.2
+  have hg : Summable g := by
+    rw [summable_prod_of_nonneg (by intro i; unfold g twosum; positivity)]
+    exact ⟨fun _ => twosum_summable (by linarith), summable_of_hasFiniteSupport (Set.toFinite _)⟩
+  apply (hg.comp_injective hi).of_nonneg_of_le (fun _ => by positivity)
+  intro n
+  exact compare_sums ht (hf n).1 (hf n).2.1 (hf n).2.2
+
+theorem perfect_power_summable {t : ℝ} (ht : 2/3 < t) :
+    Summable (fun n : {n : ℕ | ∃ u m : ℕ, 0 < u ∧ 2 ≤ m ∧ a n = 4^(u^m)} =>
+      (n.val:ℝ)^(-t)) := by
+  let S := {n : ℕ | ∃ u m : ℕ, 0 < u ∧ 2 ≤ m ∧ a n = 4^(u^m)}
+  have hs : S ⊆ Indices 1 := by
+    intro n hn
+    obtain ⟨u,m,hu,hm,he⟩ := hn
+    exact ⟨u^m,pow_pos hu m,he,1,by decide,le_rfl,u^m,power_is_powerful hm,by simp⟩
+  have hh := (powerful_summable 1 ht).comp_injective (Set.inclusion_injective hs)
+  change Summable (fun n : S => (n.val:ℝ)^(-t)) at hh
+  exact hh
+
+/-- Quantitative bound on the number of indices with such exponents. -/
+theorem powerful_count (B : ℕ) {t : ℝ} (ht : 2/3 < t) :
+    ∃ C : ℝ, ∀ n : ℕ, ∀ S : Finset ℕ, (∀ i ∈ S, i ≤ n ∧ i ∈ Indices B) →
+      (#S:ℝ) ≤ C * (n:ℝ)^t := by
+  let f := fun i : Indices B => (i.val:ℝ)^(-t)
+  refine ⟨∑' i, f i,?_⟩
+  intro n S hs
+  have hf : Summable f := powerful_summable B ht
+  let T := S.attach.image (fun i : S => (⟨i.val,(hs i.val i.property).2⟩ : Indices B))
+  have hc : #T = #S := by
+    unfold T
+    rw [card_image_of_injective,card_attach]
+    intro i j h
+    exact Subtype.ext (congrArg (fun x : Indices B => x.val) h)
+  have hsum : (∑ i ∈ T, f i) ≤ ∑' i, f i :=
+    hf.sum_le_tsum T (fun _ _ => by unfold f; positivity)
+  apply le_trans _ (mul_le_mul_of_nonneg_right hsum (by positivity : (0:ℝ) ≤ (n:ℝ)^t))
+  have hone : (#S:ℝ) = ∑ _i ∈ T, (1:ℝ) := by simp [hc]
+  rw [hone, sum_mul]
+  refine sum_le_sum ?_
+  intro i hi
+  have hip : 0 < i.val := by
+    obtain ⟨j,hj,he,_⟩ := i.property
+    by_contra! h
+    rw [show i.val = 0 by omega, show a 0 = 0 by decide] at he
+    have := pow_pos (by decide : 0 < (4:ℕ)) j
+    omega
+  have hin : i.val ≤ n := by
+    obtain ⟨x,_,rfl⟩ := mem_image.mp hi
+    exact (hs x.val x.property).1
+  have hl : (i.val:ℝ)^t ≤ (n:ℝ)^t := Real.rpow_le_rpow (by positivity)
+    (by exact_mod_cast hin) (by linarith)
+  unfold f
+  rw [Real.rpow_neg (by positivity)]
+  have hpos : 0 < (i.val:ℝ)^t := by positivity
+  simpa [hpos.ne'] using (mul_le_mul_of_nonneg_left hl (inv_nonneg.mpr hpos.le))
 
 end A211384Sharp
