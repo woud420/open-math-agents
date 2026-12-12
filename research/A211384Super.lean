@@ -17,7 +17,12 @@ which the integer multipliers for 2, 3 and 4 are constant. These intervals force
 arbitrary powers of 2 to divide terms at coprime indices. A final use of the
 prime number theorem places the two divisibilities in a gap too short for both.
 
-The results are above_four, superpolynomial and exponent_lower. They constrain
+For scales greater than two, start instead from a large term at a power of two.
+The transfer lemma uses one bounded doubling ratio per factor of two to send
+a large divisor to a term at an odd index. Superpolynomial growth pays for
+all the losses. The same prime gap contradiction then applies.
+
+The results are above_two, superpolynomial and exponent_lower. They constrain
 possible powers of four without excluding them.
 -/
 /-!
@@ -294,16 +299,16 @@ private theorem equal_ratio {C k x y : ℕ} (hc : Q k y ≤ C) (h : x ≤ y)
     h₂ (by rw [Nat.mul_sub]; omega) (by omega)
 
 /-- A bounded factor of increase across sparse windows is enough. -/
-def Slow (C : ℕ) : Prop := ∃ D : ℕ, 0 < D ∧ ∃ᶠ n : ℕ in atTop, a (4*((D+1)*n)) ≤ C*a (D*n)
+def Slow (C s : ℕ) : Prop := ∃ D : ℕ, 0 < D ∧ ∃ᶠ n : ℕ in atTop, a (s*((D+1)*n)) ≤ C*a (D*n)
 
-private theorem band {C k n t p : ℕ} (hp : n < p) (hp' : p ≤ t)
-    (hk : k ≤ 4) (hs : a (4*t) ≤ C*a n) :
+private theorem band {C s k n t p : ℕ} (hp : n < p) (hp' : p ≤ t)
+    (hk : k ≤ s) (hs₀ : 1 ≤ s) (hs : a (s*t) ≤ C*a n) :
     Q k p ≤ C ∧ score C k p / a n ≤ C*C+C := by
-  have hu : k*p ≤ 4*t := by
+  have hu : k*p ≤ s*t := by
     have := Nat.mul_le_mul hk hp'
     omega
   have ha := (increasing.monotone hu).trans hs
-  have hb := (increasing.monotone (show p ≤ 4*t by omega)).trans hs
+  have hb := (increasing.monotone (hp'.trans (Nat.le_mul_of_pos_left t hs₀))).trans hs
   constructor
   · apply Nat.div_le_of_le_mul
     rw [mul_comm (a p) C]
@@ -332,8 +337,8 @@ private theorem pair {q r n t : ℕ} {K : ℕ} (h :
   · exact ⟨u,v,hu₁,huv,hv₂,hru,hrv,hv₃,he⟩
   · exact ⟨v,u,hv₁,hvu,hu₂,hrv,hru,hu₃,he.symm⟩
 
-private theorem plateau {C q r : ℕ} (hc : Slow C) (hq : q ≠ 0) (hr : r.Coprime q)
-    (k : ℕ) (hk : k ≤ 4) :
+private theorem plateau {C s q r : ℕ} (hc : Slow C s) (hq : q ≠ 0) (hr : r.Coprime q)
+    (k : ℕ) (hk : k ≤ s) (hs₀ : 1 ≤ s) :
     ∃ p, 2 < p ∧ p.Prime ∧ p ≡ r [MOD q] ∧ Q k p ≤ C ∧
       ∀ x, p-q ≤ x → x ≤ p → Q k x = Q k p := by
   obtain ⟨D,hD,hc⟩ := hc
@@ -341,13 +346,13 @@ private theorem plateau {C q r : ℕ} (hc : Slow C) (hq : q ≠ 0) (hr : r.Copri
     (dense hq hr hD (C*C+C+1))).and_eventually (eventually_gt_atTop 2)).exists
   have hn' := Nat.le_mul_of_pos_left n hD
   obtain ⟨u,v,hu,huv,hv,hru,hrv,hpv,heq⟩ := pair hm (fun x => score C k x / a (D*n))
-    (fun _ hx hx' => (band hx hx' hk hs).2)
+    (fun _ hx hx' => (band hx hx' hk hs₀ hs).2)
   have hqv : q ≤ v-u := Nat.le_of_dvd (by omega)
     ((Nat.modEq_iff_dvd' huv.le).mp (hru.trans hrv.symm))
   have hs' := Nat.lt_div_mul_add (a:=score C k v) (pos (D*n) (by omega))
   rw [← heq] at hs'
   have hw := Nat.div_mul_le_self (score C k u) (a (D*n))
-  have hb := (band (hu.trans huv) hv hk hs).1
+  have hb := (band (hu.trans huv) hv hk hs₀ hs).1
   refine ⟨v,by omega,hpv,hrv,hb,?_⟩
   intro x hx hx'
   apply equal_ratio hb hx'
@@ -372,7 +377,7 @@ private theorem four_coprime {m : ℕ} (h : Odd m) : Nat.Coprime 4 m :=
   (Nat.coprime_two_left.mpr h).mul_left (Nat.coprime_two_left.mpr h)
 
 /-- Grow the power of two at an odd index by using a prime congruent to 1 modulo 4. -/
-private theorem odd_power {C : ℕ} (hc : Slow C) (j : ℕ) :
+private theorem odd_power {C : ℕ} (hc : Slow C 4) (j : ℕ) :
     ∃ m, 0 < m ∧ Odd m ∧ 2^j ∣ a m := by
   induction j with
   | zero => exact ⟨1,by decide,by decide,by simp⟩
@@ -382,7 +387,7 @@ private theorem odd_power {C : ℕ} (hc : Slow C) (j : ℕ) :
     have hr : r.Coprime (4*m) := Nat.Coprime.mul_right
       (by rw [Nat.coprime_iff_gcd_eq_one,hr4.gcd_eq]; simp)
       (by rw [Nat.coprime_iff_gcd_eq_one,hrm.gcd_eq]; exact Nat.coprime_two_left.mpr ho)
-    obtain ⟨p,hp,hpr,hrp,_,hs⟩ := plateau hc (by omega : 4*m ≠ 0) hr 3 (by decide)
+    obtain ⟨p,hp,hpr,hrp,_,hs⟩ := plateau hc (by omega : 4*m ≠ 0) hr 3 (by decide) (by decide)
     have hx : m ∣ p-2 := (Nat.modEq_iff_dvd' (by omega : 2 ≤ p)).mp
       ((hrp.of_dvd (dvd_mul_left m 4)).trans hrm).symm
     have hp4 : 4 ∣ p-1 := (Nat.modEq_iff_dvd' (by omega : 1 ≤ p)).mp
@@ -393,7 +398,7 @@ private theorem odd_power {C : ℕ} (hc : Slow C) (j : ℕ) :
     exact ⟨3*(p-2),by omega,hodd,raise_power hpr hp hp4 (by decide : 2 ∣ a 3)
       (hs (p-2) (by omega) (by omega)) hd hx⟩
 
-private theorem avoiding_power {C : ℕ} (hc : Slow C) {d : ℕ} (hod : Odd d)
+private theorem avoiding_power {C : ℕ} (hc : Slow C 4) {d : ℕ} (hod : Odd d)
     (j : ℕ) : ∃ m, 0 < m ∧ m.Coprime d ∧ 4 ∣ m ∧ 2^j ∣ a m := by
   have hd : 0 < d := by obtain ⟨t,ht⟩ := hod; omega
   have h2 := Nat.coprime_two_left.mpr hod
@@ -405,7 +410,7 @@ private theorem avoiding_power {C : ℕ} (hc : Slow C) {d : ℕ} (hod : Odd d)
     have hr : r.Coprime (m*d) := Nat.Coprime.mul_right
       (by rw [Nat.coprime_iff_gcd_eq_one,hrm.gcd_eq]; simp)
       (by rw [Nat.coprime_iff_gcd_eq_one,hrd.gcd_eq]; exact h2)
-    obtain ⟨p,hp,hpr,hrp,_,hs⟩ := plateau hc (by positivity : m*d ≠ 0) hr 4 (by decide)
+    obtain ⟨p,hp,hpr,hrp,_,hs⟩ := plateau hc (by positivity : m*d ≠ 0) hr 4 (by decide) (by decide)
     have hx : m ∣ p-1 := (Nat.modEq_iff_dvd' (by omega : 1 ≤ p)).mp
       ((hrp.of_dvd (dvd_mul_right m d)).trans hrm).symm
     have hz : (p-1).Coprime d := by
@@ -418,7 +423,7 @@ private theorem avoiding_power {C : ℕ} (hc : Slow C) {d : ℕ} (hod : Odd d)
       raise_power hpr hp (hm4.trans hx) (by decide : 2 ∣ a 4)
         (hs (p-1) (by omega) (by omega)) ha hx⟩
 
-theorem no_slow (C : ℕ) : ¬ Slow C := by
+theorem no_slow (C : ℕ) : ¬ Slow C 4 := by
   intro hc
   obtain ⟨d,hd,hod,hda⟩ := odd_power hc C
   obtain ⟨m,hm,hcop,_,hma⟩ := avoiding_power hc hod C
@@ -435,7 +440,7 @@ theorem no_slow (C : ℕ) : ¬ Slow C := by
       have h : (2*(s+1)).Coprime d := by rw [Nat.coprime_iff_gcd_eq_one,hi.gcd_eq]; simp
       exact h.of_dvd_left (dvd_mul_left ..)
   have hmd := Nat.mul_pos hm hd
-  obtain ⟨p,hp,hpr,hrp,hrq,hEq⟩ := plateau hc hmd.ne' hr 2 (by decide)
+  obtain ⟨p,hp,hpr,hrp,hrq,hEq⟩ := plateau hc hmd.ne' hr 2 (by decide) (by decide)
   have hx : m ∣ p-1 := (Nat.modEq_iff_dvd' (by omega : 1 ≤ p)).mp
     ((hrp.of_dvd (dvd_mul_right m d)).trans hrm).symm
   have hy : d ∣ 2*p-1 := (Nat.modEq_iff_dvd' (by omega : 1 ≤ 2*p)).mp
@@ -529,5 +534,153 @@ theorem exponent_lower (k : ℕ) :
   have hu := Nat.pow_le_pow_right (by decide : 0 < 4) h
   rw [mul_comm k, pow_mul] at hu
   exact hp.not_ge (hu.trans (Nat.pow_le_pow_left (Nat.pow_log_le_self 4 hp0.ne') k))
+
+/-- Remove a factor of two from an index while losing at most one small multiplier.
+The remaining odd part can be arbitrary. -/
+private theorem transfer {C : ℕ} (hc : Slow C 2) (j : ℕ) :
+    ∀ b : ℕ, Odd b → ∃ d t, Odd d ∧ 0 < t ∧ t ≤ C^j ∧ a (2^j*b) ∣ t * a d := by
+  induction j with
+  | zero =>
+    intro b hb
+    exact ⟨b,1,hb,by decide,by simp,by simp⟩
+  | succ j ih =>
+    intro b hb
+    have hb' : 0 < b := by obtain ⟨v,hv⟩ := hb; omega
+    let m := 2^j*b
+    have hm : 0 < m := by unfold m; positivity
+    obtain ⟨D,hD,hf⟩ := hc
+    obtain ⟨n,hs,hn⟩ := (hf.and_eventually (eventually_ge_atTop (3*m))).exists
+    let w := D*n/(2*m)+1
+    let x := m*(2*w+1)
+    have hw : x = (2*m)*(D*n/(2*m)) + 3*m := by unfold x w; ring
+    have hl : D*n < x := by
+      have hz := Nat.lt_mul_div_succ (D*n) (show 0 < 2*m by omega)
+      rw [Nat.mul_add,mul_one] at hz
+      omega
+    have hu : x ≤ (D+1)*n := by
+      have hz := Nat.mul_div_le (D*n) (2*m)
+      rw [Nat.add_mul,one_mul]
+      omega
+    have hQ' := (band hl hu (by decide : 2 ≤ 2) (by decide) hs).1
+    have hQpos : 0 < Q 2 x := by
+      have hh := pos (2*x) (by omega)
+      rw [← mul_Q] at hh
+      exact Nat.pos_of_mul_pos_right hh
+    obtain ⟨d,t,hd,ht,ht',hdiv⟩ := ih (b*(2*w+1)) (hb.mul ⟨w,rfl⟩)
+    refine ⟨d, Q 2 x*t, hd, Nat.mul_pos hQpos ht,
+      by rw [pow_succ']; exact Nat.mul_le_mul hQ' ht',?_⟩
+    rw [← mul_assoc] at hdiv
+    change a x ∣ t * a d at hdiv
+    rw [mul_assoc]
+    refine dvd_trans ?_ (mul_dvd_mul_left (Q 2 x) hdiv)
+    rw [mul_Q]
+    apply term_dvd
+    rw [pow_succ',mul_assoc]
+    exact Nat.mul_dvd_mul_left _ (dvd_mul_right ..)
+
+/-- No bounded ratios on arbitrarily late intervals with any fixed scale above two. -/
+theorem no_slow_two (C : ℕ) : ¬ Slow C 2 := by
+  intro hc
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (superpolynomial (2*C))
+  let j := N+1
+  let m := 2^j
+  have hm : 0 < m := by unfold m; positivity
+  have hbig : C^j * C < a m := by
+    have hj : 1 ≤ j := by unfold j; omega
+    have hmn : N ≤ m := by
+      have := Nat.lt_two_pow_self (n:=j)
+      unfold m j at *
+      omega
+    apply lt_of_le_of_lt _ (hN m hmn)
+    have hz : C ≤ 2^C := (Nat.lt_two_pow_self (n:=C)).le
+    have hz' := Nat.pow_le_pow_left hz j
+    have hb : C ≤ (2^C)^j := hz.trans (Nat.le_self_pow (by omega) _)
+    calc
+      _ ≤ (2^C)^j * (2^C)^j := Nat.mul_le_mul hz' hb
+      _ = m^(2*C) := by
+        rw [← pow_add,← pow_mul,show 2*C = C+C by omega]
+        unfold m
+        rw [← pow_mul]
+        congr 1
+        ring
+  obtain ⟨d,t,hod,ht,ht',hda⟩ := transfer hc j 1 (by decide)
+  rw [mul_one] at hda
+  have hd : 0 < d := by obtain ⟨y,hy⟩ := hod; omega
+  have hcop : m.Coprime d := (Nat.coprime_two_left.mpr hod).pow_left j
+  obtain ⟨s,hs⟩ := hod
+  have hi : 2*(s+1) ≡ 1 [MOD d] := by
+    rw [show 2*(s+1) = 1+d by omega]
+    exact Nat.add_mod_right _ _
+  obtain ⟨r,hrm,hrd⟩ := Nat.chineseRemainder hcop 1 (s+1)
+  have hr : r.Coprime (m*d) := by
+    apply Nat.Coprime.mul_right
+    · rw [Nat.coprime_iff_gcd_eq_one,hrm.gcd_eq]
+      simp
+    · rw [Nat.coprime_iff_gcd_eq_one,hrd.gcd_eq]
+      have h : (2*(s+1)).Coprime d := by rw [Nat.coprime_iff_gcd_eq_one,hi.gcd_eq]; simp
+      exact h.of_dvd_left (dvd_mul_left ..)
+  have hmd := Nat.mul_pos hm hd
+  obtain ⟨p,hp,hpr,hrp,hrq,hEq⟩ := plateau hc hmd.ne' hr 2 (by decide) (by decide)
+  have hx : m ∣ p-1 := (Nat.modEq_iff_dvd' (by omega : 1 ≤ p)).mp
+    ((hrp.of_dvd (dvd_mul_right m d)).trans hrm).symm
+  have hy : d ∣ 2*p-1 := (Nat.modEq_iff_dvd' (by omega : 1 ≤ 2*p)).mp
+    ((((hrp.of_dvd (dvd_mul_left d m)).trans hrd).mul_left 2).trans hi).symm
+  have hu : a m ∣ t * a (2*(p-1)) :=
+    dvd_mul_of_dvd_right (term_dvd (hx.trans (dvd_mul_left ..))) t
+  have hv : a m ∣ t * a (2*p-1) :=
+    dvd_trans hda (mul_dvd_mul_left t (term_dvd hy))
+  have hl := increasing (show 2*(p-1) < 2*p-1 by omega)
+  have hg := Nat.le_of_dvd (Nat.sub_pos_of_lt (Nat.mul_lt_mul_of_pos_left hl ht))
+    (Nat.dvd_sub hv hu)
+  have htop := increasing (show 2*p-1 < 2*p by omega)
+  have heq := mul_Q 2 (p-1)
+  rw [hEq (p-1) (by omega) (by omega)] at heq
+  have hsum := mul_Q 2 p
+  rw [OMA.A211384.prime_increment p hp hpr,Nat.mul_add,Nat.mul_one,heq] at hsum
+  rw [← Nat.mul_sub] at hg
+  have hsmall : a (2*p-1) - a (2*(p-1)) ≤ C := by omega
+  exact hbig.not_ge (hg.trans (Nat.mul_le_mul ht' hsmall))
+
+private theorem scaled_two (C D : ℕ) (hD : 0 < D) :
+    ∀ᶠ n : ℕ in atTop, C * a (D*n) < a (2*((D+1)*n)) := by
+  by_contra h
+  exact no_slow_two C ⟨D,hD,by simpa only [not_eventually,not_lt] using h⟩
+
+/-- Uniform in the index pair. Any fixed rational scale strictly above two works. -/
+theorem above_two (C u v : ℕ) (hv : 0 < v) (hu : 2*v < u) :
+    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, u*n ≤ v*m → C * a n < a m := by
+  let D := 4*v
+  have hD : 0 < D := by unfold D; omega
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (scaled_two C D hD)
+  filter_upwards [eventually_ge_atTop (D*(N+D+2))] with n hn
+  intro m hm
+  have hl : N+D+2 ≤ n/D := (Nat.le_div_iff_mul_le hD).mpr (by rwa [mul_comm])
+  let b := n/D+1
+  have h₁ : n ≤ D*b := (Nat.lt_mul_div_succ n hD).le
+  have h₂ : D*(n/D) ≤ n := Nat.mul_div_le n D
+  have h₃ : 2*((D+1)*b) ≤ m := by
+    apply Nat.le_of_mul_le_mul_left _ hv
+    have hi := Nat.mul_le_mul_right n (show 2*v+1 ≤ u by omega)
+    have hj := Nat.mul_le_mul_left (2*v+1) h₂
+    have hg : 2*v*(D+1) ≤ 2*v*(n/D) := Nat.mul_le_mul_left _ (by omega)
+    have he : v * (2*((D+1)*b)) + 2*v*(n/D) =
+        (2*v+1)*(D*(n/D)) + 2*v*(D+1) := by
+      unfold b D
+      ring
+    omega
+  exact lt_of_le_of_lt (Nat.mul_le_mul_left _ (increasing.monotone h₁))
+    ((hN b (by unfold b; omega)).trans_le (increasing.monotone h₃))
+
+/-- Terms a fixed proportion below the halfway index are negligible even at exceptional primes. -/
+theorem earlier_small (C u v : ℕ) (hv : 0 < v) (hu : 2*v < u) :
+    ∀ᶠ b : ℕ in atTop, ∀ d j : ℕ, u*d ≤ v*(2*b) → a (2*b+1) = 4^j → C * a d < 4^j := by
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (above_two C u v hv hu)
+  filter_upwards [eventually_ge_atTop (C*a N)] with b hb
+  intro d j hd he
+  rw [← he]
+  by_cases hn : N ≤ d
+  · exact (hN d hn (2*b) hd).trans (increasing (by omega))
+  · have h := Nat.mul_le_mul_left C (increasing.monotone (le_of_not_ge hn))
+    exact (h.trans hb).trans_lt (lt_of_lt_of_le (show b < 2*b+1 by omega) (increasing.id_le _))
 
 end SuperGrowth
