@@ -22,8 +22,13 @@ The transfer lemma uses one bounded doubling ratio per factor of two to send
 a large divisor to a term at an odd index. Superpolynomial growth pays for
 all the losses. The same prime gap contradiction then applies.
 
-The results are above_two, superpolynomial and exponent_lower. They constrain
-possible powers of four without excluding them.
+For the endpoint, cluster confines low ratios in a dyadic interval to a set
+of vanishing relative width. The prime number theorem in progressions gives
+the corresponding bound on the number of primes in the class 11 modulo 12.
+
+The main results are above_two, superpolynomial, exponent_lower, density_zero
+and prime_density_zero. They constrain possible powers of four without
+excluding them.
 -/
 /-!
 # Consecutive terms at composite indices in OEIS A211384
@@ -682,5 +687,300 @@ theorem earlier_small (C u v : ℕ) (hv : 0 < v) (hu : 2*v < u) :
   · exact (hN d hn (2*b) hd).trans (increasing (by omega))
   · have h := Nat.mul_le_mul_left C (increasing.monotone (le_of_not_ge hn))
     exact (h.trans hb).trans_lt (lt_of_lt_of_le (show b < 2*b+1 by omega) (increasing.id_le _))
+
+/-- In a dyadic interval all sufficiently late exceptions lie in a single
+subinterval whose relative length tends to zero. -/
+theorem cluster (C K : ℕ) (hK : 0 < K) :
+    ∀ᶠ x : ℕ in atTop, ∀ y, x ≤ y → y ≤ 2*x →
+      a (2*x) ≤ C*a x → a (2*y) ≤ C*a y → K*(y-x) < x := by
+  filter_upwards [above_two (C*C) (2*K+2) K hK (by omega)] with x h
+  intro y hxy hy hx hy'
+  have hsmall := hy'.trans (Nat.mul_le_mul_left C ((increasing.monotone hy).trans hx))
+  rw [← mul_assoc] at hsmall
+  by_contra! hz
+  have hle : (2*K+2)*x ≤ K*(2*y) := by
+    have := Nat.mul_le_mul_left K hxy
+    rw [Nat.mul_sub] at hz
+    rw [add_mul, mul_assoc, mul_left_comm K]
+    omega
+  exact (h _ hle).not_ge hsmall
+
+def lowCount (C n : ℕ) := #((range n).filter (fun x => a (2*x) ≤ C * a x))
+
+private theorem local_count (C K : ℕ) (hK : 0 < K) :
+    ∀ᶠ n : ℕ in atTop, K * (lowCount C (2*n+1) - lowCount C n) ≤ 3*n := by
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (cluster C K hK)
+  filter_upwards [eventually_ge_atTop N, eventually_ge_atTop K] with n hn hk
+  let s := (range (2*n+1)).filter (fun x => a (2*x) ≤ C * a x)
+  let t := (range n).filter (fun x => a (2*x) ≤ C * a x)
+  have hst : t ⊆ s := filter_subset_filter _ (range_mono (by omega))
+  change K * (#s - #t) ≤ 3*n
+  rw [← card_sdiff_of_subset hst]
+  by_cases h : (s \ t).Nonempty
+  · let x := (s \ t).min' h
+    let y := (s \ t).max' h
+    have mem {p} (hp : p ∈ s \ t) : n ≤ p ∧ p ≤ 2*n ∧ a (2*p) ≤ C*a p := by
+      simp only [s, t] at hp
+      grind
+    obtain ⟨hxn,hx',hx⟩ := mem (min'_mem _ h)
+    obtain ⟨hyn,hy',hy⟩ := mem (max'_mem _ h)
+    have hxy : x ≤ y := min'_le _ _ (max'_mem _ h)
+    have hsub : s \ t ⊆ Icc x y :=
+      fun p hp => mem_Icc.mpr ⟨min'_le _ _ hp,le_max' _ _ hp⟩
+    have hh := hN x (hn.trans hxn) y hxy (by unfold x y; omega) hx hy
+    have hcard := card_le_card hsub
+    rw [Nat.card_Icc,show y+1-x = y-x+1 by omega] at hcard
+    have hmul := Nat.mul_le_mul_left K hcard
+    rw [mul_add, mul_one] at hmul
+    unfold x y at *
+    omega
+  · rw [not_nonempty_iff_eq_empty.mp h]
+    simp
+
+private theorem count_bound (C K : ℕ) (hK : 0 < K) :
+    ∃ B, ∀ n : ℕ, K * lowCount C n ≤ 3*n + B := by
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (local_count C K hK)
+  refine ⟨K*(2*N+1),?_⟩
+  intro n
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    by_cases h : n ≤ 2*N+1
+    · have hh : lowCount C n ≤ n := (card_filter_le _ _).trans (card_range n).le
+      exact (Nat.mul_le_mul_left K (hh.trans h)).trans (Nat.le_add_left _ _)
+    let m := n/2
+    have h₁ := ih m (by unfold m; omega)
+    have h₂ := hN m (by unfold m; omega)
+    have h₃ : lowCount C n ≤ lowCount C (2*m+1) :=
+      card_le_card (filter_subset_filter _ (range_mono (by unfold m; omega)))
+    rw [Nat.mul_sub] at h₂
+    have h₄ := Nat.mul_le_mul_left K h₃
+    have : 2*m ≤ n := by unfold m; omega
+    omega
+
+/-- For any fixed cap on the doubling ratio the exceptional indices have natural density zero. -/
+theorem density_zero (C : ℕ) :
+    Tendsto (fun n : ℕ => (lowCount C n : ℝ) / n) atTop (𝓝 0) := by
+  apply tendsto_order.2
+  constructor
+  · intro r hr
+    exact Eventually.of_forall fun n => hr.trans_le (by positivity)
+  intro r hr
+  obtain ⟨K,hK⟩ := exists_nat_gt (4/r)
+  have hK' : 0 < K := by exact_mod_cast (show (0:ℝ) < K from lt_trans (by positivity) hK)
+  obtain ⟨B,hB⟩ := count_bound C K hK'
+  filter_upwards [eventually_gt_atTop B] with n hn
+  have h : (K:ℝ) * lowCount C n < 4*n := by
+    exact_mod_cast (show K * lowCount C n < 4*n by have := hB n; omega)
+  have hn' : (0:ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+  have hv := (div_lt_iff₀ hr).mp hK
+  apply (div_lt_iff₀ hn').mpr
+  apply lt_of_mul_lt_mul_left _ (by positivity : (0:ℝ) ≤ K)
+  rw [← mul_assoc]
+  exact h.trans (mul_lt_mul_of_pos_right hv hn')
+
+/-- Number of primes p ≡ 11 (mod 12), p ≤ n. -/
+def P (n : ℕ) := #(primes 12 11 n)
+
+def rare (C p : ℕ) : Prop := a (p-1) ≤ C*a ((p-1)/2)
+
+instance (C p : ℕ) : Decidable (rare C p) := by unfold rare; infer_instance
+
+/-- Count just the primes with small multiplier at the half-index. -/
+def R (C n : ℕ) := #((primes 12 11 n).filter (rare C))
+
+private theorem P_mono : Monotone P := by
+  intro n m h
+  exact card_le_card (filter_subset_filter _ (Ioc_subset_Ioc le_rfl h))
+
+private theorem pnt :
+    Tendsto (fun n : ℕ => (P n : ℝ) * Real.log n / n) atTop (𝓝 (1/4 : ℝ)) := by
+  have hφ : Nat.totient 12 = 4 := by decide
+  simpa [P, primes, hφ, Function.comp_def,one_div] using
+    (Nat.tendsto_card_prime_modEq_mul_log_div_atTop (by decide : Nat.Coprime 11 12)).comp
+      (tendsto_natCast_atTop_atTop (R:=ℝ))
+
+private theorem P_bound {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop,
+      (1/4 - ε)*n ≤ (P n : ℝ)*Real.log n ∧ (P n : ℝ)*Real.log n ≤ (1/4 + ε)*n := by
+  filter_upwards [pnt.eventually (Icc_mem_nhds (sub_lt_self _ he) (lt_add_of_pos_right _ he)),
+    eventually_gt_atTop 0] with n h hn
+  have hn' : (0:ℝ) < n := by exact_mod_cast hn
+  exact ⟨(le_div_iff₀ hn').mp h.1,(div_le_iff₀ hn').mp h.2⟩
+
+private theorem P_interval {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ x : ℕ in atTop, ∀ y, x ≤ y → y ≤ 2*x →
+    (P y : ℝ) - P x ≤ ((y:ℝ)-x+12*ε*x) / x * P x * 2 := by
+  have hmin : 0 < min ε (1/8) := by positivity
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (P_bound hmin)
+  filter_upwards [eventually_ge_atTop N, eventually_gt_atTop 1] with x hx hx'
+  intro y hxy hy
+  have hx0 : (1:ℝ) < x := by exact_mod_cast hx'
+  have hxpos : (0:ℝ) < x := by linarith
+  have hxy' : (x:ℝ) ≤ y := by exact_mod_cast hxy
+  have hy' : (y:ℝ) ≤ 2*x := by exact_mod_cast hy
+  have h₁ := (hN x hx).1
+  have h₂ := (hN y (hx.trans hxy)).2
+  have h₃ := mul_le_mul_of_nonneg_left (Real.log_le_log hxpos hxy') (show 0 ≤ (P y:ℝ) by positivity)
+  have hme := min_le_left ε (1/8)
+  have hmr := min_le_right ε (1/8)
+  have h₄ : ((P y:ℝ)-P x)*Real.log x ≤ ((y:ℝ)-x+12*ε*x)/4 := by
+    nlinarith [mul_le_mul_of_nonneg_right hme hxpos.le,
+      mul_le_mul_of_nonneg_left hy' hmin.le]
+  have h₅ : (x:ℝ)/8 ≤ (P x:ℝ)*Real.log x := by nlinarith
+  apply le_of_mul_le_mul_right _ (Real.log_pos hx0)
+  refine h₄.trans ?_
+  rw [mul_right_comm _ 2, mul_assoc _ (P x:ℝ), mul_right_comm _ ((P x:ℝ)*Real.log x)]
+  have hn : 0 ≤ (y:ℝ)-x+12*ε*x := by nlinarith
+  calc
+    _ = (((y:ℝ)-x+12*ε*x)/x * 2) * (x/8) := by field_simp; ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left h₅ (by positivity)
+
+private theorem P_growth : ∀ᶠ n : ℕ in atTop, 4 * P (n/2) ≤ 3 * P n := by
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (P_bound (show (0:ℝ) < 1/100 by norm_num))
+  filter_upwards [eventually_ge_atTop (2*N+512)] with n hn
+  let m := n/2
+  have hm : 256 ≤ m := by unfold m; omega
+  have hmh : 2*m ≤ n := by unfold m; omega
+  have hu := (hN m (by unfold m; omega)).2
+  have hl := (hN (2*m) (by omega)).1
+  have hg : 8*Real.log 2 ≤ Real.log m := by
+    have hw := Real.log_le_log (by positivity : (0:ℝ) < 2^8)
+      (show (2:ℝ)^8 ≤ m by exact_mod_cast hm)
+    simpa only [Real.log_pow,Nat.cast_ofNat] using hw
+  have hm' : (0:ℝ) < m := by exact_mod_cast (show 0 < m by omega)
+  simp only [Nat.cast_mul,Nat.cast_ofNat,Real.log_mul (by norm_num : (2:ℝ) ≠ 0) hm'.ne'] at hl
+  have h₂ : (4:ℝ) * P m ≤ 3 * P (2*m) := by
+    apply le_of_mul_le_mul_right _ (Real.log_pos (show (1:ℝ) < m by exact_mod_cast (show 1 < m by omega)))
+    nlinarith [mul_le_mul_of_nonneg_left hg (show 0 ≤ (P (2*m) : ℝ) by positivity)]
+  exact (show 4*P m ≤ 3*P (2*m) by exact_mod_cast h₂).trans
+    (Nat.mul_le_mul_left _ (P_mono hmh))
+
+private theorem small_interval (C K : ℕ) (hK : 0 < K) :
+    ∀ᶠ p : ℕ in atTop, ∀ q, p ≤ q → q < 2*p → p % 12 = 11 → q % 12 = 11 →
+      rare C p → rare C q → 4*K*(P q - P (p-1)) ≤ P q := by
+  let ε : ℝ := 1/(256*K)
+  have he : 0 < ε := by unfold ε; positivity
+  obtain ⟨M,hM⟩ := eventually_atTop.1 (P_interval he)
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (cluster C (16*K) (by omega))
+  filter_upwards [eventually_ge_atTop (M+2*N+256*K+30)] with p hp
+  intro q hpq hq hp' hq' h₁ h₂
+  unfold rare at h₁ h₂
+  have hu : 2*((p-1)/2) = p-1 := by omega
+  have hv : 2*((q-1)/2) = q-1 := by omega
+  have hs := hN ((p-1)/2) (by omega) ((q-1)/2) (by omega) (by omega)
+    (by rwa [hu]) (by rwa [hv])
+  let x := p-1
+  have h₃ : 16*K*(q-x-1) < x := by
+    have hsub : q-x-1 = ((q-1)/2-(p-1)/2)*2 := by unfold x; omega
+    rw [hsub,← mul_assoc]
+    unfold x
+    omega
+  have h₄ : q ≤ 2*x := by
+    have := Nat.le_mul_of_pos_left (q-x-1) (show 0 < 16*K by omega)
+    omega
+  have h₅ := hM x (by unfold x; omega) q (by unfold x; omega) h₄
+  have hx : (0:ℝ) < x := by exact_mod_cast (show 0 < x by unfold x; omega)
+  have hK' : (0:ℝ) < K := by positivity
+  have h₆ : 16*(K:ℝ)*((q:ℝ)-x-1) < x := by
+    have hcast : 16*(K:ℝ)*((q-x-1:ℕ):ℝ) < x := by exact_mod_cast h₃
+    rwa [Nat.cast_sub (by unfold x; omega),Nat.cast_sub (by unfold x; omega), Nat.cast_one] at hcast
+  have h₇ : 4*(K:ℝ)*(((q:ℝ)-x+12*ε*x)/x*2) ≤ 1 := by
+    have hlarge : (256:ℝ)*K ≤ x := by exact_mod_cast (show 256*K ≤ x by unfold x; omega)
+    unfold ε
+    field_simp
+    nlinarith
+  have hle := P_mono (show x ≤ q by unfold x; omega)
+  have h₈ : (4:ℝ)*K*((P q:ℝ)-P x) ≤ P q := by
+    refine (mul_le_mul_of_nonneg_left h₅ (by positivity : (0:ℝ) ≤ 4*K)).trans ?_
+    rw [mul_right_comm _ (P x:ℝ), ← mul_assoc]
+    exact (mul_le_of_le_one_left (by positivity) h₇).trans (by exact_mod_cast hle)
+  exact_mod_cast (show (4:ℝ)*K*((P q - P x:ℕ):ℝ) ≤ P q by rwa [Nat.cast_sub hle])
+
+private theorem rare_interval (C K : ℕ) (hK : 0 < K) :
+    ∀ᶠ n : ℕ in atTop, 4*K*(R C n - R C (n/2)) ≤ P n := by
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (small_interval C K hK)
+  filter_upwards [eventually_ge_atTop (2*N)] with n hn
+  let s := (primes 12 11 n).filter (rare C)
+  let t := (primes 12 11 (n/2)).filter (rare C)
+  have hst : t ⊆ s :=
+    filter_subset_filter _ (filter_subset_filter _ (Ioc_subset_Ioc le_rfl (by omega)))
+  change 4*K*(#s - #t) ≤ P n
+  rw [← card_sdiff_of_subset hst]
+  by_cases h : (s \ t).Nonempty
+  · let p := (s \ t).min' h
+    let q := (s \ t).max' h
+    have mem {x} (hx : x ∈ s \ t) :
+        n/2 < x ∧ x ≤ n ∧ x.Prime ∧ x ≡ 11 [MOD 12] ∧ rare C x := by
+      simp only [s,t,primes] at hx
+      grind
+    obtain ⟨hpn,hp',_,hp,h₁⟩ := mem (min'_mem _ h)
+    obtain ⟨hqn,hq',_,hq,h₂⟩ := mem (max'_mem _ h)
+    have hpq : p ≤ q := min'_le _ _ (max'_mem _ h)
+    have hsub : s \ t ⊆ primes 12 11 q \ primes 12 11 (p-1) := by
+      intro x hx
+      obtain ⟨hx₁,hx₂,hx₃,hx₄,_⟩ := mem hx
+      have hx₅ : p ≤ x := min'_le _ _ hx
+      have hx₆ : x ≤ q := le_max' _ _ hx
+      refine mem_sdiff.mpr ⟨mem_filter.mpr ⟨mem_Ioc.mpr ⟨by omega,hx₆⟩,hx₃,hx₄⟩,?_⟩
+      intro hy
+      have ht := (mem_Ioc.mp (mem_filter.mp hy).1).2
+      omega
+    have hpN : N ≤ p := by unfold p; omega
+    have hq2 : q < 2*p := by unfold p q; omega
+    have hqN : q ≤ n := hq'
+    have hi := hN p hpN q hpq hq2 hp hq h₁ h₂
+    have hh := card_le_card hsub
+    have hpq' : primes 12 11 (p-1) ⊆ primes 12 11 q :=
+      filter_subset_filter _ (Ioc_subset_Ioc le_rfl (by omega))
+    rw [card_sdiff_of_subset hpq'] at hh
+    exact (Nat.mul_le_mul_left _ hh).trans (hi.trans (P_mono hqN))
+  · rw [not_nonempty_iff_eq_empty.mp h]
+    simp
+
+theorem rare_count (C K : ℕ) (hK : 0 < K) :
+    ∃ B, ∀ n, K*R C n ≤ P n + B := by
+  obtain ⟨N,hN⟩ := eventually_atTop.1 ((rare_interval C K hK).and P_growth)
+  refine ⟨K*N,?_⟩
+  intro n
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    by_cases h : n ≤ N
+    · have hle : R C n ≤ n := by
+        unfold R primes
+        exact (card_filter_le _ _).trans ((card_filter_le _ _).trans (by simp))
+      exact (Nat.mul_le_mul_left K (hle.trans h)).trans (Nat.le_add_left _ _)
+    obtain ⟨h₁,h₂⟩ := hN n (by omega)
+    rw [mul_assoc,Nat.mul_sub] at h₁
+    have := ih (n/2) (by omega)
+    omega
+
+private theorem P_large (B : ℕ) : ∀ᶠ n : ℕ in atTop, B < P n := by
+  obtain ⟨m,hm⟩ := (dense (by decide : 12 ≠ 0) (by decide : Nat.Coprime 11 12)
+    (by decide : 0 < 1) B).exists
+  have h : B < P ((1+1)*m) := hm.trans_le (card_le_card sdiff_subset)
+  filter_upwards [eventually_ge_atTop ((1+1)*m)] with n hn
+  exact h.trans_le (P_mono hn)
+
+/-- The ratio a(p-1)/a((p-1)/2) tends to infinity in relative density
+among primes congruent to 11 modulo 12. -/
+theorem prime_density_zero (C : ℕ) :
+    Tendsto (fun n : ℕ => (R C n : ℝ) / P n) atTop (𝓝 0) := by
+  apply tendsto_order.2
+  constructor
+  · intro r hr
+    exact Eventually.of_forall fun n => hr.trans_le (by positivity)
+  intro r hr
+  obtain ⟨K,hK⟩ := exists_nat_gt (2/r)
+  have hK' : 0 < K := by exact_mod_cast (show (0:ℝ) < K from lt_trans (by positivity) hK)
+  obtain ⟨B,hB⟩ := rare_count C K hK'
+  filter_upwards [P_large B] with n hn
+  have h : (K:ℝ) * R C n < 2*P n := by
+    exact_mod_cast (show K * R C n < 2*P n by have := hB n; omega)
+  have hn' : (0:ℝ) < P n := by exact_mod_cast (show 0 < P n by omega)
+  have hv := (div_lt_iff₀ hr).mp hK
+  apply (div_lt_iff₀ hn').mpr
+  apply lt_of_mul_lt_mul_left _ (by positivity : (0:ℝ) ≤ K)
+  rw [← mul_assoc]
+  exact h.trans (mul_lt_mul_of_pos_right hv hn')
 
 end SuperGrowth
