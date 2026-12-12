@@ -133,7 +133,7 @@ theorem prefix_sound {hint f : ℕ → ℕ}
     have hf : f n = a n := by rw [he,hm]; exact (recurrence n (by omega)).symm
     exact ⟨hf,fun _ => good_of_check (by omega) hm hf hd hp⟩
 
-private theorem advance_sound {hint f : ℕ → ℕ}
+theorem advance_sound {hint f : ℕ → ℕ}
     (hf : ∀ n, 0 < n → n ≤ 62500 → f n = a n)
     {s v i : ℕ} (hl : 62500 ≤ s) (hu : s+i ≤ 125000) (hs : v = a s)
     (h : advance hint f s v i ≠ 0) :
