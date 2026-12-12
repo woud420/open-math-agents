@@ -11,6 +11,12 @@ For every k, almost every term has at least k distinct prime divisors
 (many_factors). In particular, prime powers have natural density zero
 (prime_power_zero). On primes 11 modulo 12, powers of four have relative
 density zero when weighted by reciprocal primes (power_four_density).
+With any fixed bound on the number of prime factors of the exponent,
+counting multiplicities, the ordinary relative density is zero too
+(simple_exponent_zero). Indeed each prime p dividing q-1 forces a
+divisor of the exponent at q, namely the order of four modulo a(p).
+Since a(p) grows, a positive order must eventually exceed any fixed
+bound. The second moment estimate forces many different orders.
 
 If d > 1 divides both a(p) and a(q) for primes p, q ≥ 3, then p cannot
 divide q-1. For a fixed finite set of such p, the conditions q ≡ 1 mod p
@@ -810,5 +816,222 @@ theorem prime_power_zero :
   intro i hi
   obtain ⟨hi,hp⟩ := mem_filter.mp hi
   exact mem_filter.mpr ⟨hi,by simp [isPrimePow_iff_card_primeFactors_eq_one.mp hp]⟩
+
+theorem increasing : StrictMono a := by
+  apply strictMono_nat_of_lt_succ
+  intro n
+  by_cases hn : 3 ≤ n+1
+  · have hm : 0 < (n+1).properDivisors.lcm a := by
+      apply Nat.pos_of_ne_zero
+      apply Finset.lcm_ne_zero_iff.mpr
+      exact fun d hd => (pos d (Nat.pos_of_mem_properDivisors hd)).ne'
+    rw [recurrence _ hn,Nat.add_sub_cancel, Nat.mul_comm]
+    exact Nat.lt_mul_div_succ _ hm
+  · have h : n ≤ 1 := by omega
+    interval_cases n <;> decide
+
+/-- Primes q for which no member of S divides q-1. -/
+def avoided (S : Finset ℕ) (n : ℕ) := (Pr n).filter (fun q => ∀ p ∈ S, ¬ q ≡ 1 [MOD p])
+
+private theorem miss_prime {S : Finset ℕ} (hs : ∀ p ∈ S, p.Prime)
+    {r : ℝ} (hr : 0 < r) (hS : 1/r < ∑ p ∈ S, w p) :
+    ∀ᶠ n : ℕ in atTop, (#(avoided S n):ℝ) * Real.log n / n < r := by
+  let W := ∑ p ∈ S, w p
+  have hw : 0 < W := lt_trans (by positivity) hS
+  have hv : (∑ p ∈ S, (w p - w p*w p)) < r * W^2 := by
+    have ht : 1 < r * W := by rw [mul_comm]; exact (div_lt_iff₀ hr).mp hS
+    have hlt : W < r * W^2 := by nlinarith [mul_lt_mul_of_pos_right ht hw]
+    exact lt_of_le_of_lt (sum_le_sum fun p _ => sub_le_self _ (mul_self_nonneg _)) hlt
+  filter_upwards [(variance S hs).eventually (gt_mem_nhds hv),
+    eventually_ge_atTop 1] with n hn hn'
+  have hlog : 0 ≤ Real.log n := Real.log_nonneg (by exact_mod_cast hn')
+  have hsub : avoided S n ⊆ Pr n := filter_subset ..
+  have he : ∀ q ∈ avoided S n, sqDev S q = W^2 := by
+    intro q hq
+    have ht (p : ℕ) (hp : p ∈ S) : z p q = -w p := by
+      simp only [z,hit,ite_eq_right ((mem_filter.mp hq).2 p hp),zero_sub]
+    unfold sqDev W
+    rw [sum_congr rfl ht,sum_neg_distrib,neg_sq]
+  have hu := sum_le_sum_of_subset_of_nonneg (f:=sqDev S) hsub
+    (fun q _ _ => sq_nonneg _)
+  rw [sum_congr rfl he,sum_const,nsmul_eq_mul] at hu
+  have hv' : (#(avoided S n):ℝ) * Real.log n / n * W^2 ≤ mean (sqDev S) n := by
+    unfold mean
+    rw [div_mul_eq_mul_div,mul_right_comm _ (Real.log n)]
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hu hlog) (by positivity)
+  exact lt_of_mul_lt_mul_right (hv'.trans_lt hn) (sq_nonneg W)
+
+
+private theorem more_orders (T : Finset ℕ) {ε : ℝ} (he : 0 < ε) :
+    ∃ S : Finset ℕ, (∀ p ∈ S, p.Prime ∧ 3 ≤ p ∧
+      ∀ t ∈ T, 0 < t → ¬ a p ∣ 4^t-1) ∧
+      ∀ᶠ n : ℕ in atTop, (#(avoided S n):ℝ) * Real.log n / n < ε := by
+  let m := 4^(T.sup id)+3
+  obtain ⟨n,hn⟩ := (diverges.eventually (eventually_gt_atTop (1/ε + harmonic (range m)))).exists
+  let S := Pr n \ range m
+  have hs (p : ℕ) (hp : p ∈ S) : p.Prime ∧ 3 ≤ p ∧ ∀ t ∈ T, 0 < t → ¬ a p ∣ 4^t-1 := by
+    obtain ⟨hp',hpm⟩ := mem_sdiff.mp hp
+    have hm : 4^(T.sup id)+3 ≤ p := le_of_not_gt fun h => hpm (mem_range.mpr h)
+    refine ⟨(mem_filter.mp hp').2,(Nat.le_add_left ..).trans hm,?_⟩
+    intro t ht ht' hd
+    have ht1 : 1 < (4:ℕ)^t := one_lt_pow₀ (by decide) ht'.ne'
+    have hu := Nat.le_of_dvd (by omega : 0 < 4^t-1) hd
+    have hl : p ≤ a p := increasing.id_le _
+    have ht2 := Nat.pow_le_pow_right (by decide : 0 < 4)
+      (show t ≤ T.sup id from le_sup (f:=id) ht)
+    omega
+  refine ⟨S,hs,miss_prime (fun p hp => (hs p hp).1) he ?_⟩
+  have hsub : Pr n ⊆ S ∪ range m := by intro p hp; simp [S]; tauto
+  have hsum : harmonic (Pr n) ≤ harmonic S + harmonic (range m) := by
+    apply le_trans (sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _ => by positivity))
+    unfold harmonic
+    exact le_of_le_of_eq (le_add_of_nonneg_right
+      (sum_nonneg (s:=S ∩ range m) (f:=fun p : ℕ => 1/(p:ℝ)) (fun _ _ => by positivity)))
+      sum_union_inter
+  refine lt_of_lt_of_le (show 1/ε < harmonic S by linarith) ?_
+  refine sum_le_sum fun p hp => ?_
+  have h : (1:ℝ) < p := by exact_mod_cast (hs p hp).1.one_lt
+  unfold w
+  rw [← one_div]
+  exact one_div_le_one_div_of_le (by linarith) (by linarith)
+
+noncomputable def ord (p : ℕ) := orderOf (4 : ZMod (a p))
+
+private theorem ord_dvd {p j q : ℕ} (hq : q.Prime) (hq3 : 3 ≤ q)
+    (he : a q = 4^j) (hp : q ≡ 1 [MOD p]) : 0 < ord p ∧ ord p ∣ j := by
+  have hd := (Nat.modEq_iff_dvd' (show 1 ≤ q by omega)).mp hp.symm
+  have hu := OMA.A211384.prime_increment q hq3 hq
+  have hdiv : a p ∣ 4^j-1 := by rw [← he,hu,Nat.add_sub_cancel]; exact term_dvd hd
+  have hm : 1 ≡ 4^j [MOD a p] :=
+    (Nat.modEq_iff_dvd' (Nat.one_le_pow j 4 (by decide))).mpr hdiv
+  have ht : ord p ∣ j := by
+    apply orderOf_dvd_iff_pow_eq_one.mpr
+    simpa using ((ZMod.natCast_eq_natCast_iff 1 (4^j) (a p)).mpr hm).symm
+  have hj : 0 < j := by
+    by_contra! hz
+    have hl : q ≤ a q := increasing.id_le q
+    rw [show j = 0 by omega,pow_zero] at he
+    omega
+  exact ⟨Nat.pos_of_dvd_of_pos ht hj,ht⟩
+
+private theorem ord_mod (p : ℕ) : a p ∣ 4^(ord p)-1 := by
+  have he : (4 : ZMod (a p)) ^ ord p = 1 := pow_orderOf_eq_one _
+  have hm : 1 ≡ 4^(ord p) [MOD a p] :=
+    (ZMod.natCast_eq_natCast_iff _ _ _).mp (by simpa using he.symm)
+  exact (Nat.modEq_iff_dvd' (Nat.one_le_pow _ 4 (by decide))).mp hm
+
+
+noncomputable def limited (k : ℕ) (T : Finset ℕ) (n : ℕ) : Finset ℕ := by
+  classical
+  exact (progression n).filter (fun p => ∃ j : ℕ, a p = 4^j ∧ #(j.divisors \ T) < k)
+
+private theorem limited_subset {S T : Finset ℕ} {k n : ℕ}
+    (hs : ∀ p ∈ S, p.Prime ∧ 3 ≤ p ∧ ∀ t ∈ T, 0 < t → ¬ a p ∣ 4^t-1) :
+    limited (k+1) T n ⊆ avoided S n ∪ limited k (T ∪ S.image ord) n := by
+  classical
+  intro q hq
+  obtain ⟨hqp,j,he,hfew⟩ := mem_filter.mp hq
+  obtain ⟨hqn,hq',h11⟩ := mem_filter.mp hqp
+  have hq3 : 3 ≤ q := by change q%12 = 11%12 at h11; omega
+  by_cases hm : ∀ p ∈ S, ¬ q ≡ 1 [MOD p]
+  · exact mem_union.mpr (Or.inl (mem_filter.mpr ⟨mem_filter.mpr ⟨hqn,hq'⟩,hm⟩))
+  push Not at hm
+  obtain ⟨p,hp,hd⟩ := hm
+  obtain ⟨hpos,ho⟩ := ord_dvd hq' hq3 he hd
+  have hnot : ord p ∉ T := fun h => (hs p hp).2.2 _ h hpos (ord_mod p)
+  have hj : j ≠ 0 := by
+    intro hj
+    have : q ≤ a q := increasing.id_le q
+    rw [hj,pow_zero] at he
+    omega
+  have hlt : #(j.divisors \ (T ∪ S.image ord)) < #(j.divisors \ T) := by
+    apply card_lt_card
+    refine ⟨sdiff_subset_sdiff (Subset.refl _) subset_union_left,?_⟩
+    intro h
+    exact (mem_sdiff.mp (h (mem_sdiff.mpr ⟨Nat.mem_divisors.mpr ⟨ho,hj⟩,hnot⟩))).2
+      (mem_union.mpr (Or.inr (mem_image_of_mem _ hp)))
+  exact mem_union.mpr (Or.inr (mem_filter.mpr ⟨hqp,j,he,by omega⟩))
+
+private theorem limited_scale (k : ℕ) (T : Finset ℕ) :
+    Tendsto (fun n : ℕ => (#(limited k T n):ℝ) * Real.log n / n) atTop (𝓝 0) := by
+  classical
+  induction k generalizing T with
+  | zero => simp [limited]
+  | succ k ih =>
+    apply tendsto_order.2
+    constructor
+    · intro ε hε
+      filter_upwards [eventually_ge_atTop 1] with n hn
+      have : 0 ≤ Real.log n := Real.log_nonneg (by exact_mod_cast hn)
+      exact hε.trans_le (by positivity)
+    intro ε hε
+    obtain ⟨S,hs,hW⟩ := more_orders T (half_pos hε)
+    let T' := T ∪ S.image ord
+    filter_upwards [hW,(ih T').eventually (gt_mem_nhds (half_pos hε)),
+      eventually_ge_atTop 1] with n hn hn' hn1
+    have hlog : 0 ≤ Real.log n := Real.log_nonneg (by exact_mod_cast hn1)
+    have h : #(limited (k+1) T n) ≤ #(avoided S n) + #(limited k T' n) :=
+      (card_le_card (limited_subset hs)).trans (card_union_le ..)
+    have ha : (#(limited (k+1) T n):ℝ) * Real.log n / n ≤
+        (#(avoided S n):ℝ) * Real.log n / n + (#(limited k T' n):ℝ) * Real.log n / n := by
+      rw [← add_div,← add_mul]
+      exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
+        (by exact_mod_cast h) hlog) (by positivity)
+    linarith
+
+
+private theorem relative (X : ℕ → Finset ℕ)
+    (h : Tendsto (fun n : ℕ => (#(X n):ℝ) * Real.log n / n) atTop (𝓝 0)) :
+    Tendsto (fun n : ℕ => (#(X n):ℝ) / #(progression n)) atTop (𝓝 0) := by
+  have ht : Tendsto (fun n : ℕ => (#(progression n) : ℝ) * Real.log n / n)
+      atTop (𝓝 (1/4 : ℝ)) := by
+    have hφ : Nat.totient 12 = 4 := by decide
+    simpa [progression, primes, hφ, Function.comp_def,one_div] using
+      (Nat.tendsto_card_prime_modEq_mul_log_div_atTop (by decide : Nat.Coprime 11 12)).comp
+        (tendsto_natCast_atTop_atTop (R:=ℝ))
+  have hv := h.div ht (by norm_num : (1/4 : ℝ) ≠ 0)
+  rw [zero_div] at hv
+  apply hv.congr'
+  filter_upwards [eventually_gt_atTop 1] with n hn
+  have hn' : (1:ℝ) < n := by exact_mod_cast hn
+  have hh : Real.log n / n ≠ 0 := by have := Real.log_pos hn'; positivity
+  simp only [Pi.div_apply,mul_div_assoc _ (Real.log n) (n:ℝ)]
+  exact mul_div_mul_right _ _ hh
+
+/-- For fixed k and T, the proportion of primes 11 modulo 12 giving a power
+whose exponent has fewer than k divisors outside T tends to zero. -/
+theorem exponent_divisors (k : ℕ) (T : Finset ℕ) :
+    Tendsto (fun n : ℕ => (#(limited k T n):ℝ) / #(progression n)) atTop (𝓝 0) :=
+  relative _ (limited_scale k T)
+
+private theorem count_bound (j : ℕ) : #j.divisors ≤ 2^j.primeFactorsList.length := by
+  by_cases hj : j = 0
+  · simp [hj]
+  rw [Nat.card_divisors hj, ← ArithmeticFunction.cardFactors_apply,
+    ArithmeticFunction.cardFactors_eq_sum_factorization,Finsupp.sum,← prod_pow_eq_pow_sum]
+  apply Finset.prod_le_prod
+  intro p _
+  exact Nat.lt_two_pow_self
+
+noncomputable def few_exponents (k n : ℕ) : Finset ℕ := by
+  classical
+  exact (progression n).filter (fun p => ∃ j : ℕ, a p = 4^j ∧ j.primeFactorsList.length ≤ k)
+
+/-- Relative to all primes 11 modulo 12, those giving a power of four
+whose exponent has at most k prime factors with multiplicity have density zero. -/
+theorem simple_exponent_zero (k : ℕ) :
+    Tendsto (fun n : ℕ => (#(few_exponents k n):ℝ) / #(progression n)) atTop (𝓝 0) := by
+  classical
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+    (exponent_divisors (2^k+1) ∅) (fun _ => by positivity) ?_
+  intro n
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  apply Nat.cast_le.mpr
+  apply card_le_card
+  intro p hp
+  obtain ⟨hp,j,hj,hk⟩ := mem_filter.mp hp
+  refine mem_filter.mpr ⟨hp,j,hj,?_⟩
+  simpa using (Nat.lt_succ_of_le ((count_bound j).trans
+    (Nat.pow_le_pow_right (by decide : 0 < 2) hk)))
 
 end PrimeSieve
