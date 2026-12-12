@@ -17,9 +17,10 @@ prime-power **term** matters throughout.
 
 ## Descent and products
 
-Suppose a(n) is a prime power and n gives a unit step. For any odd prime p
-with p² dividing n and p²−1 dividing n−1, [Descent](A211384Descent.lean)
-proves the square itself gives a unit step and p > 500. The rounding gap
+Suppose n gives a unit step. For an odd prime p with p² dividing n and
+p²−1 dividing n−1, [Descent](A211384Descent.lean) proves the square itself
+gives a unit step whenever a(p²) is a prime power. If a(n) is a prime power,
+this local hypothesis is automatic and the proof also gives p > 500. The rounding gap
 at p² is at most a(p). Its residue modulo a(p)−1 is a power of the base.
 The base cannot divide the gap because the predecessor term at p² divides
 the one at n. This leaves exactly 1.
@@ -28,7 +29,7 @@ the one at n. This leaves exactly 1.
   For D = a(p+1) − a(p), one has Dᵐ > a(p), and a(p+1) divides Dᵐ−1
   for even m or Dᵐ+1 for odd m.
 - [Nested](A211384Nested.lean) proves the exponent relative to a(p) factors
-  through a(p²) when p² < n. In particular it is composite at p^(2k) for k > 1.
+  through a(p²) when p² < n and a(n) is a prime power. In particular it is composite at p^(2k) for k > 1.
 - [Amplification](A211384Amplification.lean) proves that at every odd n > 1
   with a prime-power term, the product of the terms at its prime factors
   divides a(n), with multiplicities included. At a unit step with prime

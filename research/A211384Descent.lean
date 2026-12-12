@@ -53,27 +53,20 @@ private theorem gap {r s t x : ℕ} (hr : r.Prime) (ht : 0 < t) (hs : 0 < s)
   rw [hk0,pow_zero] at hh
   omega
 
-theorem square {p n : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p)
+theorem local_square {p n : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p)
     (hd : p^2 ∣ n) (hd' : p^2-1 ∣ n-1)
-    (hn : IsPrimePow (a n)) (hu : a n = a (n-1)+1) :
-    a (p^2) = a (p^2-1)+1 ∧ IsPrimePow (a (p^2)) := by
-  obtain ⟨r,v,hr,hv,he⟩ := (isPrimePow_nat_iff _).mp hn
-  obtain ⟨s,_,hs⟩ := (Nat.dvd_prime_pow hr).mp
-    (show a (p^2) ∣ r^v by rw [he]; exact term_dvd hd)
+    (hn : IsPrimePow (a (p^2))) (hu : a n = a (n-1)+1) :
+    a (p^2) = a (p^2-1)+1 := by
+  obtain ⟨r,s,hr,hs0,he⟩ := (isPrimePow_nat_iff _).mp hn
+  have hs := he.symm
   obtain ⟨t,_,ht⟩ := (Nat.dvd_prime_pow hr).mp
     (show a p ∣ r^s by rw [← hs]; exact term_dvd (dvd_pow_self _ (by decide : 2 ≠ 0)))
   have h₀ : 3 ≤ p^2 := by nlinarith
-  have hs0 : 0 < s := by
-    have hge : p^2 ≤ a (p^2) := increasing.id_le (p^2)
-    by_contra! h
-    rw [show s=0 by omega,pow_zero] at hs
-    omega
   have ht0 : 0 < t := by
     have hge : p ≤ a p := increasing.id_le p
     by_contra! h
     rw [show t=0 by omega,pow_zero] at ht
     omega
-  refine ⟨?_,(isPrimePow_nat_iff _).mpr ⟨r,s,hr,hs0,hs.symm⟩⟩
   rw [hs]
   apply gap hr ht0 hs0
   · rw [← ht,OMA.A211384.prime_increment p hp3 hp,Nat.add_sub_cancel]
@@ -85,8 +78,26 @@ theorem square {p n : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p)
     exact step_bound _ h₀
   · intro h
     have h₁ := h.trans (term_dvd hd')
-    have h₂ : r ∣ a (n-1)+1 := by rw [← hu,← he]; exact dvd_pow_self r hv.ne'
+    have h₂ : r ∣ a (n-1)+1 := by
+      rw [← hu]
+      exact (dvd_pow_self r hs0.ne').trans (he.symm ▸ term_dvd hd)
     exact hr.not_dvd_one ((Nat.dvd_add_right h₁).mp h₂)
+
+theorem square {p n : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p)
+    (hd : p^2 ∣ n) (hd' : p^2-1 ∣ n-1)
+    (hn : IsPrimePow (a n)) (hu : a n = a (n-1)+1) :
+    a (p^2) = a (p^2-1)+1 ∧ IsPrimePow (a (p^2)) := by
+  obtain ⟨r,v,hr,hv,he⟩ := (isPrimePow_nat_iff _).mp hn
+  obtain ⟨s,_,hs⟩ := (Nat.dvd_prime_pow hr).mp
+    (show a (p^2) ∣ r^v by rw [he]; exact term_dvd hd)
+  have hl : 0 < s := by
+    have h₀ : 3 ≤ p^2 := by nlinarith
+    have hge : p^2 ≤ a (p^2) := increasing.id_le (p^2)
+    by_contra! h
+    rw [show s=0 by omega,pow_zero] at hs
+    omega
+  have hv' := (isPrimePow_nat_iff _).mpr ⟨r,s,hr,hl,hs.symm⟩
+  exact ⟨local_square hp hp3 hd hd' hv' hu,hv'⟩
 
 theorem even_exponent {p k : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p) (hk : 0 < k)
     (hn : IsPrimePow (a (p^(2*k)))) (hu : a (p^(2*k)) = a (p^(2*k)-1)+1) :
