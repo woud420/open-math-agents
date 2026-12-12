@@ -1,6 +1,6 @@
-"""Generate Lean certificates for A211384Prefix and A211384Extension.
+"""Generate Lean certificates for the A211384 prefix and its extensions.
 
-Run with 20000 to reproduce the base table, or 23437 20000 for the extension.
+Use 20000 for the base table, then 23437 20000 and 50000 23437 for the extensions.
 Lean checks every row against the greedy recurrence.
 """
 
@@ -49,7 +49,8 @@ def extension(start, limit):
         yield f"  | {i} => 0x{word:x}"
     yield "  | _ => 0\n"
     yield "def lookup (n : ℕ) : ℕ :="
-    yield f"  if n ≤ {start} then entry n else"
+    previous = "A211384Extension.lookup" if start == 23437 else "entry"
+    yield f"  if n ≤ {start} then {previous} n else"
     yield f"    let i := n-{start+1}"
     yield f"    (extra (i/256) >>> ((i%256)*{width})) % (2^{width})\n"
     yield "set_option maxRecDepth 20000"
