@@ -433,4 +433,91 @@ theorem arbitrarily_many (K : ℕ) :
 
 #print axioms arbitrarily_many
 
+/-- For widths 3p with p prime and p = 3 modulo 4, p greater than 3,
+the construction yields precisely two choices of block length. -/
+theorem two_blocks {p : ℕ} (hp : p.Prime) (h3 : 3 < p) (h4 : p % 4 = 3) (k : ℕ) :
+    fits (3*p) k ↔ k = 0 ∨ k = 1 := by
+  constructor
+  · rintro ⟨hu,hv⟩
+    obtain ⟨x,y,hx,hy,h⟩ := Nat.dvd_mul.mp hu
+    rcases (Nat.dvd_prime hp).mp hy with rfl|ey
+    · rcases (Nat.dvd_prime Nat.prime_three).mp hx with h₁|h₁ <;> simp [h₁] at h <;> omega
+    · subst y
+      rcases (Nat.dvd_prime Nat.prime_three).mp hx with rfl|rfl
+      · simp at h
+        have hd : p+1 ∣ 4 := by
+          have hbase : p+1 ∣ 3*(p+1) := dvd_mul_left ..
+          have hv' : p+1 ∣ 3*p-1 := by rwa [show p+1 = 2*k+2 by omega]
+          have := Nat.dvd_sub hbase hv'
+          rwa [show 3*(p+1)-(3*p-1)=4 by omega] at this
+        have := Nat.le_of_dvd (by decide) hd
+        omega
+      · have := Nat.le_of_dvd (by omega : 0 < 3*p-1) hv
+        omega
+  · rintro (rfl|rfl) <;> rw [fits] <;> constructor
+    · exact one_dvd _
+    · omega
+    · exact dvd_mul_right ..
+    · omega
+
+theorem infinitely_many_two_blocks :
+    Set.Infinite {d : ℕ | (∃ r, d = 2*r+3) ∧ (∀ k, fits d k ↔ k = 0 ∨ k = 1)} := by
+  apply Set.infinite_of_forall_exists_gt
+  intro B
+  obtain ⟨p,hp,hpr,h4⟩ := Nat.forall_exists_prime_gt_and_modEq (B+3)
+    (by decide : (4:ℕ) ≠ 0) (by decide : Nat.Coprime 3 4)
+  have he : p % 4 = 3 := h4
+  exact ⟨3*p,⟨⟨(3*p-3)/2,by omega⟩,two_blocks hpr (by omega) he⟩,by omega⟩
+
+#print axioms infinitely_many_two_blocks
+
+/-- A converse only on the widths with two eligible blocks would suffice.
+Only the shape of the smaller factor needs to be recognized. -/
+theorem exact_if_recognized
+    (recognize : ∀ r p : ℕ, p.Prime → 3 < p → p % 4 = 3 → 2*r+3 = 3*p →
+      ∀ z ∈ decomps (2*r+3) (total r), ∃ k, fits (2*r+3) k ∧
+        (10*10^(2*k+1)-1)*(z.1:ℤ) = 19*(10^(2*k+1)-1)*(10^(2*r+2)-1)) :
+    Set.Infinite {N : ℕ | ∃ d : ℕ, IsConcat d N ∧ (decomps d N).card = 2} := by
+  apply Set.infinite_of_forall_exists_gt
+  intro B
+  obtain ⟨p,hp,hpr,h4⟩ := Nat.forall_exists_prime_gt_and_modEq (B+3)
+    (by decide : (4:ℕ) ≠ 0) (by decide : Nat.Coprime 3 4)
+  let r := (3*p-3)/2
+  have hr : 2*r+3 = 3*p := by change p % 4 = 3 at h4; unfold r; omega
+  have hf : ∀ k, fits (2*r+3) k ↔ k = 0 ∨ k = 1 := by
+    rw [hr]
+    exact two_blocks hpr (by omega) h4
+  refine ⟨total r,⟨2*r+3,total_concat r,?_⟩,?_⟩
+  · have low := count_lower r {0,1} (by simp [hf])
+    have card : ({0,1} : Finset ℕ).card = 2 := by decide
+    rw [card] at low
+    refine le_antisymm ?_ low
+    rw [← card]
+    choose! f hfit heq using recognize r p hpr (by omega) h4 hr
+    apply Finset.card_le_card_of_injOn f
+    · intro z hz
+      simpa using (hf _).mp (hfit z hz)
+    · intro x hx y hy hxy
+      have hl := heq x hx
+      rw [hxy] at hl
+      have hpw : 0 < (10:ℤ)^(2*f y+1) := by positivity
+      have hne : (10*10^(2*f y+1)-1:ℤ) ≠ 0 := by omega
+      have he : x.1 = y.1 := by exact_mod_cast mul_left_cancel₀ hne (hl.trans (heq y hy).symm)
+      have hx' := (Finset.mem_filter.mp hx).2
+      have hy' := (Finset.mem_filter.mp hy).2
+      have hxpos := (pal_range (by omega) hx'.2.1).1
+      have hxne : y.1 ≠ 0 := by rw [← he]; exact (lt_of_lt_of_le (by positivity) hxpos).ne'
+      have hprod := hx'.2.2.2.trans hy'.2.2.2.symm
+      rw [he] at hprod
+      exact Prod.ext he (mul_left_cancel₀ hxne hprod)
+  · obtain ⟨hu,_⟩ := pal_range (by omega) (upper_pal r)
+    have h1 : 1 ≤ upper r := le_trans (by exact Nat.one_le_pow _ _ (by decide)) hu
+    have hh := Nat.lt_two_pow_self (n:=B)
+    have h2 : 2^B ≤ (10:ℕ)^(2*r+3) :=
+      (Nat.pow_le_pow_left (by decide : 2 ≤ 10) B).trans (Nat.pow_le_pow_right (by decide) (by omega))
+    exact (hh.trans_le h2).trans_le (le_trans
+      (Nat.le_mul_of_pos_right _ h1) (Nat.le_add_left _ _))
+
+#print axioms exact_if_recognized
+
 end PalProducts
