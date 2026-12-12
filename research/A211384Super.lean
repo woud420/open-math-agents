@@ -11,13 +11,13 @@ The initial definitions and recurrence lemmas are adapted under Apache 2.0 from
 Left to Solve at revision 399367a70921e6fe29da1977f4b5a033a50376c0, statement
 oeis-a211384 and reductions oeis-a211384.R1 and oeis-a211384.R1.H1.R1.
 
-If the ratio across a factor of 54 stayed bounded on infinitely many windows,
+If the ratio on any fixed scale greater than four stayed bounded infinitely often,
 the prime number theorem in arithmetic progressions would give intervals on
-which the integer multipliers for 2 or 27 are constant. These intervals force
-arbitrary powers of 3 to divide terms at coprime indices. A final use of the
+which the integer multipliers for 2, 3 and 4 are constant. These intervals force
+arbitrary powers of 2 to divide terms at coprime indices. A final use of the
 prime number theorem places the two divisibilities in a gap too short for both.
 
-The results are rapid, superpolynomial and exponent_lower. They constrain
+The results are above_four, superpolynomial and exponent_lower. They constrain
 possible powers of four without excluding them.
 -/
 /-!
@@ -185,10 +185,9 @@ open OMA.S_oeis_a211384 OMA.R_oeis_a211384_R1_H1_R1
 
 private def primes (q r n : ℕ) := (Ioc 0 n).filter (fun p => p.Prime ∧ p ≡ r [MOD q])
 
-/-- Each fixed reduced class eventually has arbitrarily many representatives in
-the interval (n,2n]. The logarithmic weights avoid an estimate for log(2n)/log n. -/
-private theorem dense {q r : ℕ} (hq : q ≠ 0) (hr : r.Coprime q) (K : ℕ) :
-    ∀ᶠ n : ℕ in atTop, K < #(primes q r (2*n) \ primes q r n) := by
+/-- PNT in progressions on every fixed proportional interval. -/
+private theorem dense {q r D : ℕ} (hq : q ≠ 0) (hr : r.Coprime q) (hD : 0 < D) (K : ℕ) :
+    ∀ᶠ n : ℕ in atTop, K < #(primes q r ((D+1)*n) \ primes q r (D*n)) := by
   have : NeZero q := ⟨hq⟩
   let c := (q.totient : ℝ)⁻¹
   have hc : 0 < c := inv_pos.mpr (by exact_mod_cast Nat.totient_pos.mpr (NeZero.pos q))
@@ -197,34 +196,37 @@ private theorem dense {q r : ℕ} (hq : q ≠ 0) (hr : r.Coprime q) (K : ℕ) :
     simpa [F, primes, Function.comp_def] using
       (Chebyshev.tendsto_sum_log_prime_modEq_div_atTop hr).comp
         (tendsto_natCast_atTop_atTop (R:=ℝ))
-  have ht : Tendsto (fun n : ℕ => 2*n) atTop atTop := by
-    exact tendsto_atTop_mono (fun n => show n ≤ 2*n by omega) tendsto_id
+  have ht (i : ℕ) (hi : 0 < i) : Tendsto (fun n : ℕ => i*n) atTop atTop :=
+    tendsto_atTop_mono (fun n => Nat.le_mul_of_pos_left n hi) tendsto_id
   have he : Tendsto (fun n : ℕ => Real.log n / n) atTop (𝓝 0) := by
     simpa [Function.comp_def] using Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp
       (tendsto_natCast_atTop_atTop (R:=ℝ))
-  have hx := ((hu.comp ht).const_mul 2).sub hu
-  have hy := ((he.comp ht).const_mul 2).const_mul (K:ℝ)
+  have hx := ((hu.comp (ht (D+1) (by omega))).const_mul ((D:ℝ)+1)).sub
+    ((hu.comp (ht D hD)).const_mul (D:ℝ))
+  have hy := ((he.comp (ht (D+1) (by omega))).const_mul ((D:ℝ)+1)).const_mul (K:ℝ)
   filter_upwards [hy.eventually_lt hx (by linarith), eventually_gt_atTop 0] with n h hn
-  simp only [Function.comp_apply, Nat.cast_mul, Nat.cast_ofNat] at h
-  have h' : (K:ℝ) * Real.log (2*n) < F (2*n) - F n := by
+  simp only [Function.comp_apply, Nat.cast_mul, Nat.cast_add, Nat.cast_one] at h
+  have h' : (K:ℝ) * Real.log ((D+1)*n) < F ((D+1)*n) - F (D*n) := by
     have hn' : 0 < (n:ℝ) := by positivity
+    have hd' : 0 < (D:ℝ) := by positivity
     field_simp at h
     linarith
-  have hsub : primes q r n ⊆ primes q r (2*n) :=
-    filter_subset_filter _ (Finset.Ioc_subset_Ioc (by rfl) (by omega))
-  have hd : F (2*n) - F n = ∑ p ∈ primes q r (2*n) \ primes q r n, Real.log p :=
+  have hsub : primes q r (D*n) ⊆ primes q r ((D+1)*n) :=
+    filter_subset_filter _ (Finset.Ioc_subset_Ioc (by rfl) (Nat.mul_le_mul_right _ (by omega)))
+  have hd : F ((D+1)*n) - F (D*n) =
+      ∑ p ∈ primes q r ((D+1)*n) \ primes q r (D*n), Real.log p :=
     sub_eq_iff_eq_add.mpr (sum_sdiff hsub).symm
   rw [hd] at h'
   by_contra! hs
-  have hh := Finset.sum_le_card_nsmul (primes q r (2*n) \ primes q r n)
-    (fun p => Real.log p) (Real.log (2*n)) (by
+  have hh := Finset.sum_le_card_nsmul (primes q r ((D+1)*n) \ primes q r (D*n))
+    (fun p => Real.log p) (Real.log ((D+1)*n)) (by
       intro p hp
       obtain ⟨hp₀,hp₁⟩ := Finset.mem_Ioc.mp
         (Finset.mem_filter.mp (Finset.mem_sdiff.mp hp).1).1
       exact Real.log_le_log (by positivity) (by exact_mod_cast hp₁))
   rw [nsmul_eq_mul] at hh
   exact h'.not_ge (hh.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hs)
-    (Real.log_nonneg (by exact_mod_cast (show 1 ≤ 2*n by omega)))))
+    (Real.log_nonneg (by exact_mod_cast (show 1 ≤ (D+1)*n from Nat.mul_pos (by omega) hn)))))
 
 private theorem pos (n : ℕ) (hn : 0 < n) : 0 < a n := by
   induction n using Nat.strong_induction_on with
@@ -292,16 +294,16 @@ private theorem equal_ratio {C k x y : ℕ} (hc : Q k y ≤ C) (h : x ≤ y)
     h₂ (by rw [Nat.mul_sub]; omega) (by omega)
 
 /-- A bounded factor of increase across sparse windows is enough. -/
-def Slow (C : ℕ) : Prop := ∃ᶠ n : ℕ in atTop, a (54*n) ≤ C*a n
+def Slow (C : ℕ) : Prop := ∃ D : ℕ, 0 < D ∧ ∃ᶠ n : ℕ in atTop, a (4*((D+1)*n)) ≤ C*a (D*n)
 
-private theorem band {C k n p : ℕ} (hp : n < p) (hp' : p ≤ 2*n)
-    (hk : k ≤ 27) (hs : a (54*n) ≤ C*a n) :
+private theorem band {C k n t p : ℕ} (hp : n < p) (hp' : p ≤ t)
+    (hk : k ≤ 4) (hs : a (4*t) ≤ C*a n) :
     Q k p ≤ C ∧ score C k p / a n ≤ C*C+C := by
-  have hu : k*p ≤ 54*n := by
+  have hu : k*p ≤ 4*t := by
     have := Nat.mul_le_mul hk hp'
     omega
   have ha := (increasing.monotone hu).trans hs
-  have hb := (increasing.monotone (show p ≤ 54*n by omega)).trans hs
+  have hb := (increasing.monotone (show p ≤ 4*t by omega)).trans hs
   constructor
   · apply Nat.div_le_of_le_mul
     rw [mul_comm (a p) C]
@@ -310,13 +312,13 @@ private theorem band {C k n p : ℕ} (hp : n < p) (hp' : p ≤ 2*n)
     rw [mul_comm, Nat.add_mul, mul_assoc]
     exact Nat.add_le_add (Nat.mul_le_mul_left _ hb) ha
 
-private theorem pair {q r n : ℕ} {K : ℕ} (h :
-    K+1 < #(primes q r (2*n) \ primes q r n)) (f : ℕ → ℕ)
-    (hbound : ∀ p, n < p → p ≤ 2*n → f p ≤ K) :
-    ∃ u v, n < u ∧ u < v ∧ v ≤ 2*n ∧ u ≡ r [MOD q] ∧
+private theorem pair {q r n t : ℕ} {K : ℕ} (h :
+    K+1 < #(primes q r t \ primes q r n)) (f : ℕ → ℕ)
+    (hbound : ∀ p, n < p → p ≤ t → f p ≤ K) :
+    ∃ u v, n < u ∧ u < v ∧ v ≤ t ∧ u ≡ r [MOD q] ∧
       v ≡ r [MOD q] ∧ v.Prime ∧ f u = f v := by
-  let s := primes q r (2*n) \ primes q r n
-  have mem {x : ℕ} (hx : x ∈ s) : n < x ∧ x ≤ 2*n ∧ x ≡ r [MOD q] ∧ x.Prime := by
+  let s := primes q r t \ primes q r n
+  have mem {x : ℕ} (hx : x ∈ s) : n < x ∧ x ≤ t ∧ x ≡ r [MOD q] ∧ x.Prime := by
     simp only [s, primes] at hx
     grind
   have hf : Set.MapsTo f (↑s) ↑(Finset.range (K+1)) := by
@@ -331,18 +333,20 @@ private theorem pair {q r n : ℕ} {K : ℕ} (h :
   · exact ⟨v,u,hv₁,hvu,hu₂,hrv,hru,hu₃,he.symm⟩
 
 private theorem plateau {C q r : ℕ} (hc : Slow C) (hq : q ≠ 0) (hr : r.Coprime q)
-    (k : ℕ) (hk : k ≤ 27) :
+    (k : ℕ) (hk : k ≤ 4) :
     ∃ p, 2 < p ∧ p.Prime ∧ p ≡ r [MOD q] ∧ Q k p ≤ C ∧
       ∀ x, p-q ≤ x → x ≤ p → Q k x = Q k p := by
+  obtain ⟨D,hD,hc⟩ := hc
   obtain ⟨n,⟨hs,hm⟩,hn⟩ := ((hc.and_eventually
-    (dense hq hr (C*C+C+1))).and_eventually (eventually_gt_atTop 2)).exists
-  obtain ⟨u,v,hu,huv,hv,hru,hrv,hpv,heq⟩ := pair hm (fun x => score C k x / a n)
+    (dense hq hr hD (C*C+C+1))).and_eventually (eventually_gt_atTop 2)).exists
+  have hn' := Nat.le_mul_of_pos_left n hD
+  obtain ⟨u,v,hu,huv,hv,hru,hrv,hpv,heq⟩ := pair hm (fun x => score C k x / a (D*n))
     (fun _ hx hx' => (band hx hx' hk hs).2)
   have hqv : q ≤ v-u := Nat.le_of_dvd (by omega)
     ((Nat.modEq_iff_dvd' huv.le).mp (hru.trans hrv.symm))
-  have hs' := Nat.lt_div_mul_add (a:=score C k v) (pos n (by omega))
+  have hs' := Nat.lt_div_mul_add (a:=score C k v) (pos (D*n) (by omega))
   rw [← heq] at hs'
-  have hw := Nat.div_mul_le_self (score C k u) (a n)
+  have hw := Nat.div_mul_le_self (score C k u) (a (D*n))
   have hb := (band (hu.trans huv) hv hk hs).1
   refine ⟨v,by omega,hpv,hrv,hb,?_⟩
   intro x hx hx'
@@ -352,63 +356,56 @@ private theorem plateau {C q r : ℕ} (hc : Slow C) (hq : q ≠ 0) (hr : r.Copri
   have := increasing.monotone (hu.le.trans hux)
   omega
 
-private theorem div3_Q {p k : ℕ} (hp : p.Prime) (h3 : 3 ≤ p) (hk : 3 ∣ a k) :
-    3 ∣ Q k p := by
-  have hp2 := hp.odd_of_ne_two (by omega)
-  have he : 2 ∣ p-1 := by obtain ⟨t,ht⟩ := hp2; omega
-  have hprev := (show 3 ∣ a 2 by decide).trans (term_dvd he)
-  have hunit := OMA.A211384.prime_increment p h3 hp
-  have hx : 3 ∣ Q k p * a p := by
+private theorem raise_power {p k m x j : ℕ} (hp : p.Prime)
+    (hp3 : 3 ≤ p) (hp4 : 4 ∣ p-1) (hk : 2 ∣ a k) (he : Q k x = Q k p)
+    (hm : 2^j ∣ a m) (hx : m ∣ x) : 2^(j+1) ∣ a (k*x) := by
+  have hprev := (show 2 ∣ a 4 by decide).trans (term_dvd hp4)
+  have hunit := OMA.A211384.prime_increment p hp3 hp
+  have hmul : 2 ∣ Q k p * a p := by
     rw [mul_Q]
     exact hk.trans (term_dvd (dvd_mul_right ..))
-  exact (Nat.prime_three.dvd_mul.mp hx).resolve_right (by omega)
-
-private theorem raise_power {p k m x j : ℕ} (hp : p.Prime)
-    (hp3 : 3 ≤ p) (hk : 3 ∣ a k) (he : Q k x = Q k p)
-    (hm : 3^j ∣ a m) (hx : m ∣ x) : 3^(j+1) ∣ a (k*x) := by
+  have hQ := (Nat.prime_two.dvd_mul.mp hmul).resolve_right (by omega)
   rw [← mul_Q,he,pow_succ']
-  exact Nat.mul_dvd_mul (div3_Q hp hp3 hk) (hm.trans (term_dvd hx))
+  exact Nat.mul_dvd_mul hQ (hm.trans (term_dvd hx))
 
-set_option maxRecDepth 24000 in
-private theorem twenty_seven : 3 ∣ a 27 := by decide +kernel
+private theorem four_coprime {m : ℕ} (h : Odd m) : Nat.Coprime 4 m :=
+  (Nat.coprime_two_left.mpr h).mul_left (Nat.coprime_two_left.mpr h)
 
-/-- The odd multiplier 27 lets us keep the indices odd. -/
-theorem odd_power {C : ℕ} (hc : Slow C) (j : ℕ) :
-    ∃ m, 0 < m ∧ Odd m ∧ 3^j ∣ a m := by
+/-- Grow the power of two at an odd index by using a prime congruent to 1 modulo 4. -/
+private theorem odd_power {C : ℕ} (hc : Slow C) (j : ℕ) :
+    ∃ m, 0 < m ∧ Odd m ∧ 2^j ∣ a m := by
   induction j with
   | zero => exact ⟨1,by decide,by decide,by simp⟩
   | succ j ih =>
     obtain ⟨m,hm,ho,hd⟩ := ih
-    have hr : (m+2).Coprime (2*m) := by
-      apply Nat.Coprime.mul_right
-      · exact Nat.coprime_two_right.mpr (by obtain ⟨t,ht⟩ := ho; exact ⟨t+1,by omega⟩)
-      · rw [Nat.add_comm,Nat.coprime_add_self_left]
-        exact Nat.coprime_two_left.mpr ho
-    obtain ⟨p,hp,hpr,hrp,_,hs⟩ := plateau hc (by omega : 2*m ≠ 0) hr 27 (by decide)
-    have hx : m ∣ p-2 := by
-      have ht := hrp.of_dvd (dvd_mul_left m 2)
-      have hr2 : m+2 ≡ 2 [MOD m] := by rw [Nat.add_comm]; exact Nat.add_mod_right _ _
-      exact (Nat.modEq_iff_dvd' (by omega : 2 ≤ p)).mp (hr2.symm.trans ht.symm)
-    have hodd : Odd (27*(p-2)) := by
+    obtain ⟨r,hr4,hrm⟩ := Nat.chineseRemainder (four_coprime ho) 1 2
+    have hr : r.Coprime (4*m) := Nat.Coprime.mul_right
+      (by rw [Nat.coprime_iff_gcd_eq_one,hr4.gcd_eq]; simp)
+      (by rw [Nat.coprime_iff_gcd_eq_one,hrm.gcd_eq]; exact Nat.coprime_two_left.mpr ho)
+    obtain ⟨p,hp,hpr,hrp,_,hs⟩ := plateau hc (by omega : 4*m ≠ 0) hr 3 (by decide)
+    have hx : m ∣ p-2 := (Nat.modEq_iff_dvd' (by omega : 2 ≤ p)).mp
+      ((hrp.of_dvd (dvd_mul_left m 4)).trans hrm).symm
+    have hp4 : 4 ∣ p-1 := (Nat.modEq_iff_dvd' (by omega : 1 ≤ p)).mp
+      ((hrp.of_dvd (dvd_mul_right 4 m)).trans hr4).symm
+    have hodd : Odd (3*(p-2)) := by
       obtain ⟨t,ht⟩ := hpr.odd_of_ne_two (by omega)
-      exact ⟨27*t-14,by omega⟩
-    exact ⟨27*(p-2),by omega,hodd,raise_power hpr hp twenty_seven
+      exact ⟨3*t-2,by omega⟩
+    exact ⟨3*(p-2),by omega,hodd,raise_power hpr hp hp4 (by decide : 2 ∣ a 3)
       (hs (p-2) (by omega) (by omega)) hd hx⟩
 
-/-- Grow the same power at a second index coprime to a specified odd modulus. -/
-theorem avoiding_power {C : ℕ} (hc : Slow C) {d : ℕ} (hod : Odd d)
-    (j : ℕ) : ∃ m, 0 < m ∧ m.Coprime d ∧ 3^j ∣ a m := by
+private theorem avoiding_power {C : ℕ} (hc : Slow C) {d : ℕ} (hod : Odd d)
+    (j : ℕ) : ∃ m, 0 < m ∧ m.Coprime d ∧ 4 ∣ m ∧ 2^j ∣ a m := by
   have hd : 0 < d := by obtain ⟨t,ht⟩ := hod; omega
   have h2 := Nat.coprime_two_left.mpr hod
   induction j with
-  | zero => exact ⟨1,by decide,Nat.coprime_one_left _,by simp⟩
+  | zero => exact ⟨4,by decide,four_coprime hod,dvd_rfl,by simp⟩
   | succ j ih =>
-    obtain ⟨m,hm,hcop,ha⟩ := ih
+    obtain ⟨m,hm,hcop,hm4,ha⟩ := ih
     obtain ⟨r,hrm,hrd⟩ := Nat.chineseRemainder hcop 1 2
     have hr : r.Coprime (m*d) := Nat.Coprime.mul_right
       (by rw [Nat.coprime_iff_gcd_eq_one,hrm.gcd_eq]; simp)
       (by rw [Nat.coprime_iff_gcd_eq_one,hrd.gcd_eq]; exact h2)
-    obtain ⟨p,hp,hpr,hrp,_,hs⟩ := plateau hc (by positivity : m*d ≠ 0) hr 2 (by decide)
+    obtain ⟨p,hp,hpr,hrp,_,hs⟩ := plateau hc (by positivity : m*d ≠ 0) hr 4 (by decide)
     have hx : m ∣ p-1 := (Nat.modEq_iff_dvd' (by omega : 1 ≤ p)).mp
       ((hrp.of_dvd (dvd_mul_right m d)).trans hrm).symm
     have hz : (p-1).Coprime d := by
@@ -417,15 +414,14 @@ theorem avoiding_power {C : ℕ} (hc : Slow C) {d : ℕ} (hod : Odd d)
       rw [Nat.coprime_iff_gcd_eq_one,ht.gcd_eq]
       simp
     have hmd : 0 < m*d := Nat.mul_pos hm hd
-    exact ⟨2*(p-1),by omega,h2.mul_left hz,raise_power hpr hp (by decide : 3 ∣ a 2)
-      (hs (p-1) (by omega) (by omega)) ha hx⟩
+    exact ⟨4*(p-1),by omega,(four_coprime hod).mul_left hz,dvd_mul_right ..,
+      raise_power hpr hp (hm4.trans hx) (by decide : 2 ∣ a 4)
+        (hs (p-1) (by omega) (by omega)) ha hx⟩
 
-/-- The ratio over a factor of 54 tends to infinity. -/
-theorem rapid (C : ℕ) : ∀ᶠ n : ℕ in atTop, C * a n < a (54*n) := by
-  by_contra h
-  have hc : Slow C := by simpa only [Slow, not_eventually, not_lt] using h
+theorem no_slow (C : ℕ) : ¬ Slow C := by
+  intro hc
   obtain ⟨d,hd,hod,hda⟩ := odd_power hc C
-  obtain ⟨m,hm,hcop,hma⟩ := avoiding_power hc hod C
+  obtain ⟨m,hm,hcop,_,hma⟩ := avoiding_power hc hod C
   obtain ⟨s,hs⟩ := hod
   have hi : 2*(s+1) ≡ 1 [MOD d] := by
     rw [show 2*(s+1) = 1+d by omega]
@@ -444,38 +440,71 @@ theorem rapid (C : ℕ) : ∀ᶠ n : ℕ in atTop, C * a n < a (54*n) := by
     ((hrp.of_dvd (dvd_mul_right m d)).trans hrm).symm
   have hy : d ∣ 2*p-1 := (Nat.modEq_iff_dvd' (by omega : 1 ≤ 2*p)).mp
     ((((hrp.of_dvd (dvd_mul_left d m)).trans hrd).mul_left 2).trans hi).symm
-  have hu : 3^C ∣ a (2*(p-1)) := hma.trans (term_dvd (hx.trans (dvd_mul_left ..)))
-  have hv : 3^C ∣ a (2*p-1) := hda.trans (term_dvd hy)
+  have hu : 2^C ∣ a (2*(p-1)) := hma.trans (term_dvd (hx.trans (dvd_mul_left ..)))
+  have hv : 2^C ∣ a (2*p-1) := hda.trans (term_dvd hy)
   have hl := increasing (show 2*(p-1) < 2*p-1 by omega)
   have hg := Nat.le_of_dvd (Nat.sub_pos_of_lt hl) (Nat.dvd_sub hv hu)
   have htop := increasing (show 2*p-1 < 2*p by omega)
   have heq := mul_Q 2 (p-1)
   rw [hEq (p-1) (by omega) (by omega)] at heq
-  have hpow := (Nat.lt_two_pow_self (n:=C)).trans_le
-    (Nat.pow_le_pow_left (by decide : 2 ≤ 3) C)
+  have hpow := Nat.lt_two_pow_self (n:=C)
   have hsum := mul_Q 2 p
   rw [OMA.A211384.prime_increment p hp hpr,Nat.mul_add,Nat.mul_one,heq] at hsum
   omega
 
+private theorem scaled (C D : ℕ) (hD : 0 < D) :
+    ∀ᶠ n : ℕ in atTop, C * a (D*n) < a (4*((D+1)*n)) := by
+  by_contra h
+  exact no_slow C ⟨D,hD,by simpa only [not_eventually,not_lt] using h⟩
+
+/-- Uniform in the index pair. Any fixed rational scale strictly above four works. -/
+theorem above_four (C u v : ℕ) (hv : 0 < v) (hu : 4*v < u) :
+    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, u*n ≤ v*m → C * a n < a m := by
+  let D := 8*v
+  have hD : 0 < D := by unfold D; omega
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (scaled C D hD)
+  filter_upwards [eventually_ge_atTop (D*(N+D+2))] with n hn
+  intro m hm
+  have hl : N+D+2 ≤ n/D := (Nat.le_div_iff_mul_le hD).mpr (by rwa [mul_comm])
+  let b := n/D+1
+  have h₁ : n ≤ D*b := (Nat.lt_mul_div_succ n hD).le
+  have h₂ : D*(n/D) ≤ n := Nat.mul_div_le n D
+  have h₃ : 4*((D+1)*b) ≤ m := by
+    apply Nat.le_of_mul_le_mul_left _ hv
+    have hi := Nat.mul_le_mul_right n (show 4*v+1 ≤ u by omega)
+    have hj := Nat.mul_le_mul_left (4*v+1) h₂
+    have hg : 4*v*(D+1) ≤ 4*v*(n/D) := Nat.mul_le_mul_left _ (by omega)
+    have he : v * (4*((D+1)*b)) + 4*v*(n/D) =
+        (4*v+1)*(D*(n/D)) + 4*v*(D+1) := by
+      unfold b D
+      ring
+    omega
+  exact lt_of_le_of_lt (Nat.mul_le_mul_left _ (increasing.monotone h₁))
+    ((hN b (by unfold b; omega)).trans_le (increasing.monotone h₃))
+
+theorem fivefold (C : ℕ) : ∀ᶠ n : ℕ in atTop, C * a n < a (5*n) := by
+  filter_upwards [above_four C 5 1 (by decide) (by decide)] with n hn
+  exact hn _ (by omega)
+
 private theorem power_comparison (k : ℕ) : ∃ B, ∀ n : ℕ, 0 < n → n^k ≤ B * a n := by
-  obtain ⟨N,hN⟩ := eventually_atTop.1 (rapid (108^k))
-  refine ⟨(54*(N+1))^k, ?_⟩
+  obtain ⟨N,hN⟩ := eventually_atTop.1 (fivefold (10^k))
+  refine ⟨(5*(N+1))^k, ?_⟩
   intro n
   induction n using Nat.strong_induction_on with
   | ind n ih =>
     intro hn
-    by_cases h : n ≤ 54*(N+1)
+    by_cases h : n ≤ 5*(N+1)
     · exact (Nat.pow_le_pow_left h _).trans (Nat.le_mul_of_pos_right _ (pos n hn))
-    have hlt : n/54 < n := by omega
-    have hs := hN (n/54) (by omega)
-    have hu := increasing.monotone (Nat.mul_div_le n 54)
+    have hlt : n/5 < n := by omega
+    have hs := hN (n/5) (by omega)
+    have hu := increasing.monotone (Nat.mul_div_le n 5)
     calc
-      n^k ≤ (108*(n/54))^k := Nat.pow_le_pow_left (by omega) _
-      _ = 108^k * (n/54)^k := mul_pow _ _ _
-      _ ≤ 108^k * ((54*(N+1))^k * a (n/54)) :=
+      n^k ≤ (10*(n/5))^k := Nat.pow_le_pow_left (by omega) _
+      _ = 10^k * (n/5)^k := mul_pow _ _ _
+      _ ≤ 10^k * ((5*(N+1))^k * a (n/5)) :=
         Nat.mul_le_mul_left _ (ih _ hlt (by omega))
-      _ = (54*(N+1))^k * (108^k * a (n/54)) := by ac_rfl
-      _ ≤ (54*(N+1))^k * a n := Nat.mul_le_mul_left _ (hs.le.trans hu)
+      _ = (5*(N+1))^k * (10^k * a (n/5)) := by ac_rfl
+      _ ≤ (5*(N+1))^k * a n := Nat.mul_le_mul_left _ (hs.le.trans hu)
 
 /-- The sequence eventually exceeds every fixed power of its index. -/
 theorem superpolynomial (k : ℕ) : ∀ᶠ n : ℕ in atTop, n^k < a n := by
