@@ -9,6 +9,12 @@ divisors only through the square root and tests both members of every pair.
 Each accepted row must agree with the original sequence. Python is used
 only to suggest the table. The proof includes all checks for indices from 1
 through 10000, including the initial conditions at 1 and 2.
+
+To reach prime indices through 20001, each modulus in the next 10000
+steps divides a product of at most seven terms from this prefix. This
+bounds any exponent j by 424. For each candidate p the term at (p-1)/2
+would divide 4ʲ - 1. The product of all 424 such numbers rules out
+every candidate simultaneously without computing the next 10000 terms.
 -/
 
 namespace A211384Prefix
@@ -593,10 +599,170 @@ theorem composite_lower {n : ℕ} (hn : 1 < n) (hc : ¬ n.Prime) (h : IsPrimePow
     exact le_trans (by decide : 101^2 ≤ 10001*2) (Nat.mul_le_mul hl hm2)
   · exact (Nat.pow_le_pow_left hp 2).trans (Nat.le_of_dvd (by omega) hd)
 
+/-- A product covering every possible positive exponent up to the given limit. -/
+def cover : ℕ → ℕ
+  | 0 => 1
+  | i+1 => cover i * (4^(i+1)-1)
+
+private theorem dvd_cover {j t : ℕ} (hj : 0 < j) (ht : j ≤ t) : 4^j-1 ∣ cover t := by
+  induction t with
+  | zero => omega
+  | succ t ih =>
+    rw [cover]
+    by_cases he : j = t+1
+    · rw [he]; exact dvd_mul_left ..
+    · exact dvd_mul_of_dvd_left (ih (by omega)) _
+
+private def good (f : ℕ → ℕ) (x : ℕ) : ℕ → Bool
+  | 0 => true
+  | i+1 => good f x i && x % f (5003+6*i) != 0
+
+private theorem good_row {f : ℕ → ℕ} {x i k : ℕ} (h : good f x k = true) (hi : i < k) :
+    ¬ f (5003+6*i) ∣ x := by
+  induction k with
+  | zero => omega
+  | succ k ih =>
+    rw [good,Bool.and_eq_true] at h
+    by_cases he : i = k
+    · subst k
+      simpa only [bne_iff_ne,Nat.dvd_iff_mod_eq_zero] using h.2
+    · exact ih h.1 (by omega)
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 4000000 in
+private theorem tested : good entry (cover 424) 833 = true := by decide +kernel
+
+open Finset
+
+/-- Below 20001 there are fewer than eight distinct prime factors,
+by separating 2 and 3 from the factors at least 5. -/
+private theorem count_factors {n : ℕ} (hn : 0 < n) (hl : n ≤ 20000) :
+    #n.primeFactors ≤ 7 := by
+  let U : Finset ℕ := {2,3}
+  let S := n.primeFactors \ U
+  have h5 (p : ℕ) (hp : p ∈ S) : 5 ≤ p := by
+    obtain ⟨hp,hu⟩ := mem_sdiff.mp hp
+    have h := Nat.prime_of_mem_primeFactors hp
+    simp only [U,mem_insert,mem_singleton,not_or] at hu
+    obtain ⟨i,hi⟩ := h.odd_of_ne_two hu.1
+    have := h.two_le
+    omega
+  have hb : 5^(#S) ≤ n := by
+    rw [← prod_const]
+    refine (Finset.prod_le_prod (fun _ _ => Nat.zero_le _) h5).trans ?_
+    refine le_trans ?_ (Nat.le_of_dvd hn (Nat.prod_primeFactors_dvd n))
+    exact prod_le_prod_of_subset_of_one_le (sdiff_subset) (fun _ _ => Nat.zero_le _)
+      (fun p hp _ => (Nat.prime_of_mem_primeFactors hp).pos)
+  have hc : #S ≤ 6 := by
+    by_contra! h
+    have ht := Nat.pow_le_pow_right (by decide : 0 < 5) h
+    omega
+  have ht := card_sdiff_add_card_inter n.primeFactors U
+  have hu : #(n.primeFactors ∩ U) ≤ 2 := (card_le_card inter_subset_right).trans (by decide)
+  change #S + _ = _ at ht
+  by_contra! h
+  have h6 : #S = 6 := by omega
+  have h2 : 2 ∈ n.primeFactors := by
+    have he : n.primeFactors ∩ U = U :=
+      eq_of_subset_of_card_le inter_subset_right (by rw [show #U = 2 by decide]; omega)
+    exact (mem_inter.mp (show 2 ∈ n.primeFactors ∩ U by rw [he]; decide)).1
+  have hs : S ⊆ n.primeFactors.erase 2 := by
+    intro p hp
+    obtain ⟨hp,hu⟩ := mem_sdiff.mp hp
+    exact mem_erase.mpr ⟨by rintro rfl; exact hu (by decide),hp⟩
+  have hm : 5^(#S)*2 ≤ n := by
+    refine le_trans ?_ (Nat.le_of_dvd hn (Nat.prod_primeFactors_dvd n))
+    rw [← prod_erase_mul _ _ h2,← prod_const]
+    exact Nat.mul_le_mul_right 2 ((Finset.prod_le_prod (fun _ _ => Nat.zero_le _) h5).trans
+      (prod_le_prod_of_subset_of_one_le hs (fun _ _ => Nat.zero_le _)
+        (fun p hp _ => (Nat.prime_of_mem_primeFactors (mem_erase.mp hp).2).pos)))
+  rw [h6] at hm
+  omega
+
+private theorem lcm_dvd_of_cofactors {n b : ℕ} (h : ∀ p ∈ n.primeFactors, a (n/p) ∣ b)
+    (hn : 0 < n) : n.properDivisors.lcm a ∣ b := by
+  apply Finset.lcm_dvd
+  intro d hd
+  obtain ⟨⟨c,hc⟩,hlt⟩ := Nat.mem_properDivisors.mp hd
+  have hc1 : c ≠ 1 := by rintro rfl; simp_all
+  obtain ⟨p, hpr, t, ht⟩ := Nat.exists_prime_and_dvd hc1
+  have heq : n = (d*t)*p := by rw [hc, ht]; ac_rfl
+  have hpm : p ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨hpr,heq ▸ dvd_mul_left _ _,hn.ne'⟩
+  refine dvd_trans (term_dvd ?_) (h p hpm)
+  rw [heq, Nat.mul_div_cancel _ hpr.pos]
+  exact dvd_mul_right _ _
+
+private theorem prefix_modulus {n : ℕ} (hn : 0 < n) (hl : n ≤ 20000)
+    (hmax : a 10000 < 2^104) :
+    n.properDivisors.lcm a ≤ (2^104)^7 := by
+  have hpos : 0 < ∏ p ∈ n.primeFactors, a (n/p) := by
+    apply prod_pos
+    intro p hp
+    exact pos _ (Nat.div_pos (Nat.le_of_dvd hn (Nat.dvd_of_mem_primeFactors hp))
+      (Nat.prime_of_mem_primeFactors hp).pos)
+  refine (Nat.le_of_dvd hpos (lcm_dvd_of_cofactors
+    (fun p hp => dvd_prod_of_mem (fun p => a (n/p)) hp) hn)).trans ?_
+  refine le_trans ?_ (Nat.pow_le_pow_right (by positivity : 0 < 2^104) (count_factors hn hl))
+  rw [← prod_const]
+  apply Finset.prod_le_prod (fun _ _ => Nat.zero_le _)
+  intro p hp
+  have ht : n/p ≤ n/2 := Nat.div_le_div_left (Nat.prime_of_mem_primeFactors hp).two_le (by decide)
+  exact (increasing.monotone (show n/p ≤ 10000 by omega)).trans hmax.le
+
+private theorem prefix_growth {n : ℕ} (hn : 2 ≤ n) (hl : n ≤ 20000)
+    (hmax : a 10000 < 2^104) : a n ≤ n*(2^104)^7 := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    by_cases he : n+1 = 2
+    · rw [he]; decide
+    have hm := prefix_modulus (by omega : 0 < n+1) hl hmax
+    rw [recurrence _ (by omega),Nat.add_sub_cancel,add_mul,one_mul,Nat.succ_mul]
+    exact Nat.add_le_add ((Nat.div_mul_le_self _ _).trans (ih (by omega) (by omega))) hm
+
+set_option exponentiation.threshold 500 in
+theorem doubled {p : ℕ} (hp : p.Prime) (hp' : 10000 < p) (hl : p ≤ 20001)
+    (hr : p%12 = 11) (j : ℕ) : a p ≠ 4^j := by
+  have hmax : a 10000 < 2^104 := by rw [← entries 10000 (by decide) le_rfl]; decide
+  have hu := OMA.A211384.prime_increment p (by omega) hp
+  have hbound := prefix_growth (by omega : 2 ≤ p-1) (by omega) hmax
+  have ht := Nat.mul_le_mul_right ((2^104)^7) (show p-1 ≤ 20000 by omega)
+  intro hj
+  have hj0 : 0 < j := by
+    have hl : p ≤ a p := increasing.id_le p
+    by_contra! hz
+    rw [show j=0 by omega,pow_zero] at hj
+    omega
+  have hj' : j ≤ 424 := by
+    by_contra! hz
+    have hh := Nat.pow_le_pow_right (by decide : 0 < 4) hz
+    have hx : 20000 * (2^104)^7 + 1 < 4^425 := by decide
+    omega
+  let i := (p-10007)/12
+  have hi : i < 833 := by unfold i; omega
+  have hd : 5003+6*i ∣ p-1 := ⟨2,by unfold i; omega⟩
+  apply good_row tested hi
+  rw [entries _ (by omega) (by omega)]
+  have hu' : a (p-1) = 4^j-1 := by omega
+  exact (term_dvd hd).trans (hu'.symm ▸ dvd_cover hj0 hj')
+
+/-- The next four numbers in the residue class are composite. -/
+theorem prime_lower {p j : ℕ} (hp : p.Prime) (hr : p%12 = 11) (he : a p = 4^j) : 20051 ≤ p := by
+  by_contra! h
+  have h1 : 10000 < p := lt_of_not_ge fun hl => exclude_prefix hl hr j he
+  have h2 : 20001 < p := lt_of_not_ge fun hl => doubled hp h1 hl hr j he
+  have bad (d : ℕ) (hd : d ∣ p) (hd1 : 1 < d) (hdp : d < p) : False := by
+    rcases (Nat.dvd_prime hp).mp hd with h|h <;> omega
+  obtain rfl|rfl|rfl|rfl : p = 20003 ∨ p = 20015 ∨ p = 20027 ∨ p = 20039 := by omega
+  · exact bad 83 (by decide) (by decide) (by decide)
+  · exact bad 5 (by decide) (by decide) (by decide)
+  · exact bad 7 (by decide) (by decide) (by decide)
+  · exact bad 29 (by decide) (by decide) (by decide)
+
 /-- Any composite counterexample in the odd multiple-of-three prime-power branch
 has at least two prime factors, counted with multiplicity, beyond the prefix. -/
 theorem lower {n : ℕ} (hn : 26 ≤ n) (h3 : 3 ∣ n) (hodd : ¬ 2 ∣ n)
-    (hu : a n = a (n-1) + 1) (hp : IsPrimePow (a n)) : 3 * 10007^2 ≤ n := by
+    (hu : a n = a (n-1) + 1) (hp : IsPrimePow (a n)) : 3 * 20051^2 ≤ n := by
   have h2 := (show 2 ∣ a 3 by decide).trans (term_dvd h3)
   obtain ⟨r,k,hr,_,he⟩ := (isPrimePow_nat_iff _).mp hp
   rw [← he] at h2
@@ -656,11 +822,10 @@ theorem lower {n : ℕ} (hn : 26 ≤ n) (h3 : 3 ∣ n) (hodd : ¬ 2 ∣ n)
       rw [ht', pow_add, pow_mul]
       norm_num [Nat.mul_mod, Nat.pow_mod]
     omega
-  have hb : 10007 ≤ m.minFac := by
-    by_contra! h
+  have hb : 20051 ≤ m.minFac := by
     obtain ⟨u,hu'⟩ := ht2
     rw [hu',pow_mul] at ht
-    exact exclude_prefix (by omega : m.minFac ≤ 10000) hres u ht
+    exact prime_lower hq hres ht
   rw [hm]
   exact Nat.mul_le_mul_left 3 ((Nat.pow_le_pow_left hb 2).trans
     (Nat.minFac_sq_le_self (by omega) hpm))
