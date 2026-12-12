@@ -74,7 +74,7 @@ private theorem aux_lower {f : ℕ → ℕ} {n d k : ℕ}
       · exact ⟨h₁.trans (Nat.dvd_lcm_left ..),h₂.trans (Nat.dvd_lcm_left ..)⟩
       · exact ⟨h₁,h₂⟩
 
-private theorem modAux_eq {f : ℕ → ℕ} {n k : ℕ} (hn : 3 ≤ n)
+theorem modAux_eq {f : ℕ → ℕ} {n k : ℕ} (hn : 3 ≤ n)
     (hk : n < (k+2)^2) (hf : ∀ d, 0 < d → d < n → f d = a d) :
     modAux f n k = n.properDivisors.lcm a := by
   apply Nat.dvd_antisymm (aux_upper hn hf k)
@@ -230,7 +230,7 @@ private def table (i : ℕ) : ℕ :=
   | 78 => 0x3cc82d6d4cd204ced094ffe4be6d8de980003cc82a59e1de7b0360e6556c87f86fdcc1e03cc82a59e1de7b0360e04018ae8fde0978003cc80210ba1a83805759bb88dcb2fc19d8703cc80210ba1a83805759bb88dcb2fc19d8603cc80210b8b6c7d1a40f43ee4b878312fa003cc801e5a9c13deb29440dfe84faa6eb30003cc801c9254589478b8804f5027b9c9000103cc801c9254589478b8804f5027b9c9000003cc7068a786cdf4d0e9eddf8c5ac13c76aa03cc7068a786cdf4d0e9eddf8c5ac13c76a903cc705f5d9a1b547058f6edf69c6a373dd803cc705f5d9a1b1e1b377bcd532e22307f4003cc705f5ac1d3c6492dda015d16d62d888a03cc705f5ac1d3c430f30c3a90cbacb6c8d003cc700330a7008618d63744d203edc5533003cc700330a591882292255b1b35b161cd6003cc700330807246e8569d696e90b55c681803cc7003308072095df3d7b184b7e965c8fa03cc7003287dd930b40ebc1cc9f3c02830b803cc7003287dd92fed76db3ae6835d8b400003cc6f568f3e74711855ce3da3540630edc103cc6f568f3e74711855ce3da3540630edc003cc6f54664d2ca086d9d52200a97f8c3d1803cc6f54664d2c48d2e349c7188b2766960003cc6f5463df2c481e09049f380c1730ad3803cc6f5463de663df803e6e67827758b9e8c03cc6f41f58214e15609c67b0a8ae92bb37903cc6f41f58214e15609c67b0a8ae92bb37803cc6f41f57f7df0dedc80f1a6d38fd0074003cc6f41f4c0b1fee9117890dca685c1e5ac03cc6f3c591de3d1f862a63f795ed35f016f03cc6f3c591de3d1f862a63f615b53868000
   | _ => 0
 
-private def entry (n : ℕ) : ℕ :=
+def entry (n : ℕ) : ℕ :=
   (table (n/256) >>> ((n%256)*144)) % (2^144)
 
 set_option maxRecDepth 20000
@@ -430,7 +430,7 @@ theorem bounded {n : ℕ} (hn : 1 < n) (hc : ¬ n.Prime) (hl : n ≤ 20000) :
     a n = a (n-1)+1 ↔ n = 10 ∨ n = 25 :=
   bounded_aux step19998 (by decide) hn hc hl
 
-private theorem exact_entries (j : ℕ) (hj : 0 < j) (hj' : j ≤ 20000) : entry j = a j :=
+theorem exact_entries (j : ℕ) (hj : 0 < j) (hj' : j ≤ 20000) : entry j = a j :=
   (check_sound step19998 (by decide) j hj hj').1
 
 private theorem entries (j : ℕ) (hj : 0 < j) (hj' : j ≤ 10000) : entry j = a j :=
@@ -706,7 +706,7 @@ def cover : ℕ → ℕ
   | 0 => 1
   | i+1 => cover i * (4^(i+1)-1)
 
-private theorem dvd_cover {j t : ℕ} (hj : 0 < j) (ht : j ≤ t) : 4^j-1 ∣ cover t := by
+theorem dvd_cover {j t : ℕ} (hj : 0 < j) (ht : j ≤ t) : 4^j-1 ∣ cover t := by
   induction t with
   | zero => omega
   | succ t ih =>
@@ -736,9 +736,9 @@ private theorem tested : good entry (cover 540) 1667 = true := by decide +kernel
 
 open Finset
 
-/-- Below 40001 there are fewer than eight distinct prime factors,
+/-- Below 46875 there are fewer than eight distinct prime factors,
 by separating 2 and 3 from the factors at least 5. -/
-private theorem count_factors {n : ℕ} (hn : 0 < n) (hl : n ≤ 40000) :
+theorem count_factors {n : ℕ} (hn : 0 < n) (hl : n ≤ 46874) :
     #n.primeFactors ≤ 7 := by
   let U : Finset ℕ := {2,3}
   let S := n.primeFactors \ U
@@ -781,7 +781,7 @@ private theorem count_factors {n : ℕ} (hn : 0 < n) (hl : n ≤ 40000) :
   rw [h6] at hm
   omega
 
-private theorem lcm_dvd_of_cofactors {n b : ℕ} (h : ∀ p ∈ n.primeFactors, a (n/p) ∣ b)
+theorem lcm_dvd_of_cofactors {n b : ℕ} (h : ∀ p ∈ n.primeFactors, a (n/p) ∣ b)
     (hn : 0 < n) : n.properDivisors.lcm a ∣ b := by
   apply Finset.lcm_dvd
   intro d hd
@@ -794,7 +794,7 @@ private theorem lcm_dvd_of_cofactors {n b : ℕ} (h : ∀ p ∈ n.primeFactors, 
   rw [heq, Nat.mul_div_cancel _ hpr.pos]
   exact dvd_mul_right _ _
 
-private theorem local_modulus {m n L : ℕ} (hn : 0 < n) (hl : n ≤ 2*m) (hm : m ≤ 20000)
+theorem local_modulus {m n L : ℕ} (hn : 0 < n) (hl : n ≤ 2*m) (hm : m ≤ 23437)
     (hmax : a m ≤ L) :
     n.properDivisors.lcm a ≤ L^7 := by
   have hpos : 0 < ∏ p ∈ n.primeFactors, a (n/p) := by
@@ -812,7 +812,7 @@ private theorem local_modulus {m n L : ℕ} (hn : 0 < n) (hl : n ≤ 2*m) (hm : 
   have ht : n/p ≤ n/2 := Nat.div_le_div_left (Nat.prime_of_mem_primeFactors hp).two_le (by decide)
   exact (increasing.monotone (show n/p ≤ m by omega)).trans hmax
 
-private theorem local_growth {m n L : ℕ} (hn : 2 ≤ n) (hl : n ≤ 2*m) (hm : m ≤ 20000)
+theorem local_growth {m n L : ℕ} (hn : 2 ≤ n) (hl : n ≤ 2*m) (hm : m ≤ 23437)
     (hmax : a m ≤ L) (hL : 3 ≤ L) : a n ≤ n*L^7 := by
   induction n with
   | zero => omega
@@ -830,7 +830,7 @@ theorem doubled {p : ℕ} (hp : p.Prime) (hp' : 20000 < p) (hl : p ≤ 40001)
     (hr : p%12 = 11) (j : ℕ) : a p ≠ 4^j := by
   have hmax : a 20000 < 2^144 := by rw [← exact_entries 20000 (by decide) le_rfl]; decide
   have hu := OMA.A211384.prime_increment p (by omega) hp
-  have hbound := local_growth (m:=20000) (by omega : 2 ≤ p-1) (by omega) le_rfl hmax.le (by decide)
+  have hbound := local_growth (m:=20000) (by omega : 2 ≤ p-1) (by omega) (by decide) hmax.le (by decide)
   have ht := Nat.mul_le_mul_right ((2^144)^7) (show p-1 ≤ 40000 by omega)
   intro hj
   have hj0 : 0 < j := by

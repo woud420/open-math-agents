@@ -3,10 +3,10 @@ import A211384Sharp
 import A211384Prefix
 
 /-!
-# The factor 47 in the halfway index of A211384
+# Large orders forced by the factors 47² and 4003 in A211384
 
-The term at index 4418 forces a period of more than nine quadrillion.
-A Lucas certificate checks its largest prime factor. All modular powers
+The terms at 4418 and 8006 force large periods for prime indices in
+two progressions. Lucas certificates check the large primes. Modular powers
 are evaluated by repeated squaring using the kernel.
 -/
 open OMA.S_oeis_a211384 OMA.R_oeis_a211384_R1_H1_R1
@@ -31,10 +31,10 @@ private theorem power_eq (b m k n : ℕ) (hn : n < 2^k) :
     · rw [Nat.cast_one,mul_one,show n/2+n/2 = n by omega]
     · rw [← pow_succ,show n/2+n/2+1 = n by omega]
 
-private theorem pow_iff (b m n : ℕ) (hm : 1 < m) (hn : n < 2^54) :
-    (b : ZMod m)^n = 1 ↔ power b m 54 n % m = 1 := by
-  rw [← power_eq b m 54 n hn,← Nat.cast_one (R:=ZMod m), ZMod.natCast_eq_natCast_iff]
-  exact show power b m 54 n % m = 1 % m ↔ _ by rw [Nat.mod_eq_of_lt hm]
+private theorem pow_iff (b m n : ℕ) (hm : 1 < m) (hn : n < 2^82) :
+    (b : ZMod m)^n = 1 ↔ power b m 82 n % m = 1 := by
+  rw [← power_eq b m 82 n hn,← Nat.cast_one (R:=ZMod m), ZMod.natCast_eq_natCast_iff]
+  exact show power b m 82 n % m = 1 % m ↔ _ by rw [Nat.mod_eq_of_lt hm]
 
 private def D : ℕ := 9132437985723780
 private def M : ℕ := 5500404738825693860205
@@ -161,5 +161,145 @@ theorem smooth_lower {n : ℕ} (hn : 26 ≤ n) (ho : ¬ 2 ∣ n) (h3 : 3 ∣ n)
   rw [hm]
   exact Nat.mul_le_mul_left 3 ((Nat.pow_le_pow_left hb 2).trans
     (Nat.minFac_sq_le_self (by omega) hpm))
+
+private def E : ℕ := 4720478912507742433580856
+private def N : ℕ := 1831920764647998908943868173
+
+set_option maxRecDepth 4096 in
+private theorem prime11579 : Nat.Prime 11579 := by
+  refine lucas_primality _ ((2:ℕ) : ZMod 11579) ?_ ?_
+  · rw [pow_iff _ _ _ (by decide) (by decide)]
+    decide +kernel
+  intro q hq hd
+  have h := hd
+  rw [show 11579 - 1 = 2*7*827 by decide] at h
+  simp only [hq.dvd_mul] at h
+  have h2 (p : ℕ) (hp : p.Prime) (hd : q ∣ p) : q = p :=
+    (Nat.prime_dvd_prime_iff_eq hq hp).mp hd
+  rw [ne_eq, pow_iff _ _ _ (by decide) ((Nat.div_le_self _ q).trans_lt (by decide))]
+  rcases h with ((h|h)|h)
+  · rw [h2 2 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 7 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 827 (by decide +kernel) h]
+    decide +kernel
+
+set_option maxRecDepth 4096 in
+private theorem prime45337 : Nat.Prime 45337 := by
+  refine lucas_primality _ ((5:ℕ) : ZMod 45337) ?_ ?_
+  · rw [pow_iff _ _ _ (by decide) (by decide)]
+    decide +kernel
+  intro q hq hd
+  have h := hd
+  rw [show 45337 - 1 = 2^3*3*1889 by decide] at h
+  simp only [hq.dvd_mul] at h
+  have h2 (p : ℕ) (hp : p.Prime) (hd : q ∣ p) : q = p :=
+    (Nat.prime_dvd_prime_iff_eq hq hp).mp hd
+  rw [ne_eq, pow_iff _ _ _ (by decide) ((Nat.div_le_self _ q).trans_lt (by decide))]
+  rcases h with ((h|h)|h)
+  · rw [h2 2 (by decide +kernel) (hq.dvd_of_dvd_pow h)]
+    decide +kernel
+  · rw [h2 3 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 1889 (by decide +kernel) h]
+    decide +kernel
+
+set_option maxRecDepth 4096 in
+private theorem prime277897 : Nat.Prime 277897 := by
+  refine lucas_primality _ ((15:ℕ) : ZMod 277897) ?_ ?_
+  · rw [pow_iff _ _ _ (by decide) (by decide)]
+    decide +kernel
+  intro q hq hd
+  have h := hd
+  rw [show 277897 - 1 = 2^3*3*11579 by decide] at h
+  simp only [hq.dvd_mul] at h
+  have h2 (p : ℕ) (hp : p.Prime) (hd : q ∣ p) : q = p :=
+    (Nat.prime_dvd_prime_iff_eq hq hp).mp hd
+  rw [ne_eq, pow_iff _ _ _ (by decide) ((Nat.div_le_self _ q).trans_lt (by decide))]
+  rcases h with ((h|h)|h)
+  · rw [h2 2 (by decide +kernel) (hq.dvd_of_dvd_pow h)]
+    decide +kernel
+  · rw [h2 3 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 11579 prime11579 h]
+    decide +kernel
+
+set_option maxRecDepth 4096 in
+private theorem prime33842257021 : Nat.Prime 33842257021 := by
+  refine lucas_primality _ ((7:ℕ) : ZMod 33842257021) ?_ ?_
+  · rw [pow_iff _ _ _ (by decide) (by decide)]
+    decide +kernel
+  intro q hq hd
+  have h := hd
+  rw [show 33842257021 - 1 = 2^2*3^2*5*11*13*29*45337 by decide] at h
+  simp only [hq.dvd_mul] at h
+  have h2 (p : ℕ) (hp : p.Prime) (hd : q ∣ p) : q = p :=
+    (Nat.prime_dvd_prime_iff_eq hq hp).mp hd
+  rw [ne_eq, pow_iff _ _ _ (by decide) ((Nat.div_le_self _ q).trans_lt (by decide))]
+  rcases h with ((((((h|h)|h)|h)|h)|h)|h)
+  · rw [h2 2 (by decide +kernel) (hq.dvd_of_dvd_pow h)]
+    decide +kernel
+  · rw [h2 3 (by decide +kernel) (hq.dvd_of_dvd_pow h)]
+    decide +kernel
+  · rw [h2 5 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 11 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 13 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 29 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 45337 prime45337 h]
+    decide +kernel
+
+set_option maxRecDepth 4096 in
+private theorem second_order : orderOf (4 : ZMod N) = E := by
+  change orderOf ((4:ℕ) : ZMod N) = E
+  refine orderOf_eq_of_pow_and_pow_div_prime (by decide) ?_ ?_
+  · rw [pow_iff 4 _ _ (by decide) (by decide)]
+    decide +kernel
+  intro q hq hd
+  have h := hd
+  rw [show E = 2^3*3*13*19*227*373*277897*33842257021 by decide] at h
+  simp only [hq.dvd_mul] at h
+  have h2 (p : ℕ) (hp : p.Prime) (hd : q ∣ p) : q = p :=
+    (Nat.prime_dvd_prime_iff_eq hq hp).mp hd
+  rw [ne_eq, pow_iff 4 N _ (by decide) ((Nat.div_le_self _ q).trans_lt (by decide))]
+  rcases h with (((((((h|h)|h)|h)|h)|h)|h)|h)
+  · rw [h2 2 (by decide +kernel) (hq.dvd_of_dvd_pow h)]
+    decide +kernel
+  · rw [h2 3 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 13 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 19 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 227 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 373 (by decide +kernel) h]
+    decide +kernel
+  · rw [h2 277897 prime277897 h]
+    decide +kernel
+  · rw [h2 33842257021 prime33842257021 h]
+    decide +kernel
+
+/-- The first candidate beyond the previous bound was 40031. Its factor
+4003 in p-1 forces the same obstruction for an entire progression. -/
+theorem factor_4003 {p j : ℕ} (hp : p.Prime) (hd : 4003 ∣ p-1) (he : a p = 4^j) :
+    4720478912507742433580856 ∣ j ∧ 9058046376439012030 ≤ p := by
+  have hp2 := hp.two_le
+  have hp3 : 3 ≤ p := by omega
+  obtain ⟨w,hw⟩ := hp.odd_of_ne_two (by omega)
+  have hd' : 8006 ∣ p-1 := by omega
+  have hm : N ∣ a 8006 := by
+    rw [← A211384Prefix.exact_entries _ (by decide) (by decide)]
+    decide +kernel
+  obtain ⟨_,hj,hb⟩ := A211384Sharp.order_bound hp hp3 hd' hm he
+  rw [second_order] at hj hb
+  refine ⟨hj,?_⟩
+  by_contra! ht
+  have h := Nat.pow_le_pow_left (show p ≤ 9058046376439012029 by omega) 4
+  exact (by decide : (9058046376439012029:ℕ)^4 < 64 * E^3).not_ge (hb.trans h)
 
 end A211384Order47

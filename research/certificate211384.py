@@ -1,4 +1,8 @@
-"""Produce the data and proofs for A211384Prefix.lean, verified with decide +kernel."""
+"""Generate Lean certificates for A211384Prefix and A211384Extension.
+
+Run with 20000 to reproduce the base table, or 23437 20000 for the extension.
+Lean checks every row against the greedy recurrence.
+"""
 
 from math import isqrt
 from sys import argv
@@ -19,7 +23,7 @@ def certificate(limit):
     for i, word in enumerate(chunks(values, width)):
         yield f"  | {i} => 0x{word:x}"
     yield "  | _ => 0\n"
-    yield "private def entry (n : ℕ) : ℕ :="
+    yield "def entry (n : ℕ) : ℕ :="
     yield f"  (table (n/256) >>> ((n%256)*{width})) % (2^{width})\n"
     yield "set_option maxRecDepth 20000"
     yield "set_option maxHeartbeats 8000000"
@@ -35,5 +39,37 @@ def certificate(limit):
     yield f"  (check_sound step{limit-2} (by decide) p (by omega) hp).2 hr j"
 
 
+def extension(start, limit):
+    """Add an interval after an already verified prefix, in blocks of 512."""
+    values, _ = terms(limit)
+    width = 8 * ((values[-1].bit_length() + 7) // 8)
+    k = isqrt(limit)
+    yield "private def extra (i : ℕ) : ℕ :=\n  match i with"
+    for i, word in enumerate(chunks(values[start + 1:], width)):
+        yield f"  | {i} => 0x{word:x}"
+    yield "  | _ => 0\n"
+    yield "def lookup (n : ℕ) : ℕ :="
+    yield f"  if n ≤ {start} then entry n else"
+    yield f"    let i := n-{start+1}"
+    yield f"    (extra (i/256) >>> ((i%256)*{width})) % (2^{width})\n"
+    yield "set_option maxRecDepth 20000"
+    yield "set_option maxHeartbeats 8000000"
+    for i in range(start, limit, 512):
+        size = min(512, limit-i)
+        end = i + size
+        yield f"\nprivate theorem step{end} : block lookup {k} {start-2} {end-start} = true := by"
+        if i == start:
+            yield "  decide +kernel"
+        else:
+            yield f"  exact join (len:={size}) step{i} (by decide +kernel)"
+
+
 if __name__ == "__main__":
-    print("\n".join(certificate(int(argv[1]))))
+    if len(argv) not in (2, 3):
+        raise SystemExit("Usage: certificate211384.py LIMIT [PREVIOUS_LIMIT]")
+    limit = int(argv[1])
+    start = int(argv[2]) if len(argv) == 3 else 2
+    if not 2 <= start < limit:
+        raise SystemExit("Expected 2 <= previous limit < limit")
+    rows = certificate(limit) if len(argv) == 2 else extension(start, limit)
+    print("\n".join(rows))
