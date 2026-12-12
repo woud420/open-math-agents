@@ -933,4 +933,139 @@ theorem lower {n : ℕ} (hn : 26 ≤ n) (h3 : 3 ∣ n) (hodd : ¬ 2 ∣ n)
   exact Nat.mul_le_mul_left 3 ((Nat.pow_le_pow_left hb 2).trans
     (Nat.minFac_sq_le_self (by omega) hpm))
 
+
+/-- The only possible divisors of (p-1)/2 supported on primes below 47
+when a(p) is a power of four. -/
+def smallParts : Finset ℕ := {1,5,7,13,35,41,43,65,169}
+
+set_option maxRecDepth 4000 in
+private theorem transitions : ∀ d ∈ smallParts, ∀ q : Fin 47, q.val.Prime →
+    ¬ 2 ∣ entry (2*(d*q.val)) → d*q.val ∈ smallParts := by decide +kernel
+
+private theorem extend {d q : ℕ} (hd : d ∈ smallParts) (hq : q.Prime)
+    (hl : q < 47) (ho : ¬ 2 ∣ a (2*(d*q))) : d*q ∈ smallParts := by
+  have hb : 0 < d ∧ d ≤ 169 := by
+    have h : ∀ i ∈ smallParts, 0 < i ∧ i ≤ 169 := by decide
+    exact h d hd
+  have hu := Nat.mul_le_mul hb.2 hl.le
+  have hp := Nat.mul_pos hb.1 hq.pos
+  refine transitions d hd ⟨q,hl⟩ hq ?_
+  change ¬ 2 ∣ entry (2*(d*q))
+  rwa [exact_entries _ (by omega) (by omega)]
+
+theorem small_part {b d : ℕ} (ho : ¬ 2 ∣ a (2*b)) (hd : d ∣ b)
+    (hs : ∀ q : ℕ, q.Prime → q ∣ d → q < 47) : d ∈ smallParts := by
+  have hb : b ≠ 0 := by
+    rintro rfl
+    exact ho (by decide)
+  have hd0 := Nat.pos_of_dvd_of_pos hd (Nat.pos_of_ne_zero hb)
+  induction d using Nat.strong_induction_on with
+  | h d ih =>
+    by_cases he : d = 1
+    · rw [he]; decide
+    obtain ⟨q,hq,hqd⟩ := Nat.exists_prime_and_dvd he
+    have heq : d/q*q = d := Nat.div_mul_cancel hqd
+    have hdiv := Nat.div_dvd_of_dvd hqd
+    have h := ih (d/q) (Nat.div_lt_self hd0 hq.one_lt) (hdiv.trans hd)
+      (fun r hr hrd => hs r hr (hrd.trans hdiv))
+      (Nat.div_pos (Nat.le_of_dvd hd0 hqd) hq.pos)
+    have heven : ¬ 2 ∣ a (2*(d/q*q)) := by
+      rw [heq]
+      exact fun h => ho (h.trans (term_dvd (Nat.mul_dvd_mul_left 2 hd)))
+    exact heq ▸ extend h hq (hs _ hq hqd) heven
+
+theorem large_prime {p j : ℕ} (hp : p.Prime) (hr : p%12 = 11)
+    (he : a p = 4^j) : ∃ q : ℕ, q.Prime ∧ 47 ≤ q ∧ q ∣ (p-1)/2 := by
+  have hp' := prime_lower hp hr he
+  have hj : j ≠ 0 := by
+    have hle : p ≤ a p := increasing.id_le p
+    rintro rfl
+    rw [pow_zero] at he
+    omega
+  have ho : ¬ 2 ∣ a (2*((p-1)/2)) := by
+    rw [show 2*((p-1)/2) = p-1 by omega]
+    have hu := OMA.A211384.prime_increment p (by omega) hp
+    have ht := (by decide : 2 ∣ 4).trans (dvd_pow_self 4 hj)
+    omega
+  by_contra! h
+  have hm := small_part ho dvd_rfl (fun q hq hd => lt_of_not_ge (fun hl => h q hq hl hd))
+  have hh : ∀ i ∈ smallParts, i ≤ 169 := by decide
+  have := hh _ hm
+  omega
+
+
+theorem value_4418 : a 4418 = 5500404738825693860205 := by
+  rw [← exact_entries 4418 (by decide) (by decide)]
+  decide +kernel
+
+/-- Possible divisors supported on primes below 89 with at most one factor 47. -/
+def parts : List ℕ :=
+  [1,5,7,13,35,41,43,47,53,61,65,67,73,169,235,329,611,793,949,2279,
+   2747,2867,2993,3551,4087,10309,12337,37271]
+
+private def forbidden : List ℕ :=
+  [2,3,11,17,19,23,25,29,31,37,49,59,71,79,83,91,205,215,265,287,301,305,
+   335,365,371,427,469,511,533,559,689,845,871,1645,1681,1763,1849,1927,
+   2021,2173,2197,2491,2501,2623,2809,2881,3055,3139,3149,3233,3431,3721,
+   3869,4453,4489,4891,5329,7943]
+
+set_option maxRecDepth 8000 in
+private theorem forbidden_even : ∀ k ∈ forbidden, 0 < k ∧ 2*k ≤ 20000 ∧ 2 ∣ entry (2*k) :=
+  by decide +kernel
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 8000000 in
+private theorem next_part : ∀ d ∈ parts, ∀ q : Fin 89, q.val.Prime →
+    d*q.val ∈ parts ∨ 47^2 ∣ d*q.val ∨ ∃ k ∈ forbidden, k ∣ d*q.val :=
+  by decide +kernel
+
+theorem part_of_dvd {b d : ℕ} (ho : ¬ 2 ∣ a (2*b)) (hd : d ∣ b)
+    (hn : ¬ 47^2 ∣ b) (hs : ∀ q : ℕ, q.Prime → q ∣ d → q < 89) : d ∈ parts := by
+  have hb : b ≠ 0 := by
+    rintro rfl
+    exact ho (by decide)
+  have hd0 := Nat.pos_of_dvd_of_pos hd (Nat.pos_of_ne_zero hb)
+  induction d using Nat.strong_induction_on with
+  | h d ih =>
+    by_cases he : d = 1
+    · rw [he]; decide
+    obtain ⟨q,hq,hqd⟩ := Nat.exists_prime_and_dvd he
+    have heq : d/q*q = d := Nat.div_mul_cancel hqd
+    have hdiv := Nat.div_dvd_of_dvd hqd
+    have h := ih (d/q) (Nat.div_lt_self hd0 hq.one_lt) (hdiv.trans hd)
+      (fun r hr hrd => hs r hr (hrd.trans hdiv))
+      (Nat.div_pos (Nat.le_of_dvd hd0 hqd) hq.pos)
+    have ht := next_part _ h ⟨q,hs _ hq hqd⟩ hq
+    dsimp only at ht
+    rw [heq] at ht
+    rcases ht with h'|h'|⟨k,hk,hkd⟩
+    · exact h'
+    · exact (hn (h'.trans hd)).elim
+    obtain ⟨hk0,hk1,hk2⟩ := forbidden_even k hk
+    rw [exact_entries _ (by omega) hk1] at hk2
+    exact (ho (hk2.trans (term_dvd (Nat.mul_dvd_mul_left 2 (hkd.trans hd))))).elim
+
+theorem large_or_square {p j : ℕ} (hp : p.Prime) (hr : p%12 = 11)
+    (he : a p = 4^j) : 47^2 ∣ (p-1)/2 ∨ ∃ q : ℕ, q.Prime ∧ 89 ≤ q ∧ q ∣ (p-1)/2 := by
+  by_cases hn : 47^2 ∣ (p-1)/2
+  · exact Or.inl hn
+  right
+  have hp' := prime_lower hp hr he
+  have hj : j ≠ 0 := by
+    have hle : p ≤ a p := increasing.id_le p
+    rintro rfl
+    rw [pow_zero] at he
+    omega
+  have ho : ¬ 2 ∣ a (2*((p-1)/2)) := by
+    rw [show 2*((p-1)/2) = p-1 by omega]
+    have hu := OMA.A211384.prime_increment p (by omega) hp
+    have ht := (by decide : 2 ∣ 4).trans (dvd_pow_self 4 hj)
+    omega
+  by_contra! h
+  have hm := part_of_dvd ho dvd_rfl hn (fun q hq hd => lt_of_not_ge (fun hl => h q hq hl hd))
+  have hh : ∀ i ∈ parts, 40031 ≤ 2*i+1 → 7 ∣ 2*i+1 := by decide +kernel
+  have hd := hh _ hm (by omega)
+  rw [show 2*((p-1)/2)+1 = p by omega] at hd
+  rcases (Nat.dvd_prime hp).mp hd with h|h <;> omega
+
 end A211384Prefix
