@@ -11,7 +11,7 @@ The smaller divides mD+G, which gives a second lower bound on D.
 namespace A211384Seventh
 open OMA.S_oeis_a211384 OMA.R_oeis_a211384_R1_H1_R1
 
-private theorem quotient {X D : ℕ} (hX : 0 < X) (hD : 1 < D)
+theorem quotient {X D : ℕ} (hX : 0 < X) (hD : 1 < D)
     (hd : X+D ∣ D*(D^2-1)) :
     let G := X.gcd D
     ∃ m : ℕ, 0 < m ∧ m*(X+D) = G*(D^2-1) := by
@@ -30,7 +30,7 @@ private theorem quotient {X D : ℕ} (hX : 0 < X) (hD : 1 < D)
   rw [hm] at h
   exact Nat.pos_of_mul_pos_left h
 
-private theorem compare {X D G m C : ℕ} (hg : 0 < G) (hd : G ∣ D)
+theorem compare {X D G m C : ℕ} (hg : 0 < G) (hd : G ∣ D)
     (hm : m*(X+D) = G*(D^2-1)) (hD : 1 < D)
     (hc : C ∣ X) (hc' : C ∣ G^3) :
     C*X < G*(D^3+X) := by
