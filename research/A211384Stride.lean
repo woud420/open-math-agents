@@ -18,7 +18,7 @@ private def walk (x c : ℕ) : ℕ → ℕ
     let v := (walk x c i * c) % x
     if v < c && v &&& (v-1) == 0 then 0 else v
 
-private def run (x w k : ℕ) : Bool := 4^w ≤ x && walk x (4^w) k != 0
+def run (x w k : ℕ) : Bool := 4^w ≤ x && walk x (4^w) k != 0
 
 private def row (d : ℕ) : Bool :=
   let x := lookup (2*d)
@@ -80,7 +80,7 @@ private theorem walk_spec {x w k : ℕ} (hw : 0 < w) (hx : 4^w ≤ x)
       refine ⟨hlt,?_⟩
       rw [show (4:ℕ)=2^2 by decide,← pow_mul,Nat.and_two_pow_sub_one_eq_mod,Nat.mod_self]
 
-private theorem sound {x w k j : ℕ} (h : run x w k = true) (hj : 0 < j) (hu : j ≤ w*k) :
+theorem sound {x w k j : ℕ} (h : run x w k = true) (hj : 0 < j) (hu : j ≤ w*k) :
     ¬ 4^j ≡ 1 [MOD x] := by
   simp only [run,Bool.and_eq_true,decide_eq_true_eq,bne_iff_ne] at h
   have hw : 0 < w := Nat.pos_of_mul_pos_right (hj.trans_le hu)
