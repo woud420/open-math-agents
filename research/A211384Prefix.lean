@@ -15,6 +15,12 @@ steps divides a product of at most seven terms from this prefix. This
 bounds any exponent j by 424. For each candidate p the term at (p-1)/2
 would divide 4ʲ - 1. The product of all 424 such numbers rules out
 every candidate simultaneously without computing the next 10000 terms.
+
+A second application of the bound handles p up to 40001 when (p-1)/2
+is composite. The witness for each index is either a proper divisor of p,
+a request to check primality of (p-1)/2, or a divisor of p-1 with a term
+that excludes every exponent through 3000. Use witness211384.py to
+regenerate those witnesses.
 -/
 
 namespace A211384Prefix
@@ -634,9 +640,9 @@ private theorem tested : good entry (cover 424) 833 = true := by decide +kernel
 
 open Finset
 
-/-- Below 20001 there are fewer than eight distinct prime factors,
+/-- Below 40001 there are fewer than eight distinct prime factors,
 by separating 2 and 3 from the factors at least 5. -/
-private theorem count_factors {n : ℕ} (hn : 0 < n) (hl : n ≤ 20000) :
+private theorem count_factors {n : ℕ} (hn : 0 < n) (hl : n ≤ 40000) :
     #n.primeFactors ≤ 7 := by
   let U : Finset ℕ := {2,3}
   let S := n.primeFactors \ U
@@ -662,18 +668,18 @@ private theorem count_factors {n : ℕ} (hn : 0 < n) (hl : n ≤ 20000) :
   change #S + _ = _ at ht
   by_contra! h
   have h6 : #S = 6 := by omega
-  have h2 : 2 ∈ n.primeFactors := by
+  have h2 : 3 ∈ n.primeFactors := by
     have he : n.primeFactors ∩ U = U :=
       eq_of_subset_of_card_le inter_subset_right (by rw [show #U = 2 by decide]; omega)
-    exact (mem_inter.mp (show 2 ∈ n.primeFactors ∩ U by rw [he]; decide)).1
-  have hs : S ⊆ n.primeFactors.erase 2 := by
+    exact (mem_inter.mp (show 3 ∈ n.primeFactors ∩ U by rw [he]; decide)).1
+  have hs : S ⊆ n.primeFactors.erase 3 := by
     intro p hp
     obtain ⟨hp,hu⟩ := mem_sdiff.mp hp
     exact mem_erase.mpr ⟨by rintro rfl; exact hu (by decide),hp⟩
-  have hm : 5^(#S)*2 ≤ n := by
+  have hm : 5^(#S)*3 ≤ n := by
     refine le_trans ?_ (Nat.le_of_dvd hn (Nat.prod_primeFactors_dvd n))
     rw [← prod_erase_mul _ _ h2,← prod_const]
-    exact Nat.mul_le_mul_right 2 ((Finset.prod_le_prod (fun _ _ => Nat.zero_le _) h5).trans
+    exact Nat.mul_le_mul_right 3 ((Finset.prod_le_prod (fun _ _ => Nat.zero_le _) h5).trans
       (prod_le_prod_of_subset_of_one_le hs (fun _ _ => Nat.zero_le _)
         (fun p hp _ => (Nat.prime_of_mem_primeFactors (mem_erase.mp hp).2).pos)))
   rw [h6] at hm
@@ -692,33 +698,40 @@ private theorem lcm_dvd_of_cofactors {n b : ℕ} (h : ∀ p ∈ n.primeFactors, 
   rw [heq, Nat.mul_div_cancel _ hpr.pos]
   exact dvd_mul_right _ _
 
-private theorem prefix_modulus {n : ℕ} (hn : 0 < n) (hl : n ≤ 20000)
-    (hmax : a 10000 < 2^104) :
-    n.properDivisors.lcm a ≤ (2^104)^7 := by
+private theorem local_modulus {m n L : ℕ} (hn : 0 < n) (hl : n ≤ 2*m) (hm : m ≤ 20000)
+    (hmax : a m ≤ L) :
+    n.properDivisors.lcm a ≤ L^7 := by
   have hpos : 0 < ∏ p ∈ n.primeFactors, a (n/p) := by
     apply prod_pos
     intro p hp
     exact pos _ (Nat.div_pos (Nat.le_of_dvd hn (Nat.dvd_of_mem_primeFactors hp))
       (Nat.prime_of_mem_primeFactors hp).pos)
+  have hL : 0 < L := (pos m (by omega)).trans_le hmax
   refine (Nat.le_of_dvd hpos (lcm_dvd_of_cofactors
     (fun p hp => dvd_prod_of_mem (fun p => a (n/p)) hp) hn)).trans ?_
-  refine le_trans ?_ (Nat.pow_le_pow_right (by positivity : 0 < 2^104) (count_factors hn hl))
+  refine le_trans ?_ (Nat.pow_le_pow_right hL (count_factors hn (by omega)))
   rw [← prod_const]
   apply Finset.prod_le_prod (fun _ _ => Nat.zero_le _)
   intro p hp
   have ht : n/p ≤ n/2 := Nat.div_le_div_left (Nat.prime_of_mem_primeFactors hp).two_le (by decide)
-  exact (increasing.monotone (show n/p ≤ 10000 by omega)).trans hmax.le
+  exact (increasing.monotone (show n/p ≤ m by omega)).trans hmax
 
-private theorem prefix_growth {n : ℕ} (hn : 2 ≤ n) (hl : n ≤ 20000)
-    (hmax : a 10000 < 2^104) : a n ≤ n*(2^104)^7 := by
+private theorem local_growth {m n L : ℕ} (hn : 2 ≤ n) (hl : n ≤ 2*m) (hm : m ≤ 20000)
+    (hmax : a m ≤ L) (hL : 3 ≤ L) : a n ≤ n*L^7 := by
   induction n with
   | zero => omega
   | succ n ih =>
     by_cases he : n+1 = 2
-    · rw [he]; decide
-    have hm := prefix_modulus (by omega : 0 < n+1) hl hmax
+    · rw [he,show a 2 = 3 by decide]
+      exact hL.trans ((Nat.le_self_pow (by decide : 7 ≠ 0) L).trans
+        (Nat.le_mul_of_pos_left _ (by decide)))
+    have hM := local_modulus (by omega : 0 < n+1) hl hm hmax
     rw [recurrence _ (by omega),Nat.add_sub_cancel,add_mul,one_mul,Nat.succ_mul]
-    exact Nat.add_le_add ((Nat.div_mul_le_self _ _).trans (ih (by omega) (by omega))) hm
+    exact Nat.add_le_add ((Nat.div_mul_le_self _ _).trans (ih (by omega) (by omega))) hM
+
+private theorem prefix_growth {n : ℕ} (hn : 2 ≤ n) (hl : n ≤ 20000)
+    (hmax : a 10000 < 2^104) : a n ≤ n*(2^104)^7 :=
+  local_growth (m:=10000) hn hl (by decide) hmax.le (by decide)
 
 set_option exponentiation.threshold 500 in
 theorem doubled {p : ℕ} (hp : p.Prime) (hp' : 10000 < p) (hl : p ≤ 20001)
@@ -759,10 +772,158 @@ theorem prime_lower {p j : ℕ} (hp : p.Prime) (hr : p%12 = 11) (he : a p = 4^j)
   · exact bad 7 (by decide) (by decide) (by decide)
   · exact bad 29 (by decide) (by decide) (by decide)
 
+-- Begin generated witnesses
+private def witness (i : ℕ) : ℕ :=
+  let row := match i / 256 with
+    | 0 => 0x271b00000022271506ee27170000003a2715003e2763271b2717271500002727271d06e22715271711de000b271b2715272d11d2271700002715271d00320000000b2715275911ba00222723271500002717020e271d2715271b004a2721271727152775119627a5278127152717271b272327392715273b117e271701a6271500002799271b0026271506b20022003e0031271527572717275f271b271527352721271d27172715272711420026000b2715271711362771274b2715271d278f271727212715271b0272274d273b27150022002600b3271d2715000b2717272d000027152721272f273527172715004a271d271b009e2715271710e2000001f62715000027272717271b271506760266273f000027152739272d0000000b271500002717271d066a271505f32775272327172715271b275f275300002715271701460000274d2715000b271b2717015a2715272d27230000271d2715002e000b271b272f271501be27170026272127150baa271d000b2717271527232735277d00ce27152717003e006b000b27152721279b2717279927150000277b002200002715271b274b271d2793271500002717272100002715000b271b273927172715271d013a003e272327152717273f271b00002715275f27772717271d2715272f0022000b271b27150000272727230b3e2715000027172775274527150b320032
+    | 1 => 0x2614722717271b271527a70a330000272327152753277d271d272127150000271727632727271500221442000027172715271b2739272300002715271727450000277b2715000b271b2717271d271500472727004a0272271500002723271b272d271500002717274d274b2715071f2771273b27172715003a272f002e273f2715271713d62739000b27150000275927170000271527932735271d07962715271b2721278127692715002e2717272700222715271d271b272f27172715275f138e278f272127152717000b271b271d27150022272d27172739271527270032274b271b27152721271d2757003a2715277d27172723272f2715011f13460000271727150766002e27212727271527170032274500002715277b27232717273b2715000b271b003a000027152735130a002627712715271d2717271b27a527152723003200002717271500002721000b271b27152717274b2769002227150000003a2717279b27150000271d277727212715272f273b273527572715271b27170000272d27152781129e0000271727152721271b2727003e271527172793271d071e2715000027532717000027150000272f272100002715271d1262272d271b271527272717004a00262715274b2739000027172715274d27230d06006b27152717002200e227452715271b271d271727272715277127210000275f27152723
+    | 2 => 0x27150000004a274d002227152717272f271d002627150000273b271727212715000b271b2757002e2715271d274500002763271527772717271b279927152721168e0266271727152723273f272f271b27152717002e272d2727271500e2271d2717277d27150000033202ba0000271527751652008307f72715271b27170000274d271500262727007627172715000b271b271d2723271527172739000000002715009e27212717273f2715271d003e27b327572715000000322723271b271527ad2717273b271d2715272d15e6000027172715002227632759013a27152717271d2727275f2715271b003227170000271500000adb002200002715000b271b274527772715272327172721002e27152727000b271b27172715273b002600310000271527172735000b271b2715271d01a6271700472715279b2775277d272727152769272f0000271d271527992717000027232715271b153e006b271727150296271d273f000027152717271b005327212715274d004a271700832715274b000b271b0000271500001502012e2753271527212717271d271b27150ef22723002227172715003e14de0773000b27152717272d272100002715273514c62717272f2715271b273b2727271d271527572777000027452715000b2717018a009e27152739271d07ea27172715272d274d271b002e27152717272127ad27592715
+    | 3 => 0x120a2715003e2717271d27392715272327b7271b271727150000274511f227212715271727b3000b271b271500220032271701de271500000c7f2781271d271527212735274b012d271500262717002200002715271b271d04c727172715272700322721003a27152717271b275f004727150982273f27170000271500002793271b00002715272d002e271d272727152759271727a5271b2715272f00d7003a27172715271d2721117a000b27152717007600000022271501d227272717271d2715271b00320000272127152723184a02f6273f271527352717095227752715114a00262763271727152721000b271b27532715271700320022272d2715000027392717271b27152757275f271d093a2715274d17f627272723271527812717273527592715271d2799000027172715271b17d2272d00002715271700222723271d27152727271b271700002715000027212739272f27152745271d271b27b7271500002717277727712715273b272d000b271727152753003e00260053271527171772279327ad27152723274d271708fe271527212757000000da2715271b2727002227392715271d2717000027a72715000b271b272127172715000027a5277b271d27152717278f271b00002715272f17122717272327150000271d2769271b271502720022000010662715022a27170000000b2715002e272127232717
+    | 4 => 0x2717271b271500002727000000222715273b1b92003e000b2715271d271727392721271527a71b7a000027172715271b1b6e002e271d2715271700322735005327152721271b2717275927152763271d002227532715006b000b271b00262715277127172721273b271500b62723000b2717271500002781135a0000271527171b0e271d000b2715000027c5271727c327152723002202de03222715271b273f020227bd271500ce2717272f00002715274d271b0000271727150232273b131e272727152717000b271b27212715278f271d271700e22715275327592745271b2715274b005301d2272f271527212717272d2763271512ee1a7e277d2717271500000032271d0a2a27152717003e27210000271527392769271727352715271d271b27710000271500002723006b12be271500c22717271b271d271512b2277b002627172715274527752727271b27152717271d050300002715273f1a062717000b2715272d2739273b27a5271509fa19ee027227212715271b2717003a00002715002219d6271d27172715000b271b126a0000271527172763017f27232715271d272f27172727271500000031273527452715004a003a2721271b2715273b271727230076271527692777278f271727150000271d00b3272d27152717196a272f00002715271b2723271727572715003a090b27c3279b2715000b271b2759
+    | 5 => 0x2721011f0332271527172757272327272715271d0032271700002715000b271b27752721271527b71dde00c2271d271500222717271b2735271527532727272f271727152721271d000b271b27152717003a27b3039e2715272327632717000b2715273b043a272100fe2715277d00260000272d2715271b2717271d272f271527351d72273927172715000b271b14fe000027152717002227270000271527ad000b27172723271500002721272d271d27152781279b000b271b2715277b27172753002e27152727271d272327172715004a278f14c22739271527172771003e27992715271b272d27172775271527212723005327272715272f271b271d003127150000271700260000271527cf273b271b27172715271d0e5f0047003e2715271727272759271b2715000000262717271d27152745272f003a000b2715016a0022274d1462271527bd2717002e00002715271b2721275f27172715000027352777272327152717271b000027932715000000322717272127152739000b271b274b2715273f1c3a27231426271500002717277b271b2715271d0569036e2717271500000032276327352715271727230000271d271527591bfe2717274d2715271b00310026024a2715279b271d272d278f27152723271727ad2727271513de1bce273f271727150557000b271b036227152717275f274b004a2715018e2721
+    | 6 => 0x271500000476272f273b2715271d277b2721000b2715002627170000000027152745002e000027172715271b2753162a274b271527171efe009e27392715000b271b2717272f2715008300322723272d271500002721271b274d2715004a2717000027ad2715003a003e000b2717271500002723271d2721271527170032002e000b271527d51e9e271727452715271d277d000000002715271b2769279b15ca271500b32717274b271d2715273f271b27272717271502de1e622721000027152717271d271b27a727150000279927170000271500260031000b271b2715272700320000272327150000271727bd000b271515822745271d27172715272d
+    | _ => 0
+  (row >>> ((i%256)*16)) % 65536
+-- End generated witnesses
+
+private def scan (x : ℕ) : ℕ → Bool
+  | 0 => true
+  | i+1 => scan x i && 4^(i+1) % x != 1
+
+private def trial (b : ℕ) : ℕ → Bool
+  | 0 => true
+  | i+1 => trial b i && b % (i+2) != 0
+
+private def rowOK (f : ℕ → ℕ) (p d : ℕ) : Bool :=
+  if d == 0 then trial (p/2) 142
+  else if d > 10000 then
+    let e := d-10000
+    decide (1 < e ∧ e < p) && p % e == 0
+  else
+    decide (1 < d) && (p-1) % d == 0 && (f d % 2 == 0 || scan (f d) 3000)
+
+private def certify (f : ℕ → ℕ) (w : ℕ → ℕ) : ℕ → Bool
+  | 0 => true
+  | i+1 => certify f w i && rowOK f (20051+12*i) (w i)
+
+set_option maxRecDepth 24000 in
+set_option maxHeartbeats 20000000 in
+private theorem checked : certify entry witness 1663 = true := by decide +kernel
+
+private theorem scan_sound {x j t : ℕ} (h : scan x t = true)
+    (hj : 0 < j) (ht : j ≤ t) : 4^j % x ≠ 1 := by
+  induction t with
+  | zero => omega
+  | succ t ih =>
+    rw [scan,Bool.and_eq_true] at h
+    by_cases he : j = t+1
+    · subst j
+      exact bne_iff_ne.mp h.2
+    · exact ih h.1 (by omega)
+
+private theorem trial_sound {x d t : ℕ} (h : trial x t = true)
+    (hd : 2 ≤ d) (ht : d ≤ t+1) : ¬ d ∣ x := by
+  induction t with
+  | zero => omega
+  | succ t ih =>
+    rw [trial,Bool.and_eq_true] at h
+    by_cases he : d = t+2
+    · subst d
+      exact fun h' => bne_iff_ne.mp h.2 (Nat.mod_eq_zero_of_dvd h')
+    · exact ih h.1 (by omega)
+
+private theorem row_sound {f : ℕ → ℕ} {p d j : ℕ} (h : rowOK f p d = true)
+    (hp : p.Prime) (hl : 20051 ≤ p) (hu : p ≤ 40001) (hj : 0 < j) (hj' : j ≤ 3000)
+    (hf : ∀ r, 1 < r → r ≤ 10000 → r ∣ p-1 → 1 < f r ∧ f r ∣ 4^j-1) :
+    (p/2).Prime := by
+  unfold rowOK at h
+  split at h
+  · by_contra hc
+    have hmin := Nat.minFac_sq_le_self (show 0 < p/2 by omega) hc
+    have hle : (p/2).minFac ≤ 143 := by
+      by_contra! hb
+      have : 144^2 ≤ (p/2).minFac^2 := Nat.pow_le_pow_left hb 2
+      omega
+    exact trial_sound h (Nat.minFac_prime (by omega)).two_le hle (Nat.minFac_dvd _)
+  · rename_i hne
+    split at h
+    · simp only [Bool.and_eq_true,decide_eq_true_eq,beq_iff_eq] at h
+      have hd := Nat.dvd_of_mod_eq_zero h.2
+      rcases (Nat.dvd_prime hp).mp hd with h'|h' <;> omega
+    · rename_i hd
+      have hd0 : 0 < d := Nat.pos_of_ne_zero (fun he => hne (beq_iff_eq.mpr he))
+      simp only [Bool.and_eq_true,beq_iff_eq,Bool.or_eq_true, decide_eq_true_eq] at h
+      obtain ⟨h1,h2⟩ := hf d h.1.1 (by omega) (Nat.dvd_of_mod_eq_zero h.1.2)
+      rcases h.2 with h3|h3
+      · have he : 2 ∣ 4^j-1 := (Nat.dvd_of_mod_eq_zero h3).trans h2
+        have he' : 2 ∣ 4^j := (by decide : 2 ∣ 4).trans (dvd_pow_self 4 hj.ne')
+        have := Nat.one_le_pow j 4 (by decide)
+        omega
+      · apply False.elim
+        apply scan_sound h3 hj hj'
+        have hm := (Nat.modEq_iff_dvd' (Nat.one_le_pow j 4 (by decide))).mpr h2
+        exact Eq.trans hm.symm (Nat.mod_eq_of_lt h1)
+
+private theorem certify_row {f w : ℕ → ℕ} {i k : ℕ} (h : certify f w k = true)
+    (hi : i < k) : rowOK f (20051+12*i) (w i) = true := by
+  induction k with
+  | zero => omega
+  | succ k ih =>
+    rw [certify,Bool.and_eq_true] at h
+    by_cases he : i = k
+    · subst k; exact h.2
+    · exact ih h.1 (by omega)
+
+set_option exponentiation.threshold 4000 in
+theorem prime_half {p j : ℕ} (hp : p.Prime) (hl : 20051 ≤ p) (hu : p ≤ 40001)
+    (hr : p%12 = 11) (hj : a p = 4^j) : (p/2).Prime := by
+  have hmax : a 10000 < 2^104 := by rw [← entries 10000 (by decide) le_rfl]; decide
+  have hbound := prefix_growth (by decide : 2 ≤ 20000) le_rfl hmax
+  have ht := local_growth (m:=20000) (by omega : 2 ≤ p-1) (by omega) le_rfl hbound (by decide)
+  have hv := Nat.mul_le_mul_right ((20000*(2^104)^7)^7) (show p-1 ≤ 40000 by omega)
+  have hstep := OMA.A211384.prime_increment p (by omega) hp
+  have hj0 : 0 < j := by
+    have hle : p ≤ a p := increasing.id_le p
+    by_contra! hz
+    rw [show j=0 by omega,pow_zero] at hj
+    omega
+  have hj' : j ≤ 3000 := by
+    by_contra! hz
+    have hh : 4^3001 ≤ 4^j := Nat.pow_le_pow_right (by decide : 0 < 4) hz
+    have hx : 40000 * (20000*(2^104)^7)^7 + 1 < 4^3001 := by decide
+    omega
+  let i := (p-20051)/12
+  have hi : i < 1663 := by unfold i; omega
+  have hrow := certify_row checked hi
+  rw [show 20051+12*i = p by unfold i; omega] at hrow
+  apply row_sound hrow hp hl hu hj0 hj'
+  intro r hr1 hr2 hrd
+  rw [entries _ (by omega) hr2]
+  exact ⟨hr1.trans_le (increasing.id_le r),
+    (term_dvd hrd).trans (dvd_of_eq (by omega))⟩
+
+theorem improved_lower {p j : ℕ} (hp : p.Prime) (hr : p%12 = 11) (he : a p = 4^j) :
+    20123 ≤ p := by
+  have hl := prime_lower hp hr he
+  by_contra! h
+  have hq := prime_half hp hl (by omega) hr he
+  have bad (d : ℕ) (hd : d ∣ p) (hd1 : 1 < d) (hdp : d < p) : False := by
+    rcases (Nat.dvd_prime hp).mp hd with h|h <;> omega
+  have bad' (d : ℕ) (hd : d ∣ p/2) (hd1 : 1 < d) (hdp : d < p/2) : False := by
+    rcases (Nat.dvd_prime hq).mp hd with h|h <;> omega
+  obtain rfl|rfl|rfl|rfl|rfl|rfl :
+      p = 20051 ∨ p = 20063 ∨ p = 20075 ∨ p = 20087 ∨ p = 20099 ∨ p = 20111 := by omega
+  · exact bad' 5 (by decide) (by decide) (by decide)
+  · exact bad' 7 (by decide) (by decide) (by decide)
+  · exact bad 5 (by decide) (by decide) (by decide)
+  · exact bad 53 (by decide) (by decide) (by decide)
+  · exact bad 101 (by decide) (by decide) (by decide)
+  · exact bad 7 (by decide) (by decide) (by decide)
+
 /-- Any composite counterexample in the odd multiple-of-three prime-power branch
 has at least two prime factors, counted with multiplicity, beyond the prefix. -/
 theorem lower {n : ℕ} (hn : 26 ≤ n) (h3 : 3 ∣ n) (hodd : ¬ 2 ∣ n)
-    (hu : a n = a (n-1) + 1) (hp : IsPrimePow (a n)) : 3 * 20051^2 ≤ n := by
+    (hu : a n = a (n-1) + 1) (hp : IsPrimePow (a n)) : 3 * 20123^2 ≤ n := by
   have h2 := (show 2 ∣ a 3 by decide).trans (term_dvd h3)
   obtain ⟨r,k,hr,_,he⟩ := (isPrimePow_nat_iff _).mp hp
   rw [← he] at h2
@@ -822,10 +983,10 @@ theorem lower {n : ℕ} (hn : 26 ≤ n) (h3 : 3 ∣ n) (hodd : ¬ 2 ∣ n)
       rw [ht', pow_add, pow_mul]
       norm_num [Nat.mul_mod, Nat.pow_mod]
     omega
-  have hb : 20051 ≤ m.minFac := by
+  have hb : 20123 ≤ m.minFac := by
     obtain ⟨u,hu'⟩ := ht2
     rw [hu',pow_mul] at ht
-    exact prime_lower hq hres ht
+    exact improved_lower hq hres ht
   rw [hm]
   exact Nat.mul_le_mul_left 3 ((Nat.pow_le_pow_left hb 2).trans
     (Nat.minFac_sq_le_self (by omega) hpm))
