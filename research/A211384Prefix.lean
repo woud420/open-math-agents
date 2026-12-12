@@ -25,12 +25,12 @@ def modAux (f : ℕ → ℕ) (n : ℕ) : ℕ → ℕ
 def validRow (f : ℕ → ℕ) (k n : ℕ) : Bool :=
   let t := modAux f n k
   let b := f n
-  b == (f (n-1)/t+1)*t && (n%12 != 11 || b &&& (b-1) != 0)
+  (b == (f (n-1)/t+1)*t && (n%12 != 11 || b &&& (b-1) != 0)) &&
+    (b != f (n-1)+1 || t == 1 || n == 10 || n == 25)
 
 def check (f : ℕ → ℕ) (k : ℕ) : ℕ → Bool
   | 0 => f 1 == 1 && f 2 == 3
   | i+1 => check f k i && validRow f k (i+3)
-
 
 private theorem aux_upper {f : ℕ → ℕ} {n : ℕ} (hn : 3 ≤ n)
     (hf : ∀ d, 0 < d → d < n → f d = a d) (k : ℕ) :
@@ -95,7 +95,6 @@ private theorem modAux_eq {f : ℕ → ℕ} {n k : ℕ} (hn : 3 ≤ n)
   have h := (aux_lower (f:=f) (Nat.div_dvd_of_dvd hd) hc h2 hc').2
   rwa [Nat.div_div_self hd (by omega)] at h
 
-
 theorem check_sound {f : ℕ → ℕ} {k s : ℕ} (hc : check f k s = true)
     (hs : s+2 < (k+2)^2) :
     ∀ n, 0 < n → n ≤ s+2 →
@@ -114,8 +113,9 @@ theorem check_sound {f : ℕ → ℕ} {k s : ℕ} (hc : check f k s = true)
     by_cases h : n ≤ i+2
     · exact ih n hn h
     obtain rfl : n = i+3 := by omega
-    have hv := hc.2
-    simp only [validRow,Bool.and_eq_true,beq_iff_eq,Bool.or_eq_true,bne_iff_ne] at hv
+    have hv := (Bool.and_eq_true _ _).mp hc.2
+    have hv := hv.1
+    simp only [Bool.and_eq_true,beq_iff_eq,Bool.or_eq_true,bne_iff_ne] at hv
     have hprev := (ih (i+3-1) (by omega) (by omega)).1
     have ht : f (i+3) = a (i+3) := by
       rw [hv.1,hprev,modAux_eq (by omega) hs (fun d hd hd' => (ih d hd (by omega)).1)]
@@ -126,7 +126,6 @@ theorem check_sound {f : ℕ → ℕ} {k s : ℕ} (hc : check f k s = true)
     rw [ht,hj,show (4:ℕ)=2^2 by decide,← pow_mul,Nat.and_two_pow_sub_one_eq_mod,
       Nat.mod_self] at hx
     contradiction
-
 
 def block (f : ℕ → ℕ) (k start : ℕ) : ℕ → Bool
   | 0 => true
@@ -268,6 +267,331 @@ private theorem pos (n : ℕ) (hn : 0 < n) : 0 < a n := by
       exact (ih d (Nat.mem_properDivisors.mp hd).2 (Nat.pos_of_mem_properDivisors hd)).ne'
     · obtain rfl | rfl : n = 1 ∨ n = 2 := by omega
       all_goals decide
+
+theorem increasing : StrictMono a := by
+  apply strictMono_nat_of_lt_succ
+  intro n
+  by_cases hn : 3 ≤ n+1
+  · have hm : 0 < (n+1).properDivisors.lcm a := by
+      apply Nat.pos_of_ne_zero
+      apply Finset.lcm_ne_zero_iff.mpr
+      exact fun d hd => (pos d (Nat.pos_of_mem_properDivisors hd)).ne'
+    rw [recurrence _ hn,Nat.add_sub_cancel, Nat.mul_comm]
+    exact Nat.lt_mul_div_succ _ hm
+  · have h : n ≤ 1 := by omega
+    interval_cases n <;> decide
+
+private theorem row {f : ℕ → ℕ} {k s n : ℕ} (h : check f k s = true)
+    (hn : 3 ≤ n) (hle : n ≤ s+2) : validRow f k n = true := by
+  induction s with
+  | zero => omega
+  | succ s ih =>
+    rw [check,Bool.and_eq_true] at h
+    by_cases he : n = s+3
+    · rw [he]; exact h.2
+    · exact ih h.1 (by omega)
+
+/-- The original statement at every composite index through the checked prefix. -/
+theorem bounded_aux {f : ℕ → ℕ} {k s n : ℕ} (h : check f k s = true)
+    (hs : s+2 < (k+2)^2) (hn : 1 < n) (hc : ¬ n.Prime) (hl : n ≤ s+2) :
+    a n = a (n-1)+1 ↔ n = 10 ∨ n = 25 := by
+  by_cases hsmall : n < 26
+  · exact OMA.A211384.bounded n hsmall hn hc
+  have he (i : ℕ) (hi : 0 < i) (hi' : i ≤ s+2) := (check_sound h hs i hi hi').1
+  have hr := row h (by omega : 3 ≤ n) hl
+  simp only [validRow,Bool.and_eq_true,beq_iff_eq,Bool.or_eq_true,bne_iff_ne,or_assoc] at hr
+  have ht := hr.2
+  rw [he n (by omega) hl,he (n-1) (by omega) (by omega),
+    modAux_eq (by omega) (show n < (k+2)^2 by omega)
+      (fun d hd hd' => he d hd (by omega))] at ht
+  refine ⟨?_,by omega⟩
+  intro hu
+  obtain h1|h2 := ht.resolve_left (not_not.mpr hu)
+  · have hm : n.minFac < n := by
+      apply lt_of_le_of_ne (Nat.le_of_dvd (by omega) (Nat.minFac_dvd n))
+      intro heq
+      have hp := Nat.minFac_prime (show n ≠ 1 by omega)
+      rw [heq] at hp
+      contradiction
+    have hdiv : a n.minFac ∣ n.properDivisors.lcm a :=
+      Finset.dvd_lcm (Nat.mem_properDivisors.mpr ⟨Nat.minFac_dvd n,hm⟩)
+    rw [h1,Nat.dvd_one] at hdiv
+    have ha := increasing.monotone (Nat.minFac_prime (show n ≠ 1 by omega)).two_le
+    rw [show a 2 = 3 by decide] at ha
+    omega
+  · exact h2
+
+theorem bounded {n : ℕ} (hn : 1 < n) (hc : ¬ n.Prime) (hl : n ≤ 10000) :
+    a n = a (n-1)+1 ↔ n = 10 ∨ n = 25 :=
+  bounded_aux step9998 (by decide) hn hc hl
+
+private theorem entries (j : ℕ) (hj : 0 < j) (hj' : j ≤ 10000) : entry j = a j :=
+  (check_sound step9998 (by decide) j hj hj').1
+
+/-- Accumulate the terms at unit increments, omitting index 11. Its term
+22 is visibly composite with two distinct prime factors. -/
+def qualifies (f : ℕ → ℕ) (q : ℕ) : Bool :=
+  q != 11 && f q == f (q-1) + 1
+
+def history (f : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 1
+  | i+1 => if qualifies f (i+3) then history f i * f (i+3) else history f i
+
+def freshRow (f : ℕ → ℕ) (i : ℕ) : Bool :=
+  let q := i+3
+  !qualifies f q || (let x := f q
+    decide (x < 2^128) && (Nat.gcd (history f i) x)^128 % x != 0)
+
+def fresh (f : ℕ → ℕ) : ℕ → Bool
+  | 0 => true
+  | i+1 => fresh f i && freshRow f i
+
+set_option maxRecDepth 50000 in
+set_option maxHeartbeats 20000000 in
+private theorem verified : fresh entry 9998 = true := by decide +kernel
+
+private theorem history_mem {f : ℕ → ℕ} {p s : ℕ} (hp : 3 ≤ p) (hp' : p ≤ s+2)
+    (h : qualifies f p = true) : f p ∣ history f s := by
+  induction s with
+  | zero => omega
+  | succ i ih =>
+    rw [history]
+    by_cases he : p = i+3
+    · rw [← he,if_pos h]; exact dvd_mul_left ..
+    specialize ih (by omega)
+    split
+    · exact dvd_mul_of_dvd_left ih _
+    · exact ih
+
+private theorem fresh_row {f : ℕ → ℕ} {i s : ℕ}
+    (h : fresh f s = true) (hi : i < s) (hq : qualifies f (i+3) = true) :
+    f (i+3) < 2^128 ∧ ¬ (f (i+3)) ∣ (Nat.gcd (history f i) (f (i+3)))^128 := by
+  induction s with
+  | zero => omega
+  | succ s ih =>
+    rw [fresh,Bool.and_eq_true] at h
+    by_cases he : i = s
+    · subst s
+      have ht := h.2
+      simpa only [freshRow,hq,Bool.not_true,Bool.false_or,Bool.and_eq_true,
+        decide_eq_true_eq,bne_iff_ne,Nat.dvd_iff_mod_eq_zero] using ht
+    · exact ih h.1 (by omega)
+
+private theorem not_eleven {n : ℕ} (h : IsPrimePow (a n)) : ¬ 11 ∣ n := by
+  intro hd
+  have ht := term_dvd hd
+  rw [show a 11 = 22 by decide] at ht
+  obtain ⟨r,k,hr,_,he⟩ := (isPrimePow_nat_iff _).mp h
+  rw [← he] at ht
+  have h2 := Nat.prime_two.dvd_of_dvd_pow (dvd_trans (by decide : 2 ∣ 22) ht)
+  have h11 := (by decide : Nat.Prime 11).dvd_of_dvd_pow (dvd_trans (by decide : 11 ∣ 22) ht)
+  rcases (Nat.dvd_prime hr).mp h2 with h|h <;> omega
+
+private theorem hit {q : ℕ} (hq : q.Prime) (h3 : 3 ≤ q) (hne : q ≠ 11) (hle : q ≤ 10000)
+    (he : ∀ j, 0 < j → j ≤ 10000 → entry j = a j) :
+    qualifies entry q = true := by
+  simp only [qualifies, Bool.and_eq_true, bne_iff_ne, beq_iff_eq, he q (by omega) hle,
+    he (q-1) (by omega) (by omega)]
+  exact ⟨hne,OMA.A211384.prime_increment q h3 hq⟩
+
+private theorem prime_pair {n p q : ℕ} (h : IsPrimePow (a n)) (hp : p.Prime)
+    (hq : q.Prime) (hp3 : 3 ≤ p) (hpq : p < q) (hpd : p ∣ n) (hqd : q ∣ n)
+    (he : ∀ j, 0 < j → j ≤ 10000 → entry j = a j) :
+    10000 < q := by
+  by_contra! hl
+  have hpn : p ≠ 11 := by rintro rfl; exact not_eleven h hpd
+  have hqn : q ≠ 11 := by rintro rfl; exact not_eleven h hqd
+  obtain ⟨i,rfl⟩ : ∃ i, q = i+3 := ⟨q-3, by omega⟩
+  have hprev := history_mem (s:=i) hp3 (by omega) (hit hp hp3 hpn (by omega) he)
+  have hf := fresh_row verified (by omega : i < 9998) (hit hq (by omega) hqn hl he)
+  rw [he p (by omega) (by omega)] at hprev
+  rw [he (i+3) (by omega) hl] at hf
+  have hg : 1 < a p := by
+    rw [OMA.A211384.prime_increment p hp3 hp]
+    have := pos _ (show 0 < p-1 by omega)
+    omega
+  have hg' : 1 < a (i+3) := by
+    rw [OMA.A211384.prime_increment _ (by omega) hq]
+    have := pos _ (show 0 < i+3-1 by omega)
+    omega
+  obtain ⟨r,k,hr,hk,hrk⟩ := (isPrimePow_nat_iff _).mp h
+  have ht := term_dvd hpd
+  have hu := term_dvd hqd
+  rw [← hrk] at ht hu
+  obtain ⟨u,_,hu⟩ := (Nat.dvd_prime_pow hr).mp hu
+  obtain ⟨t,_,ht⟩ := (Nat.dvd_prime_pow hr).mp ht
+  have ht0 : t ≠ 0 := by rintro rfl; simp at ht; omega
+  have hu0 : u ≠ 0 := by rintro rfl; simp at hu; omega
+  have hrp : r ∣ a p := by rw [ht]; exact dvd_pow_self _ ht0
+  have hrq : r ∣ a (i+3) := by rw [hu]; exact dvd_pow_self _ hu0
+  have hru := Nat.dvd_gcd (hrp.trans hprev) hrq
+  have hul : u ≤ 128 := by
+    by_contra! hbig
+    have hb := Nat.pow_le_pow_left hr.two_le 128
+    have hle := Nat.pow_le_pow_right hr.pos hbig.le
+    omega
+  apply hf.2
+  exact dvd_trans (show a (i+3) ∣ r^128 by rw [hu]; exact pow_dvd_pow r hul)
+    (pow_dvd_pow_of_dvd hru 128)
+
+/-- At most one odd prime divisor at most 10000 can occur in any index
+whose term is a prime power. -/
+theorem unique_small_odd {n p q : ℕ} (h : IsPrimePow (a n)) (hp : p.Prime) (hq : q.Prime)
+    (hp3 : 3 ≤ p) (hq3 : 3 ≤ q) (hpd : p ∣ n) (hqd : q ∣ n)
+    (hp' : p ≤ 10000) (hq' : q ≤ 10000) : p = q := by
+  rcases lt_trichotomy p q with hlt|heq|hgt
+  · exact False.elim ((prime_pair h hp hq hp3 hlt hpd hqd entries).not_ge hq')
+  · exact heq
+  · exact False.elim ((prime_pair h hq hp hq3 hgt hqd hpd entries).not_ge hp')
+
+private theorem squares : ∀ p : Fin 101, 3 ≤ p.val → p.val.Prime →
+    entry (p.val^2) < 2^128 ∧ ¬ entry (p.val^2) ∣ (entry p.val)^128 := by decide +kernel
+
+theorem no_small_square {n p : ℕ} (h : IsPrimePow (a n)) (hp : p.Prime)
+    (hp3 : 3 ≤ p) (hp' : p ≤ 100) :
+    ¬ p^2 ∣ n := by
+  intro hd
+  have hs := squares ⟨p,by omega⟩ hp3 hp
+  have hp2 : p^2 ≤ 10000 := Nat.pow_le_pow_left hp' 2
+  change entry (p^2) < 2^128 ∧ ¬ entry (p^2) ∣ (entry p)^128 at hs
+  rw [entries _ (by positivity) hp2, entries p (by omega) (by omega)] at hs
+  obtain ⟨r,k,hr,_,heq⟩ := (isPrimePow_nat_iff _).mp h
+  have hd₁ := term_dvd ((dvd_pow_self p (by decide : 2 ≠ 0)).trans hd)
+  have hd₂ := term_dvd hd
+  rw [← heq] at hd₁ hd₂
+  obtain ⟨u,_,hu⟩ := (Nat.dvd_prime_pow hr).mp hd₁
+  obtain ⟨t,_,ht⟩ := (Nat.dvd_prime_pow hr).mp hd₂
+  have hup : 1 < a p := by
+    rw [OMA.A211384.prime_increment p hp3 hp]
+    have := pos (p-1) (by omega)
+    omega
+  have hu0 : u ≠ 0 := by rintro rfl; simp at hu; omega
+  have hru : r ∣ a p := by rw [hu]; exact dvd_pow_self _ hu0
+  have ht' : t ≤ 128 := by
+    by_contra! hbig
+    have hb := Nat.pow_le_pow_left hr.two_le 128
+    have hle := Nat.pow_le_pow_right hr.pos hbig.le
+    omega
+  exact hs.2 ((show a (p^2) ∣ r^128 by rw [ht]; exact pow_dvd_pow r ht').trans
+    (pow_dvd_pow_of_dvd hru 128))
+
+theorem large_factor {n : ℕ} (hn : 1 < n) (ho : ¬ 2 ∣ n)
+    (hc : ¬ n.Prime) (h : IsPrimePow (a n)) :
+    (∃ p, p.Prime ∧ p ∣ n ∧ 10000 < p) ∨ ∃ p, p.Prime ∧ 100 < p ∧ p^2 ∣ n := by
+  by_cases hq : ∃ p, p.Prime ∧ p ∣ n ∧ 10000 < p
+  · exact Or.inl hq
+  have hall (p : ℕ) (hp : p.Prime) (hd : p ∣ n) : 3 ≤ p ∧ p ≤ 10000 := by
+    have h2 : p ≠ 2 := by rintro rfl; contradiction
+    have := hp.two_le
+    exact ⟨by omega, le_of_not_gt (fun h' => hq ⟨p,hp,hd,h'⟩)⟩
+  obtain ⟨p,hp,hd⟩ := Nat.exists_prime_and_dvd (ne_of_gt hn)
+  obtain ⟨hp3,hp'⟩ := hall p hp hd
+  have hf : n.primeFactors = {p} := by
+    refine Finset.eq_singleton_iff_unique_mem.mpr ⟨Nat.mem_primeFactors.mpr ⟨hp,hd,by omega⟩,?_⟩
+    intro q hq'
+    obtain ⟨hq₁,hq₂,_⟩ := Nat.mem_primeFactors.mp hq'
+    obtain ⟨hq3,hq'⟩ := hall q hq₁ hq₂
+    exact unique_small_odd h hq₁ hp hq3 hp3 hq₂ hd hq' hp'
+  have hs : IsPrimePow n := isPrimePow_iff_card_primeFactors_eq_one.mpr (by rw [hf]; simp)
+  obtain ⟨q,t,hq',ht,hqt⟩ := (isPrimePow_nat_iff _).mp hs
+  have hq2 : q = p := Finset.mem_singleton.mp (hf ▸ (show q ∈ n.primeFactors from
+    Nat.mem_primeFactors.mpr ⟨hq',by rw [← hqt]; exact dvd_pow_self q (by omega),by omega⟩))
+  subst q
+  have ht' : 2 ≤ t := by
+    by_contra! h'
+    rw [show t=1 by omega,pow_one] at hqt
+    exact hc (hqt ▸ hp)
+  have hdp : p^2 ∣ n := by rw [← hqt]; exact pow_dvd_pow p ht'
+  exact Or.inr ⟨p,hp,lt_of_not_ge (fun hl => no_small_square h hp hp3 hl hdp),hdp⟩
+
+theorem even_index {n : ℕ} (heven : 2 ∣ n)
+    (h : IsPrimePow (a n)) : n = 2 := by
+  have h₃ := (show 3 ∣ a 2 by decide).trans (term_dvd heven)
+  obtain ⟨r,k,hr,_,hrk⟩ := (isPrimePow_nat_iff _).mp h
+  rw [← hrk] at h₃
+  have h3 := Nat.prime_three.dvd_of_dvd_pow h₃
+  have hr3 : r = 3 := by rcases (Nat.dvd_prime hr).mp h3 with h|h <;> omega
+  subst r
+  have h4 : ¬ 4 ∣ n := by
+    intro hd
+    have h2 := (show 2 ∣ a 4 by decide).trans (term_dvd hd)
+    rw [← hrk] at h2
+    exact (by decide : ¬ 2 ∣ 3) (Nat.prime_two.dvd_of_dvd_pow h2)
+  by_contra hn2
+  obtain ⟨m,hm⟩ := heven
+  obtain ⟨p,hp,hpd⟩ := Nat.exists_prime_and_dvd (show m ≠ 1 by omega)
+  have hp2 : p ≠ 2 := by rintro rfl; omega
+  have hp3 : 3 ≤ p := by have := hp.two_le; omega
+  have hd := term_dvd (hpd.trans (show m ∣ n by rw [hm]; exact dvd_mul_left ..))
+  rw [← hrk] at hd
+  obtain ⟨t,_,ht⟩ := (Nat.dvd_prime_pow Nat.prime_three).mp hd
+  have hpa := OMA.A211384.prime_increment p hp3 hp
+  have ha := pos (p-1) (by omega)
+  have ht0 : t ≠ 0 := by rintro rfl; simp at ht; omega
+  have ht3 : 3 ∣ a p := ht.symm ▸ dvd_pow_self _ ht0
+  obtain ⟨j,hj⟩ := hp.odd_of_ne_two hp2
+  have hp3' := (show 3 ∣ a 2 by decide).trans (term_dvd (show 2 ∣ p-1 by omega))
+  omega
+
+private theorem next_prime {q : ℕ} (hq : q.Prime) (hl : 10000 < q) : 10007 ≤ q := by
+  by_contra! h
+  have bad (d : ℕ) (hd : d ∣ q) (hd1 : 1 < d) (hdq : d < q) : False := by
+    rcases (Nat.dvd_prime hq).mp hd with h|h <;> omega
+  interval_cases q
+  · exact bad 73 (by decide) (by decide) (by decide)
+  · exact bad 2 (by decide) (by decide) (by decide)
+  · exact bad 7 (by decide) (by decide) (by decide)
+  · exact bad 2 (by decide) (by decide) (by decide)
+  · exact bad 5 (by decide) (by decide) (by decide)
+  · exact bad 2 (by decide) (by decide) (by decide)
+
+theorem mixed_lower {n : ℕ} (hn : 1 < n) (h3 : ¬ 3 ∣ n) (hm : ¬ IsPrimePow n)
+    (h : IsPrimePow (a n)) : 5 * 10007 ≤ n := by
+  have ho : ¬ 2 ∣ n := by
+    intro hd
+    exact hm ((even_index hd h).symm ▸ Nat.prime_two.isPrimePow)
+  have hall (p : ℕ) (hp : p.Prime) (hd : p ∣ n) : 5 ≤ p := by
+    have hp2 : p ≠ 2 := by rintro rfl; contradiction
+    have hp3 : p ≠ 3 := by rintro rfl; contradiction
+    obtain ⟨j,hj⟩ := hp.odd_of_ne_two hp2
+    have := hp.two_le
+    omega
+  have hq : ∃ q, q.Prime ∧ q ∣ n ∧ 10000 < q := by
+    by_contra! h'
+    obtain ⟨p,hp,hd⟩ := Nat.exists_prime_and_dvd (ne_of_gt hn)
+    apply hm
+    have hf : n.primeFactors = {p} := by
+      refine Finset.eq_singleton_iff_unique_mem.mpr ⟨Nat.mem_primeFactors.mpr ⟨hp,hd,by omega⟩,?_⟩
+      intro q hq'
+      obtain ⟨hq₁,hq₂,_⟩ := Nat.mem_primeFactors.mp hq'
+      exact unique_small_odd h hq₁ hp (by have := hall q hq₁ hq₂; omega)
+        (by have := hall p hp hd; omega) hq₂ hd (h' q hq₁ hq₂) (h' p hp hd)
+    exact isPrimePow_iff_card_primeFactors_eq_one.mpr (by rw [hf]; simp)
+  obtain ⟨q,hq,⟨m,hm'⟩,hl⟩ := hq
+  have hm1 : m ≠ 1 := by
+    intro heq
+    rw [heq,mul_one] at hm'
+    exact hm (hm'.symm ▸ hq.isPrimePow)
+  obtain ⟨r,hr,hrd⟩ := Nat.exists_prime_and_dvd hm1
+  have hr5 := hall r hr (hrd.trans (show m ∣ n by rw [hm']; exact dvd_mul_left ..))
+  rw [hm',mul_comm q]
+  have h0 : 0 < m := Nat.pos_of_mul_pos_left (hm' ▸ (show 0 < n by omega))
+  exact Nat.mul_le_mul (hr5.trans (Nat.le_of_dvd h0 hrd)) (next_prime hq hl)
+
+/-- No composite index below 101² has a prime-power term. -/
+theorem composite_lower {n : ℕ} (hn : 1 < n) (hc : ¬ n.Prime) (h : IsPrimePow (a n)) : 101^2 ≤ n := by
+  have ho : ¬ 2 ∣ n := by
+    intro hd
+    exact hc ((even_index hd h).symm ▸ Nat.prime_two)
+  rcases large_factor hn ho hc h with ⟨q,hq,⟨m,hm⟩,hl⟩ | ⟨p,_,hp,hd⟩
+  · have hm2 : 2 ≤ m := by
+      by_contra! h'
+      obtain rfl|rfl : m = 0 ∨ m = 1 := by omega
+      · simp at hm; omega
+      · rw [mul_one] at hm; exact hc (hm.symm ▸ hq)
+    rw [hm]
+    exact le_trans (by decide : 101^2 ≤ 10001*2) (Nat.mul_le_mul hl hm2)
+  · exact (Nat.pow_le_pow_left hp 2).trans (Nat.le_of_dvd (by omega) hd)
 
 /-- Any composite counterexample in the odd multiple-of-three prime-power branch
 has at least two prime factors, counted with multiplicity, beyond the prefix. -/
