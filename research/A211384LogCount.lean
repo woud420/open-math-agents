@@ -67,7 +67,7 @@ private theorem prime_lower {n p : ℕ} (hn : 1 < n) (hp : p.Prime) (hu : p ≤ 
   simpa only [one_div] using one_div_le_one_div_of_le (by positivity)
     (mul_le_mul_of_nonneg_left hx h₀.le)
 
-private theorem mertens : ∀ᶠ n : ℕ in atTop, harmonic (Pr n) ≤ 6 * Real.log (Real.log n) := by
+theorem mertens : ∀ᶠ n : ℕ in atTop, harmonic (Pr n) ≤ 6 * Real.log (Real.log n) := by
   filter_upwards [zeta,eventually_gt_atTop 1,log_tends.eventually (eventually_ge_atTop 2)]
     with n hz hn hl
   have hs : 1 < z n := lt_add_of_pos_right _ (inv_pos.mpr (by linarith))
@@ -145,7 +145,7 @@ private theorem geometric (S : Finset ℕ) (hp : ∀ p ∈ S, p.Prime) :
   rw [h0]
   exact le_trans (by linarith) (Real.add_one_le_exp _)
 
-private theorem majorize {r : ℕ} (hr : r.Prime) (N : ℕ) :
+theorem majorize {r : ℕ} (hr : r.Prime) (N : ℕ) :
     PrimeSieve.harmonic (indices r N) ≤
       Real.exp (2 * (1/2 + PrimeSieve.harmonic (E (HasFactor r) N))) := by
   let S := insert 2 (E (HasFactor r) N)
