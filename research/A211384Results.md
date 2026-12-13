@@ -208,8 +208,15 @@ generally, `growth` shows that for any p in this range either
 a(2p)² < a(p²) or a(2p) < a(p²) − a(p(p−1)). The proof uses
 [explicit estimates](A211384BoxEffective.lean), a [dense interval](A211384BoxEffectiveBand.lean)
 and a [cover by short intervals](A211384BoxEffectiveIntervals.lean).
-Together with the finite proof through 7500000 this still leaves
-7500000 < p < 10^3600 for odd primes.
+The [sharper cutoff](A211384TightCutoff.lean), `A211384Tight.prime_square`,
+now gives **a(p)² < a(p²) for every prime p ≥ 10^326**.
+It uses [discrete first differences](A211384TightDifference.lean) to
+bound [reciprocal phases](A211384TightExponential.lean), then a
+[bilinear estimate](A211384TightBilinear.lean), [Vaughan's identity](A211384TightWave.lean)
+and a [Chebyshev estimate](A211384TightCheb.lean) to obtain
+[prime witnesses](A211384TightBand.lean) for a [narrower cover](A211384TightCover.lean).
+Combined with the finite proof, the odd primes still to check for
+equality satisfy 7500000 < p < 10^326.
 
 The [prime-box argument](A211384PrimeBoxes.md) uses cancellation in
 weighted sums over primes with phase hp²/t. The Lean proof combines
@@ -791,6 +798,8 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxColor BoxColorCross BoxColorCount BoxColorGrowth BoxPolynomial \
   ShiftQuotient ShiftMargin BoxHalf BoxHalfStep \
   BoxFactors BoxHalfBound BoxCubic BoxChain
+build_a211384 TightDifference TightExponential TightBilinear TightWave \
+  TightCheb TightBand TightCover TightCutoff
 ```
 
 To reproduce the extended table from this directory, run
