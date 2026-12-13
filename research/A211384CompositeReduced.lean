@@ -12,7 +12,7 @@ set_option maxHeartbeats 3000000
 
 variable {Y k c t m : ℤ}
 
-private theorem first_bound (hY : 100000000≤Y) (hc : 1≤c) (hc' : c≤3)
+theorem first_bound (hY : 100000000≤Y) (hc : 1≤c) (hc' : c≤3)
     (hk : 1≤k) (hk' : 10000000*k≤Y) (h₁ : first Y k c t) :
     4≤k ∧ 1≤t ∧ t*Y≤6*k^2 := by
   unfold first at h₁
@@ -65,7 +65,7 @@ private theorem first_bound (hY : 100000000≤Y) (hc : 1≤c) (hc' : c≤3)
     (by omega : 0≤Y),mul_le_mul_of_nonneg_left hY (sq_nonneg k)]
 
 
-private theorem second_bound (hY : 100000000≤Y) (hc : 1≤c) (hc' : c≤3)
+theorem second_bound (hY : 100000000≤Y) (hc : 1≤c) (hc' : c≤3)
     (hk : 4≤k) (hk' : 10000000*k≤Y) (ht : 1≤t) (ht' : t*Y≤6*k^2)
     (h₂ : second Y k c t m) :
     1 ≤ m ∧ m*Y≤k*t := by

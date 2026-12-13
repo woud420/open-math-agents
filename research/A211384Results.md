@@ -397,6 +397,20 @@ In that case [ArcLift](A211384WideArcLift.lean) shows that every odd prime
 r dividing Q a(n) and coprime to X occurs to exactly the same power
 in Q a(n) and a(2n) throughout the half interval.
 
+For sufficiently large p with W≤Xᴰ, A=Xᵉ, write I=[p²−p,p²).
+If e≥4(Dp+D+2), D≥1, [JointBudget](A211384WideJointBudget.lean)
+forces a product greater than A^(p/2) from the rounding multipliers
+at divisors with just one multiple in I. This uses [radicals](A211384WideJointRad.lean),
+the [primes of multiplicity one](A211384WideJointMass.lean) in the
+product over I, and their [earliest divisor indices](A211384WideJointOrigin.lean).
+
+For e≥4(log p+2D+4), [LateSquare](A211384WideLateSquare.lean) obtains
+the same lower bound counting each term separately. For each i in I
+take all primes of multiplicity one in a(i) absent from a(d) at every
+divisor d≤p of i. [LateCharge](A211384WideLateCharge.lean) places their
+origin at divisors larger than p, after [counting](A211384WideEarlyCount.lean)
+the contributions of smaller divisors.
+
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
 a set S of primes q in [n,p) with gcd(X,a(q)a(q−1)) ≤ G satisfies
@@ -473,6 +487,13 @@ The proof uses [linear factors](A211384ABCPhiShift.lean) with
 t=(Db+1)/X satisfies (2Db−t)²+4t=4A/X+t². The
 [quadratic estimate](A211384ABCPhiQuad.lean) forces t=4, giving the
 [classification](A211384ABCPhiCases.lean).
+
+If the width A−a(p³−p) equals X, [PhiLower](A211384ABCPhiLower.lean)
+forces (a(p²)−a(p²−1))^33 > X^32 under the multiplicity hypothesis,
+with no condition on D. It uses [propagation](A211384ABCPhiCarry.lean)
+of an increment to a multiple and the [cubic specialization](A211384ABCPhiGap.lean).
+The other possibility a(p³)=X a(p²) would imply X² divides a(p³),
+contradicting the radical bounds.
 
 For unrestricted unit steps at p² the following results use both
 B+1 = A and (YH+1)+H = XH+1. Let N be the product of all distinct
