@@ -15,7 +15,7 @@ prime-power **term** matters throughout.
 | [Powers](A211384Powers.lean), `no_power` | For prime q with 97 < q ≤ 125000, a(q) is never a perfect power with base and exponent greater than one. |
 | [Even](A211384Even.lean), `lower` | If n ≥ 26 is composite, a(n) is an even prime power and n gives a unit step, then n ≥ 750333036963. |
 | [MillionChecked](A211384MillionChecked.lean), `A211384Million.bounded`, `square` | The conjecture holds through 1000000. Among primes p ≤ 1000, p² gives a unit step exactly when p = 5. |
-| [Extended](A211384Extended.lean) with [generated certificates](extend211384.py), `A211384Extended.checked`, `square` | The conjecture holds through 1750000. Among primes p ≤ 1322, p² gives a unit step exactly when p = 5. |
+| [Extended](A211384Extended.lean) with [generated certificates](extend211384.py), `A211384Extended.checked`, `square` | The conjecture holds through 2000000. Among primes p ≤ 1414, p² gives a unit step exactly when p = 5. |
 | [MillionPrime](A211384MillionPrime.lean), `prime_lower`, `floor`, `even_lower` | For primes p ≡ 11 mod 12 with a(p)=4ʲ, p ≥ 1000151 and j ≥ 451. A composite unit step at n ≥ 26 with a(n) an even prime power requires n ≥ 3000906068403. |
 | [SquareBound](A211384SquareBound.lean), `no_square_factor`, `squarefree` | For any n, if a(n) is a prime power and p² divides n with p prime then p > 500000. Hence all indices of prime-power terms through 250000000000 are squarefree. |
 | [SquareBound](A211384SquareBound.lean), `strict`, `exponent` | For odd primes p ≤ 500000, a(p)² < a(p²). At a unit step with 1000 < p ≤ 500000, the equality a(p²)=a(p)ᵐ forces m > 256. |
@@ -108,6 +108,9 @@ At a unit step, A = X(YH+1) and B = Y(XH+1) with H ≥ 1. Put V = XH+1.
   the cases according to where r occurs. When q ≥ 5 is prime,
   [FreeLargest](A211384FreeLargest.lean) gives a(q) ≤ 4ℓ(ℓ−1) and
   X ≤ 16ℓ(ℓ−1)², with no assumption of minimality.
+  More generally, for q prime, Y=KF and V=rᵉt, where r is a prime outside
+  XY, r∤t and 1≤e≤6, [LowSharp](A211384LowSharp.lean) gives either
+  r∣gcd(E,H(K−1)−1) with V≤(H(K−1)−1)⁶t, or r∤E and E∣Kt.
 - [ResidueCRT](A211384ResidueCRT.lean) computes the shared divisor
   gcd(XY,(YH+1)(XH+1)) = gcd(XY,H+X+Y).
   [ResidueLift](A211384ResidueLift.lean) uses a third power of Y to constrain
@@ -182,6 +185,12 @@ Neither conclusion implies finiteness.
 d ≥ 2, there are arbitrarily large N with an integer t > 1 satisfying
 ⌊log₂ t⌋ᵈ ≥ ⌊log₂ N⌋^(d−1) and t a(tN)² < a(N²). Throughout the entire
 interval N ≤ m ≤ tN this gives t a(m)² < a(m²), including composite m.
+
+For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
+a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
+a set S of primes q in [n,p) with gcd(X,a(q)a(q−1)) ≤ G satisfies
+|S| a(n) ≤ GHX. If p/2 ≤ m ≤ 2p/3, [BoxLargest](A211384BoxLargest.lean)
+gives p a(m) R < 96 H X² log p for every prime divisor R of X.
 
 ## Effective abc
 
@@ -475,9 +484,9 @@ do
 done
 ```
 
-To reproduce the checked prefix through 1750000, generate with limit
-2250000, then run the generator again with `2250000 --through 1750000`
-in the same output directory. Use `ExtData{00..13} ExtLookup ExtBatch{000..049} ExtChecked`
+To reproduce the checked prefix through 2000000, generate with limit
+2250000, then run the generator again with `2250000 --through 2000000`
+in the same output directory. Use `ExtData{00..13} ExtLookup ExtBatch{000..059} ExtChecked`
 as the suffixes. The shorter final module uses only the checked prefix.
 
 [ResidueBound](A211384ResidueBound.lean) proves a separate test at
@@ -525,7 +534,7 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxVariable BoxConstants BoxGrowth BoxBudget BoxScaled BoxConclusion \
   BoxPacking ShiftBox BoxCount ShiftCover BoxDensity ShiftGrowth BoxScales \
   ShiftPrefix ShiftPrime ShiftAbel ShiftTransfer ShiftFejer ShiftVariable \
-  ShiftInterval ShiftQuotient ShiftMargin BoxHalf BoxHalfStep \
+  ShiftInterval BoxTransverse BoxLargest ShiftQuotient ShiftMargin BoxHalf BoxHalfStep \
   BoxFactors BoxHalfBound BoxCubic BoxChain
 ```
 

@@ -90,7 +90,6 @@ theorem six {p q K r : ℕ}
     (hr : r.Prime) (ho : ¬ r ∣ a p*a (p-1)) (hd : r ∣ a (p^2-1))
     (hm : (a (p^2)*a (p^2-1)).factorization r ≤ 6) :
     let e := (a (p^2)*a (p^2-1)).factorization r
-    a (q*p) = a (q*p-1)+1 ∨
       ∃ H t : ℕ, 0 < H ∧ a p*H+1 = r^e*t ∧ ¬r ∣ t ∧
         ((r ∣ a q ∧ r ∣ H*(K-1)-1 ∧ a p*H+1 ≤ (H*(K-1)-1)^6*t) ∨
           (¬r ∣ a q ∧ a q ∣ K*t ∧ a q ≤ K*t)) := by
@@ -104,21 +103,19 @@ theorem six {p q K r : ℕ}
     rw [one_mul] at h'
     omega
   by_cases hn : 2 ≤ (L+w)*(K-1)
-  · right
-    obtain ⟨t,he,ht,ht',_⟩ := A211384LowPredecessor.extract (by omega) hu hb hr ho hd
+  · obtain ⟨t,he,ht,ht',_⟩ := A211384LowPredecessor.extract (by omega) hu hb hr ho hd
     refine ⟨L+w,t,by omega,ht,ht',?_⟩
     rcases half hp hq hq3 hpq hK hn hb hr he ht with ⟨h₀,h₁,h₂'⟩|h
     · exact Or.inl ⟨h₀,h₁,h₂'.trans (Nat.mul_le_mul_right _
         (Nat.pow_le_pow_right (by omega) hm))⟩
     exact Or.inr h
-  left
   have h₃ := Nat.le_mul_of_pos_left (K-1) (show 0 < L+w by omega)
   have h₄ := Nat.le_mul_of_pos_right (L+w) (show 0 < K-1 by omega)
   have hx := OMA.A211384.prime_increment p (by omega) hp
   have hq' := OMA.A211384.prime_increment q hq3 hq
   rw [show L+w=1 by omega,mul_one,← hx,← sq] at ha
   rw [show K=2 by omega] at hK
-  exact A211384Largest.descent hp hq hq3 hpq ha (by omega)
+  exact (A211384ExactThree.no_double hp hq hpq ha (by omega)).elim
 
 /-- A prime factor of the normalized predecessor is uniformly small
 when the doubling multiplier and the square multiplier are small. -/
