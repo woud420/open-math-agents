@@ -437,6 +437,21 @@ In the mixed case with both squares, either q=2p−1 with a(q)=4Y+1
 or a(q)=X(4Y+1). See [Fourth](A211384CompositeFourth.lean),
 [Square](A211384CompositeSquare.lean) and [Factors](A211384CompositeFactors.lean).
 
+In the large mixed case write q−1=m(p−1) and F=4Y+1.
+[Cross](A211384CompositeCross.lean) gives a(mp)=X(F+r) with r>0
+and either r=4 or F+r≤3(r+1)². For q=2p−1 the large option is impossible
+and [Twice](A211384CompositeTwice.lean) forces a(2(p−1))=4Y and a(2p)=6X.
+
+At n=p³ retain the same multiplicity hypothesis, without requiring
+either quotient to be a square. If Φ=p²+p+1 gives a unit step
+(in particular if Φ is prime), [PhiFactor](A211384ABCPhiFactor.lean)
+proves B=Y a(Φ) and A=Y a(Φ−1)+X. Writing a(Φ−1)=XZ, the cofactor
+of a(Φ) in B equals tX−1. For t>1, [PhiSplit](A211384ABCPhiSplit.lean)
+factors (t−1)B/Y into two linear forms. Their [size](A211384ABCPhiSize.lean)
+and [determinant](A211384ABCPhiDet.lean) force Z+1=tY, impossible
+modulo three. With g=gcd(Y,Z), [PhiWindow](A211384ABCPhiWindow.lean)
+then gives either A−a(p³−p)=X or g·(a(Φ−1)−a(p²))>a(Φ−1).
+
 For unrestricted unit steps at p² the following results use both
 B+1 = A and (YH+1)+H = XH+1. Let N be the product of all distinct
 primes dividing AB that do not divide XY.
