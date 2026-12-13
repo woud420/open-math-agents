@@ -81,7 +81,9 @@ private theorem fourier_sub (f g : 𝓢(ℝ, ℂ)) : 𝓕 (f - g) = 𝓕 f - �
 
 
 def growth(sources):
-    pending = ['A211384ShiftMargin', 'A211384BoxHalfBound', 'A211384BoxCubic', 'A211384ABCPairs']
+    pending = ['A211384ShiftMargin', 'A211384BoxHalfBound', 'A211384BoxCubic', 'A211384ABCPairs',
+               'A211384BoxChain', 'A211384BoxPellBase', 'A211384ABCPellChain',
+               'A211384ABCPellFive']
     done = set()
     while pending:
         m = pending.pop()

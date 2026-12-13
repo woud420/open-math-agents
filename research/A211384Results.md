@@ -15,6 +15,7 @@ prime-power **term** matters throughout.
 | [Powers](A211384Powers.lean), `no_power` | For prime q with 97 < q ≤ 125000, a(q) is never a perfect power with base and exponent greater than one. |
 | [Even](A211384Even.lean), `lower` | If n ≥ 26 is composite, a(n) is an even prime power and n gives a unit step, then n ≥ 750333036963. |
 | [MillionChecked](A211384MillionChecked.lean), `A211384Million.bounded`, `square` | The conjecture holds through 1000000. Among primes p ≤ 1000, p² gives a unit step exactly when p = 5. |
+| [Extended](A211384Extended.lean) with [generated certificates](extend211384.py), `A211384Extended.checked`, `square` | The conjecture holds through 1250000. Among primes p ≤ 1118, p² gives a unit step exactly when p = 5. |
 | [MillionPrime](A211384MillionPrime.lean), `prime_lower`, `floor`, `even_lower` | For primes p ≡ 11 mod 12 with a(p)=4ʲ, p ≥ 1000151 and j ≥ 451. A composite unit step at n ≥ 26 with a(n) an even prime power requires n ≥ 3000906068403. |
 | [SquareBound](A211384SquareBound.lean), `no_square_factor`, `squarefree` | For any n, if a(n) is a prime power and p² divides n with p prime then p > 500000. Hence all indices of prime-power terms through 250000000000 are squarefree. |
 | [SquareBound](A211384SquareBound.lean), `strict`, `exponent` | For odd primes p ≤ 500000, a(p)² < a(p²). At a unit step with 1000 < p ≤ 500000, the equality a(p²)=a(p)ᵐ forces m > 256. |
@@ -245,6 +246,17 @@ shows that in the latter case with a(q)² ≥ H²K³, for H bounded by
 a fixed constant, A < M₁⁷. M₁ counts each prime occurring exactly once
 in AB outside XY by including it once in a product.
 
+For fixed nonnegative integers D, n and C, consider sufficiently large
+prime pairs p+1 = 2q with 2 ≤ H ≤ pᴰ. Set E = a(q), K = Y/a(q−1)
+and L = a(p+1)/E. If E^(n+1) ≥ H^(n+1) K^(n+2),
+[ABCPellFive](A211384ABCPellFive.lean), `bounded_depth`, forces
+A < M₁^145 or a stopping orbit of depth 3 ≤ m ≤ min(7,n+2)
+with parameter P > (200H)^(100m). For H ≤ C the depth starts at 4.
+[ABCPellChain](A211384ABCPellChain.lean), `chain_pairs`, allows
+depths 3 through min(12,n+2) and gives exponent 123. These are
+alternatives. The proofs use the [descent](A211384BoxChain.lean)
+and run with the combined development.
+
 ## Counting results
 
 [Single](A211384Single.lean) bounds the number of powers of each fixed prime
@@ -338,6 +350,11 @@ do
   lake env lean -j1 --root="$out" -o "$out/$name.olean" "$out/$name.lean" || break
 done
 ```
+
+To reproduce the checked prefix through 1250000, generate with limit
+2250000, then run the generator again with `2250000 --through 1250000`
+in the same output directory. Use `ExtData{00..13} ExtLookup ExtBatch{000..029} ExtChecked`
+as the suffixes. The shorter final module uses only the checked prefix.
 
 [ResidueBound](A211384ResidueBound.lean) proves a separate test at
 prime squares. Given d dividing p²−1, let m = a(d)/gcd(a(d), X−1).

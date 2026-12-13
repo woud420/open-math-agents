@@ -57,6 +57,10 @@ step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
 * [A211384ABCPairs](../A211384ABCPairs.lean) treats bounded H when
   q = (p+1)/2 is prime. Either a(q)² < H²(Y/a(q−1))³ or the product
   of primes outside XY appearing exactly once in AB exceeds A^(1/7).
+* [A211384ABCPellFive](../A211384ABCPellFive.lean) extends the analysis
+  for p+1 = 2q with q prime to polynomially bounded H. Under the
+  explicit size condition on a(q), either A < M₁^145 or the descent
+  stops at one of five depths. For bounded H only four depths remain.
 
 These are necessary conditions. They do not exclude every prime square.
 
