@@ -23,6 +23,15 @@ prime-power **term** matters throughout.
 | [SquareBound](A211384SquareBound.lean), `strict`, `exponent` | For odd primes p ≤ 500000, a(p)² < a(p²). At a unit step with 1000 < p ≤ 500000, the equality a(p²)=a(p)ᵐ forces m > 256. |
 | [SquareCubic](A211384SquareCubic.lean), `A211384SquareBound.cubic` | For every prime 500 < p ≤ 144900, a(p)³ < a(p²−1). |
 
+[CompositeExtended](A211384CompositeExtended.lean) uses this same table to
+prove an infinite family. For any odd prime p < 47 and every k ≥ 2,
+the step at pᵏ is a unit step exactly when p=5 and k=2. For odd p ≤ 1500
+and arbitrary k ≥ 3, at most 57 prime bases survive.
+[CompositePeriods](A211384CompositePeriods.lean) also covers p=2.
+Among all primes p ≤ 1500 with k≥3, the counts of possible bases
+for 2, 3, 6, 12, 18 and 72 dividing k are at most 15, 23, 7, 4, 2 and 1
+respectively. For 72 dividing k the sole remaining base is 733.
+
 The half-index test in MillionPrime needs terms only through 500000.
 The exponent floor uses the lcm of the terms at six divisors of 990990.
 “Million” refers to the size of the input to the certificate generator.
@@ -794,6 +803,7 @@ done
 
 To reproduce the full check, use 2250000 in place of 625000
 and the suffixes `ExtData{00..13} ExtLookup ExtBatch{000..069} ExtChecked`.
+Once the full table is built, run `build_a211384 CompositeExtended CompositePeriods`.
 
 [ResidueBound](A211384ResidueBound.lean) proves a separate test at
 prime squares. Given d dividing p²−1, let m = a(d)/gcd(a(d), X−1).
