@@ -1,14 +1,15 @@
-import A211384WidePrimeFar
+import A211384WidePrimeRadical
 
 /-!
 # Nearly half the final terms require sources beyond a power cutoff
 
-For each ε>0 there is a fixed integer J such that at least
+For each ε>0 there is a fixed integer J such that, assuming the
+radical condition or a sufficiently high power endpoint, at least
 (1/2−ε)p of the final p terms have simple-prime mass greater
 than A^(1/4) missing all terms at divisor indices ≤p⌊p^(1/J)⌋.
 More precisely, the allowable cutoff is pR for any integer R
 with R^J≤p. A choice depending only on ε works simultaneously
-for all sufficiently large p and all such R.
+for all sufficiently large p satisfying the condition and all such R.
 -/
 
 namespace A211384Wide
@@ -27,18 +28,18 @@ theorem power_cut {m : ℕ} :
   rw [mul_comm 800,pow_mul,←pow_mul (k p)] at h₂
   exact (Nat.pow_le_pow_iff_left (by decide : 800≠0)).mp h₂
 
-theorem distance (ε : ℝ) (hε : 0<ε) :
+theorem concentrated_distance (ε : ℝ) (hε : 0<ε) :
     ∃ J : ℕ, 0<J ∧ ∀ᶠ p : ℕ in atTop,
-      ∀ e R : ℕ, 22≤e → a (p^2)=a p^e → window p≤a p → 1<R → R^J≤p →
+      concentrated p → ∀ R : ℕ, 1<R → R^J≤p →
         ∃ S⊆targets p, (1/2-ε)*(p:ℝ)≤#S ∧
           ∀ n∈S, a (p^2)<lateCharge n (p*R)^4 := by
   obtain ⟨m,hm⟩ := exists_nat_gt (8/ε)
   have hm' : 0<(m:ℝ) := lt_trans (by positivity) hm
   rw [div_lt_iff₀ hε] at hm
   refine ⟨800*(m+1),by positivity,?_⟩
-  filter_upwards [eventually_ge_atTop 3,power_cut (m:=m),retained,
-    big_prime_many (ε/2) (by positivity),variable_scale A211384Vaughan.uniform,k_pos]
-    with p hp hcut hr hm'₀ hs hk e R he ha hw hR hR'
+  filter_upwards [eventually_ge_atTop 3,power_cut (m:=m),concentrated_retained,
+    big_prime_many (ε/2) (by positivity),variable_scale A211384Vaughan.uniform]
+    with p hp hcut hr hm'₀ hs hc R hR hR'
   have h₀ : R≤p := (Nat.le_self_pow (by positivity : 800*(m+1)≠0) _).trans hR'
   have h₁ : 0<p*(p-1) := Nat.mul_pos (by omega) (by omega)
   let T := thick (p*(p-1)) p R m
@@ -67,12 +68,24 @@ theorem distance (ε : ℝ) (hε : 0<ε) :
     have h₆ : p*(p-1)+p=p^2 := by
       rw [←Nat.mul_succ,Nat.succ_eq_add_one,Nat.sub_add_cancel (by omega),sq]
     exact mem_filter.mpr ⟨mem_Ico.mpr ⟨hl,by omega⟩,h⟩
-  have h₆ := hs.resolve_right (by
-    have h₇ := SuperGrowth.increasing.monotone (Nat.le_mul_of_pos_left p hk)
-    unfold window at hw
-    omega)
-  have h₇ := hr e 1 (by omega) ha (by simpa using hw) q t hq hq' ht hl hu
-  exact far_large (by omega) hq hq' ht ht' (hcut R hR') h₅ h₆.le h₇
+  obtain ⟨hw,hr⟩ := hr hc
+  have h₇ := hr q t hq hq' ht hl hu
+  by_cases h : a (k p*p)^2≤a (p^2)
+  · exact far_large (by omega) hq hq' ht ht' (hcut R hR') h₅ h h₇
+  have h₆ := hs.resolve_left (not_lt.mpr (le_of_not_ge h))
+  have h₈ : a (k p*p)<window p := h₆
+  exact False.elim (h ((Nat.pow_le_pow_left h₈.le 2).trans hw))
 
+theorem distance (ε : ℝ) (hε : 0<ε) :
+    ∃ J : ℕ, 0<J ∧ ∀ᶠ p : ℕ in atTop,
+      ∀ e R : ℕ, 21≤e → a (p^2)=a p^e → window p≤a p → 1<R → R^J≤p →
+        ∃ S⊆targets p, (1/2-ε)*(p:ℝ)≤#S ∧
+          ∀ n∈S, a (p^2)<lateCharge n (p*R)^4 := by
+  obtain ⟨J,hJ,h⟩ := concentrated_distance ε hε
+  refine ⟨J,hJ,?_⟩
+  filter_upwards [eventually_ge_atTop 1,h] with p hp h e R he ha hw hR hR'
+  exact h (concentration_power hp he ha hw) R hR hR'
+
+#print axioms concentrated_distance
 #print axioms distance
 end A211384Wide

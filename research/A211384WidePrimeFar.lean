@@ -8,7 +8,7 @@ Let n=qt, with p<q prime and t<p. For fixed m and integer R>1 with
 R^(m+1)≤k(p), discard n whose gcd with lcm(1,...,R) exceeds R^m.
 If q≤pR, all the new divisors up to pR then divide q times that gcd.
 Their contributions are controlled by one term of size at most √A.
-If q>pR no new divisor occurs.
+If q>pR there are no divisors between p and pR.
 -/
 
 namespace A211384Wide

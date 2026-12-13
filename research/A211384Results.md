@@ -179,6 +179,14 @@ also gives a factor of j in the lower bound when a(j²)/a(j)
 is prime and coprime to a(j) and there are more than
 (j−1)τ(a(j²)) such primes in the interval.
 
+Still assuming a(p²)=X², put p−1=2c and take a prime t in (cp,cp+c].
+For c≥23940, [TightTail](A211384TightTail.lean) gives a(cp+c)−a(t)>c¹²
+and some n in (t,cp+c] where the lcm of a(d) over proper divisors d
+of n exceeds c¹¹. If t ≡ 325661 mod 338580,
+[TightResidual](A211384TightResidual.lean) gives 552515043·a(c)≤a(p−1).
+Taking p−1=361c instead, at least 109 primes in (cp,cp+c] imply
+1206577273·a(c)≤a(p−1).
+
 For an arbitrary unit step at p², [SquareInterval](A211384SquareInterval.lean)
 shows a(p²)−a(p(p−1)) is X or at least X².
 [GapDescent](A211384GapDescent.lean) gives an analogous alternative
@@ -210,6 +218,9 @@ At a unit step, A = X(YH+1) and B = Y(XH+1) with H ≥ 1. Put V = XH+1.
   [FreeCommon](A211384FreeCommon.lean) splits V at U = gcd(V,a(p+1)).
   Writing W = V/U gives both X ≤ (M+1)²U(U−1)²gcd(E,F) and
   X < W²(W+1)M²(E−F). These bounds allow large U and W simultaneously.
+  [SplitEarlier](A211384SplitEarlier.lean) and [SplitHalf](A211384SplitHalf.lean)
+  give X ≤ 20D²U³ and, if H ≥ 2, X ≤ 20D²W³. Here D is the lcm of
+  a(2q/r) for odd primes r dividing q, with a(q/2) included if q is even.
   If V=ℓr with r prime, [FreeGeneral](A211384FreeGeneral.lean) separates
   the cases according to where r occurs. When q ≥ 5 is prime,
   [FreeLargest](A211384FreeLargest.lean) gives a(q) ≤ 4ℓ(ℓ−1) and
@@ -217,6 +228,20 @@ At a unit step, A = X(YH+1) and B = Y(XH+1) with H ≥ 1. Put V = XH+1.
   More generally, for q prime, Y=KF and V=rᵉt, where r is a prime outside
   XY, r∤t and 1≤e≤6, [LowSharp](A211384LowSharp.lean) gives either
   r∣gcd(E,H(K−1)−1) with V≤(H(K−1)−1)⁶t, or r∤E and E∣Kt.
+- Suppose p=2q−1 and q≥5 are both prime. Write Y=a(p−1), X=Y+1=a(p),
+  F=a(q−1), E=F+1=a(q) and V=a(p²−1)/Y.
+  [SplitOdd](A211384SplitOdd.lean) excludes V=2ᵉ even without a unit step.
+  For V=XH+1=rᵉ with r prime, [SplitParity](A211384SplitParity.lean)
+  gives 2∣H. Suppose also 0<H and 33H≤F. Then r∣E.
+  Indeed, if r∤E then Y=tEF and some u∣V satisfies 3(u−1)=tF.
+  [SplitCarry](A211384SplitCarry.lean) restricts (t,H) to (5,5), (6,2)
+  or (9,1), and [SplitPower](A211384SplitPower.lean) excludes all three.
+  By [SplitPair](A211384SplitPair.lean), E cannot be a prime power.
+  Otherwise E=rᶠ, and [SplitOrder](A211384SplitOrder.lean) gives
+  H+1=r^(e mod f) and (r−1)∣⌊e/f⌋. Thus e>(r−1)f, contradicting V<E⁴
+  since r≥5. More generally write E=srᶠ with r∤s and K=Y/F.
+  [SplitScale](A211384SplitScale.lean) and [SplitFinal](A211384SplitFinal.lean)
+  force f>0, s>1, s∣K and F≤4s³(H+1).
 - [ResidueCRT](A211384ResidueCRT.lean) computes the shared divisor
   gcd(XY,(YH+1)(XH+1)) = gcd(XY,H+X+Y).
   [ResidueLift](A211384ResidueLift.lean) uses a third power of Y to constrain
@@ -447,6 +472,17 @@ for every R>1 with R^J≤p, at least (1/2−ε)p of the final p indices n
 have a product exceeding A^(1/4) of primes dividing a(n) exactly once
 and missing every a(d) for d∣n, d≤pR.
 
+[Radical](A211384WidePrimeRadical.lean) treats
+rad(A)^1000 X^500 W^1000 ≤ A^123, including A=Xᵉ with e≥21 and W≤X.
+Under this inequality, for each ε>0 there is a fixed J>0 so that for all
+large p, 1<R, R^J≤p and 4+2 log p≤εL, at least (1/2−ε)p−1 distinct
+indices d in (pR,p²−1) have a multiple in [p(p−1),p²) and satisfy
+round(d)^(4L)>a(p(p−1)). See [Peak](A211384WidePrimePeak.lean),
+[Peaks](A211384WidePrimePeaks.lean) and [Barrier](A211384WidePrimeBarrier.lean).
+If this count falls short and X^300 W^212≤A, [Eight](A211384WidePrimeEight.lean)
+gives M^128>A for the product M of primes dividing A with multiplicity
+at most eight and absent from X.
+
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
 a set S of primes q in [n,p) with gcd(X,a(q)a(q−1)) ≤ G satisfies
@@ -514,6 +550,13 @@ For 2≤m≤p, [LongGap](A211384CompositeLongGap.lean) and
 increase from q to q+m. For each fixed integer D and large p,
 [LongInterval](A211384CompositeLongInterval.lean) forces some
 composite i in (q,q+m] with a(i)−a(i−1)>p^D X.
+
+For a unit step at pq with A=X(4Y+1)² and p,q prime,
+[CompositeBefore](A211384CompositeBefore.lean) gives
+Y³≤12(a(q+1)−a(q))² if q=3p−2, p≥769 and a(q)=X(4Y+1).
+For q=2p−1, p≥3 and a(2p)=6X,
+[CompositeSmallNext](A211384CompositeSmallNext.lean) gives
+X≤30(a(2p+1)−a(2p))³.
 
 At n=p³ retain the same multiplicity hypothesis, without requiring
 either quotient to be a square. If Φ=p²+p+1 gives a unit step
@@ -1088,8 +1131,15 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxFactors BoxHalfBound BoxCubic BoxChain
 build_a211384 TightProduct TightAmplification TightStable TightNineteen \
   TightDifference TightExponential TightAtReal TightKernel TightCheb \
-  TightSupply TightSeeds TightPower TightTable TightSexticSeeds TightSextic TightPacking TightExact \
+  TightSupply TightSeeds TightPower TightTable TightSexticSeeds TightSextic TightPacking TightExact TightResidual TightTail \
   TightMoments TightBilinear TightWave TightBand TightCover TightCutoff
+```
+
+For the standalone prime-pair results use Lean and Mathlib 4.33.1 and a
+fresh output directory with the same shell setup.
+
+```sh
+build_a211384 ABCSequence SplitEarlier SplitHalf SplitOdd SplitCarry SplitPower SplitParity SplitOrder SplitPair SplitScale SplitFinal
 ```
 
 To reproduce the extended table from this directory, run
