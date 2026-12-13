@@ -92,6 +92,7 @@ def growth(sources):
                'A211384ABCFineScale', 'A211384ABCHessian',
                'A211384ABCCubicSplit', 'A211384ABCSixthRad',
                'A211384ABCDivisorInterval',
+               'A211384CompositeOptions', 'A211384WideArcResult', 'A211384WideArcOffset', 'A211384WideGridSquare',
                'A211384ABCArcOrder', 'A211384CompositeMixed',
                'A211384ABCEvenGap',
                'A211384WideStaggerWidth',

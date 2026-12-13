@@ -371,6 +371,29 @@ For b dividing a(d) and d dividing pj, if gcd(b,2X)=1 then the order
 of X modulo b divides e−1. For odd b dividing a(d) and d dividing
 pj+j, the order divides e.
 
+[WidthAlternative](A211384WideWidthAlternative.lean) extends this analysis
+to W<X³ when X² divides A and rad(A)^1000 W^4100 ≤ A^499.
+For sufficiently large p and every j dividing p−1 with x=a(pj)≥W,
+put y=a((p+1)j). Either the endpoint quotients agree, or there is
+K>W with x²K < (y−x)²A and A^499 < rad(A)^1000 K^4100, or W=X²
+and the positive-distance square test above fails to find a square.
+The proof uses [Tilt](A211384WideTilt.lean) and [WidthLimit](A211384WideWidthLimit.lean).
+
+[ArcResult](A211384WideArcResult.lean) specializes to j=(p−1)/2
+and A=X^(2e), e≥14. In the equal-quotient case u divides
+2e·((W−1)/(X−1)). In the W=X² exception it proves the arc relations
+and a [second descent](A211384WideArcDescent.lean) using [TiltGap](A211384WideTiltGap.lean)
+for every c≥2 dividing j. For odd k with k²<p, put D=X−a(p−k) and
+F=a(p+k)−X. [ArcPair](A211384WideArcPair.lean) and
+[ArcOffset](A211384WideArcOffset.lean) give X<2(Dᵉ+Fᵉ)+D.
+
+[Grid](A211384WideGrid.lean) and [GridSquare](A211384WideGridSquare.lean)
+test W=X with no power assumption. For 1≤d≤p−1 put M=p²−1 and
+t=⌊M/d⌋. Then A mod a(t) lies in [1,X] and equals A−a(M−(M mod t)),
+where the inner subtraction removes the remainder of M modulo t.
+The order of these residues agrees with the order of M mod t.
+There is a corresponding test on the half interval for an exact arc.
+
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
 a set S of primes q in [n,p) with gcd(X,a(q)a(q−1)) ≤ G satisfies
@@ -402,6 +425,17 @@ multiplicity at most j in the product. [CompositeMass](A211384CompositeMass.lean
 gives a(n) < P₃⁷. If n has at least three prime factors counted with
 multiplicity, it gives a(n) < P₂¹¹. The excluded term here is just
 a(minFac(n)), so the result at n=p² allows primes dividing a(p−1).
+
+For sufficiently large primes p, set X=a(p), Y=X−1. At a unit step
+n=pᵏ with k≥3, or at n=pq for p<q≤Qp prime with p−1 dividing q−1
+and Q^1601≤q, write A=a(n), B=A−1. Suppose the product of the distinct
+primes outside XY with exponent 1, 2 or 3 in AB has 1000th power ≤A.
+[CompositeOptions](A211384CompositeOptions.lean) gives A^99<X^300
+and A=Xi⁴u, B=Yj⁴v, (uv)^40<X. Thus k=3 for prime powers.
+If A/X and B/Y are both squares then A=X(4Y+1)² and B=Y(4Y+3)².
+In the mixed case with both squares, either q=2p−1 with a(q)=4Y+1
+or a(q)=X(4Y+1). See [Fourth](A211384CompositeFourth.lean),
+[Square](A211384CompositeSquare.lean) and [Factors](A211384CompositeFactors.lean).
 
 For unrestricted unit steps at p² the following results use both
 B+1 = A and (YH+1)+H = XH+1. Let N be the product of all distinct
@@ -739,6 +773,9 @@ steps with bases X,Z and multipliers H < J ≤ 2H. For sufficiently
 large H and |X−Z|¹⁰ ≤ H¹⁹, the gcd of either sixth root from one step
 with either root at the other has fortieth power less than H.
 
+[TightProduct](A211384TightProduct.lean) proves a(kv)≥min(a(k),k+P)·a(u)
+for k≥1, 2≤u≤v and P the number of primes in (u,v].
+
 The [coloring argument](A211384BoxColor.lean) selects primes whose terms
 are coprime to each other's predecessors. The [cost of separated pairs](A211384BoxColorCross.lean)
 gives a [recurrence](A211384BoxColorCount.lean) for sufficiently large
@@ -906,7 +943,7 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxColor BoxColorCross BoxColorCount BoxColorGrowth BoxPolynomial \
   ShiftQuotient ShiftMargin BoxHalf BoxHalfStep \
   BoxFactors BoxHalfBound BoxCubic BoxChain
-build_a211384 TightDifference TightExponential TightAtReal TightKernel TightCheb \
+build_a211384 TightProduct TightDifference TightExponential TightAtReal TightKernel TightCheb \
   TightMoments TightBilinear TightWave TightBand TightCover TightCutoff
 ```
 
