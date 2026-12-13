@@ -93,6 +93,16 @@ identities hold simultaneously.
 * C=a(n−k)=lcm(Y,R), a(n)=C+U and a(n−1)=C+V.
 * a(k) divides U and a(k−1) divides V.
 
+For U=V+1 put t=q−p, so p−1=(k−1)t and q−1=kt.
+[CommonRange](A211384ABCCommonRange.lean) proves p<t^1601 for all
+sufficiently large p. If a(n) is a prime power, [CommonPower](A211384ABCCommonPower.lean)
+and [CommonCube](A211384ABCCommonCube.lean) give k coprime to 6, p ≡ 1
+modulo 4 and a(p)=Uᵐ, a(q)=1+U+⋯+Uᵐ, a(n)=U^(m+1) for positive m
+divisible by 3 and by gcd(a(t),a(k−1)).
+[CommonSize](A211384ABCCommonSize.lean) then bounds this gcd by
+150 p^(3/2). In particular gcd(t,k−1)ᴰ < p for every fixed positive D
+and sufficiently large p.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -263,6 +273,16 @@ gives a(p²) ≤ (a(⌊p²/2⌋)+1)(a(p²)−a(p(p−1))) or some positive y wit
 y^300 < p^599 and a(b)² < a(p²)a(y)^600. It uses a
 [sieve](A211384WideSearch.lean) giving an integer t in every interval
 (i,i+w] with w ≥ 2^145 such that q^290 > w for each prime divisor q of t.
+
+The [second difference estimate](A211384WideCurvature.lean) and
+[simultaneous sieve](A211384WideTripleSearch.lean) give a different test
+for every p ≥ 2^1330. Put h=⌊p²/2⌋, b=h−⌊p/4⌋, W=a(p²)−a(p(p−1)).
+By [TripleWidth](A211384WideTripleWidth.lean) there are positive integers
+u,y with b+2 ≤ 6u < h and y^1400 < p^2799 such that at least one holds.
+
+* a(b) ≤ 4a(y)^2800 W.
+* a(p²) ≤ 2W a(h)².
+* a(b)³a(u) ≤ 12a(p²)a(y)^8400 a(3u)a(2u).
 
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
