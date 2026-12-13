@@ -4,15 +4,31 @@ import Mathlib.Data.Nat.Squarefree
 /-!
 # A uniform sieve for independent families of primes
 
-At each prime p test divisibility by p and, if p is a member of
-the independent family, also the residue one modulo p. Centering
-these tests gives exact orthogonality on complete residue systems.
-A logarithmic moment bound controls the omitted large products.
+Test residue zero at all primes and residue one at the primes of a
+second family. On odd primes, the second test can also exclude minus
+one. This occurs when a fixed factor divides a(p) and a(q), and q²
+or another even power of q gives a unit step. Centering the tests
+gives exact orthogonality on complete residue systems. A logarithmic
+moment bound controls the omitted large products.
 -/
 
 namespace A211384Strong
 open Finset Filter PrimeSieve
 open scoped Topology
+
+/-- Primes in G avoid the stated residue classes for every prime in F. -/
+structure Cross (both : Bool) (F G : ℕ → Prop) : Prop where
+  source : ∀ {p}, F p → p.Prime
+  odd : ∀ {p}, F p → both = true → 2 < p
+  target : ∀ {q}, G q → q.Prime
+  avoids : ∀ {p q}, F p → G q → ¬ (q%p = 1 ∨ (both = true ∧ q%p = p-1))
+
+def weight (both : Bool) : ℝ := if both then 2 else 1
+
+private structure Rules where
+  base : Finset ℕ
+  both : Bool
+  odd : ∀ p ∈ base, both = true → 2 < p
 
 private theorem pairs {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (hc : a.Coprime b)
     (f g : ℕ → ℝ) (hf : ∀ x, f x = f (x%a)) (hg : ∀ x, g x = g (x%b)) :
@@ -78,53 +94,65 @@ private theorem fragments {m : ℕ} (hm : 0 < m) (f : ℕ → ℝ)
 
 private def size (S : Finset ℕ) := ∏ p ∈ S, p
 
-private noncomputable def c (B : Finset ℕ) (p : ℕ) : ℝ := (if p ∈ B then 2 else 1)/(p:ℝ)
+private noncomputable def c (B : Rules) (p : ℕ) : ℝ :=
+  (if p ∈ B.base then 1 + weight B.both else 1)/(p:ℝ)
 
-private noncomputable def bad (B : Finset ℕ) (p x : ℕ) : ℝ :=
-  if x%p = 0 ∨ (p ∈ B ∧ x%p = 1) then 1 else 0
+private noncomputable def bad (B : Rules) (p x : ℕ) : ℝ :=
+  if x%p = 0 ∨ (p ∈ B.base ∧ (x%p = 1 ∨ (B.both = true ∧ x%p = p-1))) then 1 else 0
 
-private noncomputable def test (B : Finset ℕ) (p x : ℕ) : ℝ := c B p - bad B p x
+private noncomputable def test (B : Rules) (p x : ℕ) : ℝ := c B p - bad B p x
 
-private theorem c_bounds (B : Finset ℕ) {p : ℕ} (hp : p.Prime) : 0 ≤ c B p ∧ c B p ≤ 1 := by
+private theorem c_bounds (B : Rules) {p : ℕ} (hp : p.Prime) : 0 ≤ c B p ∧ c B p ≤ 1 := by
   have h₀ : (0:ℝ) < p := by exact_mod_cast hp.pos
   have h₂ : (2:ℝ) ≤ p := by exact_mod_cast hp.two_le
-  unfold c
-  split_ifs <;> exact ⟨by positivity,(div_le_one h₀).mpr (by linarith)⟩
+  have h₃ (h : p ∈ B.base) (hb : B.both = true) : (3:ℝ) ≤ p := by
+    exact_mod_cast B.odd p h hb
+  unfold c weight
+  split_ifs with h hb <;> exact ⟨by positivity,(div_le_one h₀).mpr (by first | linarith | linarith [h₃ h hb])⟩
 
-private theorem periodic (B : Finset ℕ) (p x : ℕ) : test B p x = test B p (x%p) := by
+private theorem periodic (B : Rules) (p x : ℕ) : test B p x = test B p (x%p) := by
   simp only [test,bad,Nat.mod_mod]
 
-private theorem unit (B : Finset ℕ) {p : ℕ} (hp : p.Prime) (x : ℕ) :
+private theorem unit (B : Rules) {p : ℕ} (hp : p.Prime) (x : ℕ) :
     |test B p x| ≤ 1 := by
   obtain ⟨h₀,h₁⟩ := c_bounds B hp
   unfold test bad
   split_ifs <;> rw [abs_le] <;> constructor <;> linarith
 
-private theorem bad_sum (B : Finset ℕ) {p : ℕ} (hp : p.Prime) :
+private theorem bad_sum (B : Rules) {p : ℕ} (hp : p.Prime) :
     ∑ x ∈ range p, bad B p x = (p:ℝ) * c B p := by
   have h₀ : (0:ℝ) < p := by exact_mod_cast hp.pos
   have hb : ∀ x ∈ range p, bad B p x = (if x = 0 then 1 else 0) +
-      (if p ∈ B then (if x = 1 then 1 else 0) else 0) := by
+      (if p ∈ B.base then (if x = 1 then 1 else 0) +
+        (if B.both = true then (if x = p-1 then 1 else 0) else 0) else 0) := by
     intro x hx
     unfold bad
     rw [Nat.mod_eq_of_lt (mem_range.mp hx)]
+    have h := B.odd p
     split_ifs <;> simp_all
+    omega
   rw [sum_congr rfl hb,sum_add_distrib,sum_ite_eq',ite_eq_left (mem_range.mpr hp.pos)]
-  unfold c
-  by_cases h : p ∈ B
+  unfold c weight
+  by_cases h : p ∈ B.base
   · simp only [ite_eq_left h]
-    rw [sum_ite_eq',ite_eq_left (mem_range.mpr hp.one_lt)]
+    rw [sum_add_distrib,sum_ite_eq',ite_eq_left (mem_range.mpr hp.one_lt)]
+    by_cases hb : B.both = true
+    · simp only [ite_eq_left hb]
+      rw [sum_ite_eq',ite_eq_left (mem_range.mpr (show p-1 < p by have := hp.pos; omega))]
+      field_simp
+      norm_num
+    simp only [ite_eq_right hb,sum_const_zero]
     field_simp
     norm_num
   simp only [ite_eq_right h,sum_const_zero,add_zero]
   field_simp
 
-private theorem zero_sum (B : Finset ℕ) {p : ℕ} (hp : p.Prime) :
+private theorem zero_sum (B : Rules) {p : ℕ} (hp : p.Prime) :
     ∑ x ∈ range p, test B p x = 0 := by
   unfold test
   rw [sum_sub_distrib,bad_sum B hp,sum_const,card_range,nsmul_eq_mul,sub_self]
 
-private theorem square (B : Finset ℕ) {p : ℕ} (hp : p.Prime) :
+private theorem square (B : Rules) {p : ℕ} (hp : p.Prime) :
     ∑ x ∈ range p, test B p x * test B p x ≤ (p:ℝ) * c B p := by
   have h (x : ℕ) : test B p x * test B p x =
       (c B p)^2 + (1 - 2*c B p)*bad B p x := by unfold test bad; split_ifs <;> ring
@@ -133,11 +161,11 @@ private theorem square (B : Finset ℕ) {p : ℕ} (hp : p.Prime) :
 
 private def atoms (Y : ℕ) := ((Pr Y).powerset.filter (fun s => size s ≤ Y^16))
 
-private noncomputable def cost (B S : Finset ℕ) := ∏ p ∈ S, c B p
+private noncomputable def cost (B : Rules) (S : Finset ℕ) := ∏ p ∈ S, c B p
 
-private noncomputable def score (B : Finset ℕ) (Y : ℕ) := ∑ S ∈ atoms Y, cost B S
+private noncomputable def score (B : Rules) (Y : ℕ) := ∑ S ∈ atoms Y, cost B S
 
-private noncomputable def chip (B S : Finset ℕ) (x : ℕ) := ∏ p ∈ S, test B p x
+private noncomputable def chip (B : Rules) (S : Finset ℕ) (x : ℕ) := ∏ p ∈ S, test B p x
 
 private theorem pp {S : Finset ℕ} {Y : ℕ} (h : S ∈ atoms Y) (p : ℕ) (hp : p ∈ S) :
     p.Prime ∧ p ≤ Y :=
@@ -157,7 +185,7 @@ private theorem atom_card (Y : ℕ) : #(atoms Y) ≤ Y^16 := by
     exact h
   simpa using card_le_card_of_injOn _ m i
 
-private theorem diagonal (B : Finset ℕ) (S T : Finset ℕ)
+private theorem diagonal (B : Rules) (S T : Finset ℕ)
     (hp : ∀ p ∈ S ∪ T, p.Prime) :
     ∑ x ∈ range (size (S ∪ T)), chip B S x * chip B T x ≤
     if S = T then (size (S ∪ T):ℝ) * cost B S else 0 := by
@@ -200,10 +228,10 @@ private theorem diagonal (B : Finset ℕ) (S T : Finset ℕ)
   simp only [ext S subset_union_left,ext T subset_union_right,← prod_mul_distrib]
   exact he.le
 
-private theorem cost_nn (B S : Finset ℕ) : 0 ≤ cost B S :=
-  prod_nonneg (by intro p _; unfold c; split_ifs <;> positivity)
+private theorem cost_nn (B : Rules) (S : Finset ℕ) : 0 ≤ cost B S :=
+  prod_nonneg (by intro p _; unfold c weight; split_ifs <;> positivity)
 
-private theorem energy_pair (B : Finset ℕ) {Y : ℕ} (N : ℕ) {S T : Finset ℕ}
+private theorem energy_pair (B : Rules) {Y : ℕ} (N : ℕ) {S T : Finset ℕ}
     (hs : S ∈ atoms Y) (ht : T ∈ atoms Y) :
     ∑ x ∈ range N, chip B S x * chip B T x ≤
       (if S = T then (N:ℝ) * cost B S else 0) + (Y:ℝ)^32 := by
@@ -246,7 +274,7 @@ private theorem energy_pair (B : Finset ℕ) {Y : ℕ} (N : ℕ) {S T : Finset �
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.div_mul_le_self N m) (cost_nn ..)
   rw [ite_eq_right h,ite_eq_right h,mul_zero]
 
-private theorem energy (B : Finset ℕ) (Y N : ℕ) :
+private theorem energy (B : Rules) (Y N : ℕ) :
     ∑ x ∈ range N, (∑ S ∈ atoms Y, chip B S x)^2 ≤
       (N:ℝ)*score B Y + (Y:ℝ)^64 := by
   have hE : ∑ x ∈ range N, (∑ S ∈ atoms Y, chip B S x)^2 =
@@ -329,7 +357,7 @@ private theorem primes_log (Y : ℕ) (hY : 0 < Y) :
   rw [← mul_sum]
   linarith
 
-private theorem moment (B S : Finset ℕ) (hp : ∀ p ∈ S, p.Prime) :
+private theorem moment (B : Rules) (S : Finset ℕ) (hp : ∀ p ∈ S, p.Prime) :
     (∑ T ∈ S.powerset, cost B T * Real.log (size T)) ≤
       (∑ T ∈ S.powerset, cost B T) * ∑ p ∈ S, c B p * Real.log p := by
   induction S using Finset.induction_on with
@@ -357,20 +385,20 @@ private theorem moment (B S : Finset ℕ) (hp : ∀ p ∈ S, p.Prime) :
     have hs : 0 ≤ ∑ T ∈ S.powerset, cost B T := sum_nonneg (fun _ _ => cost_nn ..)
     linarith [mul_nonneg (mul_nonneg (sq_nonneg (c B p)) (Real.log_natCast_nonneg p)) hs]
 
-private theorem cutoff (B : Finset ℕ) {Y : ℕ} (hY : 1 < Y) :
+private theorem cutoff (B : Rules) {Y : ℕ} (hY : 1 < Y) :
     (∏ p ∈ Pr Y, (1+c B p)) ≤ 2 * score B Y := by
   let R := Pr Y
   let T := R.powerset
   let U := T.filter (fun s => ¬size s ≤ Y^16)
   have h₁ := moment B R (fun p hp => (mem_filter.mp hp).2)
-  have h₂ : (∑ p ∈ R, c B p * Real.log p) ≤ 4 * Real.log Y := by
-    have hh : ∑ p ∈ R, c B p * Real.log p ≤ ∑ p ∈ R, 2 * (Real.log p / p) := by
+  have h₂ : (∑ p ∈ R, c B p * Real.log p) ≤ 6 * Real.log Y := by
+    have hh : ∑ p ∈ R, c B p * Real.log p ≤ ∑ p ∈ R, 3 * (Real.log p / p) := by
       apply sum_le_sum
       intro p hp
       rw [← mul_div_assoc,← div_mul_eq_mul_div]
       apply mul_le_mul_of_nonneg_right _ (Real.log_natCast_nonneg _)
       unfold c
-      exact div_le_div_of_nonneg_right (by split_ifs <;> norm_num) (by positivity)
+      exact div_le_div_of_nonneg_right (by unfold weight; split_ifs <;> norm_num) (by positivity)
     rw [← mul_sum] at hh
     unfold R at hh ⊢
     linarith [primes_log Y (by omega)]
@@ -389,7 +417,7 @@ private theorem cutoff (B : Finset ℕ) {Y : ℕ} (hY : 1 < Y) :
     exact_mod_cast h
   have ht : 0 ≤ ∑ S ∈ T, cost B S := sum_nonneg (by intros; exact cost_nn ..)
   have h₄ := h₃.trans (h₁.trans (mul_le_mul_of_nonneg_left h₂ ht))
-  have h₅ : (∑ S ∈ U, cost B S) * 4 ≤ ∑ S ∈ T, cost B S := by
+  have h₅ : (∑ S ∈ U, cost B S) * (8/3) ≤ ∑ S ∈ T, cost B S := by
     apply le_of_mul_le_mul_right _ (Real.log_pos (by exact_mod_cast hY : (1:ℝ) < Y))
     linarith
   rw [prod_one_add]
@@ -413,32 +441,33 @@ private theorem loss {x : ℝ} (hx : 0 ≤ x) : x - x^2 ≤ Real.log (1+x) := by
     linarith [pow_nonneg hx 3]
   linarith
 
-private theorem product_lower {Y : ℕ} {B : Finset ℕ} (hB : B ⊆ Pr Y) :
-    Real.exp (PrimeSieve.harmonic (Pr Y) + PrimeSieve.harmonic B - 4*K) ≤
+private theorem product_lower {Y : ℕ} {B : Rules} (hB : B.base ⊆ Pr Y) :
+    Real.exp (PrimeSieve.harmonic (Pr Y) + weight B.both * PrimeSieve.harmonic B.base - 9*K) ≤
       ∏ p ∈ Pr Y, (1+c B p) := by
   have hc (p : ℕ) (hp : p ∈ Pr Y) := (c_bounds B (mem_filter.mp hp).2).1
   have hp : 0 < ∏ p ∈ Pr Y, (1+c B p) :=
     prod_pos fun p h => add_pos_of_pos_of_nonneg zero_lt_one (hc _ h)
   apply (Real.le_log_iff_exp_le hp).mp
   rw [Real.log_prod (fun p h => (add_pos_of_pos_of_nonneg zero_lt_one (hc _ h)).ne')]
-  have he : (∑ p ∈ Pr Y, c B p) = PrimeSieve.harmonic (Pr Y) + PrimeSieve.harmonic B := by
+  have he : (∑ p ∈ Pr Y, c B p) = PrimeSieve.harmonic (Pr Y) +
+      weight B.both * PrimeSieve.harmonic B.base := by
     unfold PrimeSieve.harmonic
-    conv_rhs => rhs; rw [← inter_eq_right.mpr hB,← filter_mem_eq_inter,sum_filter]
-    rw [← sum_add_distrib]
+    conv_rhs => rhs; rhs; rw [← inter_eq_right.mpr hB,← filter_mem_eq_inter,sum_filter]
+    rw [mul_sum,← sum_add_distrib]
     apply sum_congr rfl
     intro p _
     unfold c
     split_ifs <;> ring
-  have hh : ∑ p ∈ Pr Y, (c B p)^2 ≤ 4*K := by
+  have hh : ∑ p ∈ Pr Y, (c B p)^2 ≤ 9*K := by
     have hsum : (∑ i ∈ Pr Y, 1/(i:ℝ)^2) ≤ K :=
       (Real.summable_one_div_nat_pow.mpr (by decide : 1 < 2)).sum_le_tsum _ (by intros; positivity)
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left hsum (by norm_num : (0:ℝ) ≤ 4))
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left hsum (by norm_num : (0:ℝ) ≤ 9))
     rw [mul_sum]
     apply sum_le_sum
     intro p _
     unfold c
     rw [div_pow,← mul_div_assoc]
-    exact div_le_div_of_nonneg_right (by split_ifs <;> norm_num) (by positivity)
+    exact div_le_div_of_nonneg_right (by unfold weight; split_ifs <;> norm_num) (by positivity)
   have h := sum_le_sum (fun p hp => loss (hc p hp))
   rw [sum_sub_distrib,he] at h
   linarith
@@ -516,28 +545,28 @@ theorem product_harm {T S : Finset ℕ} (hp : ∀ p ∈ S, p.Prime)
   simp only [one_div]
   exact hb
 
-private theorem score_floor {Y : ℕ} (hY : 1 < Y) {B : Finset ℕ} (hb : B ⊆ Pr Y) :
-    Real.log (Y+1:ℕ) * Real.exp (PrimeSieve.harmonic B) ≤
-      2 * Real.exp (6*K) * score B Y := by
+private theorem score_floor {Y : ℕ} (hY : 1 < Y) {B : Rules} (hb : B.base ⊆ Pr Y) :
+    Real.log (Y+1:ℕ) * Real.exp (weight B.both * PrimeSieve.harmonic B.base) ≤
+      2 * Real.exp (11*K) * score B Y := by
   have hh := product_harm (S:=Pr Y) (T:=Ioc 0 Y) (fun p h => (mem_filter.mp h).2)
     (fun n hn => ⟨(mem_Ioc.mp hn).1,fun p hp hd => mem_filter.mpr
       ⟨mem_Ioc.mpr ⟨hp.pos,(Nat.le_of_dvd (mem_Ioc.mp hn).1 hd).trans (mem_Ioc.mp hn).2⟩,hp⟩⟩)
   have hprod := (product_lower hb).trans (cutoff B hY)
   refine (mul_le_mul_of_nonneg_right ((harm_floor Y).trans hh) (Real.exp_pos _).le).trans ?_
-  rw [← Real.exp_add,show PrimeSieve.harmonic (Pr Y)+2*K+PrimeSieve.harmonic B =
-    6*K+(PrimeSieve.harmonic (Pr Y)+PrimeSieve.harmonic B-4*K) by ring,Real.exp_add]
+  rw [← Real.exp_add,show PrimeSieve.harmonic (Pr Y)+2*K+weight B.both * PrimeSieve.harmonic B.base =
+    11*K+(PrimeSieve.harmonic (Pr Y)+weight B.both * PrimeSieve.harmonic B.base-9*K) by ring,Real.exp_add]
   exact (mul_le_mul_of_nonneg_left hprod (Real.exp_pos _).le).trans (le_of_eq (by ring))
 
-private theorem sieve {F : ℕ → Prop} [DecidablePred F] (hf : Independent F)
-    {N Y : ℕ} (hY : 1 < Y) (hN : Y^64 ≤ N) :
-    (#(E F N):ℝ)*Real.log (Y+1:ℕ) * Real.exp (PrimeSieve.harmonic (E F Y)) ≤
-      8 * Real.exp (6*K) * N := by
-  let B := E F Y
-  let P := E F N \ B
-  have hsub : B ⊆ Pr Y := by
+private theorem sieve {both : Bool} {F G : ℕ → Prop} [DecidablePred F] [DecidablePred G]
+    (hf : Cross both F G) {N Y : ℕ} (hY : 1 < Y) (hN : Y^64 ≤ N) :
+    (#(E G N):ℝ)*Real.log (Y+1:ℕ) * Real.exp (weight both * PrimeSieve.harmonic (E F Y)) ≤
+      8 * Real.exp (11*K) * N := by
+  let B : Rules := ⟨E F Y, both, fun _ h => hf.odd (mem_filter.mp h).2⟩
+  let P := E G N \ E G Y
+  have hsub : B.base ⊆ Pr Y := by
     intro p h
-    exact mem_filter.mpr ⟨(mem_filter.mp h).1,hf.prime (mem_filter.mp h).2⟩
-  have hscore := score_floor hY hsub
+    exact mem_filter.mpr ⟨(mem_filter.mp h).1,hf.source (mem_filter.mp h).2⟩
+  have hscore := score_floor (B:=B) hY hsub
   have hpos : 1 ≤ score B Y := by
     have hm : ∅ ∈ atoms Y := mem_filter.mpr
       ⟨mem_powerset.mpr (empty_subset _),by simp only [size,prod_empty]; exact Nat.one_le_pow _ _ (by omega)⟩
@@ -549,11 +578,12 @@ private theorem sieve {F : ℕ → Prop} [DecidablePred F] (hf : Independent F)
         (fun p h => (c_bounds B (pp hS _ h).1).2)
     rw [nsmul_eq_mul,mul_one]
     exact_mod_cast atom_card Y
-  have hp (p : ℕ) (h : p ∈ P) : p.Prime ∧ Y < p ∧ p < N+1 ∧ ∀ q ∈ B, ¬ p ≡ 1 [MOD q] := by
+  have hp (p : ℕ) (h : p ∈ P) : p.Prime ∧ Y < p ∧ p < N+1 ∧
+      ∀ q ∈ B.base, ¬ (p%q = 1 ∨ (both = true ∧ p%q = q-1)) := by
     obtain ⟨h₁,h₂⟩ := mem_sdiff.mp h
     obtain ⟨h₃,h₄⟩ := mem_filter.mp h₁
     obtain ⟨h₅,h₆⟩ := mem_Ioc.mp h₃
-    exact ⟨hf.prime h₄,lt_of_not_ge (fun h => h₂ (mem_filter.mpr ⟨mem_Ioc.mpr ⟨h₅,h⟩,h₄⟩)),
+    exact ⟨hf.target h₄,lt_of_not_ge (fun h => h₂ (mem_filter.mpr ⟨mem_Ioc.mpr ⟨h₅,h⟩,h₄⟩)),
       by omega,fun q hq => hf.avoids (mem_filter.mp hq).2 h₄⟩
   have hyN := (Nat.le_self_pow (by decide : 64 ≠ 0) Y).trans hN
   let f (x : ℕ) := (∑ S ∈ atoms Y, chip B S x)^2
@@ -573,9 +603,10 @@ private theorem sieve {F : ℕ → Prop} [DecidablePred F] (hf : Independent F)
       intro hh
       have he := (Nat.prime_dvd_prime_iff_eq hp' hpr).mp (Nat.dvd_of_mod_eq_zero hh)
       omega
-    have hh : ¬(p ∈ B ∧ x%p = 1) := fun hh =>
-      hav p hh.1 (hh.2.trans (Nat.mod_eq_of_lt hp'.one_lt).symm)
-    simp [test,bad,h₀,hh]
+    have hh : ¬(p ∈ B.base ∧ (x%p = 1 ∨ (B.both = true ∧ x%p = p-1))) :=
+      fun hh => hav p hh.1 hh.2
+    unfold test bad
+    rw [ite_eq_right (not_or_intro h₀ hh),sub_zero]
   have hs : P ⊆ range (N+1) := fun p h => mem_range.mpr (hp _ h).2.2.1
   have hh := sum_le_sum_of_subset_of_nonneg (f:=f) hs (fun p _ _ => sq_nonneg _)
   have h₀ := he.ge.trans (hh.trans (energy B Y (N+1)))
@@ -586,19 +617,19 @@ private theorem sieve {F : ℕ → Prop} [DecidablePred F] (hf : Independent F)
     apply le_of_mul_le_mul_right _ (by linarith : 0 < score B Y)
     linarith [mul_le_mul_of_nonneg_right hn (by linarith : 0 ≤ score B Y),
       mul_le_mul_of_nonneg_left hpos (Nat.cast_nonneg (α:=ℝ) N)]
-  have h₂ : (B.card:ℝ) * score B Y ≤ N := by
-    have hb : (B.card:ℝ) ≤ Y := by exact_mod_cast (show #B ≤ Y by simpa [B,E] using card_filter_le (Ioc 0 Y) F)
+  have h₂ : (#(E G Y):ℝ) * score B Y ≤ N := by
+    have hb : (#(E G Y):ℝ) ≤ Y := by exact_mod_cast (show #(E G Y) ≤ Y by simpa [E] using card_filter_le (Ioc 0 Y) G)
     have h₃ := mul_le_mul hb hu (by linarith : 0 ≤ score B Y) (Nat.cast_nonneg (α:=ℝ) Y)
     refine h₃.trans ?_
     rw [← pow_succ']
     exact_mod_cast (Nat.pow_le_pow_right (by omega : 0 < Y) (by decide : 16+1 ≤ 64)).trans hN
-  have hcard : (#(E F N):ℝ) = (P.card:ℝ)+B.card := by
-    exact_mod_cast (card_sdiff_add_card_eq_card (show B ⊆ E F N from
+  have hcard : (#(E G N):ℝ) = (P.card:ℝ)+ #(E G Y) := by
+    exact_mod_cast (card_sdiff_add_card_eq_card (show E G Y ⊆ E G N from
       filter_subset_filter _ (Ioc_subset_Ioc_right hyN))).symm
-  change (#(E F N):ℝ) * _ * Real.exp (PrimeSieve.harmonic B) ≤ _
-  have h₃ := mul_le_mul_of_nonneg_left hscore (Nat.cast_nonneg (α:=ℝ) #(E F N))
-  have h₄ : (#(E F N):ℝ) * score B Y ≤ 4*N := by rw [hcard,add_mul]; linarith
-  linarith [mul_le_mul_of_nonneg_left h₄ (Real.exp_pos (6*K)).le]
+  change (#(E G N):ℝ) * _ * Real.exp (weight B.both * PrimeSieve.harmonic B.base) ≤ _
+  have h₃ := mul_le_mul_of_nonneg_left hscore (Nat.cast_nonneg (α:=ℝ) #(E G N))
+  have h₄ : (#(E G N):ℝ) * score B Y ≤ 4*N := by rw [hcard,add_mul]; linarith
+  linarith [mul_le_mul_of_nonneg_left h₄ (Real.exp_pos (11*K)).le]
 
 noncomputable def scale (n : ℕ) := (#(Pr n):ℝ) * Real.log n / n
 
@@ -688,29 +719,38 @@ theorem gap_uniform :
   linarith [hnn Y]
 
 
-theorem uniform_count :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ F : ℕ → Prop, ∀ [DecidablePred F], Independent F →
-      ∀ N : ℕ, (#(E F N):ℝ) * Real.exp (PrimeSieve.harmonic (E F N)) ≤ C * #(Pr N) := by
+/-- A uniform two-family sieve. All primes in G avoid one or both signs
+modulo every prime in F, including those outside G. -/
+theorem cross_count :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ both : Bool, ∀ F G : ℕ → Prop, ∀ [DecidablePred F]
+      [DecidablePred G], Cross both F G → ∀ N : ℕ,
+        (#(E G N):ℝ) * Real.exp (weight both * PrimeSieve.harmonic (E F N)) ≤ C * #(Pr N) := by
   obtain ⟨M,hm,hgap⟩ := gap_uniform
   have hp := pnt.eventually (lt_mem_nhds (by norm_num : (1:ℝ)/2 < 1))
   have hl : Tendsto (fun n : ℕ => Real.log n) atTop atTop :=
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
   obtain ⟨A,hA⟩ := eventually_atTop.mp
     ((hp.and (hl.eventually (eventually_ge_atTop 64))).and (eventually_gt_atTop 0))
-  let D := 1024 * Real.exp (6*K) * Real.exp M
+  let D := 1024 * Real.exp (11*K) * Real.exp (2*M)
   have hD : 0 ≤ D := by unfold D; positivity
-  refine ⟨D + Real.exp (PrimeSieve.harmonic (Pr A)),by positivity,?_⟩
-  intro F iF hf N
+  refine ⟨D + Real.exp (2*PrimeSieve.harmonic (Pr A)),by positivity,?_⟩
+  intro both F G iF iG hf N
+  have hw₁ : 0 ≤ weight both := by unfold weight; split_ifs <;> norm_num
+  have hw₂ : weight both ≤ 2 := by unfold weight; split_ifs <;> norm_num
   by_cases hN : A ≤ N
   swap
   · have hs : E F N ⊆ Pr N := fun p h =>
-      mem_filter.mpr ⟨(mem_filter.mp h).1,hf.prime (mem_filter.mp h).2⟩
+      mem_filter.mpr ⟨(mem_filter.mp h).1,hf.source (mem_filter.mp h).2⟩
+    have ht : E G N ⊆ Pr N := fun p h =>
+      mem_filter.mpr ⟨(mem_filter.mp h).1,hf.target (mem_filter.mp h).2⟩
     have hu : Pr N ⊆ Pr A := filter_subset_filter _ (Ioc_subset_Ioc_right (by omega))
     have hh : PrimeSieve.harmonic (E F N) ≤ PrimeSieve.harmonic (Pr A) :=
       sum_le_sum_of_subset_of_nonneg (hs.trans hu) (by intros; positivity)
+    have h₁ := mul_le_mul hw₂ hh (show 0 ≤ PrimeSieve.harmonic (E F N) by
+      unfold PrimeSieve.harmonic; positivity) (by norm_num)
     rw [mul_comm]
-    exact mul_le_mul ((Real.exp_le_exp.mpr hh).trans (le_add_of_nonneg_left hD))
-      (by exact_mod_cast card_le_card hs) (by positivity) (by positivity)
+    exact mul_le_mul ((Real.exp_le_exp.mpr h₁).trans (le_add_of_nonneg_left hD))
+      (by exact_mod_cast card_le_card ht) (by positivity) (by positivity)
   obtain ⟨⟨hpn,hlN⟩,hN'⟩ := hA N hN
   change 1/2 < (#(Pr N):ℝ)*Real.log N / N at hpn
   change 64 ≤ Real.log N at hlN
@@ -746,7 +786,7 @@ theorem uniform_count :
       intro p h
       obtain ⟨hx,hn⟩ := mem_sdiff.mp h
       obtain ⟨hu,hf'⟩ := mem_filter.mp hx
-      exact mem_sdiff.mpr ⟨mem_filter.mpr ⟨Ioc_subset_Ioc_right hy'.le hu,hf.prime hf'⟩,
+      exact mem_sdiff.mpr ⟨mem_filter.mpr ⟨Ioc_subset_Ioc_right hy'.le hu,hf.source hf'⟩,
         fun hp => hn (mem_filter.mpr ⟨(mem_filter.mp hp).1,hf'⟩)⟩
     have h := sum_le_sum_of_subset_of_nonneg (f:=fun p : ℕ => 1/(p:ℝ)) hdiff (by intros; positivity)
     have hg := hgap Y
@@ -756,22 +796,42 @@ theorem uniform_count :
     linarith
   have hh := sieve hf hy2 hy
   have h₁ := mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_left hlog (Nat.cast_nonneg (α:=ℝ) #(E F N)))
-    (Real.exp_pos (PrimeSieve.harmonic (E F Y))).le
-  have h₂ : (#(E F N):ℝ) * Real.log N * Real.exp (PrimeSieve.harmonic (E F Y)) ≤
-      512 * Real.exp (6*K) * N := by linarith
+    (mul_le_mul_of_nonneg_left hlog (Nat.cast_nonneg (α:=ℝ) #(E G N)))
+    (Real.exp_pos (weight both * PrimeSieve.harmonic (E F Y))).le
+  have h₂ : (#(E G N):ℝ) * Real.log N * Real.exp (weight both * PrimeSieve.harmonic (E F Y)) ≤
+      512 * Real.exp (11*K) * N := by linarith
   have h₃ := mul_le_mul_of_nonneg_left hp'.le
-    (by positivity : 0 ≤ 1024 * Real.exp (6*K))
+    (by positivity : 0 ≤ 1024 * Real.exp (11*K))
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right
-    (Real.exp_pos (PrimeSieve.harmonic (Pr A))).le : D ≤ D + _) (Nat.cast_nonneg (α:=ℝ) #(Pr N)))
-  have h₄ := Real.exp_le_exp.mpr hs
+    (Real.exp_pos (2*PrimeSieve.harmonic (Pr A))).le : D ≤ D + _) (Nat.cast_nonneg (α:=ℝ) #(Pr N)))
+  have hs' : weight both * PrimeSieve.harmonic (E F N) ≤
+      weight both * PrimeSieve.harmonic (E F Y) + 2*M := by
+    have h := mul_le_mul_of_nonneg_left hs hw₁
+    rw [mul_add] at h
+    exact h.trans (add_le_add_right (mul_le_mul_of_nonneg_right hw₂ hm) _)
+  have h₄ := Real.exp_le_exp.mpr hs'
   rw [Real.exp_add] at h₄
-  refine (mul_le_mul_of_nonneg_left h₄ (Nat.cast_nonneg (α:=ℝ) #(E F N))).trans ?_
+  refine (mul_le_mul_of_nonneg_left h₄ (Nat.cast_nonneg (α:=ℝ) #(E G N))).trans ?_
   apply le_of_mul_le_mul_right _ (by linarith : 0 < Real.log N)
   unfold D
-  have hh' : (#(E F N):ℝ) * Real.log N * Real.exp (PrimeSieve.harmonic (E F Y)) ≤
-      1024 * Real.exp (6*K) * (#(Pr N):ℝ) * Real.log N := by linarith
-  linarith [mul_le_mul_of_nonneg_right hh' (Real.exp_pos M).le]
+  have hh' : (#(E G N):ℝ) * Real.log N * Real.exp (weight both * PrimeSieve.harmonic (E F Y)) ≤
+      1024 * Real.exp (11*K) * (#(Pr N):ℝ) * Real.log N := by linarith
+  linarith [mul_le_mul_of_nonneg_right hh' (Real.exp_pos (2*M)).le]
+
+theorem _root_.PrimeSieve.Independent.cross {F : ℕ → Prop} (hf : Independent F) :
+    Cross false F F := by
+  refine ⟨hf.prime,by simp,hf.prime,?_⟩
+  intro p q hp hq he
+  exact hf.avoids hp hq ((he.resolve_right (by simp)).trans
+    (Nat.mod_eq_of_lt (hf.prime hp).one_lt).symm)
+
+theorem uniform_count :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ F : ℕ → Prop, ∀ [DecidablePred F], Independent F →
+      ∀ N : ℕ, (#(E F N):ℝ) * Real.exp (PrimeSieve.harmonic (E F N)) ≤ C * #(Pr N) := by
+  obtain ⟨C,hC,h⟩ := cross_count
+  refine ⟨C,hC,?_⟩
+  intro F iF hf N
+  simpa only [weight,Bool.false_eq_true,ite_false,one_mul] using h false F F hf.cross N
 
 private noncomputable def partialSum (f : ℕ → ℝ) (n : ℕ) : ℝ := ∑ p ∈ Ioc 0 n, f p
 
@@ -805,9 +865,9 @@ private theorem by_parts (f g : ℕ → ℝ) (h : ∀ n, partialSum f n ≤ part
       apply one_div_le_one_div_of_le (by positivity)
       exact_mod_cast Nat.le_succ _)
 
-private theorem exp_sum (F : ℕ → Prop) [DecidablePred F] (n : ℕ) :
-    Real.exp (PrimeSieve.harmonic (E F n)) ≤ 1 +
-      ∑ p ∈ E F n, Real.exp (PrimeSieve.harmonic (E F p)) * (1/(p:ℝ)) := by
+private theorem exp_sum (w : ℝ) (F : ℕ → Prop) [DecidablePred F] (n : ℕ) :
+    Real.exp (w * PrimeSieve.harmonic (E F n)) ≤ 1 +
+      w * ∑ p ∈ E F n, Real.exp (w * PrimeSieve.harmonic (E F p)) * (1/(p:ℝ)) := by
   induction n with
   | zero => simp [E,PrimeSieve.harmonic]
   | succ n ih =>
@@ -823,12 +883,53 @@ private theorem exp_sum (F : ℕ → Prop) [DecidablePred F] (n : ℕ) :
     have ht : PrimeSieve.harmonic (E F (n+1)) =
         1/((n+1:ℕ):ℝ)+PrimeSieve.harmonic (E F n) := by
       rw [he,PrimeSieve.harmonic,sum_insert hn,PrimeSieve.harmonic]
-    have hh' := Real.add_one_le_exp (-(1/((n+1:ℕ):ℝ)))
-    have hu := mul_le_mul_of_nonneg_left hh' (Real.exp_pos (PrimeSieve.harmonic (E F (n+1)))).le
-    rw [← Real.exp_add,show PrimeSieve.harmonic (E F (n+1)) + -(1/((n+1:ℕ):ℝ)) =
-      PrimeSieve.harmonic (E F n) by linarith] at hu
+    have hh' := Real.add_one_le_exp (-(w*(1/((n+1:ℕ):ℝ))))
+    have hu := mul_le_mul_of_nonneg_left hh' (Real.exp_pos (w * PrimeSieve.harmonic (E F (n+1)))).le
+    rw [← Real.exp_add,show w * PrimeSieve.harmonic (E F (n+1)) + -(w*(1/((n+1:ℕ):ℝ))) =
+      w * PrimeSieve.harmonic (E F n) by rw [ht]; ring] at hu
     rw [he,sum_insert hn,← he]
     linarith
+
+/-- A bound weighted by the reciprocal mass accumulated in F up to each prime of G. -/
+theorem cross_sum :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ both : Bool, ∀ F G : ℕ → Prop, ∀ [DecidablePred F]
+      [DecidablePred G], Cross both F G → ∀ N : ℕ,
+        (∑ p ∈ E G N, Real.exp (weight both * PrimeSieve.harmonic (E F p)) * (1/(p:ℝ))) ≤
+          C * PrimeSieve.harmonic (Pr N) := by
+  obtain ⟨C,hC,h⟩ := cross_count
+  refine ⟨C,hC,?_⟩
+  intro both F G iF iG hf N
+  let f (p : ℕ) := if G p then Real.exp (weight both * PrimeSieve.harmonic (E F p)) else 0
+  let g (p : ℕ) := if p.Prime then C else 0
+  have hfg (n : ℕ) : partialSum f n ≤ partialSum g n := by
+    unfold partialSum f g
+    rw [← sum_filter,← sum_filter,sum_const,nsmul_eq_mul,mul_comm _ C]
+    refine le_trans ?_ (h both F G hf n)
+    rw [← nsmul_eq_mul,← sum_const]
+    apply sum_le_sum
+    intro p hp
+    have hu := (mem_Ioc.mp (mem_filter.mp hp).1).2
+    apply Real.exp_le_exp.mpr
+    exact mul_le_mul_of_nonneg_left
+      (sum_le_sum_of_subset_of_nonneg (filter_subset_filter _ (Ioc_subset_Ioc_right hu))
+        (by intros; positivity)) (by unfold weight; split_ifs <;> norm_num)
+  have hv := by_parts f g hfg N
+  unfold f g at hv
+  simp only [ite_mul,zero_mul,← sum_filter] at hv
+  rw [← mul_sum] at hv
+  exact hv
+
+/-- Exponentiation when every prime in a family avoids one or both signs
+modulo all the others. -/
+theorem cross_exp :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ both : Bool, ∀ F : ℕ → Prop, ∀ [DecidablePred F],
+      Cross both F F → ∀ N : ℕ, Real.exp (weight both * PrimeSieve.harmonic (E F N)) ≤
+        1 + weight both * (C * PrimeSieve.harmonic (Pr N)) := by
+  obtain ⟨C,hC,h⟩ := cross_sum
+  refine ⟨C,hC,?_⟩
+  intro both F iF hf N
+  refine (exp_sum _ F N).trans (add_le_add_right ?_ _)
+  exact mul_le_mul_of_nonneg_left (h both F F hf N) (by unfold weight; split_ifs <;> norm_num)
 
 /-- A uniform upper bound on the exponential of the sum of reciprocals.
 The constant is independent of both the prime family and the endpoint. -/
@@ -836,27 +937,10 @@ theorem uniform_exp :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ F : ℕ → Prop, ∀ [DecidablePred F], Independent F →
       ∀ N : ℕ, Real.exp (PrimeSieve.harmonic (E F N)) ≤
         1 + C * PrimeSieve.harmonic (Pr N) := by
-  obtain ⟨C,hC,h⟩ := uniform_count
+  obtain ⟨C,hC,h⟩ := cross_exp
   refine ⟨C,hC,?_⟩
   intro F iF hf N
-  let f (p : ℕ) := if F p then Real.exp (PrimeSieve.harmonic (E F p)) else 0
-  let g (p : ℕ) := if p.Prime then C else 0
-  have hfg (n : ℕ) : partialSum f n ≤ partialSum g n := by
-    unfold partialSum f g
-    rw [← sum_filter,← sum_filter,sum_const,nsmul_eq_mul,mul_comm _ C]
-    refine le_trans ?_ (h F hf n)
-    rw [← nsmul_eq_mul,← sum_const]
-    apply sum_le_sum
-    intro p hp
-    have hu := (mem_Ioc.mp (mem_filter.mp hp).1).2
-    exact Real.exp_le_exp.mpr
-      (sum_le_sum_of_subset_of_nonneg (filter_subset_filter _ (Ioc_subset_Ioc_right hu))
-        (by intros; positivity))
-  have hv := by_parts f g hfg N
-  unfold f g at hv
-  simp only [ite_mul,zero_mul,← sum_filter] at hv
-  rw [← mul_sum] at hv
-  exact (exp_sum F N).trans (add_le_add_right hv _)
+  simpa only [weight,Bool.false_eq_true,ite_false,one_mul] using h false F hf.cross N
 
 open A211384LogCount OMA.S_oeis_a211384 OMA.R_oeis_a211384_R1_H1_R1
 
