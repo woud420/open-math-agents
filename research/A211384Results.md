@@ -156,6 +156,11 @@ nondecreasing integral cap f eventually bounded by p^α with α < 1/4.
 [BoxScales](A211384BoxScales.lean) separates possible dense clusters.
 Neither conclusion implies finiteness.
 
+[BoxWindows](A211384BoxWindows.lean) also proves that, for each integer
+d ≥ 2, there are arbitrarily large N with an integer t > 1 satisfying
+⌊log₂ t⌋ᵈ ≥ ⌊log₂ N⌋^(d−1) and t a(tN)² < a(N²). Throughout the entire
+interval N ≤ m ≤ tN this gives t a(m)² < a(m²), including composite m.
+
 ## Effective abc
 
 The [OpenAI effective abc proof](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean)
@@ -454,7 +459,7 @@ separately, as each root defines its own copy of the sequence.
 ```sh
 build_a211384 Sieve LogCount Strong Single Uniform AllPowers Many \
   SquareSieve Before Collisions Conflict
-build_a211384 Super Windows
+build_a211384 Super BoxWindows Windows
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
