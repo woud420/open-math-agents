@@ -85,7 +85,8 @@ def growth(sources):
                'A211384BoxChain', 'A211384BoxPellBase', 'A211384ABCPellChain',
                'A211384ABCPellFive', 'A211384ABCPellConclusion', 'A211384BoxDepressed',
                'A211384ABCPellGapConclusion', 'A211384SixthRays', 'A211384SixthShiftResidue',
-               'A211384SixthPredecessor', 'A211384SixthRawLoss']
+               'A211384SixthPredecessor', 'A211384SixthRawLoss',
+               'A211384SixthPowerGap', 'A211384ABCPellGapModulus', 'A211384ABCPellCritical']
     done = set()
     while pending:
         m = pending.pop()
@@ -172,7 +173,7 @@ def main():
         modules[name] = text.replace('import Mathlib\n', 'import Mathlib.Tactic\n')
     for suffix in ('', 'Prune', 'Short', 'Discrepancy', 'Zero', 'Shift', 'Window', 'Last',
                    'Exceptions', 'Ratio', 'Source', 'Relations', 'Cubic', 'Early',
-                   'Bilateral', 'Shifts', 'Record'):
+                   'Bilateral', 'Shifts', 'Record', 'Separate'):
         name = 'A211384Bridge' + suffix
         modules[name] = (here / (name + '.lean')).read_text()
     # Recheck the abc modules in the same output tree, sharing one definition of a.

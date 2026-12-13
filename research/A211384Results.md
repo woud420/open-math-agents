@@ -258,7 +258,10 @@ The remaining quotient is less than (J−H)⁶ H^(27/100).
 For sufficiently large exceptional p < q, set X = a(p) and Z = a(q).
 [SixthRawGCD](A211384SixthRawGCD.lean) shows that if |H−J| = 2
 then max(H,J)⁹ < (Z−X)¹⁰. [SixthRawLoss](A211384SixthRawLoss.lean)
-excludes (H−J)(Z−X) = 4.
+excludes (H−J)(Z−X) = 4. More generally, [BridgeSeparate](bridge434/A211384BridgeSeparate.lean)
+shows that with m = min(H,J) ≥ 2^10000, either |H−J|²⁰ > m¹⁹ or
+(Z−X)²⁰ > m³⁹. It uses [SixthIndividual](A211384SixthIndividual.lean)
+and [SixthPowerGap](A211384SixthPowerGap.lean).
 
 [SixthTransfer](A211384SixthTransfer.lean) proves a **conditional** restriction.
 Write U = YH+1, V = XH+1, UV = GP⁶R and H²−1 = GD as in the residual
@@ -323,6 +326,18 @@ If only Hj ≤ pᴰ holds, the same result allows an extra alternative
 of a stopping orbit at depth 3 through min(7,n+2) with max(H,j) > C.
 Without a bound on Hj, a further possibility is
 0 < j and E ≤ (100Hj)^((100(n+2)+3)(n+2)).
+
+[ABCPellGapModulus](A211384ABCPellGapModulus.lean) gives G+j ≤ W,
+where W is the lcm of a(q/2) if q is even and a(2q/r) for every odd
+prime r dividing q. In particular L ≤ K when q is a power of two.
+For H ≥ 2 we have E < HKG gcd(E,Y), improved to E < HKG gcd(E,F)
+when L ≤ K, with F = a(q−1).
+
+[ABCPellCritical](A211384ABCPellCritical.lean) treats a different range.
+If A ≥ M₅²⁰⁰⁰⁰ then some positive D with D¹⁰⁰ < H satisfies
+H−1 ∣ 2DX and H+1 ∣ 2DY. For E = F+1 and K ≥ 4 this rules out
+EHd² + K(H+1) = HK² for d = 1,2. These results use the displayed
+height tests in `critical_first` and `critical_modulus`.
 
 ## Counting results
 
