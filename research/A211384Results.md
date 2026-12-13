@@ -411,6 +411,21 @@ If E=r³ for r prime and A ≥ M₅²⁰⁰⁰⁰,
 E²⁰ < X⁹, or the exact identities V=(H+1)E², E+1=mH,
 K=m(H+1) and a(p+1)=KE for some m>0.
 
+Still assuming A ≥ M₅²⁰⁰⁰⁰,
+[BridgeCover](bridge434/A211384BridgeCover.lean) gives one integer Z with
+Z⁶³ < H such that x^(k−6) divides Z whenever xᵏ divides AB and k≥7.
+In particular (xᵏ)⁹ < H in this range. For the same prime pairs,
+[BridgePowerHalf](bridge434/A211384BridgePowerHalf.lean) proves that if
+E=xᵏ then k≤6, even for composite x. For E=rᵏ with r prime and k≥3,
+r is outside XY and occurs exactly six times in B. Thus the shared-prime
+alternative for cubes is eliminated. In the exact cube case
+[BridgePowerTwist](bridge434/A211384BridgePowerTwist.lean) gives P=rc
+for the fresh-prime product, and DU=(H−1)Rc⁶ with RD nonsquare and R²D noncube.
+
+For prime pairs with A ≥ M₅^20000000 put W=a(p+1)/E.
+[RadPair](A211384ABCRadPair.lean) gives rad(a(p+1))^1000 < X^953.
+Squarefree E forces X³³ < K⁸⁰. For W≠K, (rad(E)rad(W))²⁵ < X²⁴.
+
 If A ≥ M₅^(10^13), [FineScale](A211384ABCFineScale.lean) uses the
 [sharpened abc bounds](A211384ABCFine.lean) to bound both X/H³ and H³/X
 by N=⌊H^(1/100000000)⌋. Here D V=(H+1)K'Z⁶ with D,K' ≤ N and

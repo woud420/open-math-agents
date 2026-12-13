@@ -91,7 +91,8 @@ def growth(sources):
                'A211384ABCPellTinyGap', 'A211384ABCPellSlope',
                'A211384ABCFineScale', 'A211384ABCHessian',
                'A211384ABCCubicSplit', 'A211384ABCSixthRad',
-               'A211384ABCDivisorInterval']
+               'A211384ABCDivisorInterval',
+               'A211384ABCRadPair']
     done = set()
     while pending:
         m = pending.pop()
@@ -183,7 +184,8 @@ def main():
                    'Denominator', 'Linear', 'DenomAvoid', 'HalfSize', 'Half', 'PrimeHalf',
                    'CubeHalf', 'CubeDivisor', 'CubeIncrement', 'SquareHalf',
                    'SquareSize', 'SquarePower', 'SquareGap', 'SquareCommon',
-                   'UpperPower', 'UpperNext', 'UpperCube'):
+                   'UpperPower', 'UpperNext', 'UpperCube',
+                   'Cover', 'PowerHalf', 'PowerTwist'):
         name = 'A211384Bridge' + suffix
         modules[name] = (here / (name + '.lean')).read_text()
     # Recheck the abc modules in the same output tree, sharing one definition of a.
