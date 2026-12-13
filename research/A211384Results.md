@@ -225,6 +225,17 @@ has exponent indivisible by 6. This development proves the estimates,
 algebraicity and nonvanishing needed for the reduction. The subspace
 theorem itself remains an explicit hypothesis.
 
+Two unconditional estimates apply in the same reduction. For
+E = JC⁶, W = KF⁶ and E+2D = W+HI, use the eight integer coordinates
+CʲF^(6−j) for 0 ≤ j ≤ 6, followed by I. Under the hypotheses
+of `Critical`, [SixthDeterminant](A211384SixthDeterminant.lean)
+puts all solutions for fixed J,K and Q⁵⁰⁰⁰ ≤ H ≤ Q⁵⁰⁰⁵, Q ≥ 2,
+on one proper rational hyperplane. [SixthIntegral](A211384SixthIntegral.lean)
+shows that for H ≥ 4 and the two twist exclusions, any nonzero integer
+relation with coefficients of absolute value ≤ M requires
+H ≤ 10⁸(JK)⁶M⁶. These statements allow the hyperplane to change
+with Q.
+
 For q = (p+1)/2 prime, let K = Y/a(q−1).
 [BoxHalfBound](A211384BoxHalfBound.lean) shows that for H ≤ pᴰ,
 with D fixed, either a(q)² < H²K³ or every prime power rⁿ dividing
@@ -306,7 +317,8 @@ build_a211384 ExactCover ExactHalf LowPredecessor LowHalf SixthGap \
   LowPrime LowMany LowEvent SixthError SixthAuxiliary SixthDepressed \
   SixthNorm SixthShort SixthResultant SixthField SixthTaylor \
   SixthAvoid SixthProduct SixthMatrix SixthVector \
-  SixthSchmidt SixthGrowth SixthCore SixthNormalize SixthTransfer
+  SixthSchmidt SixthGrowth SixthCore SixthNormalize SixthTransfer \
+  SixthRows SixthDeterminant SixthLiouville SixthHeight SixthIntegral
 printf '%s\n' 'import A211384SquareBound' 'import A211384MillionChecked' \
   '#print axioms A211384SquareBound.squarefree' \
   '#print axioms A211384Million.bounded' | lake env lean --stdin
