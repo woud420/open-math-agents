@@ -393,6 +393,9 @@ t=⌊M/d⌋. Then A mod a(t) lies in [1,X] and equals A−a(M−(M mod t)),
 where the inner subtraction removes the remainder of M modulo t.
 The order of these residues agrees with the order of M mod t.
 There is a corresponding test on the half interval for an exact arc.
+In that case [ArcLift](A211384WideArcLift.lean) shows that every odd prime
+r dividing Q a(n) and coprime to X occurs to exactly the same power
+in Q a(n) and a(2n) throughout the half interval.
 
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
@@ -442,6 +445,12 @@ In the large mixed case write q−1=m(p−1) and F=4Y+1.
 and either r=4 or F+r≤3(r+1)². For q=2p−1 the large option is impossible
 and [Twice](A211384CompositeTwice.lean) forces a(2(p−1))=4Y and a(2p)=6X.
 
+In the large option, [PellGap](A211384CompositePellGap.lean) and
+[Cofactor](A211384CompositeCofactor.lean) show mp+1 is composite
+and X≤16(a(mp+1)−a(mp))³. A [descent](A211384CompositeDescent.lean)
+and [elimination](A211384CompositeReduced.lean) give the stronger
+[bound](A211384CompositeStrong.lean) Y³≤10²⁴(a(mp+1)−a(mp))⁴.
+
 At n=p³ retain the same multiplicity hypothesis, without requiring
 either quotient to be a square. If Φ=p²+p+1 gives a unit step
 (in particular if Φ is prime), [PhiFactor](A211384ABCPhiFactor.lean)
@@ -451,6 +460,19 @@ factors (t−1)B/Y into two linear forms. Their [size](A211384ABCPhiSize.lean)
 and [determinant](A211384ABCPhiDet.lean) force Z+1=tY, impossible
 modulo three. With g=gcd(Y,Z), [PhiWindow](A211384ABCPhiWindow.lean)
 then gives either A−a(p³−p)=X or g·(a(Φ−1)−a(p²))>a(Φ−1).
+
+More generally set D=a(Φ)−a(Φ−1) and b=B/a(Φ). For D^1000≤X,
+[PhiSmall](A211384ABCPhiSmall.lean) gives two alternatives.
+
+* Db=Y, D divides Z and A=b a(Φ−1)+X.
+* Db=4Y+3, 3 divides D, Z=(4Y−1)D and both quotients are squares
+  with A=X(4Y+1)² and B=Y(4Y+3)².
+
+The proof uses [linear factors](A211384ABCPhiShift.lean) with
+[small coefficients](A211384ABCPhiRatio.lean). In the second case
+t=(Db+1)/X satisfies (2Db−t)²+4t=4A/X+t². The
+[quadratic estimate](A211384ABCPhiQuad.lean) forces t=4, giving the
+[classification](A211384ABCPhiCases.lean).
 
 For unrestricted unit steps at p² the following results use both
 B+1 = A and (YH+1)+H = XH+1. Let N be the product of all distinct
@@ -790,6 +812,9 @@ with either root at the other has fortieth power less than H.
 
 [TightProduct](A211384TightProduct.lean) proves a(kv)≥min(a(k),k+P)·a(u)
 for k≥1, 2≤u≤v and P the number of primes in (u,v].
+[Amplification](A211384TightAmplification.lean) gives the additional
+bound min(2a(k),P+2)·a(u) when k≥4, (k−1)(v−u)≤u and a(i+1)≤2a(i)
+for every 4≤i<k.
 
 The [coloring argument](A211384BoxColor.lean) selects primes whose terms
 are coprime to each other's predecessors. The [cost of separated pairs](A211384BoxColorCross.lean)
@@ -958,7 +983,7 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxColor BoxColorCross BoxColorCount BoxColorGrowth BoxPolynomial \
   ShiftQuotient ShiftMargin BoxHalf BoxHalfStep \
   BoxFactors BoxHalfBound BoxCubic BoxChain
-build_a211384 TightProduct TightDifference TightExponential TightAtReal TightKernel TightCheb \
+build_a211384 TightProduct TightAmplification TightDifference TightExponential TightAtReal TightKernel TightCheb \
   TightMoments TightBilinear TightWave TightBand TightCover TightCutoff
 ```
 
