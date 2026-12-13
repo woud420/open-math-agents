@@ -242,6 +242,22 @@ At a unit step, A = X(YH+1) and B = Y(XH+1) with H ≥ 1. Put V = XH+1.
   since r≥5. More generally write E=srᶠ with r∤s and K=Y/F.
   [SplitScale](A211384SplitScale.lean) and [SplitFinal](A211384SplitFinal.lean)
   force f>0, s>1, s∣K and F≤4s³(H+1).
+- For the same prime pairs, drop the prime-power hypothesis on V=XH+1
+  and take H>0. Put g=gcd(E,V). If F≥36g³H, then
+  [SplitBound](A211384SplitBound.lean) proves
+  H≤(g+1)(g+2), H∣Y, HEF∣gY and 4(H+1)EF≤HY≤9H²gEF.
+  Write E=gs, Y=stF and a(p+1)=s(tF+d). Reducing modulo tF+d
+  and using the small size of d gives Hd²+gt(H+1)=dtH in
+  [SplitGcd](A211384SplitGcd.lean). In particular H∣t since gcd(H,g)=1.
+  For g=1 and F≥33H, [SplitCases](A211384SplitCases.lean) leaves
+  exactly the following necessary alternatives.
+
+  | H | Y | V |
+  | --- | --- | --- |
+  | 1 | 9EF | (3F+1)(3F+2) |
+  | 2 | 6EF | 3(2F+1)² |
+  | 5 | 5EF | (5F+2)(5F+3) |
+
 - [ResidueCRT](A211384ResidueCRT.lean) computes the shared divisor
   gcd(XY,(YH+1)(XH+1)) = gcd(XY,H+X+Y).
   [ResidueLift](A211384ResidueLift.lean) uses a third power of Y to constrain
@@ -1139,7 +1155,7 @@ For the standalone prime-pair results use Lean and Mathlib 4.33.1 and a
 fresh output directory with the same shell setup.
 
 ```sh
-build_a211384 ABCSequence SplitEarlier SplitHalf SplitOdd SplitCarry SplitPower SplitParity SplitOrder SplitPair SplitScale SplitFinal
+build_a211384 ABCSequence SplitEarlier SplitHalf SplitOdd SplitCarry SplitPower SplitParity SplitOrder SplitPair SplitScale SplitFinal SplitGcd SplitBound SplitCases
 ```
 
 To reproduce the extended table from this directory, run
