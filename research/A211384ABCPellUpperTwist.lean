@@ -28,7 +28,7 @@ def U (d j k : ℤ) := k*d*j^4*first d j
 def S (d j k : ℤ) := k*j^4*constant d j
 def B (d j k : ℤ) := -2*k*d^2*j^4*(14*d+9*j)
 
-private theorem bounds {N d j k : ℤ} (hn : 100≤N) (hd : 0<d) (hd' : d≤N)
+theorem bounds {N d j k : ℤ} (hn : 100≤N) (hd : 0<d) (hd' : d≤N)
     (hj : 0<j) (hj' : j≤N) (hk : 0<k) (hk' : k≤N^3) :
     let M:=N^20
     |u d j|≤M ∧ |v d j|≤M ∧ |L₁ d j k|≤M ∧ |J₁ d j k|≤M ∧

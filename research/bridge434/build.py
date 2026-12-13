@@ -46,11 +46,12 @@ def main():
                         'A211384ABCFineScale', 'A211384ABCHessian',
                         'A211384ABCCubicSplit', 'A211384ABCSixthRad',
                         'A211384ABCDivisorInterval',
+                        'A211384ABCPellUpperSeparation', 'A211384ABCFourthElim', 'A211384BridgeFourthHalf',
                         'A211384ABCDiagonalRatio', 'A211384ABCUpperScale',
                         'A211384ABCDiagonalGap', 'A211384ABCOuterProduct',
                         'A211384ABCPellUpperCube',
                         'A211384ABCRadPair', 'A211384BridgeSquareCommon',
-                        'A211384BridgeUpperCube', 'A211384BridgePowerTwist', 'A211384BridgeNonexactHalf', 'A211384SixthRelative'])
+                        'A211384BridgeUpperCube', 'A211384BridgePowerTwist', 'A211384BridgeNonexactHalf', 'A211384BridgeFreshBound', 'A211384SixthRelative'])
     args = parser.parse_args()
     directory = args.output.resolve()
     version = subprocess.check_output(['lean', '--version'], text=True).strip()

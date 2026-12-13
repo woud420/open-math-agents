@@ -13,7 +13,7 @@ open UpperSlope
 
 set_option maxHeartbeats 2400000
 
-private theorem center {m r d j D I c : ℤ}
+theorem upper_center {m r d j D I c : ℤ}
     (he : j*r^3+4*d*m^2+j=2*d*m^3+(j+d)*m)
     (hq : d*I*c^6+D*d*(2*m+1)=D*(d*((r^3+m)^2+m^2)+j)) :
     let x:=3*m-2
@@ -46,7 +46,7 @@ theorem slope_obstruction {N d j m r D I c : ℕ}
   intro A t
   have hm : 1≤m := (Nat.one_le_pow _ _ (by omega : 0<N)).trans hN
   zify at hn hN hd hd' hj hj' hD hD' hI hI' he hq hm
-  obtain ⟨h₀,h₁⟩ := center he hq
+  obtain ⟨h₀,h₁⟩ := upper_center he hq
   have hk : (D:ℤ)*I^2≤(N:ℤ)^3 := by rw [pow_succ' (N:ℤ) 2];gcongr
   have hx : (N:ℤ)^2000≤3*(m:ℤ)-2 := by omega
   have h := UpperSlope.limit hn hx hd hd' hj hj' (by positivity) hk

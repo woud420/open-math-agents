@@ -92,6 +92,7 @@ def growth(sources):
                'A211384ABCFineScale', 'A211384ABCHessian',
                'A211384ABCCubicSplit', 'A211384ABCSixthRad',
                'A211384ABCDivisorInterval',
+               'A211384ABCPellUpperSeparation', 'A211384ABCFourthElim',
                'A211384ABCDiagonalRatio', 'A211384ABCUpperScale',
                'A211384ABCDiagonalGap', 'A211384ABCOuterProduct',
                'A211384ABCPellUpperCube',
@@ -189,7 +190,8 @@ def main():
                    'SquareSize', 'SquarePower', 'SquareGap', 'SquareCommon',
                    'UpperPower', 'UpperNext', 'UpperCube',
                    'Cover', 'PowerHalf', 'PowerTwist',
-                   'NonexactBound', 'Nonexact', 'NonexactSize', 'NonexactHalf'):
+                   'NonexactBound', 'Nonexact', 'NonexactSize', 'NonexactHalf',
+                   'FourthDiscriminant', 'FourthGap', 'FourthRemainder', 'FourthCarry', 'FourthSize', 'FourthBound', 'FourthHalf', 'FreshQuadratic', 'FreshBound'):
         name = 'A211384Bridge' + suffix
         modules[name] = (here / (name + '.lean')).read_text()
     # Recheck the abc modules in the same output tree, sharing one definition of a.

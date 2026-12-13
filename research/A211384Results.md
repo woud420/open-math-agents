@@ -484,6 +484,22 @@ Here dI cannot be a square and dI² cannot be a cube. By
 [UpperSlope](A211384ABCPellUpperSlope.lean), none of T, TdI², T²dI²
 is a cube either, where T=2dj².
 
+[UpperSeparation](A211384ABCPellUpperSeparation.lean) proves a gap
+between solutions for the same d,j,I. If 6j≠5d and m<n, then
+(3m−2)^11 < (3n−2)^10. The height bound excludes 6j=5d eventually.
+
+For E=r⁴ at a prime pair with A ≥ M₅^(10^13),
+[FourthHalf](bridge434/A211384BridgeFourthHalf.lean) proves E^5000 < X^2777.
+[FourthElim](A211384ABCFourthElim.lean) gives a separate direct argument
+for small coefficients. For y=r², write DV=(H+1)ny³ and
+m(y²−1)=(H+1)(ny−D) with ny>D. If H−1 divides DX, then
+H < max(100,m,n,D)^7. Otherwise reduction modulo H forces n=D
+and y=2H+1. Reduction modulo H−1 would give H−1 dividing 53D.
+
+Even at A ≥ M₅²⁰⁰⁰⁰, [FreshBound](bridge434/A211384BridgeFreshBound.lean)
+gives E^500 < X^293 at prime pairs with gcd(E,Y)=1.
+This does not require E to be a perfect power.
+
 [SixthRelative](A211384SixthRelative.lean) compares two exceptional
 steps with bases X,Z and multipliers H < J ≤ 2H. For sufficiently
 large H and |X−Z|¹⁰ ≤ H¹⁹, the gcd of either sixth root from one step
