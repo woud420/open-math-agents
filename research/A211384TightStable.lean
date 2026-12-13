@@ -186,7 +186,7 @@ theorem scaled (hu : 2≤u) (huv : u≤v) (hj : 2≤j) (hl : 2≤l)
     _ = Nat.gcd (a j) (Q j l)*(a j*r*a u)*(a (l*j)*s*a u) := by ring
     _ ≤ _ := Nat.mul_le_mul (Nat.mul_le_mul_left _ hr) hs
 
-private theorem arith {A B r s m : ℕ} (hj : 2≤j) (hA : 0<A)
+theorem arith {A B r s m : ℕ} (hj : 2≤j) (hA : 0<A)
     (hp : B.Prime) (hc : A.Coprime B)
     (hm : j≤m) (he : m*(A*r)=A*B*s) (hd : j≤(A*r).gcd (B*s)) : j≤s := by
   have he' : m*r=B*s := by

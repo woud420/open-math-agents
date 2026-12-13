@@ -172,6 +172,13 @@ use checked order certificates to exceed that bound. The Fermat tests
 are only necessary conditions. Lean proves coverage and verifies the
 orders independently of the Python witness search.
 
+For an exact square a(p²)=X², [TightExact](A211384TightExact.lean)
+forces a(it)/a(t)=a(i(t−1))/a(t−1) divisible by a(i) for a prime
+t>p with p(p−1)≤i(t−1)<it<p². If i=j², [TightPacking](A211384TightPacking.lean)
+also gives a factor of j in the lower bound when a(j²)/a(j)
+is prime and coprime to a(j) and there are more than
+(j−1)τ(a(j²)) such primes in the interval.
+
 For an arbitrary unit step at p², [SquareInterval](A211384SquareInterval.lean)
 shows a(p²)−a(p(p−1)) is X or at least X².
 [GapDescent](A211384GapDescent.lean) gives an analogous alternative
@@ -430,6 +437,16 @@ exceeds A^(1/4). For W≤X and e≥22, [BandTail](A211384WidePrimeBandTail.lean)
 forces this second case for at least δp/log(Kp) primes q in (2p,Kp],
 for every fixed integer K≥3 and some δ>0 depending on K.
 
+Still with W≤X and e≥22, [Deep](A211384WidePrimeDeep.lean)
+and [Lcm](A211384WidePrimeLcm.lean) group many divisor indices
+into one common multiple. [Smooth](A211384WidePrimeSmooth.lean)
+and [Thin](A211384WidePrimeThin.lean) control its average logarithm.
+For every ε>0, [Far](A211384WidePrimeFar.lean) and
+[Distance](A211384WidePrimeDistance.lean) give a fixed J>0 such that
+for every R>1 with R^J≤p, at least (1/2−ε)p of the final p indices n
+have a product exceeding A^(1/4) of primes dividing a(n) exactly once
+and missing every a(d) for d∣n, d≤pR.
+
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
 a set S of primes q in [n,p) with gcd(X,a(q)a(q−1)) ≤ G satisfies
@@ -492,6 +509,12 @@ For this same large option, [CrossOrder](A211384CompositeCrossOrder.lean)
 and [CrossPair](A211384CompositeCrossPair.lean) give
 a(p(q−1))=cX a(q−1), a((p−1)q)=dY a(q) with 1≤d<c≤3.
 
+For 2≤m≤p, [LongGap](A211384CompositeLongGap.lean) and
+[LongJump](A211384CompositeLongJump.lean) also bound the total
+increase from q to q+m. For each fixed integer D and large p,
+[LongInterval](A211384CompositeLongInterval.lean) forces some
+composite i in (q,q+m] with a(i)−a(i−1)>p^D X.
+
 At n=p³ retain the same multiplicity hypothesis, without requiring
 either quotient to be a square. If Φ=p²+p+1 gives a unit step
 (in particular if Φ is prime), [PhiFactor](A211384ABCPhiFactor.lean)
@@ -537,6 +560,12 @@ For every N>0 with a(p+1)∣NX, [PhiAdjacent](A211384ABCPhiAdjacent.lean)
 and [PhiHalf](A211384ABCPhiHalf.lean) give X≤2N³ W², where
 W=[gapModulus](A211384ABCPellGapModulus.lean) at q. Here W is the lcm
 over primes r dividing q of a(q/r) for r=2 and a(2q/r) otherwise.
+
+[PhiThree](A211384ABCPhiThree.lean) then gives a(p³−p)=4XYv.
+Either Z=8D(2Y+1) with v=2Y+1 or 4Y+2, or D=3 with v=4Y−1
+and Z=3(4Y−1). In this last case [PhiDouble](A211384ABCPhiDouble.lean)
+forces a(2p)=2a(p+1)=3X and a(2(p−1))=2Y. Consequently
+[PhiResidue](A211384ABCPhiResidue.lean) forces p≡11 mod 24 and 16∣X.
 
 For unrestricted unit steps at p² the following results use both
 B+1 = A and (YH+1)+H = XH+1. Let N be the product of all distinct
@@ -1059,7 +1088,7 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxFactors BoxHalfBound BoxCubic BoxChain
 build_a211384 TightProduct TightAmplification TightStable TightNineteen \
   TightDifference TightExponential TightAtReal TightKernel TightCheb \
-  TightSupply TightSeeds TightPower TightTable TightSexticSeeds TightSextic \
+  TightSupply TightSeeds TightPower TightTable TightSexticSeeds TightSextic TightPacking TightExact \
   TightMoments TightBilinear TightWave TightBand TightCover TightCutoff
 ```
 
