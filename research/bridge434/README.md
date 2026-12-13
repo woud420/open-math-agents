@@ -73,6 +73,9 @@ step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
   multiplicity-five exception forces a large product of primes of
   multiplicity exactly six on each side. These primes have small
   overlap with the fixed shifts mH±n when m and n are distinct.
+* [A211384ABCPellGapConclusion](../A211384ABCPellGapConclusion.lean)
+  handles composite half-indices too. It makes explicit the effect of
+  the step size at q and the increase of the multiplier at 2q.
 
 These are necessary conditions. They do not exclude every prime square.
 

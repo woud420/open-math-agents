@@ -83,10 +83,10 @@ private theorem pell₂ (h : u*v=P+2*c) (hQ : Q=c*u*r^2-(P+2*c)*r*s+v*s^2)
   rw [hF,hQ]
   linear_combination 4*c^2*((A^2+B^2)*c+A*B*P)*r^2*h
 
-theorem product₁ (hQ : Q=c*u*r^2-(P+2*c)*r*s+v*s^2)
-    (he : A*E*Q=s*(A*v*s+c*(B-A)*r))
+theorem product₁_scaled (hQ : Q=c*u*r^2-(P+2*c)*r*s+v*s^2)
+    (he : E*Q=s*(A*v*s+c*(B-A)*r))
     (hl : c*L*Q=c*r*(B*u*r+(A-B)*s))
-    (hv : d*V+c*L+A*E=c*L*E+B) :
+    (hv : A*(d*V+c*L+E)=c*L*E+A*B) :
     ∃ J : ℤ, A*d*Q^2*V=s*J ∧ ∀ g : ℤ, g∣s → g∣J →
         g∣B^2*v*Q^2*(A*P+3*c*A-c*B) := by
   let T := B*u*r+(A-B)*s
@@ -95,10 +95,10 @@ theorem product₁ (hQ : Q=c*u*r^2-(P+2*c)*r*s+v*s^2)
   have hJ : A*d*Q^2*V=s*J := by
     have h₁ : B*Q-c*L*Q=s*(B*v*s-(B*(P+2*c)+c*(A-B))*r) := by
       linear_combination B*hQ-hl
-    change A*E*Q=s*R at he
+    change E*Q=s*R at he
     change c*L*Q=c*r*T at hl
     unfold J
-    linear_combination A*Q^2*hv+(c*L-A)*Q*he+s*R*hl+A*Q*h₁
+    linear_combination Q^2*hv+(c*L-A)*Q*he+s*R*hl+A*Q*h₁
   have hR : J = -r*Q*B*(A*P+3*c*A-c*B)+ s*
       (A*v*(2*B*Q-A*Q) + R*((B*(P+2*c)+c*(A-B))*r-B*v*s)) := by
     have ht : c*r*T = B*Q+s*((B*(P+2*c)+c*(A-B))*r-B*v*s) := by
@@ -122,6 +122,14 @@ theorem product₁ (hQ : Q=c*u*r^2-(P+2*c)*r*s+v*s^2)
   unfold δ at h₃
   convert h₃ using 1
   ring
+
+theorem product₁ (hQ : Q=c*u*r^2-(P+2*c)*r*s+v*s^2)
+    (he : A*E*Q=s*(A*v*s+c*(B-A)*r))
+    (hl : c*L*Q=c*r*(B*u*r+(A-B)*s))
+    (hv : d*V+c*L+A*E=c*L*E+B) :
+    ∃ J : ℤ, A*d*Q^2*V=s*J ∧ ∀ g : ℤ, g∣s → g∣J →
+        g∣B^2*v*Q^2*(A*P+3*c*A-c*B) := by
+  exact product₁_scaled (E:=A*E) hQ he hl (by linear_combination A*hv)
 
 private theorem product₂ (h : u*v=P+2*c) (hQ : Q=c*u*r^2-(P+2*c)*r*s+v*s^2)
     (hF : F=B*v*s-c*(B-A)*r)

@@ -174,12 +174,13 @@ private theorem eval_bound (hc : 2≤c) (hh : 2≤H) (hH : H≤c) (ht : |T+2*c|�
   rw [pow_add]
   nlinarith only [h₃,h₄,show 0≤c^2*(100*c)^i by positivity]
 
-theorem small_common {Q F M : ℤ} {i : ℕ}
+private theorem small_common_of {k : ℕ} {Q F M : ℤ} {i : ℕ}
     (hc : 2≤c) (hh : 2≤H) (hC : c=H*d)
-    (hA : A=c*d) (hB : B=A+d*(H+1)) (hb : B≤4*c) (hd : 0<d) (hd' : d≤2)
+    (hA : A=c*d) (hB : B=A+d*(H+1)) (hd : 0<d)
     (hp : (100*c)^(100*(i+1)) < P) (hQ : Q=c^i)
     (hF : F=f P c (i+1) ∨ F=B*coeff P c i*f P c (i+1)-c*(B-A)*f P c i)
-    (hM : 0<M) (hM' : M≤c) (hg : g∣F) (hg' : g∣M*B^2*coeff P c i*Q^2*(A*P+3*c*A-c*B)) :
+    (hM : 0<M) (hsize : d*M*A*B^2≤(100*c)^k) (hk : k≤6+6*i)
+    (hg : g∣F) (hg' : g∣M*B^2*coeff P c i*Q^2*(A*P+3*c*A-c*B)) :
     g^10 ≤ P := by
   let a := -2*c
   let b := H+1-2*c
@@ -202,14 +203,10 @@ theorem small_common {Q F M : ℤ} {i : ℕ}
   have h₄ : 0 < A := by rw [hA]; positivity
   have h₅ : 0 < B := by rw [hB]; positivity
   have h₆ : 0 < n := by unfold n; rw [hQ]; positivity
-  have h₇ : n ≤ (100*c)^(5+2*i) := by
-    have h₇' : A ≤ 100*c := by nlinarith only [hA,hB,hb,hh,hd,hc]
+  have h₇ : n ≤ (100*c)^(k+2*i) := by
     unfold n
     rw [hQ,pow_add,pow_mul']
-    have h₈ : d*M*A*B^2 ≤ (100*c)^5 := by
-      rw [show (100*c)^5=100*c*(100*c)*(100*c)*(100*c)^2 by ring]
-      gcongr <;> omega
-    exact mul_le_mul h₈ (by gcongr;omega) (by positivity) (by positivity)
+    exact mul_le_mul hsize (by gcongr;omega) (by positivity) (by positivity)
   have h₈ := eval_nonzero hC hh i
   have h₉ := degenerate_nonzero hc hh i
   have h₁₀ := eval_bound hc hh hH ha i
@@ -245,6 +242,37 @@ theorem small_common {Q F M : ℤ} {i : ℕ}
   have hlast := pow_le_pow_left₀ (abs_nonneg g) hbound 10
   rw [←pow_mul,show |g|^10=g^10 from (by rw [←abs_pow,abs_of_nonneg (by positivity)])] at hlast
   exact hlast.trans ((pow_le_pow_right₀ (by omega) (by omega)).trans hp.le)
+
+theorem small_common {Q F M : ℤ} {i : ℕ}
+    (hc : 2≤c) (hh : 2≤H) (hC : c=H*d)
+    (hA : A=c*d) (hB : B=A+d*(H+1)) (hb : B≤4*c) (hd : 0<d) (hd' : d≤2)
+    (hp : (100*c)^(100*(i+1)) < P) (hQ : Q=c^i)
+    (hF : F=f P c (i+1) ∨ F=B*coeff P c i*f P c (i+1)-c*(B-A)*f P c i)
+    (hM : 0<M) (hM' : M≤c) (hg : g∣F) (hg' : g∣M*B^2*coeff P c i*Q^2*(A*P+3*c*A-c*B)) :
+    g^10 ≤ P := by
+  have ha : 0 < A := by rw [hA]; positivity
+  have hb₀ : 0 < B := by rw [hB]; positivity
+  have h₇' : A ≤ 100*c := by nlinarith only [hA,hB,hb,hh,hd,hc]
+  have h₈ : d*M*A*B^2 ≤ (100*c)^5 := by
+    rw [show (100*c)^5=100*c*(100*c)*(100*c)*(100*c)^2 by ring]
+    gcongr <;> omega
+  exact small_common_of hc hh hC hA hB hd hp hQ hF hM h₈ (by omega) hg hg'
+
+theorem common_wide {Q F M : ℤ} {i : ℕ}
+    (hc : 2≤c) (hh : 2≤H) (hC : c=H*d)
+    (hA : A=c*d) (hB : B=A+d*(H+1)) (hb : B≤4*c^2) (hd : 0<d) (hd' : d≤c) (hi : 1 ≤ i)
+    (hp : (100*c)^(100*(i+1)) < P) (hQ : Q=c^i)
+    (hF : F=f P c (i+1) ∨ F=B*coeff P c i*f P c (i+1)-c*(B-A)*f P c i)
+    (hM : 0<M) (hM' : M≤c) (hg : g∣F) (hg' : g∣M*B^2*coeff P c i*Q^2*(A*P+3*c*A-c*B)) :
+    g^10 ≤ P := by
+  have ha : 0 < A := by rw [hA]; positivity
+  have hb₀ : 0 < B := by rw [hB]; positivity
+  have ha' : A ≤ (100*c)^2 := by rw [hA]; nlinarith
+  have hb' : B ≤ (100*c)^2 := by nlinarith
+  have h₈ : d*M*A*B^2 ≤ (100*c)^8 := by
+    rw [show (100*c)^8=100*c*(100*c)*(100*c)^2*((100*c)^2)^2 by ring]
+    gcongr <;> omega
+  exact small_common_of hc hh hC hA hB hd hp hQ hF hM h₈ (by omega) hg hg'
 
 theorem small_gcd {Q F : ℤ} {i : ℕ}
     (hc : 2≤c) (hh : 2≤H) (hC : c=H*d)

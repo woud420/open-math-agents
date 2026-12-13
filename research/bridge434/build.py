@@ -37,7 +37,7 @@ def main():
                         'A211384ABCPairs', 'A211384BoxHalfBound',
                         'A211384ABCPellChain', 'A211384ABCPellFive',
                         'A211384BridgeEarly', 'A211384ABCPellConclusion',
-                        'A211384ABCPellGapScale', 'A211384SixthPredecessor',
+                        'A211384ABCPellGapConclusion', 'A211384SixthPredecessor',
                         'A211384BridgeRecord', 'A211384BridgeShifts',
                         'A211384SixthRawLoss'])
     args = parser.parse_args()

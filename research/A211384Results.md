@@ -310,6 +310,15 @@ uses G = a(q)−a(q−1) and the same K, L and E. For fixed n, D and T,
 assume H, G and L−K are at most pᴰ. Eventually E^(n+1) < (HG²)^(n+1) K^(n+2)
 or the descent stops at depth 3 through n+2 with parameter P > pᵀ.
 
+[ABCPellGapConclusion](A211384ABCPellGapConclusion.lean) uses the
+single quantity j = G max(L−K,0). For every fixed n,C, all sufficiently
+large prime p = 2q−1 with H ≥ 2, H ≤ C and j ≤ C satisfy
+E^(n+1) < (HG²)^(n+1) K^(n+2) or A < M₁^145, even for composite q.
+If only Hj ≤ pᴰ holds, the same result allows an extra alternative
+of a stopping orbit at depth 3 through min(7,n+2) with max(H,j) > C.
+Without a bound on Hj, a further possibility is
+0 < j and E ≤ (100Hj)^((100(n+2)+3)(n+2)).
+
 ## Counting results
 
 [Single](A211384Single.lean) bounds the number of powers of each fixed prime

@@ -16,22 +16,22 @@ variable {H P c A B α β u v r s Q E L d V : ℤ}
 
 private theorem second_product (h : u*v=P+2*c)
     (hQ : Q=c*u*r^2-(P+2*c)*r*s+v*s^2)
-    (he : c*A*E*Q=(v*s-c*r)*(B*u*(v*s-c*r)+c*(A-B)*s))
+    (he : c*E*Q=(v*s-c*r)*(B*u*(v*s-c*r)+c*(A-B)*s))
     (hl : c*L*Q=s*(B*v*s+c*(A-B)*r))
-    (hv : d*V+c*L+A*E=c*L*E+B) :
+    (hv : A*(d*V+c*L+E)=c*L*E+A*B) :
     ∃ J : ℤ, A*d*c*Q^2*V=s*J ∧ ∀ g : ℤ, g∣s → g∣J →
         g∣c*Q^2*B*(A*P+c*(3*A-B)) := by
   let T := B*v*s+c*(A-B)*r
   let R := B*v*P*s+c*A*v*s-c*r*(B*P+c*(A+B))
-  have h₀ : c*A*E*Q=c*B*Q+s*R := by
+  have h₀ : c*E*Q=c*B*Q+s*R := by
     unfold R
     rw [he,hQ]
     linear_combination B*s*(v*s-2*c*r)*h
-  let J := T*(c*A*E*Q-c*A*Q)-A*Q*R
+  let J := T*(c*E*Q-c*A*Q)-A*Q*R
   have hJ : A*d*c*Q^2*V=s*J := by
     change c*L*Q=s*T at hl
     unfold J
-    linear_combination c*A*Q^2*hv+c*(A*E-A)*Q*hl-A*Q*h₀
+    linear_combination c*Q^2*hv+c*(E-A)*Q*hl-A*Q*h₀
   let δ := B*(A*P+c*(3*A-B))
   have hR : J = r*Q*c*δ + s*
       (B*v*c*(B*Q-A*Q) + T*R - A*Q*(B*v*P+c*A*v)) := by
@@ -103,12 +103,12 @@ private theorem base_growth {i m : ℕ} (hc : 2≤c) (hp : (100*c)^(100*m)<P)
   exact h.trans (mul_le_mul_of_nonneg_right hsmall (by positivity))
 
 private theorem setup {i m : ℕ} {D : ℤ} {z : ℕ → ℤ}
-    (hc : 2≤c) (ha : 0<A) (hab : A<B) (hb : B≤4*c)
+    (hc : 2≤c) (ha : 0<A) (hab : A<B) (hb : B≤4*c^2) (hm : 3 ≤ m)
     (hp : (100*c)^(100*m)<P)
     (h₀ : z 0=0) (h₁ : z 1=c*α)
     (hz : ∀ i : ℕ, z (i+2)=P*z (i+1)-c^2*z i+(A+B)*c^(i+2))
-    (he : z m=A*E*c^m) (hl : z (m-1)=L*c^m)
-    (hv : d*V+c*L+A*E=c*L*E+B) (hd : 0<d) (hd' : d≤2)
+    (he : z m=E*c^m) (hl : z (m-1)=L*c^m)
+    (hv : A*(d*V+c*L+E)=c*L*E+A*B) (hd : 0<d) (hd' : d≤c)
     (hA : A=c*d) (hB : B=A+d*(H+1)) (hC : c=H*d) (hh : 2≤H)
     (hi : (α=A ∧ m=i+1 ∧ D=A*d*(c^i)^2) ∨ (α=B ∧ m=i+2 ∧ D=A*d*c*(c^i)^2)) :
     ∃ J : ℤ, D*V=f P c (i+1)*J ∧ ∀ g : ℤ, g∣f P c (i+1) → g∣J → g^10≤P := by
@@ -125,16 +125,17 @@ private theorem setup {i m : ℕ} {D : ℤ} {z : ℕ → ℤ}
       orbit h₀ h₁ hz i
     rw [Nat.add_sub_cancel,pow_succ] at hl
     rw [pow_succ] at he
-    have he' : α*E*Q=s*(α*v*s+c*(B-α)*r) := by
+    have he' : E*Q=s*(α*v*s+c*(B-α)*r) := by
       apply mul_left_cancel₀ hc₀
       unfold Q
       linear_combination h₃.1-he
     have hl' : c*L*Q=c*r*(B*u*r+(α-B)*s) := by
       unfold Q
       linear_combination h₃.2-hl
-    obtain ⟨J,hJ,hg⟩ := product₁ hQ he' hl' hv
+    obtain ⟨J,hJ,hg⟩ := product₁_scaled hQ he' hl' hv
     exact ⟨J,hJ,fun g hg₁ hg₂ =>
-      small_gcd (i:=i) hc hh hC hA hB hb hd hd' hp rfl (.inl rfl) hg₁ (hg g hg₁ hg₂)⟩
+      common_wide (i:=i) hc hh hC hA hB hb hd hd' (by omega) hp rfl (.inl rfl)
+        (by decide : (0:ℤ)<1) (by omega) hg₁ (by simpa using hg g hg₁ hg₂)⟩
   have hz' (j : ℕ) : z (j+2)=P*z (j+1)-c^2*z j+(α+A)*c^(j+2) := by rw [add_comm α A,hz]
   have h₃ : z (i+2)=c*(v*s-c*r)*(α*u*(v*s-c*r)+c*(A-α)*s) ∧
       z (i+1)=c*s*(α*v*s+c*(A-α)*r) := by
@@ -145,7 +146,7 @@ private theorem setup {i m : ℕ} {D : ℤ} {z : ℕ → ℤ}
     exact ⟨h.1,ht⟩
   rw [show i+2-1=i+1 by omega,pow_add] at hl
   rw [pow_add] at he
-  have he' : c*A*E*Q=(v*s-c*r)*(α*u*(v*s-c*r)+c*(A-α)*s) := by
+  have he' : c*E*Q=(v*s-c*r)*(α*u*(v*s-c*r)+c*(A-α)*s) := by
     apply mul_left_cancel₀ hc₀
     unfold Q
     linear_combination h₃.1-he
@@ -162,7 +163,7 @@ private theorem setup {i m : ℕ} {D : ℤ} {z : ℕ → ℤ}
   have h₄ : g ∣ c*α^2*v*Q^2*(A*P+3*c*A-c*α) := by
     convert dvd_mul_of_dvd_left h₃ (α*v) using 1
     ring
-  exact small_common (i:=i) hc hh hC hA hB hb hd hd' hp' rfl (.inl rfl)
+  exact common_wide (i:=i) hc hh hC hA hB hb hd hd' (by omega) hp' rfl (.inl rfl)
     (by omega : 0<c) le_rfl h₁ h₄
 
 private def Conclusion (P V A α m : ℕ) : Prop :=
@@ -206,20 +207,23 @@ private theorem output {P V D J F G U N w : ℤ} {p v A α m : ℕ}
   exact_mod_cast h₈ (by omega)
 
 private theorem height_d {m i : ℕ} {D : ℤ}
-    (hc : 2≤c) (ha : 0<A) (hab : A<B) (hb : B≤4*c)
-    (hd : 0<d) (hd' : d≤2) (hm : 3≤m) (hp : (100*c)^(100*m)<P)
+    (hc : 2≤c) (ha : 0<A) (hab : A<B) (hb : B≤4*c^2)
+    (hd : 0<d) (hd' : d≤c) (hp : (100*c)^(100*m)<P)
     (hi : (α=A ∧ m=i+1 ∧ D=A*d*(c^i)^2) ∨ (α=B ∧ m=i+2 ∧ D=A*d*c*(c^i)^2)) :
     0<D ∧ D^25 ≤ P := by
-  have h : 0<D ∧ D ≤ ((100*c)^3)*(c^i)^2 := by
+  have ha' : A ≤ (100*c)^2 := by nlinarith
+  have had : A*d ≤ (100*c)^3 := by
+    rw [pow_succ]
+    exact mul_le_mul ha' (by omega) hd.le (sq_nonneg _)
+  have h : 0<D ∧ D ≤ ((100*c)^4)*(c^i)^2 := by
     rcases hi with ⟨_,_,rfl⟩ | ⟨_,_,rfl⟩
     · refine ⟨by positivity,mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)⟩
-      exact (mul_le_mul (show A≤100*c by omega) (show d≤100*c by omega) hd.le
-        (by omega)).trans (by rw [← sq]; exact pow_le_pow_right₀ (by omega) (by decide))
+      exact had.trans (pow_le_pow_right₀ (by omega) (by decide))
     refine ⟨by positivity,mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)⟩
-    rw [pow_succ, sq]
-    gcongr <;> omega
+    rw [pow_succ]
+    exact mul_le_mul had (by omega) (by omega) (by positivity)
   refine ⟨h.1,(pow_le_pow_left₀ h.1.le h.2 25).trans ?_⟩
-  have hs : (100*c)^3*(c^i)^2 ≤ (100*c)^(3+i*2) := by
+  have hs : (100*c)^4*(c^i)^2 ≤ (100*c)^(4+i*2) := by
     rw [pow_add,pow_mul]
     gcongr;omega
   apply (pow_le_pow_left₀ (by positivity) hs 25).trans
@@ -228,9 +232,9 @@ private theorem height_d {m i : ℕ} {D : ℤ}
 
 private theorem assemble {i m p v a b : ℕ} {D J : ℤ}
     (hp₀ : P=p) (hv₀ : V=v) (ha₀ : A=a) (hb₀ : α=b)
-    (hc : 2≤c) (ha : 0<A) (hab : A<B) (hb : B≤4*c)
+    (hc : 2≤c) (ha : 0<A) (hab : A<B) (hb : B≤4*c^2)
     (hm : 3≤m) (hp : (100*c)^(100*m)<P)
-    (hv : 0<V) (hd : 0<d) (hd' : d≤2)
+    (hv : 0<V) (hd : 0<d) (hd' : d≤c)
     (hi : (α=A ∧ m=i+1 ∧ D=A*d*(c^i)^2) ∨ (α=B ∧ m=i+2 ∧ D=A*d*c*(c^i)^2))
     (hJ : D*V=f P c (i+1)*J) (hg : ∀ g : ℤ, g∣f P c (i+1) → g∣J → g^10≤P) :
     Conclusion p v a b m := by
@@ -266,7 +270,7 @@ private theorem assemble {i m p v a b : ℕ} {D J : ℤ}
   have ht₁ := A211384ABC.pell_base_sizes hc hm hp hQ' hQ hU h₂
   have ht₂ := A211384ABC.pell_base_sizes_hundred hc hm hp hQ' hQ hU h₂
   rw [←hx] at ht₁ ht₂
-  obtain ⟨hD,hD'⟩ := height_d hc ha hab hb hd hd' hm hp hi
+  obtain ⟨hD,hD'⟩ := height_d hc ha hab hb hd hd' hp hi
   have hF := (positive hc hp' i).2.1
   have hG := base_growth hc hp hp' (show 1 ≤ i by omega) hi₀
   refine output hp₀ hv₀ hD hF hU hN hv hu hu₁ hu₂
@@ -274,6 +278,34 @@ private theorem assemble {i m p v a b : ℕ} {D J : ℤ}
   · exact (pow_le_pow_right₀ hp₁ (by omega)).trans hG
   intro h
   exact (pow_le_pow_right₀ hp₁ (by omega)).trans hG
+
+/-- The last orbit value need only be integral, even when it is not a multiple of A. -/
+theorem base_factors_scaled {z : ℕ → ℤ} {P c A B α m E L d V H : ℕ}
+    (hc : 2 ≤ c) (ha : 0<A) (hab : A<B) (hb : B≤4*c^2)
+    (hα : α=A ∨ α=B) (hm : 3 ≤ m) (hp : (100*c)^(100*m)<P)
+    (h₀ : z 0=0) (h₁ : z 1=(c:ℤ)*α)
+    (hz : ∀ i : ℕ, z (i+2)=(P:ℤ)*z (i+1)-(c:ℤ)^2*z i+((A:ℤ)+B)*(c:ℤ)^(i+2))
+    (he : z m=(E:ℤ)*(c:ℤ)^m) (hl : z (m-1)=(L:ℤ)*(c:ℤ)^m)
+    (hv : A*(d*V+c*L+E)=c*L*E+A*B) (hv' : 0<V) (hd : 0<d) (hd' : d≤c)
+    (hA : A=c*d) (hB : B=A+d*(H+1)) (hC : c=H*d) (hh : 2≤H) :
+    ∃ D J F G U N w : ℕ, 0<D ∧ 0<J ∧ 0<F ∧ 0<G ∧ 0<U ∧ 0<N ∧ 0<w ∧ w∣U ∧ w∣N ∧
+      U*F^2+N=G^2 ∧ D*V=F*J ∧ (U/w*N)^10 ≤ P^21 ∧ P^2 ≤ 2*U ∧ D^10 ≤ P ∧
+      (F.gcd J)^10 ≤ P ∧ P^(10*(m-3)-1) ≤ F^20 ∧ D^25 ≤ P ∧ (U/w*N)^100 ≤ P^201 ∧
+      (α=A → P^(10*(m-2)-1) ≤ F^20) := by
+  obtain ⟨i,D,hi⟩ : ∃ (i : ℕ) (D : ℤ),
+      ((α:ℤ)=A ∧ m=i+1 ∧ D=(A:ℤ)*d*((c:ℤ)^i)^2) ∨
+      ((α:ℤ)=B ∧ m=i+2 ∧ D=(A:ℤ)*d*c*((c:ℤ)^i)^2) := by
+    rcases hα with h|h
+    · exact ⟨m-1,_,.inl ⟨by omega,by omega,rfl⟩⟩
+    exact ⟨m-2,_,.inr ⟨by omega,by omega,rfl⟩⟩
+  obtain ⟨J,hJ,hg⟩ := setup (V:=(V:ℤ)) (H:=(H:ℤ)) (by exact_mod_cast hc)
+    (by exact_mod_cast ha) (by exact_mod_cast hab) (by exact_mod_cast hb) hm (by exact_mod_cast hp)
+    h₀ h₁ hz he hl (by exact_mod_cast hv) (by exact_mod_cast hd) (by exact_mod_cast hd')
+    (by exact_mod_cast hA) (by exact_mod_cast hB) (by exact_mod_cast hC) (by exact_mod_cast hh) hi
+  exact assemble (p:=P) (v:=V) (a:=A) (b:=α) rfl rfl rfl rfl (by exact_mod_cast hc)
+    (by exact_mod_cast ha) (by exact_mod_cast hab) (by exact_mod_cast hb) hm
+    (by exact_mod_cast hp) (by exact_mod_cast hv') (by exact_mod_cast hd) (by exact_mod_cast hd')
+    hi hJ hg
 
 theorem base_factors {z : ℕ → ℤ} {P c A B α m E L d V H : ℕ}
     (hc : 2 ≤ c) (ha : 0<A) (hab : A<B) (hb : B≤4*c)
@@ -287,21 +319,11 @@ theorem base_factors {z : ℕ → ℤ} {P c A B α m E L d V H : ℕ}
       U*F^2+N=G^2 ∧ D*V=F*J ∧ (U/w*N)^10 ≤ P^21 ∧ P^2 ≤ 2*U ∧ D^10 ≤ P ∧
       (F.gcd J)^10 ≤ P ∧ P^(10*(m-3)-1) ≤ F^20 ∧ D^25 ≤ P ∧ (U/w*N)^100 ≤ P^201 ∧
       (α=A → P^(10*(m-2)-1) ≤ F^20) := by
-  obtain ⟨i,D,hi⟩ : ∃ (i : ℕ) (D : ℤ),
-      ((α:ℤ)=A ∧ m=i+1 ∧ D=(A:ℤ)*d*((c:ℤ)^i)^2) ∨
-      ((α:ℤ)=B ∧ m=i+2 ∧ D=(A:ℤ)*d*c*((c:ℤ)^i)^2) := by
-    rcases hα with h|h
-    · exact ⟨m-1,_,.inl ⟨by omega,by omega,rfl⟩⟩
-    exact ⟨m-2,_,.inr ⟨by omega,by omega,rfl⟩⟩
-  obtain ⟨J,hJ,hg⟩ := setup (V:=(V:ℤ)) (H:=(H:ℤ)) (by exact_mod_cast hc)
-    (by exact_mod_cast ha) (by exact_mod_cast hab) (by exact_mod_cast hb) (by exact_mod_cast hp)
-    h₀ h₁ hz he hl (by exact_mod_cast hv) (by exact_mod_cast hd) (by exact_mod_cast hd')
-    (by exact_mod_cast hA) (by exact_mod_cast hB) (by exact_mod_cast hC) (by exact_mod_cast hh) hi
-  exact assemble (p:=P) (v:=V) (a:=A) (b:=α) rfl rfl rfl rfl (by exact_mod_cast hc)
-    (by exact_mod_cast ha) (by exact_mod_cast hab) (by exact_mod_cast hb) hm
-    (by exact_mod_cast hp) (by exact_mod_cast hv') (by exact_mod_cast hd) (by exact_mod_cast hd')
-    hi hJ hg
+  exact base_factors_scaled (E:=A*E) hc ha hab (by nlinarith) hα hm hp h₀ h₁ hz
+    (by simpa using he) hl (by linear_combination A*hv) hv' hd (by omega) hA hB hC hh
 
 end A211384BoxPell
+
+#print axioms A211384BoxPell.base_factors_scaled
 
 #print axioms A211384BoxPell.base_factors

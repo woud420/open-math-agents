@@ -18,7 +18,7 @@ def Separated (H I : ℕ) : Prop :=
   ∀ u v w M : ℕ, 0<u → 0<v → u≤M → v≤M → w≤M → M^25 ≤ H →
     ¬ (v*I=u*H+w ∨ v*I+w=u*H)
 
-private theorem cubic {X Y H J K D C F I : ℕ} (hx : X=Y+1) (hh : 100 ≤ H)
+theorem cubic {X Y H J K D C F I : ℕ} (hx : X=Y+1) (hh : 100 ≤ H)
     (hl : X^32 < H^100) (hd : 0<D) (hj : 0<J) (hc : 0<C)
     (hD : D^10 < H) (hJ : J^10 < H)
     (hu : D*(Y*H+1)=(H-1)*J*C^6)
