@@ -63,7 +63,7 @@ when XY divides AB. -/
 noncomputable def gain (A B X Y : ℕ) : ℝ :=
   L (radical (A*B)) - L (radical (X*Y))
 
-private theorem compare_radicals {A B X Y H U V : ℕ} (hx : X = Y+1) (hy : 0 < Y)
+theorem compare_radicals {A B X Y H U V : ℕ} (hx : X = Y+1) (hy : 0 < Y)
     (hh : 1 < H) (hu : U = Y*H+1) (hv : V = X*H+1)
     (ha : A = X*U) (hb : B = Y*V) :
     L (radical (U*V)) ≤ gain A B X Y + 2*L H := by
@@ -86,7 +86,7 @@ private theorem compare_radicals {A B X Y H U V : ℕ} (hx : X = Y+1) (hy : 0 < 
   unfold gain
   linarith only [h,hl]
 
-private theorem geometry {A X Y H U V : ℕ} (hx : X = Y+1) (hy : 0 < Y)
+theorem geometry {A X Y H U V : ℕ} (hx : X = Y+1) (hy : 0 < Y)
     (hh : 1 < H) (hu : U = Y*H+1) (hv : V = X*H+1)
     (ha : A = X*U) :
     L A ≤ L X + L V ∧ L H + 2*L X ≤ L A + L 2 := by
