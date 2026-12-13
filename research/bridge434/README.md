@@ -24,6 +24,19 @@ step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
   A − a(p(p−1)) ≥ X² then q is an odd divisor of p−1 and H shares
   a nontrivial factor with B/M.
 
+* [A211384BridgeShift](A211384BridgeShift.lean) rules out zero
+  discrepancy at every q with q^1601 ≤ p if H ≤ p^(2D), for each
+  fixed D and sufficiently large p.
+* [A211384BridgeWindow](A211384BridgeWindow.lean) strengthens the
+  estimate to A < M⁴⁵ and studies the same product M₅ with multiplicity
+  at most five. Failure of A < M₅¹⁰⁰⁰ forces X³² < H¹⁰⁰ < X³⁵.
+  Write U = YH+1 and V = XH+1. Positive integers D,J,K,C,F then satisfy
+  DU = (H−1)JC⁶ and DV = (H+1)KF⁶, with (JK)¹⁰ < H.
+  JK cannot be a square and J²K cannot be a cube. For T ≥ 3456 the
+  number of such exceptional primes above a fixed threshold with
+  T < H ≤ 2T has fourth power at most 8192T. This estimates the count
+  by the multiplier, which can be much larger than the prime.
+
 These are necessary conditions. They do not exclude every prime square.
 
 ## Rebuild
@@ -50,5 +63,5 @@ without writing, repeat the preparation command with `--check`.
 The generator checks SHA-256 hashes before adapting four
 Apache-2.0 Mathlib files from v4.36.0, retaining their notices.
 It supplies two small compatibility lemmas, adapts the imports,
-and reuses `A211384ABCSequence` for all three arguments. The
+and reuses `A211384ABCSequence` for the combined argument. The
 [research notes](../A211384Results.md) describe the standalone proofs.

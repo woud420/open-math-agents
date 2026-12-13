@@ -81,7 +81,7 @@ private theorem fourier_sub (f g : 𝓢(ℝ, ℂ)) : 𝓕 (f - g) = 𝓕 f - �
 
 
 def growth(sources):
-    pending = ['A211384BoxConclusion']
+    pending = ['A211384ShiftQuotient']
     done = set()
     while pending:
         m = pending.pop()
@@ -157,7 +157,13 @@ def main():
     modules = dict(backport(args.mathlib))
     modules.update(growth(args.sources))
     modules.update(low(args.sources))
-    for suffix in ('', 'Prune', 'Short', 'Discrepancy', 'Zero'):
+    for suffix in ('Square', 'Scaled', 'Cube', 'Split', 'Twist', 'Gap', 'Count', 'Interval'):
+        name = 'A211384Sixth' + suffix
+        text = (args.sources / (name + '.lean')).read_text()
+        if suffix == 'Interval':
+            text = 'import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas\n' + text
+        modules[name] = text.replace('import Mathlib\n', 'import Mathlib.Tactic\n')
+    for suffix in ('', 'Prune', 'Short', 'Discrepancy', 'Zero', 'Shift', 'Window'):
         name = 'A211384Bridge' + suffix
         modules[name] = (here / (name + '.lean')).read_text()
     # Recheck the abc modules in the same output tree, sharing one definition of a.
