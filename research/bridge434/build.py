@@ -48,6 +48,8 @@ def main():
                         'A211384ABCDivisorInterval',
                         'A211384ABCExponentStep',
                         'A211384CompositeMass', 'A211384WideLocal',
+                        'A211384ABCCommonIndex', 'A211384WideBand',
+                        'A211384CompositePower', 'A211384CompositeWindow',
                         'A211384ABCCubeRange',
                         'A211384ABCUpperFactors', 'A211384ABCPellUpperCount',
                         'A211384ABCRepeatedOld',

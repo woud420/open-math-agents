@@ -67,6 +67,32 @@ a(p)⁵ ≤ a(p)a(p²)² ≤ a(p³)² at every odd prime. The proof uses the
 terms at p²(p−1) and p(p²−1). The two gcds lost in forming the products
 are coprime and both divide the rounding gap at p².
 
+[CompositePower](A211384CompositePower.lean) improves the product bound for
+every sufficiently large prime p, uniformly for k ≥ 1. A unit step at
+p^(k+1) gives a(p^(k+1)) ≥ a(p)(a(p)−1+t)ᵏ whenever 0 < tᵏ ≤ a(p).
+The successive quotients are a(p)−1 plus positive integers whose product
+is 1 modulo a(p)−1. If that product equals 1, a(p²) = a(p)².
+
+For odd primes p ≤ q ≤ Qp with q sufficiently large and Q^1601 ≤ q,
+[CompositeWindow](A211384CompositeWindow.lean) shows that a unit step at
+pq with p−1 dividing q−1 forces a(pq) ≥ (2a(p)−1)a(q). More generally
+if a(p) and a(q−1) are coprime, or a(q) and a(p−1) are coprime, then
+a(pq) ≥ a(p)a(q) + lcm(a(p),a(q))a(d) for every common divisor d of
+p−1 and q−1.
+
+### Prime factors on opposite sides
+
+Let p and q be odd primes dividing n and n−1 respectively at a unit step.
+Write a(n)=a(p)U, a(n−1)=a(q)V, Y=a(p−1), R=a(q−1) and G=gcd(Y,R).
+[TwoPrimes](A211384ABCTwoPrimes.lean) shows U≡V+1 modulo G. Suppose
+n=kp and n−1=(k−1)q with k≥2. [CommonIndex](A211384ABCCommonIndex.lean)
+gives either (R−Y)V ≥ G(Y+1)+Y with U ≥ V+1+G, or all the following
+identities hold simultaneously.
+
+* U=V+1, Y=GV and R=GU.
+* C=a(n−k)=lcm(Y,R), a(n)=C+U and a(n−1)=C+V.
+* a(k) divides U and a(k−1) divides V.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -222,6 +248,14 @@ satisfies L(2i) < β L(i). The proof uses an [averaging argument](A211384WideRou
 a [bound on the rounding cost](A211384WideDouble.lean) and
 [comparison at doubled indices](A211384WideWindow.lean).
 These theorems use the [combined build](bridge434/README.md).
+
+[WideBand](A211384WideBand.lean) places the second alternative above
+in p²/2ᵏ ≤ i ≤ p²/2 for a fixed k depending on the parameters.
+The effective [WidePower](A211384WidePower.lean) result for p ≥ 2^147
+gives a(p²) ≤ (a(⌊p²/2⌋)+1)(a(p²)−a(p(p−1))) or some positive y with
+y^300 < p^599 and a(b)² < a(p²)a(y)^600. It uses a
+[sieve](A211384WideSearch.lean) giving an integer t in every interval
+(i,i+w] with w ≥ 2^145 such that q^290 > w for each prime divisor q of t.
 
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
