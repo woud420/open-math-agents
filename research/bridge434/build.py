@@ -43,6 +43,8 @@ def main():
                         'A211384ABCPellGapModulus', 'A211384ABCPellCriticalPair',
                         'A211384BridgeSquarePower', 'A211384ABCPellTinyPair',
                         'A211384ABCPellTinyGap', 'A211384ABCPellSlope',
+                        'A211384ABCFineScale', 'A211384ABCHessian',
+                        'A211384ABCCubicSplit', 'A211384ABCSixthRad',
                         'A211384SixthRelative'])
     args = parser.parse_args()
     directory = args.output.resolve()

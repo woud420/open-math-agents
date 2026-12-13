@@ -88,7 +88,9 @@ def growth(sources):
                'A211384SixthPredecessor', 'A211384SixthRawLoss',
                'A211384SixthPowerGap', 'A211384ABCPellGapModulus', 'A211384ABCPellCriticalPair',
                'A211384SixthRelative', 'A211384ABCPellTinyPair',
-               'A211384ABCPellTinyGap', 'A211384ABCPellSlope']
+               'A211384ABCPellTinyGap', 'A211384ABCPellSlope',
+               'A211384ABCFineScale', 'A211384ABCHessian',
+               'A211384ABCCubicSplit', 'A211384ABCSixthRad']
     done = set()
     while pending:
         m = pending.pop()

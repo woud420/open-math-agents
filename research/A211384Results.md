@@ -387,7 +387,7 @@ and the rational root theorem. Without restricting W,
 [Slope](A211384ABCPellSlope.lean) shows |uH−vGK|>m for every
 pair of positive integers u,v ≤ m with m^1700 ≤ H.
 
-For the same primes [BridgeHalf](bridge434/A211384BridgeHalf.lean)
+For prime pairs p+1=2q with A ≥ M₅²⁰⁰⁰⁰, [BridgeHalf](bridge434/A211384BridgeHalf.lean)
 shows E does not divide Y. If E divides sY for s positive then
 E < (4s)^100000. Every squarefree divisor T of E coprime to Y satisfies
 T⁴⁰ < X⁷. [BridgePrimeHalf](bridge434/A211384BridgePrimeHalf.lean)
@@ -402,6 +402,14 @@ r occurs exactly once in H+1 and V and exactly twice in B.
 It cannot divide a(p+1)/E. When K<E the two possibilities are K+1
 and K+2. [BridgeSquareSize](bridge434/A211384BridgeSquareSize.lean)
 gives H^139 < K^100 and H^19 < ((H+1)/r)^100.
+
+If A ≥ M₅^(10^13), [FineScale](A211384ABCFineScale.lean) uses the
+[sharpened abc bounds](A211384ABCFine.lean) to bound both X/H³ and H³/X
+by N=⌊H^(1/100000000)⌋. Here D V=(H+1)K'Z⁶ with D,K' ≤ N and
+H²−1 dividing D(H(X+Y)+1). Auxiliary tools for divisors near Y include
+a [Hessian identity with a uniform gcd bound](A211384ABCHessian.lean),
+[linear factors of binary cubics](A211384ABCCubicSplit.lean) and
+[radical bounds for factors of sixth powers](A211384ABCSixthRad.lean).
 
 [SixthRelative](A211384SixthRelative.lean) compares two exceptional
 steps with bases X,Z and multipliers H < J ≤ 2H. For sufficiently
