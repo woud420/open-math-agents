@@ -284,6 +284,18 @@ u,y with b+2 ≤ 6u < h and y^1400 < p^2799 such that at least one holds.
 * a(p²) ≤ 2W a(h)².
 * a(b)³a(u) ≤ 12a(p²)a(y)^8400 a(3u)a(2u).
 
+Using the [quadratic identity](A211384WideTwist.lean) and
+[its equality case](A211384WideTangent.lean),
+[TwistWidth](A211384WideTwistWidth.lean) and [WideABC](A211384WideABC.lean)
+give the same three alternatives for sufficiently large p with the
+second strengthened to A ≤ (a(h)+1)W, A=a(p²), subject to two exceptions.
+
+* A^499 < rad(A)^1000 W^4100.
+* For some u as above, both A(A−a(12u−4)) and A(A−a(12u−2)) are squares.
+
+[WideOdd](A211384WideOdd.lean) removes both exceptions if W ≤ X,
+A=Xᵐ, X squarefree and m odd with m ≥ 11.
+
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
 a set S of primes q in [n,p) with gcd(X,a(q)a(q−1)) ≤ G satisfies

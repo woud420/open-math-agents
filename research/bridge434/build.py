@@ -49,7 +49,7 @@ def main():
                         'A211384ABCExponentStep',
                         'A211384CompositeMass', 'A211384WideLocal',
                         'A211384ABCCommonSize', 'A211384WideBand',
-                        'A211384WideTripleWidth',
+                        'A211384WideOdd',
                         'A211384CompositePower', 'A211384CompositeWindow',
                         'A211384ABCCubeRange',
                         'A211384ABCUpperFactors', 'A211384ABCPellUpperCount',

@@ -15,7 +15,7 @@ open OMA.S_oeis_a211384 OMA.R_oeis_a211384_R1_H1_R1
 set_option maxHeartbeats 2500000
 set_option exponentiation.threshold 5000
 
-private theorem simultaneous {p : ℕ} (hp : 2^1330≤p) :
+theorem simultaneous {p : ℕ} (hp : 2^1330≤p) :
     ∃ u y : ℕ, 0<u ∧ lower p≤6*u-2 ∧ 6*u+1≤half p ∧
       0<y ∧ y^1400<p^2799 ∧
       a (6*u-1) ≤ a (6*u-2)+a y^2800 ∧

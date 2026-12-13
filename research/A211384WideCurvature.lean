@@ -13,7 +13,7 @@ If they agree, the common slope bounds A in terms of the width.
 namespace A211384Wide
 set_option maxHeartbeats 2200000
 
-private theorem errors {x y u v A W : ℤ}
+theorem errors {x y u v A W : ℤ}
     (hx : 0<x) (hy : x<y) (h₀ : A≤x*u+W) (h₁ : x*u≤y*v)
     (h₂ : y*v≤A) :
     0 ≤ A*(y-x) - x*y*(u-v) ∧ A*(y-x) - x*y*(u-v) ≤ y*W := by
@@ -45,7 +45,7 @@ private theorem equal_drops {x y z t d f A W D F P Q : ℤ}
   have h₆ : t*W≤t^2*(f*W) := mul_le_mul (by nlinarith) (by nlinarith) hW.le (sq_nonneg _)
   linarith only [h₁,hq',h₅,h₆]
 
-private theorem distinct_drops {x y z t d f A W D F P Q Z : ℤ}
+theorem distinct_drops {x y z t d f A W D F P Q Z : ℤ}
     (hx : 0<x) (hy : x<y) (hz : y<z) (ht : z<t)
     (hd : 0<d) (hf : 0<f) (hW : 0<W) (hA : 0<A) (hF : 0≤F)
     (h₀ : A*d=x*y*D+P) (h₁ : A*f=z*t*F+Q)
