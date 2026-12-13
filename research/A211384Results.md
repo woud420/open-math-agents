@@ -215,6 +215,16 @@ the quadratic coefficient in a cubic polynomial.
 [SixthNorm](A211384SixthNorm.lean) and [SixthShort](A211384SixthShort.lean)
 give separate restrictions on linear combinations of C², CF and F².
 
+[SixthTransfer](A211384SixthTransfer.lean) proves a **conditional** restriction.
+Write U = YH+1, V = XH+1, UV = GP⁶R and H²−1 = GD as in the residual
+case, with (RD)¹⁰⁰ < H. Assuming the eight-variable subspace theorem
+[SubspaceEight](A211384SixthSchmidt.lean), for every fixed finite set
+of primes and all sufficiently large H, some prime outside the set has
+different exponents modulo 6 in (H+1)U and (H−1)V. At that prime R or D
+has exponent indivisible by 6. This development proves the estimates,
+algebraicity and nonvanishing needed for the reduction. The subspace
+theorem itself remains an explicit hypothesis.
+
 For q = (p+1)/2 prime, let K = Y/a(q−1).
 [BoxHalfBound](A211384BoxHalfBound.lean) shows that for H ≤ pᴰ,
 with D fixed, either a(q)² < H²K³ or every prime power rⁿ dividing
@@ -294,7 +304,9 @@ build_a211384 ExactCover ExactHalf LowPredecessor LowHalf SixthGap \
   LowSieve ExactChain ExactAfter ExactParity LowTail ExactQuarter \
   LowPrefix ExactFall LowIntersection ExactPrevious LowFresh ExactFactor \
   LowPrime LowMany LowEvent SixthError SixthAuxiliary SixthDepressed \
-  SixthNorm SixthShort SixthResultant SixthField SixthTaylor
+  SixthNorm SixthShort SixthResultant SixthField SixthTaylor \
+  SixthAvoid SixthProduct SixthMatrix SixthVector \
+  SixthSchmidt SixthGrowth SixthCore SixthNormalize SixthTransfer
 printf '%s\n' 'import A211384SquareBound' 'import A211384MillionChecked' \
   '#print axioms A211384SquareBound.squarefree' \
   '#print axioms A211384Million.bounded' | lake env lean --stdin
