@@ -14,6 +14,15 @@ step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
 * [A211384BridgeShort](A211384BridgeShort.lean) combines the growth
   bound at the short endpoint with the same pruning estimate outside
   a(p(p−1)) when A − a(p(p−1)) < X².
+* [A211384BridgeDiscrepancy](A211384BridgeDiscrepancy.lean) bounds
+  the contribution of primes first accounted for at M = a((p²−1)/q),
+  q prime, by comparing M with a(cp), where c equals (p−1)/q or
+  (p+1)/q. With H = (A−X)/(XY) the contribution times a(c) divides
+  both M and |HM − (XH+1) a(cp)/X|.
+* [A211384BridgeZero](A211384BridgeZero.lean) shows that a vanishing
+  discrepancy forces every prime of B outside Y to divide M. If
+  A − a(p(p−1)) ≥ X² then q is an odd divisor of p−1 and H shares
+  a nontrivial factor with B/M.
 
 These are necessary conditions. They do not exclude every prime square.
 

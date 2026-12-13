@@ -157,8 +157,9 @@ def main():
     modules = dict(backport(args.mathlib))
     modules.update(growth(args.sources))
     modules.update(low(args.sources))
-    for file in here.glob('A211384Bridge*.lean'):
-        modules[file.stem] = file.read_text()
+    for suffix in ('', 'Prune', 'Short', 'Discrepancy', 'Zero'):
+        name = 'A211384Bridge' + suffix
+        modules[name] = (here / (name + '.lean')).read_text()
     # Recheck the abc modules in the same output tree, sharing one definition of a.
     pending = list(modules)
     while pending:
