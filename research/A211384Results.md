@@ -295,7 +295,7 @@ build_a211384 Million MillionBound MillionData MillionLinks MillionBatch{01..15}
 build_a211384 FreeResidue ResidueJoint ResidueCRT ResidueLift ResidueRigid \
   ResidueFourth ResidueFifth ResiduePair ResidueQuartic ResidueDisparity \
   ResiduePell FreeJump FreeSparse FreeSemi FreeLargest FreeGeneral FreeCommon \
-  Reverse FourBoxes Extended
+  Reverse FourBoxes Extended ResidueBound
 build_a211384 ExactCover ExactHalf LowPredecessor LowHalf SixthGap \
   SixthSplit SixthSquare ExactScale ExactVieta LowGap LowMass SixthCount \
   SixthScaled ExactLattice ExactOrbit LowBound LowMaximal SixthCube \
@@ -326,6 +326,15 @@ do
   lake env lean -j1 --root="$out" -o "$out/$name.olean" "$out/$name.lean" || break
 done
 ```
+
+[ResidueBound](A211384ResidueBound.lean) proves a separate test at
+prime squares. Given d dividing p²−1, let m = a(d)/gcd(a(d), X−1).
+The unit step forces m to divide XH+1. If gcd(X,m)>1 this is impossible.
+Otherwise any r in [1,m] with m dividing Xr+1 is a lower bound on H.
+[residue211384.py](residue211384.py) supplies d,r pairs to the kernel.
+The target bounds are A² > X⁵ and, when 2p is within the table, A > X³
+for primes above 1000 giving unit steps. The test requires a matching
+extended table and the final ResChecked module.
 
 For the standalone abc development, use the `lean` project in
 [openai/math at 0a7d702](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean)
