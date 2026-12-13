@@ -129,8 +129,16 @@ At a unit step, A = X(YH+1) and B = Y(XH+1) with H ≥ 1. Put V = XH+1.
 [BoxStrict](A211384BoxStrict.lean), `A211384Vaughan.prime_square_strict`,
 proves a(p)² < a(p²) for every sufficiently large prime p, without a
 unit-step or prime-power assumption. In particular the set of prime
-exceptions is finite. The proof uses asymptotic estimates. It provides
-no numerical cutoff that connects to the finite proof through 500000.
+exceptions is finite. A separate effective argument gives an upper cutoff.
+
+[BoxExplicit](A211384BoxExplicit.lean), `A211384Effective.prime_square`,
+proves the strict inequality for **every prime p ≥ 10^3600**. More
+generally, `growth` shows that for any p in this range either
+a(2p)² < a(p²) or a(2p) < a(p²) − a(p(p−1)). The proof uses
+[explicit estimates](A211384BoxEffective.lean), a [dense interval](A211384BoxEffectiveBand.lean)
+and a [cover by short intervals](A211384BoxEffectiveIntervals.lean).
+Together with the finite proof through 500000 this still leaves
+500000 < p < 10^3600 for odd primes.
 
 The [prime-box argument](A211384PrimeBoxes.md) uses cancellation in
 weighted sums over primes with phase hp²/t. The Lean proof combines
@@ -479,6 +487,7 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
   BoxUniformHit BoxSplit BoxCorr BoxLimit BoxFejer BoxPrimeError BoxStrict \
+  BoxEffective BoxEffectiveBand BoxEffectiveIntervals BoxExplicit \
   BoxVariable BoxConstants BoxGrowth BoxBudget BoxScaled BoxConclusion \
   BoxPacking ShiftBox BoxCount ShiftCover BoxDensity ShiftGrowth BoxScales \
   ShiftPrefix ShiftPrime ShiftAbel ShiftTransfer ShiftFejer ShiftVariable \
