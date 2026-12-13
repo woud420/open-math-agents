@@ -216,6 +216,14 @@ the quadratic coefficient in a cubic polynomial.
 [SixthNorm](A211384SixthNorm.lean) and [SixthShort](A211384SixthShort.lean)
 give separate restrictions on linear combinations of C², CF and F².
 
+For the same exceptional inequality A ≥ M₅²⁰⁰⁰⁰,
+[BridgeEarly](bridge434/A211384BridgeEarly.lean) gives
+332 log X < 1000 log H and 999 log H < 334 log X. If u² divides XY
+and v² divides H, then (uv)²⁰⁰ < H. This applies in particular to u²
+dividing a(d) at any divisor d of p−1. By [SixthCompare](A211384SixthCompare.lean),
+two such exceptional primes with the same multiplier must coincide.
+The comparison allows different twists for the two primes.
+
 [SixthTransfer](A211384SixthTransfer.lean) proves a **conditional** restriction.
 Write U = YH+1, V = XH+1, UV = GP⁶R and H²−1 = GD as in the residual
 case, with (RD)¹⁰⁰ < H. Assuming the eight-variable subspace theorem
@@ -376,7 +384,7 @@ lake build OAI.NumberTheory.ABC.Effective.Main
 build_a211384 ABCSequence ABCRadical ABCSquare ABCPredecessor ABCCross \
   ABCFresh ABCOutside ABCSix ABCMass ABCTwo ABCRange ABCWindow ABCSlack \
   ABCResidual ABCDifference ABCDepressed ABCThin ABCCubic ABCHeight \
-  BoxCubic ABCNonsplit ABCRoots
+  BoxCubic ABCNonsplit ABCRoots ABCEarly SixthCompare SixthRatio
 printf '%s\n' 'import A211384ABCSix' \
   '#print axioms A211384ABC.eventually_six' \
   '#print axioms A211384ABC.eventually_not_power' | lake env lean --stdin

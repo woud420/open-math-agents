@@ -83,7 +83,7 @@ private theorem fourier_sub (f g : 𝓢(ℝ, ℂ)) : 𝓕 (f - g) = 𝓕 f - �
 def growth(sources):
     pending = ['A211384ShiftMargin', 'A211384BoxHalfBound', 'A211384BoxCubic', 'A211384ABCPairs',
                'A211384BoxChain', 'A211384BoxPellBase', 'A211384ABCPellChain',
-               'A211384ABCPellFive']
+               'A211384ABCPellFive', 'A211384SixthRatio']
     done = set()
     while pending:
         m = pending.pop()
@@ -169,7 +169,7 @@ def main():
             text = 'import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas\n' + text
         modules[name] = text.replace('import Mathlib\n', 'import Mathlib.Tactic\n')
     for suffix in ('', 'Prune', 'Short', 'Discrepancy', 'Zero', 'Shift', 'Window', 'Last',
-                   'Exceptions', 'Ratio', 'Source', 'Relations', 'Cubic'):
+                   'Exceptions', 'Ratio', 'Source', 'Relations', 'Cubic', 'Early'):
         name = 'A211384Bridge' + suffix
         modules[name] = (here / (name + '.lean')).read_text()
     # Recheck the abc modules in the same output tree, sharing one definition of a.
