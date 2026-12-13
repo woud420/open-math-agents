@@ -208,6 +208,22 @@ the analytic and abc results. At sufficiently large prime-square unit steps
   The existence of low-multiplicity primes is compatible with the recurrence
   unless one can exclude their sources in the earlier rounding steps.
 
+[BridgeCubic](bridge434/A211384BridgeCubic.lean) gives a direct test.
+If A ≥ M₅²⁰⁰⁰⁰, positive integers u, v ≤ m with m¹⁰⁰ ≤ H satisfy
+|2vX − uH³| > mH². The proof uses a new abc triple after canceling
+the quadratic coefficient in a cubic polynomial.
+[SixthNorm](A211384SixthNorm.lean) and [SixthShort](A211384SixthShort.lean)
+give separate restrictions on linear combinations of C², CF and F².
+
+For q = (p+1)/2 prime, let K = Y/a(q−1).
+[BoxHalfBound](A211384BoxHalfBound.lean) shows that for H ≤ pᴰ,
+with D fixed, either a(q)² < H²K³ or every prime power rⁿ dividing
+a(q) is strictly smaller than a(q) and satisfies r²ⁿ < 56H⁴ a(q).
+[ABCPairs](A211384ABCPairs.lean), checked in the combined development,
+shows that in the latter case with a(q)² ≥ H²K³, for H bounded by
+a fixed constant, A < M₁⁷. M₁ counts each prime occurring exactly once
+in AB outside XY by including it once in a product.
+
 ## Counting results
 
 [Single](A211384Single.lean) bounds the number of powers of each fixed prime
@@ -277,7 +293,8 @@ build_a211384 ExactCover ExactHalf LowPredecessor LowHalf SixthGap \
   ExactMiddle LowTrichotomy SixthInterval ExactCRT ExactDrop ExactSecond \
   LowSieve ExactChain ExactAfter ExactParity LowTail ExactQuarter \
   LowPrefix ExactFall LowIntersection ExactPrevious LowFresh ExactFactor \
-  LowPrime LowMany LowEvent SixthError
+  LowPrime LowMany LowEvent SixthError SixthAuxiliary SixthDepressed \
+  SixthNorm SixthShort SixthResultant
 printf '%s\n' 'import A211384SquareBound' 'import A211384MillionChecked' \
   '#print axioms A211384SquareBound.squarefree' \
   '#print axioms A211384Million.bounded' | lake env lean --stdin
@@ -308,7 +325,8 @@ applications. The sequence here is a standalone copy of the recurrence.
 lake build OAI.NumberTheory.ABC.Effective.Main
 build_a211384 ABCSequence ABCRadical ABCSquare ABCPredecessor ABCCross \
   ABCFresh ABCOutside ABCSix ABCMass ABCTwo ABCRange ABCWindow ABCSlack \
-  ABCResidual
+  ABCResidual ABCDifference ABCDepressed ABCThin ABCCubic ABCHeight \
+  BoxCubic ABCNonsplit ABCRoots
 printf '%s\n' 'import A211384ABCSix' \
   '#print axioms A211384ABC.eventually_six' \
   '#print axioms A211384ABC.eventually_not_power' | lake env lean --stdin
@@ -329,7 +347,8 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxVariable BoxConstants BoxGrowth BoxBudget BoxScaled BoxConclusion \
   BoxPacking ShiftBox BoxCount ShiftCover BoxDensity ShiftGrowth BoxScales \
   ShiftPrefix ShiftPrime ShiftAbel ShiftTransfer ShiftFejer ShiftVariable \
-  ShiftInterval ShiftQuotient ShiftMargin BoxHalf BoxHalfStep
+  ShiftInterval ShiftQuotient ShiftMargin BoxHalf BoxHalfStep \
+  BoxFactors BoxHalfBound BoxCubic
 ```
 
 To reproduce the extended table from this directory, run

@@ -11,7 +11,7 @@ Put R = K(HK−H−1)/E. A necessary divisibility is
 
     L ∣ (R−Hd²)(R−Hd²−d(H+1)).
 
-Away from the roots this puts E² below 49 H² K³. The identities
+Away from the roots, K>28H² implies E²<H²K³. The identities
 generalize the H=1 arguments in A211384ExactHalf and A211384ExactVieta.
 -/
 

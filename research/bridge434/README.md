@@ -45,6 +45,19 @@ step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
   T < H ≤ 2T has fourth power at most 8192T. This estimates the count
   by the multiplier, which can be much larger than the prime.
 
+* [A211384BridgeRatio](A211384BridgeRatio.lean) and
+  [A211384BridgeSource](A211384BridgeSource.lean) force large common
+  divisors of the two quotients at each vanishing discrepancy for
+  polynomially bounded H and constrain where the missing prime powers
+  enter the terms at divisor indices.
+* [A211384BridgeCubic](A211384BridgeCubic.lean) proves that A ≥ M₅²⁰⁰⁰⁰
+  implies |2vX − uH³| > mH² whenever 1 ≤ u,v ≤ m and m¹⁰⁰ ≤ H.
+  [A211384BridgeRelations](A211384BridgeRelations.lean) proves the
+  intermediate separation and further square and cube restrictions.
+* [A211384ABCPairs](../A211384ABCPairs.lean) treats bounded H when
+  q = (p+1)/2 is prime. Either a(q)² < H²(Y/a(q−1))³ or the product
+  of primes outside XY appearing exactly once in AB exceeds A^(1/7).
+
 These are necessary conditions. They do not exclude every prime square.
 
 ## Rebuild

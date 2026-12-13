@@ -81,7 +81,7 @@ private theorem fourier_sub (f g : 𝓢(ℝ, ℂ)) : 𝓕 (f - g) = 𝓕 f - �
 
 
 def growth(sources):
-    pending = ['A211384ShiftMargin']
+    pending = ['A211384ShiftMargin', 'A211384BoxHalfBound', 'A211384BoxCubic', 'A211384ABCPairs']
     done = set()
     while pending:
         m = pending.pop()
@@ -97,6 +97,8 @@ def growth(sources):
                             'Ported to Lean and Mathlib v4.34.1 using A211384ABCSequence.'),
                         ('import BridgeWeakPNT', 'import BridgeWeakPNT\nimport A211384ABCSequence'))
             s = s.replace('| ind ', '| h ')
+        if m == 'A211384BoxUpper':
+            s = patches(s, ('| ind n ih =>', '| h n ih =>'))
         pending.extend(line.split()[1] for line in s.splitlines()
                        if line.startswith('import A211384') and 'ABC' not in line)
         yield m, s
@@ -157,13 +159,15 @@ def main():
     modules = dict(backport(args.mathlib))
     modules.update(growth(args.sources))
     modules.update(low(args.sources))
-    for suffix in ('Square', 'Scaled', 'Cube', 'Split', 'Twist', 'Gap', 'Count', 'Interval'):
+    for suffix in ('Square', 'Scaled', 'Cube', 'Split', 'Twist', 'Gap', 'Count', 'Interval',
+                   'Error', 'Auxiliary', 'Depressed', 'Norm'):
         name = 'A211384Sixth' + suffix
         text = (args.sources / (name + '.lean')).read_text()
         if suffix == 'Interval':
             text = 'import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas\n' + text
         modules[name] = text.replace('import Mathlib\n', 'import Mathlib.Tactic\n')
-    for suffix in ('', 'Prune', 'Short', 'Discrepancy', 'Zero', 'Shift', 'Window', 'Last', 'Exceptions'):
+    for suffix in ('', 'Prune', 'Short', 'Discrepancy', 'Zero', 'Shift', 'Window', 'Last',
+                   'Exceptions', 'Ratio', 'Source', 'Relations', 'Cubic'):
         name = 'A211384Bridge' + suffix
         modules[name] = (here / (name + '.lean')).read_text()
     # Recheck the abc modules in the same output tree, sharing one definition of a.
