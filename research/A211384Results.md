@@ -462,6 +462,28 @@ alone do not establish that the repeated prime belongs to C.
 positive d,j the equation jr³+4dm²+j=2dm³+(j+d)m has no solutions
 for all sufficiently large m.
 
+[DiagonalRatio](A211384ABCDiagonalRatio.lean) takes J equal to one plus
+the lcm of a(2q/t)/a(q/t) over odd prime divisors t of q.
+Polynomial bounds in p on G and J suffice for the radical conclusion
+for all sufficiently large p. The J bound is automatic for powers
+of two and for q=2ᵏr with r an odd prime and (2ᵏ)³ ≤ (ln p)².
+
+In the same range A ≥ M₅^(10^13), if q is prime and E=r³ for a prime r,
+[NonexactHalf](bridge434/A211384BridgeNonexactHalf.lean) proves
+E^2500 < X^1041 or V=(H+1)E².
+For E²⁰ ≥ X⁹, [UpperScale](A211384ABCUpperScale.lean) gives E+1=mH
+and positive j,d,I,c with j/d=(2m²−4m+1)/(H−1). For every fixed C
+the reduced numerator or denominator of j/d exceeds C for sufficiently
+large p. With N=max(100,j,d,I), N^1000000 ≤ m and N^25000000 ≤ H.
+These integers satisfy
+
+    jr³ + 4dm² + j = 2dm³ + (j+d)m
+    Ic⁶ + d(2m+1) = d((r³+m)² + m²) + j.
+
+Here dI cannot be a square and dI² cannot be a cube. By
+[UpperSlope](A211384ABCPellUpperSlope.lean), none of T, TdI², T²dI²
+is a cube either, where T=2dj².
+
 [SixthRelative](A211384SixthRelative.lean) compares two exceptional
 steps with bases X,Z and multipliers H < J ≤ 2H. For sufficiently
 large H and |X−Z|¹⁰ ≤ H¹⁹, the gcd of either sixth root from one step
