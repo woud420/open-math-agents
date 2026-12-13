@@ -1,0 +1,173 @@
+import A211384BoxUniformHit
+
+/-!
+# A finite Fejér test for shrinking arcs
+
+Subtracting the diagonal of the double sum leaves at most N² terms.
+The criterion uses a bound on each nonzero prime frequency relative to
+the actual logarithmic mass W. It needs no estimate for the rate of
+convergence in the prime number theorem.
+-/
+
+noncomputable section
+namespace A211384Box
+
+open Finset Complex Filter Topology
+
+def W (b c : ℝ) (p : ℕ) := ∑ t ∈ primes b c p, weight p t
+
+def primeSum (b c : ℝ) (p : ℕ) (h : ℤ) : ℂ :=
+  ∑ t ∈ primes b c p, (weight p t : ℂ) * E (h * phase p t)
+
+theorem coeff_norm {b c : ℝ} (hb : 0 < b) (a : ℝ) (h : ℤ) (p : ℕ) :
+    ‖coeff b c a h p‖ = ‖primeSum b c p h‖ := by
+  have he : coeff b c a h p = primeSum b c p h * E (-(h*a)) := by
+    unfold coeff primeSum
+    rw [sum_mul]
+    apply sum_congr rfl
+    intro t ht
+    rw [mul_assoc, mul_sub, sub_eq_add_neg, E_add, E_period (frac p t),
+      E_frac (prime_mem hb ht).1.pos, ← E_period]
+  rw [he, norm_mul, norm_E, mul_one]
+
+theorem mass_scaled {b c : ℝ} (hb : 0 < b) (hc : b < c) :
+    Tendsto (fun p : ℕ => W (b*k p) (c*k p) p / k p) atTop (𝓝 (c-b)) := by
+  have ht : Tendsto (fun p : ℕ => k p*p) atTop atTop :=
+    tendsto_atTop_mono' atTop (by
+      filter_upwards [k_pos] with p hp
+      exact Nat.le_mul_of_pos_left p hp) tendsto_id
+  apply ((mass hb hc).comp ht).congr
+  intro p
+  simp only [Function.comp_apply, W, primes, weight, sum_div, div_div,
+    Nat.cast_mul, ← mul_assoc, mul_comm (p:ℝ) (k p:ℝ)]
+
+theorem kernel_error {b c a : ℝ} {p N : ℕ} {B : ℝ} (hb : 0 < b) (hB : 0 ≤ B)
+    (hh : ∀ h : ℤ, h ≠ 0 → |h| ≤ N → ‖primeSum b c p h‖ ≤ B) :
+    |kernelSum b c a N p - N * W b c p| ≤ (N:ℝ)^2 * B := by
+  have hdiag :
+      (∑ i ∈ range N, ∑ j ∈ range N, if i=j then (W b c p : ℂ) else 0) =
+        (N:ℂ) * W b c p := by
+    simp only [sum_ite_eq, mem_range]
+    rw [sum_congr rfl (g:=fun _ => (W b c p:ℂ)) (fun i hi => ite_eq_left (mem_range.mp hi))]
+    simp
+  have hterm (i : ℕ) (hi : i ∈ range N) (j : ℕ) (hj : j ∈ range N) :
+      ‖coeff b c a (i-j) p - (if i=j then (W b c p:ℂ) else 0)‖ ≤ B := by
+    by_cases he : i = j
+    · subst j
+      simpa [coeff, W] using hB
+    rw [ite_eq_right he, sub_zero, coeff_norm hb]
+    have hi' := mem_range.mp hi
+    have hj' := mem_range.mp hj
+    exact hh _ (by omega) (abs_le.mpr ⟨by omega,by omega⟩)
+  rw [← Real.norm_eq_abs, ← Complex.norm_real, ofReal_sub, ofReal_mul,
+    ofReal_natCast, kernelSum_expand, ← hdiag, ← sum_sub_distrib]
+  apply (norm_sum_le ..).trans
+  calc
+    _ ≤ ∑ _i ∈ range N, ∑ _j ∈ range N, B := by
+      apply sum_le_sum
+      intro i hi
+      rw [← sum_sub_distrib]
+      exact (norm_sum_le ..).trans (sum_le_sum (hterm i hi))
+    _ = _ := by simp only [sum_const,card_range,nsmul_eq_mul]; ring
+
+private theorem outside {x a r q : ℝ} (hx : x ∈ Set.Icc (0:ℝ) 1)
+    (hq : 1 ≤ q) (hr : 0 < r) (ha : r < a) (hb : a+r < 1)
+    (hm : x ∉ Set.Ioo ((a-r)/q) ((a+r)/q)) :
+    r/q ≤ ‖E (x-a/q) - 1‖ := by
+  have hq' : 0 < q := by linarith
+  let n := round (x-a/q)
+  have h : r/q ≤ |x-a/q-n| := by
+    rcases lt_trichotomy n 0 with hn|hn|hn
+    · have hn' : (n:ℝ) ≤ -1 := by exact_mod_cast (show n ≤ -1 by omega)
+      have h₁ : (a+r)/q ≤ 1 := (div_le_one hq').mpr (by linarith)
+      rw [add_div] at h₁
+      exact le_trans (by linarith [hx.1]) (le_abs_self _)
+    · rw [hn,Int.cast_zero,sub_zero]
+      apply le_of_not_gt
+      intro he
+      obtain ⟨h₁,h₂⟩ := abs_lt.mp he
+      apply hm
+      rw [Set.mem_Ioo,sub_div,add_div]
+      constructor <;> linarith
+    · have hn' : 1 ≤ (n:ℝ) := by exact_mod_cast (show 1 ≤ n by omega)
+      have h₁ := div_le_div_of_nonneg_right ha.le hq'.le
+      exact le_trans (by linarith [hx.2]) (neg_le_abs _)
+  apply le_trans _ (E_separation _)
+  exact h.trans (le_mul_of_one_le_left (abs_nonneg _) (by norm_num))
+
+private theorem tail_scaled {x a r q : ℝ} {A N : ℕ} (hx : x ∈ Set.Icc (0:ℝ) 1)
+    (hq : 1 ≤ q) (hr : 0 < r) (ha : r < a) (hb : a+r < 1)
+    (hm : x ∉ Set.Ioo ((a-r)/q) ((a+r)/q))
+    (hA : 16/r^2 ≤ (A:ℝ)) (hN : (N:ℝ) = A * q^2) :
+    kernel N (x-a/q) ≤ N/4 := by
+  have hq' : 0 < q := by linarith
+  apply (tail_bound (by positivity) (outside hx hq hr ha hb hm) N).trans
+  rw [hN]
+  calc
+    _ = (16/r^2) * q^2 / 4 := by field_simp; ring
+    _ ≤ _ := by gcongr
+
+
+theorem hit_finite {a r q b c B : ℝ} {A N p : ℕ}
+    (hb : 0 < b) (hq : 1 ≤ q) (hr : 0 < r) (ha : r < a) (hu : a+r < 1)
+    (hA : 16/r^2 ≤ (A:ℝ)) (hN : (N:ℝ) = A * q^2) (hn : 0 < N)
+    (hB : 0 ≤ B) (hW : 4*N*B < W b c p)
+    (hh : ∀ h : ℤ, h ≠ 0 → |h| ≤ N → ‖primeSum b c p h‖ ≤ B) :
+    ∃ t ∈ primes b c p, (a-r)/q < frac p t ∧ frac p t < (a+r)/q := by
+  by_contra! hmiss
+  have hi : kernelSum b c (a/q) N p ≤ N/4 * W b c p := by
+    unfold kernelSum W
+    rw [mul_sum]
+    apply sum_le_sum
+    intro t ht
+    have ht' := (prime_mem hb ht).1
+    have hpos : (0 : ℝ) < t := by exact_mod_cast ht'.pos
+    have hw : 0 ≤ weight p t :=
+      div_nonneg (Real.log_nonneg (by exact_mod_cast ht'.one_le)) (Nat.cast_nonneg p)
+    have hfrac : frac p t ∈ Set.Icc (0:ℝ) 1 := by
+      unfold frac
+      exact ⟨by positivity, le_of_lt ((div_lt_one hpos).mpr (by exact_mod_cast Nat.mod_lt (p^2) ht'.pos))⟩
+    have hnot : frac p t ∉ Set.Ioo ((a-r)/q) ((a+r)/q) :=
+      fun hx => (hmiss t ht hx.1).not_gt hx.2
+    rw [mul_comm ((N:ℝ)/4)]
+    exact mul_le_mul_of_nonneg_left (tail_scaled hfrac hq hr ha hu hnot hA hN) hw
+  have he := (abs_le.mp (kernel_error (a:=a/q) hb hB hh)).1
+  have hn' : (0:ℝ) < N := by positivity
+  have h₀ := mul_lt_mul_of_pos_left hW hn'
+  linarith [show 0 ≤ (N:ℝ)^2 * B by positivity]
+
+theorem hit_variable (hcanc : Uniform) {b c l u : ℝ} (hb : 0 < b) (hc : b < c)
+    (hl : 0 < l) (hu : l < u) (hu' : u < 1) :
+    ∀ᶠ p : ℕ in atTop, ∃ t ∈ primes (b*k p) (c*k p) p,
+      l/(k p:ℝ)^2 < frac p t ∧ frac p t < u/(k p:ℝ)^2 := by
+  let a := (l+u)/2
+  let r := (u-l)/2
+  have hr : 0 < r := by unfold r; linarith
+  have ha : r < a := by unfold a r; linarith
+  have he : a+r = u := by unfold a r; ring
+  have he' : a-r = l := by unfold a r; ring
+  obtain ⟨A,hA⟩ := exists_nat_gt (16/r^2)
+  have hA' : 0 < A := by exact_mod_cast (show (0:ℝ) < A from lt_trans (by positivity) hA)
+  let ε := (c-b)/(8*A)
+  have hε : 0 < ε := div_pos (sub_pos.mpr hc) (by positivity)
+  have hε' : 4*A*ε = (c-b)/2 := by unfold ε; field_simp; ring
+  filter_upwards [k_pos, hcanc b c hb hc A hA' ε hε,
+    (mass_scaled hb hc).eventually_const_lt (show (c-b)/2 < c-b by linarith)] with p hk hh hw
+  let N := A * k p ^ 4
+  have hk' : (0:ℝ) < k p := by positivity
+  have hN : (N:ℝ) = A * ((k p:ℝ)^2)^2 := by unfold N; push_cast; ring
+  have hW : 4*(N:ℝ)*(ε/(k p:ℝ)^3) < W (b*k p) (c*k p) p := by
+    calc
+      _ = (4*A*ε)*(k p:ℝ) := by rw [hN]; field_simp
+      _ < _ := by rw [hε']; exact (lt_div_iff₀ hk').mp hw
+  rw [← he, ← he']
+  apply hit_finite (mul_pos hb hk') (one_le_pow₀ (by exact_mod_cast hk : (1:ℝ) ≤ k p))
+    hr ha (by rwa [he]) hA.le hN (by unfold N; positivity) (by positivity) hW
+  intro h hne hlt
+  rw [le_div_iff₀ (by positivity),mul_comm]
+  apply hh h hne
+  unfold N at hlt
+  push_cast at hlt
+  exact hlt
+
+end A211384Box
