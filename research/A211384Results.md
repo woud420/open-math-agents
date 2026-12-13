@@ -14,7 +14,7 @@ prime-power **term** matters throughout.
 | [Layers](A211384Layers.lean), `candidate` | Under these prime hypotheses (731j)⁴ ≤ p⁵, with additional congruences for every prime power dividing j. |
 | [Powers](A211384Powers.lean), `no_power` | For prime q with 97 < q ≤ 125000, a(q) is never a perfect power with base and exponent greater than one. |
 | [Even](A211384Even.lean), `lower` | If n ≥ 26 is composite, a(n) is an even prime power and n gives a unit step, then n ≥ 750333036963. |
-| [MillionChecked](A211384MillionChecked.lean), `A211384Million.bounded`, `square` | The conjecture holds through 625000. Among primes p ≤ 790, p² gives a unit step exactly when p = 5. |
+| [MillionChecked](A211384MillionChecked.lean), `A211384Million.bounded`, `square` | The conjecture holds through 750000. Among primes p ≤ 866, p² gives a unit step exactly when p = 5. |
 | [MillionPrime](A211384MillionPrime.lean), `prime_lower`, `floor`, `even_lower` | For primes p ≡ 11 mod 12 with a(p)=4ʲ, p ≥ 1000151 and j ≥ 451. A composite unit step at n ≥ 26 with a(n) an even prime power requires n ≥ 3000906068403. |
 | [SquareBound](A211384SquareBound.lean), `no_square_factor`, `squarefree` | For any n, if a(n) is a prime power and p² divides n with p prime then p > 500000. Hence all indices of prime-power terms through 250000000000 are squarefree. |
 | [SquareBound](A211384SquareBound.lean), `strict`, `exponent` | For odd primes p ≤ 500000, a(p)² < a(p²). At a unit step with 1000 < p ≤ 500000, the equality a(p²)=a(p)ᵐ forces m > 256. |
@@ -166,7 +166,7 @@ build_a211384 OrderSquare SquareInterval SquareRatios Crossing GapDescent \
 build_a211384 Million MillionBound MillionData MillionLinks MillionBatch{01..15} \
   MillionPrefix MillionPrime OrderData OrderGap SmallExponent ExponentTest \
   LongData LongUpper SquareBound SquareResidue Cubic CubicData SquareCubic \
-  MillionBatch16 MillionChecked
+  MillionBatch16 MillionBatch17 MillionChecked
 printf '%s\n' 'import A211384SquareBound' 'import A211384MillionChecked' \
   '#print axioms A211384SquareBound.squarefree' \
   '#print axioms A211384Million.bounded' | lake env lean --stdin
