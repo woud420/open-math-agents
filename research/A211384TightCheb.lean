@@ -115,15 +115,14 @@ theorem fac_error {n : ℕ} (hn : 0 < n) :
 
 def rate := 15*log 2 + 10*log 3 + 6*log 5 - log 30
 
-theorem rate_lower : 24 ≤ rate := by
-  have h₃ : log ((2:ℝ)^3) ≤ log ((3:ℝ)^2) := log_le_log (by norm_num) (by norm_num)
-  have h₅ : log ((2:ℝ)^2) ≤ log 5 := log_le_log (by norm_num) (by norm_num)
+theorem rate_lower : 27 ≤ rate := by
+  have h₃ : log ((2:ℝ)^11) ≤ log ((3:ℝ)^7) := log_le_log (by norm_num) (by norm_num)
   have h₃₀ : log 30 ≤ log ((2:ℝ)^5) := log_le_log (by norm_num) (by norm_num)
   rw [log_pow,log_pow] at h₃
-  rw [log_pow] at h₅ h₃₀
+  rw [log_pow] at h₃₀
   unfold rate
-  norm_num at h₃ h₅ h₃₀
-  linarith [log_two_gt_d9]
+  norm_num at h₃ h₃₀
+  linarith [log_two_gt_d9,log_five_gt_d9]
 
 private theorem scales {x : ℝ} (hx : 0 < x) :
     main (30*x) - main (15*x) - main (10*x) - main (6*x) + main x = rate * x := by
@@ -199,7 +198,7 @@ private theorem light {x y : ℝ} (hx : 10^64 ≤ x) (hy : x ≤ y) :
   constructor <;> linarith
 
 private theorem wide {m : ℕ} (hm : (10:ℝ)^64 ≤ m) :
-    16*(m+1:ℝ) ≤ θ (30*(30*m):ℕ) - θ (30*(24*(m+1)):ℕ) := by
+    25*(m+1:ℝ) ≤ θ (30*(30*m):ℕ) - θ (30*(24*(m+1)):ℕ) := by
   have hm' : (1:ℝ) ≤ m := by linarith
   have hm₀ : 1≤m := by exact_mod_cast hm'
   have h₁ := (weight_error (show 0<30*m by omega)).1.trans (cheb (30*m)).1
@@ -228,7 +227,7 @@ private theorem wide {m : ℕ} (hm : (10:ℝ)^64 ≤ m) :
     mul_le_mul_of_nonneg_right h₇ (show 0≤5*(4*((m:ℝ)+1)) by positivity)]
 
 theorem broad {b : ℝ} {p : ℕ} (hb : 1 ≤ b) (hp : (10:ℝ)^69 ≤ p) :
-    b/50 ≤ A211384Box.W b (5*b/4) p := by
+    b/29 ≤ A211384Box.W b (5*b/4) p := by
   have hp₀ : (0:ℝ)<p := by linarith
   have hbp := hp.trans (le_mul_of_one_le_left hp₀.le hb)
   let m := ⌊b*p/720⌋₊

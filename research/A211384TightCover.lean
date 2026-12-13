@@ -5,7 +5,7 @@ import A211384TightBand
 
 Use q=p²/t as unit length. The first crossing ends at offset r between
 0.06q and 0.10q from p². The three covering crossings have lengths at
-least 0.399q and can be prescribed within 0.024q of the desired offsets
+least 0.399q and can be prescribed within 0.025q of the desired offsets
 on the full band (2t,5t/2].
 -/
 
@@ -67,18 +67,18 @@ theorem four (hp : Large p) :
   have he : a*p=t := div_mul_cancel₀ _ hp₀.ne'
   have select (k : ℕ) (hk : 34≤k) (hk' : k≤750) :
       ∃ u : ℕ, u.Prime ∧ 2*t≤u ∧
-        (k-24)*p^2 ≤ 1000*(p^2%u)*t ∧ 1000*(p^2%u)*t ≤ (k+24)*p^2 ∧
+        (k-25)*p^2 ≤ 1000*(p^2%u)*t ∧ 1000*(p^2%u)*t ≤ (k+25)*p^2 ∧
         399*p^2≤1000*(p^2/u)*t ∧ 2*(p^2/u)*t≤p^2 := by
     have hk₀ : (34:ℝ)≤k := by exact_mod_cast hk
     have hk₁ : (k:ℝ)≤750 := by exact_mod_cast hk'
-    have hx : 1/60 ≤ (k:ℝ)/(1000*a) := by
+    have hx : 1/65 ≤ (k:ℝ)/(1000*a) := by
       rw [le_div_iff₀ (by linarith)]
       linarith
     obtain ⟨u,hu,hu₁,hu₂,hu₃⟩ := hit hp (by linarith : 4/3≤2*a)
       (by linarith) hx (by rw [div_le_iff₀ (by linarith)];linarith)
     have hu₁' : 2*t≤u := by exact_mod_cast (by linarith : (2:ℝ)*t≤u)
     have hu₂' : 2*u≤5*t := by exact_mod_cast (by linarith : (2:ℝ)*u≤5*t)
-    have huv : (u:ℝ)/300 * t ≤ 24/1000*(p:ℝ)^2 := by
+    have huv : (u:ℝ)/280 * t ≤ 25/1000*(p:ℝ)^2 := by
       have hh : (u:ℝ) ≤ 25/6*p := by linarith [mul_le_mul_of_nonneg_right ha' hp₀.le]
       linarith only [mul_le_mul hh (show (t:ℝ)≤5/3*p by
         linarith [mul_le_mul_of_nonneg_right ha' hp₀.le]) ht₀.le (by positivity),
@@ -89,11 +89,11 @@ theorem four (hp : Large p) :
     obtain ⟨hl,hr⟩ := abs_lt.mp hu₃
     refine ⟨u,hu,hu₁',?_,?_,range_cover hp ht₁ ht₂ hu₁' hu₂'⟩
     · apply Nat.cast_le (α:=ℝ) |>.mp
-      rw [Nat.cast_mul,Nat.cast_sub (by omega : 24≤k)]
+      rw [Nat.cast_mul,Nat.cast_sub (by omega : 25≤k)]
       push_cast
       linarith only [mul_le_mul_of_nonneg_right hl.le ht₀.le,huv,hi]
     · exact_mod_cast (by linarith only [mul_le_mul_of_nonneg_right hr.le ht₀.le,huv,hi] :
-        (1000:ℝ)*(p^2%u:ℕ)*t ≤ (k+24)*p^2)
+        (1000:ℝ)*(p^2%u:ℕ)*t ≤ (k+25)*p^2)
   obtain ⟨u,hu,hu₁,hu₂,hu₃,hu₄,hu₅⟩ := select 727 (by decide) (by decide)
   obtain ⟨v,hv,hv₁,hv₂,hv₃,hv₄,hv₅⟩ := select 381 (by decide) (by decide)
   obtain ⟨w,hw,hw₁,hw₂,hw₃,hw₄,hw₅⟩ := select 34 (by decide) (by decide)
