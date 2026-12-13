@@ -294,7 +294,7 @@ build_a211384 ExactCover ExactHalf LowPredecessor LowHalf SixthGap \
   LowSieve ExactChain ExactAfter ExactParity LowTail ExactQuarter \
   LowPrefix ExactFall LowIntersection ExactPrevious LowFresh ExactFactor \
   LowPrime LowMany LowEvent SixthError SixthAuxiliary SixthDepressed \
-  SixthNorm SixthShort SixthResultant
+  SixthNorm SixthShort SixthResultant SixthField SixthTaylor
 printf '%s\n' 'import A211384SquareBound' 'import A211384MillionChecked' \
   '#print axioms A211384SquareBound.squarefree' \
   '#print axioms A211384Million.bounded' | lake env lean --stdin
@@ -348,7 +348,7 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxPacking ShiftBox BoxCount ShiftCover BoxDensity ShiftGrowth BoxScales \
   ShiftPrefix ShiftPrime ShiftAbel ShiftTransfer ShiftFejer ShiftVariable \
   ShiftInterval ShiftQuotient ShiftMargin BoxHalf BoxHalfStep \
-  BoxFactors BoxHalfBound BoxCubic
+  BoxFactors BoxHalfBound BoxCubic BoxChain
 ```
 
 To reproduce the extended table from this directory, run
