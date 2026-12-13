@@ -15,7 +15,7 @@ prime-power **term** matters throughout.
 | [Powers](A211384Powers.lean), `no_power` | For prime q with 97 < q ≤ 125000, a(q) is never a perfect power with base and exponent greater than one. |
 | [Even](A211384Even.lean), `lower` | If n ≥ 26 is composite, a(n) is an even prime power and n gives a unit step, then n ≥ 750333036963. |
 | [MillionChecked](A211384MillionChecked.lean), `A211384Million.bounded`, `square` | The conjecture holds through 1000000. Among primes p ≤ 1000, p² gives a unit step exactly when p = 5. |
-| [Extended](A211384Extended.lean) with [generated certificates](extend211384.py), `A211384Extended.checked`, `square` | The conjecture holds through 1250000. Among primes p ≤ 1118, p² gives a unit step exactly when p = 5. |
+| [Extended](A211384Extended.lean) with [generated certificates](extend211384.py), `A211384Extended.checked`, `square` | The conjecture holds through 1500000. Among primes p ≤ 1224, p² gives a unit step exactly when p = 5. |
 | [MillionPrime](A211384MillionPrime.lean), `prime_lower`, `floor`, `even_lower` | For primes p ≡ 11 mod 12 with a(p)=4ʲ, p ≥ 1000151 and j ≥ 451. A composite unit step at n ≥ 26 with a(n) an even prime power requires n ≥ 3000906068403. |
 | [SquareBound](A211384SquareBound.lean), `no_square_factor`, `squarefree` | For any n, if a(n) is a prime power and p² divides n with p prime then p > 500000. Hence all indices of prime-power terms through 250000000000 are squarefree. |
 | [SquareBound](A211384SquareBound.lean), `strict`, `exponent` | For odd primes p ≤ 500000, a(p)² < a(p²). At a unit step with 1000 < p ≤ 500000, the equality a(p²)=a(p)ᵐ forces m > 256. |
@@ -230,6 +230,31 @@ of positive integers m,n, [SixthShiftLoss](A211384SixthShiftLoss.lean)
 bounds the product of the radicals of mH−n and mH+n below by H^1.97
 for all sufficiently large such H.
 
+The [two-sided estimate](A211384ABCBilateral.lean) under A ≥ M₅²⁰⁰⁰⁰
+forces a product > H^(46/100) **on each side** of the step. Each product
+uses distinct primes outside XY occurring exactly six times in AB.
+[BridgeBilateral](bridge434/A211384BridgeBilateral.lean) locates two
+different such primes r and s dividing YH+1 and XH+1 respectively.
+They can simultaneously exceed n and avoid any positive Z with
+(4ⁿZ)¹⁰⁰ ≤ H⁴⁶. It also locates the first rounding step contributing s.
+[BridgeRecord](bridge434/A211384BridgeRecord.lean) accounts for all six
+copies along one divisibility chain in the divisors of p²−1. Writing
+e(d) for the valuation at s of the rounding multiplier, the selected
+divisors d have e(d)>0 with sum 6 and (s^e(d)−1) modulus(d) ≤ a(d−1).
+Each is at least twice the preceding one.
+
+[BridgeShifts](bridge434/A211384BridgeShifts.lean) proves that for every
+fixed pair of distinct positive integers m,n, the gcd of UV and
+(mH−n)(mH+n) is < H^(1/36) for all sufficiently large exceptional p.
+[SixthPredecessor](A211384SixthPredecessor.lean) bounds inherited
+terms for nearby exceptional multipliers H < J ≤ 2H. If d divides
+both p²−1 and q²−1, strip gcd(a(d),(a(p)−1)²(a(q)−1)²) from a(d).
+The remaining quotient is less than (J−H)⁶ H^(27/100).
+For sufficiently large exceptional p < q, set X = a(p) and Z = a(q).
+[SixthRawGCD](A211384SixthRawGCD.lean) shows that if |H−J| = 2
+then max(H,J)⁹ < (Z−X)¹⁰. [SixthRawLoss](A211384SixthRawLoss.lean)
+excludes (H−J)(Z−X) = 4.
+
 [SixthTransfer](A211384SixthTransfer.lean) proves a **conditional** restriction.
 Write U = YH+1, V = XH+1, UV = GP⁶R and H²−1 = GD as in the residual
 case, with (RD)¹⁰⁰ < H. Assuming the eight-variable subspace theorem
@@ -279,6 +304,11 @@ E^(n+1) < H^(n+1) K^(n+2) or A < M₁^145. The proof uses explicit
 and a [depressed cubic estimate](A211384BoxDepressed.lean).
 The height threshold in this argument depends on the coefficients.
 For H ≤ pᴰ it leaves possible stopping depths 3 through 7 with H > C.
+
+Without requiring q prime, [ABCPellGapScale](A211384ABCPellGapScale.lean)
+uses G = a(q)−a(q−1) and the same K, L and E. For fixed n, D and T,
+assume H, G and L−K are at most pᴰ. Eventually E^(n+1) < (HG²)^(n+1) K^(n+2)
+or the descent stops at depth 3 through n+2 with parameter P > pᵀ.
 
 ## Counting results
 
@@ -374,9 +404,9 @@ do
 done
 ```
 
-To reproduce the checked prefix through 1250000, generate with limit
-2250000, then run the generator again with `2250000 --through 1250000`
-in the same output directory. Use `ExtData{00..13} ExtLookup ExtBatch{000..029} ExtChecked`
+To reproduce the checked prefix through 1500000, generate with limit
+2250000, then run the generator again with `2250000 --through 1500000`
+in the same output directory. Use `ExtData{00..13} ExtLookup ExtBatch{000..039} ExtChecked`
 as the suffixes. The shorter final module uses only the checked prefix.
 
 [ResidueBound](A211384ResidueBound.lean) proves a separate test at
@@ -399,8 +429,10 @@ lake build OAI.NumberTheory.ABC.Effective.Main
 build_a211384 ABCSequence ABCRadical ABCSquare ABCPredecessor ABCCross \
   ABCFresh ABCOutside ABCSix ABCMass ABCTwo ABCRange ABCWindow ABCSlack \
   ABCResidual ABCDifference ABCDepressed ABCThin ABCCubic ABCHeight \
-  BoxCubic ABCNonsplit ABCRoots ABCEarly SixthCompare SixthRatio \
-  SixthLogarithm SixthRays SixthShift SixthPeak SixthShiftLoss
+  BoxCubic ABCNonsplit ABCRoots ABCEarly ABCBilateral SixthCompare SixthRatio \
+  SixthLogarithm SixthRays SixthShift SixthPeak SixthCombined SixthShiftLoss \
+  SixthShiftGCD SixthShiftResidue SixthNearby SixthPredecessor \
+  SixthCarrier SixthRawGCD SixthRawLoss
 printf '%s\n' 'import A211384ABCSix' \
   '#print axioms A211384ABC.eventually_six' \
   '#print axioms A211384ABC.eventually_not_power' | lake env lean --stdin

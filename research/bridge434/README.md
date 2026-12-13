@@ -68,6 +68,11 @@ step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
 * [A211384ABCPellConclusion](../A211384ABCPellConclusion.lean)
   removes all the stopping cases for bounded H. The size condition
   and the alternative of a large product of simple primes remain.
+* [A211384BridgeBilateral](A211384BridgeBilateral.lean) and
+  [A211384BridgeShifts](A211384BridgeShifts.lean) show that the
+  multiplicity-five exception forces a large product of primes of
+  multiplicity exactly six on each side. These primes have small
+  overlap with the fixed shifts mH±n when m and n are distinct.
 
 These are necessary conditions. They do not exclude every prime square.
 

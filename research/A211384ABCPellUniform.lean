@@ -42,7 +42,7 @@ private theorem fits_all (C : ℕ) :
     obtain ⟨hm,_⟩ := Finset.mem_Icc.mp hm
     have hc := short_certificate hh hd hd' rfl rfl hm hα
     filter_upwards [certified_eventual (H:=H) (c:=H*d) (by positivity)
-      (by positivity) hd hm hc] with P h _
+      (by positivity) hd (by omega) hc] with P h _
     exact h
   exact Eventually.of_forall fun _ h => (hα h).elim
 

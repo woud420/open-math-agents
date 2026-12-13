@@ -1,4 +1,4 @@
-import A211384SixthPeak
+import A211384SixthCombined
 
 /-!
 # Almost squarefree shifts at the critical exponent
@@ -50,10 +50,10 @@ private theorem log_abc {x z : ℕ} (hx : 0<x) (hz : 0<z)
     (ht' : (heightThreshold (1/(10000*T)) : ℝ) ≤ L H)
     (hₓ : L x ≤ 6*T*L H) (hᵥ : L z ≤ 6*T*L H)
     (he : x≠z) (hc : |L x-L z| ≤ 10*(T:ℝ)^4/min ((H:ℝ)^3) (X:ℝ)) :
-    min (3*L H) (L X) < L (radical x)+L (radical z)+1/500*L H := by
+    min (3*L H) (L X) < L (radical (x*z))+1/500*L H := by
   wlog hw : x<z generalizing x z
   · rw [abs_sub_comm] at hc
-    rw [add_comm (L (radical x)) (L (radical z))]
+    rw [mul_comm x z]
     exact this hz hx hᵥ hₓ he.symm hc (lt_of_le_of_ne (not_lt.mp hw) he.symm)
   obtain ⟨y,hd⟩ := Nat.exists_eq_add_of_le hw.le
   have hy : 0<y := by omega
@@ -67,7 +67,7 @@ private theorem log_abc {x z : ℕ} (hx : 0<x) (hz : 0<z)
   have h₃ : 1≤(T:ℝ) := by exact_mod_cast ht
   have h₄ : 1/(10000*(T:ℝ)) < 1/2 := by
     exact one_div_lt_one_div_of_lt (by norm_num) (by linarith)
-  have h₅ := difference (by positivity) h₄ hx hy hd.symm h₂
+  have h₅ := combined (by positivity) h₄ hx hy hd.symm h₂
   have h₆ : 1/(10000*(T:ℝ))*L z ≤ 1/1000*L H := by
     rw [one_div,inv_mul_le_iff₀ (by positivity)]
     nlinarith only [hᵥ,mul_nonneg (Nat.cast_nonneg (α:=ℝ) T) (lpos hh).le]
@@ -75,11 +75,10 @@ private theorem log_abc {x z : ℕ} (hx : 0<x) (hz : 0<z)
 
 private theorem pair {U V : ℕ}
     (hh : 1<H) (hu : 0<U) (hv : 0<V) (ht : 0<T)
-    (hn : 0<n) (hm : 0 < m) (hn' : n≤T) (hm' : m≤T)
+    (hn' : n≤T) (hm' : m≤T)
     (hl : 1000*L (10*T^4)≤L H)
     (hU : L U ≤ 4*L H) (hV : V ≤ 2*T*H) :
     L (U^n*V^m) ≤ 6*T*L H ∧
-    L (radical (U^n*V^m)) ≤ L (radical U)+L (radical V) ∧
     1000*L V ≤ 1001*L H := by
   have hh₀ := Nat.lt_trans Nat.zero_lt_one hh
   have h₁ := lmono hv hV
@@ -87,9 +86,7 @@ private theorem pair {U V : ℕ}
   have h₂ := lmono (Nat.mul_pos (by decide : 0<(2:ℕ)) ht) (show 2*T ≤ 10*T^4 by
     nlinarith only [Nat.le_self_pow (by decide : 4≠0) T,Nat.zero_le T])
   have h₃ : 1000*L V ≤ 1001*L H := by linarith only [h₁,h₂,hl]
-  have h₄ := rad_mul (pow_pos hu n) (pow_pos hv m)
-  rw [rad_pow _ hn,rad_pow _ hm] at h₄
-  refine ⟨?_,h₄,h₃⟩
+  refine ⟨?_,h₃⟩
   rw [lmul (pow_pos hu n) (pow_pos hv m),lpow,lpow]
   have hu' : 0≤L U := by simpa [L] using lmono (by decide) (show 1≤U from hu)
   have hv' : 0≤L V := by simpa [L] using lmono (by decide) (show 1≤V from hv)
@@ -108,15 +105,16 @@ private theorem xy (p : Twisted H X D A B c f) (hl : 1000*L 2≤L H) :
   obtain ⟨_,h₃,h₄⟩ := p.growth
   constructor <;> linarith only [hl,h₁,h₂,h₃,h₄,lpos p.hh]
 
-/-- Radical cost for a symmetric pair of shifts of a common multiplier.
+/-- Keep the common prime factors of the shifts and the split powers.
 The hypotheses on X are those obtained from the early loss estimate. -/
-theorem shift_loss (p : Twisted H X D A B c f)
+theorem shift_combined (p : Twisted H X D A B c f)
     (hn : 0<n) (hm : 0 < m) (hn' : n≤T) (hm' : m≤T)
     (hh : (2*T)^(2*T+4)<H) (hl : 1000*L (10*T^4)≤L H)
     (ht : (heightThreshold (1/(10000*T)) : ℝ) ≤ L H)
     (h₁ : 999*L H < 334*L X) (h₂ : 332*L X < 1000*L H) :
-    40*(L (m*H-n)-L (radical (m*H-n)) + L (m*H+n)-L (radical (m*H+n))) < L H ∧
-    197*L H < 100*(L (radical (m*H-n))+L (radical (m*H+n))) := by
+    40*L ((A*c^6*(B*f^6)).gcd ((m*H-n)*(m*H+n))) < L H ∧
+    40*(L (m*H-n)+L (m*H+n)-L (radical ((m*H-n)*(m*H+n)))) < L H ∧
+    197*L H < 100*L (radical ((m*H-n)*(m*H+n))) := by
   have hx := Nat.lt_trans Nat.zero_lt_one p.pos.1
   have ht₀ : 0<T := hn.trans_le hn'
   have h₀ : 1000*L 2≤L H := by
@@ -132,17 +130,39 @@ theorem shift_loss (p : Twisted H X D A B c f)
   have hn₁ : 0 < m*H+n := by omega
   have hbound : m*H+n ≤ 2*T*H := by
     nlinarith only [Nat.mul_le_mul_right H hm',Nat.le_mul_of_pos_right T (by omega : 0<H),hn']
-  obtain ⟨h₃,h₄,h₅⟩ := pair p.hh p.factors.1 hn₀ ht₀ hn hm hn' hm' hl hu
+  obtain ⟨h₃,h₅⟩ := pair p.hh p.factors.1 hn₀ ht₀ hn' hm' hl hu
     (by omega : m*H-n ≤ 2*T*H)
-  obtain ⟨h₆,h₇,h₈⟩ := pair p.hh p.factors.2 hn₁ ht₀ hn hm hn' hm' hl hv hbound
+  obtain ⟨h₆,h₈⟩ := pair p.hh p.factors.2 hn₁ ht₀ hn' hm' hl hv hbound
   have h₉ := log_abc (Nat.mul_pos (pow_pos p.factors.1 n) (pow_pos hn₀ m))
     (Nat.mul_pos (pow_pos p.factors.2 n) (pow_pos hn₁ m))
     p.hh hx ht₀ hl p.growth.1 ht h₃ h₆ (p.shift_ne hh hn hm hn' hm')
     (p.shift_log hn hm hn' hm' hg.le)
+  rw [combined_shift p.factors.1 p.factors.2 hn₀ hn₁ hn hm] at h₉
+  have h₁₀ := combined_loss p.factors.1 p.factors.2 hn₀ hn₁
+  have h₁₁ := rad_mul (Nat.mul_pos p.factors.1 p.factors.2) (Nat.mul_pos hn₀ hn₁)
+  have h₁₂ := rad_mul p.factors.1 p.factors.2
   rcases le_total (3*L H) (L X) with h|h
   · rw [min_eq_left h] at h₉
-    constructor <;> linarith only [p.rad_height,h₁,h₂,h₃,h₄,h₅,h₆,h₇,h₈,h₉,h₀,lpos p.hh]
+    refine ⟨?_,?_,?_⟩ <;>
+      linarith only [p.rad_height,h₁,h₂,h₅,h₈,h₉,h₀,h₁₀,h₁₁,h₁₂,lpos p.hh]
   rw [min_eq_right h] at h₉
-  constructor <;> linarith only [p.rad_height,h₁,h₂,h₃,h₄,h₅,h₆,h₇,h₈,h₉,h₀,lpos p.hh]
+  refine ⟨?_,?_,?_⟩ <;>
+    linarith only [p.rad_height,h₁,h₂,h₅,h₈,h₉,h₀,h₁₀,h₁₁,h₁₂,lpos p.hh]
+
+/-- Radical cost for a symmetric pair of shifts of a common multiplier.
+The hypotheses on X are those obtained from the early loss estimate. -/
+theorem shift_loss (p : Twisted H X D A B c f)
+    (hn : 0<n) (hm : 0 < m) (hn' : n≤T) (hm' : m≤T)
+    (hh : (2*T)^(2*T+4)<H) (hl : 1000*L (10*T^4)≤L H)
+    (ht : (heightThreshold (1/(10000*T)) : ℝ) ≤ L H)
+    (h₁ : 999*L H < 334*L X) (h₂ : 332*L X < 1000*L H) :
+    40*(L (m*H-n)-L (radical (m*H-n)) + L (m*H+n)-L (radical (m*H+n))) < L H ∧
+    197*L H < 100*(L (radical (m*H-n))+L (radical (m*H+n))) := by
+  obtain ⟨_,h₃,h₄⟩ := shift_combined p hn hm hn' hm' hh hl ht h₁ h₂
+  have hg := (Nat.le_self_pow (by omega : 2*T+4 ≠ 0) (2*T)).trans_lt hh
+  have hn₀ : 0 < m*H-n := Nat.sub_pos_of_lt
+    (lt_of_lt_of_le (by omega : n<H) (Nat.le_mul_of_pos_left _ hm))
+  have hn₁ : 0 < m*H+n := by omega
+  constructor <;> linarith only [h₃,h₄,rad_mul hn₀ hn₁]
 
 end A211384ABC.Twisted

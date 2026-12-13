@@ -37,7 +37,9 @@ def main():
                         'A211384ABCPairs', 'A211384BoxHalfBound',
                         'A211384ABCPellChain', 'A211384ABCPellFive',
                         'A211384BridgeEarly', 'A211384ABCPellConclusion',
-                        'A211384SixthRays', 'A211384SixthShiftLoss'])
+                        'A211384ABCPellGapScale', 'A211384SixthPredecessor',
+                        'A211384BridgeRecord', 'A211384BridgeShifts',
+                        'A211384SixthRawLoss'])
     args = parser.parse_args()
     directory = args.output.resolve()
     version = subprocess.check_output(['lean', '--version'], text=True).strip()

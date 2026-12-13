@@ -57,7 +57,7 @@ private theorem orbit_gcd {F J M N R : ℤ} (hr : R ≠ 0)
   simpa only [Int.natAbs_natCast,g] using Int.natAbs_dvd_natAbs.mpr h
 
 theorem certified_eventual {H d c A B α m : ℕ}
-    (hc : 0<c) (ha : 0<A) (hd : 0<d) (hm : 4 ≤ m)
+    (hc : 0<c) (ha : 0<A) (hd : 0<d) (hm : 3 ≤ m)
     (hr : OrbitCertificate m A B α) :
     ∀ᶠ P : ℕ in atTop, ∀ V X Y S T : ℕ,
       X=Y+1 → 0<Y → V=X*H+1 → S=X*(Y*H+1) → T=Y*V → S≤P^33 →

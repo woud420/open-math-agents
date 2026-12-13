@@ -31,21 +31,11 @@ local macro "certificate_sign " H:ident hd:ident : tactic =>
        | (apply ne_of_lt; rw [← neg_pos]; ring_nf; positivity)
        | (rw [← sub_pos]; ring_nf; positivity)))
 
-theorem certificate4A {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
-    let A := H*d^2
-    let B := A+d*(H+1)
-    OrbitCertificate 4 A B A := by
-  intro A B
-  refine ⟨A,B+2*A,2*B-A,B-3*A,2*B^2-9*A*B+9*A^2,?_,?_,?_,?_,?_,?_,?_⟩
-  · dsimp [B,A]
-    rcases hd with rfl | rfl <;> nlinarith
-  · dsimp [B,A]
-    rcases hd with rfl | rfl <;> nlinarith
-  · dsimp [B,A]; certificate_sign H hd
-  · dsimp [B,A]; certificate_sign H hd
-  · dsimp [B,A]; certificate_sign H hd
-  · dsimp [B,A]; certificate_sign H hd
-  intro P c
+theorem bezout4A (A B : ℤ) (P c : ℤ) :
+    let F := orbitCubic (A) (B+2*A) (2*B-A) (B-3*A) P c
+    ∃ J M N : ℤ, orbitValue 4 P c A B A=c^2*F*J ∧
+      (2*B^2-9*A*B+9*A^2)*c^(2*4-4)=M*F + N*J := by
+  dsimp only
   refine ⟨A*P^2+
       B*P*c,
     A*P+
@@ -58,12 +48,12 @@ theorem certificate4A {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
   unfold orbitCubic
   ring
 
-theorem certificate4B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
+theorem certificate4A {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
     let A := H*d^2
     let B := A+d*(H+1)
-    OrbitCertificate 4 A B B := by
+    OrbitCertificate 4 A B A := by
   intro A B
-  refine ⟨B,2*B+A,2*A,-B+A,B^3-6*A*B^2+10*A^2*B-4*A^3,?_,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨A,B+2*A,2*B-A,B-3*A,2*B^2-9*A*B+9*A^2,?_,?_,?_,?_,?_,?_,bezout4A A B⟩
   · dsimp [B,A]
     rcases hd with rfl | rfl <;> nlinarith
   · dsimp [B,A]
@@ -72,7 +62,12 @@ theorem certificate4B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
   · dsimp [B,A]; certificate_sign H hd
   · dsimp [B,A]; certificate_sign H hd
   · dsimp [B,A]; certificate_sign H hd
-  intro P c
+
+theorem bezout4B (A B : ℤ) (P c : ℤ) :
+    let F := orbitCubic (B) (2*B+A) (2*A) (-B+A) P c
+    ∃ J M N : ℤ, orbitValue 4 P c A B B=c^2*F*J ∧
+      (B^3-6*A*B^2+10*A^2*B-4*A^3)*c^(2*4-4)=M*F + N*J := by
+  dsimp only
   refine ⟨B*P^2+
       A*P*c-
       A*c^2,
@@ -86,13 +81,12 @@ theorem certificate4B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
   unfold orbitCubic
   ring
 
-theorem certificate5A {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2)
-    (hex : H≠2 ∨ d≠1) :
+theorem certificate4B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
     let A := H*d^2
     let B := A+d*(H+1)
-    OrbitCertificate 5 A B A := by
+    OrbitCertificate 4 A B B := by
   intro A B
-  refine ⟨A,B,-A,-A,-2*B^3+15*A*B^2-35*A^2*B+25*A^3,?_,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨B,2*B+A,2*A,-B+A,B^3-6*A*B^2+10*A^2*B-4*A^3,?_,?_,?_,?_,?_,?_,bezout4B A B⟩
   · dsimp [B,A]
     rcases hd with rfl | rfl <;> nlinarith
   · dsimp [B,A]
@@ -101,7 +95,12 @@ theorem certificate5A {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2)
   · dsimp [B,A]; certificate_sign H hd
   · dsimp [B,A]; certificate_sign H hd
   · dsimp [B,A]; certificate_sign H hd
-  intro P c
+
+theorem bezout5A (A B : ℤ) (P c : ℤ) :
+    let F := orbitCubic (A) (B) (-A) (-A) P c
+    ∃ J M N : ℤ, orbitValue 5 P c A B A=c^2*F*J ∧
+      (-2*B^3+15*A*B^2-35*A^2*B+25*A^3)*c^(2*5-4)=M*F + N*J := by
+  dsimp only
   refine ⟨A*P^4+
       (B+2*A)*P^3*c+
       (2*B-A)*P^2*c^2-
@@ -119,12 +118,13 @@ theorem certificate5A {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2)
   unfold orbitCubic
   ring
 
-theorem certificate5B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
+theorem certificate5A {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2)
+    (hex : H≠2 ∨ d≠1) :
     let A := H*d^2
     let B := A+d*(H+1)
-    OrbitCertificate 5 A B B := by
+    OrbitCertificate 5 A B A := by
   intro A B
-  refine ⟨B,A,-B,0,B^4-9*A*B^3+27*A^2*B^2-30*A^3*B+9*A^4,?_,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨A,B,-A,-A,-2*B^3+15*A*B^2-35*A^2*B+25*A^3,?_,?_,?_,?_,?_,?_,bezout5A A B⟩
   · dsimp [B,A]
     rcases hd with rfl | rfl <;> nlinarith
   · dsimp [B,A]
@@ -133,7 +133,12 @@ theorem certificate5B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
   · dsimp [B,A]; certificate_sign H hd
   · dsimp [B,A]; certificate_sign H hd
   · dsimp [B,A]; certificate_sign H hd
-  intro P c
+
+theorem bezout5B (A B : ℤ) (P c : ℤ) :
+    let F := orbitCubic (B) (A) (-B) (0) P c
+    ∃ J M N : ℤ, orbitValue 5 P c A B B=c^2*F*J ∧
+      (B^4-9*A*B^3+27*A^2*B^2-30*A^3*B+9*A^4)*c^(2*5-4)=M*F + N*J := by
+  dsimp only
   refine ⟨B*P^4+
       (2*B+A)*P^3*c+
       (-B+2*A)*P^2*c^2+
@@ -151,12 +156,12 @@ theorem certificate5B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
   unfold orbitCubic
   ring
 
-theorem certificate6A {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
+theorem certificate5B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
     let A := H*d^2
     let B := A+d*(H+1)
-    OrbitCertificate 6 A B A := by
+    OrbitCertificate 5 A B B := by
   intro A B
-  refine ⟨A,B+A,B-A,-A,-4*B^4+26*A*B^3-52*A^2*B^2+32*A^3*B,?_,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨B,A,-B,0,B^4-9*A*B^3+27*A^2*B^2-30*A^3*B+9*A^4,?_,?_,?_,?_,?_,?_,bezout5B A B⟩
   · dsimp [B,A]
     rcases hd with rfl | rfl <;> nlinarith
   · dsimp [B,A]
@@ -165,7 +170,12 @@ theorem certificate6A {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
   · dsimp [B,A]; certificate_sign H hd
   · dsimp [B,A]; certificate_sign H hd
   · dsimp [B,A]; certificate_sign H hd
-  intro P c
+
+theorem bezout6A (A B : ℤ) (P c : ℤ) :
+    let F := orbitCubic (A) (B+A) (B-A) (-A) P c
+    ∃ J M N : ℤ, orbitValue 6 P c A B A=c^2*F*J ∧
+      (-4*B^4+26*A*B^3-52*A^2*B^2+32*A^3*B)*c^(2*6-4)=M*F + N*J := by
+  dsimp only
   refine ⟨A*P^6+
       (B+A)*P^5*c+
       (B-4*A)*P^4*c^2+
@@ -187,12 +197,12 @@ theorem certificate6A {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
   unfold orbitCubic
   ring
 
-theorem certificate6B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
+theorem certificate6A {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
     let A := H*d^2
     let B := A+d*(H+1)
-    OrbitCertificate 6 A B B := by
+    OrbitCertificate 6 A B A := by
   intro A B
-  refine ⟨B,B+A,-2*B+A,-B-A,-B^4+7*A*B^3-13*A^2*B^2+5*A^3*B,?_,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨A,B+A,B-A,-A,-4*B^4+26*A*B^3-52*A^2*B^2+32*A^3*B,?_,?_,?_,?_,?_,?_,bezout6A A B⟩
   · dsimp [B,A]
     rcases hd with rfl | rfl <;> nlinarith
   · dsimp [B,A]
@@ -201,7 +211,12 @@ theorem certificate6B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
   · dsimp [B,A]; certificate_sign H hd
   · dsimp [B,A]; certificate_sign H hd
   · dsimp [B,A]; certificate_sign H hd
-  intro P c
+
+theorem bezout6B (A B : ℤ) (P c : ℤ) :
+    let F := orbitCubic (B) (B+A) (-2*B+A) (-B-A) P c
+    ∃ J M N : ℤ, orbitValue 6 P c A B B=c^2*F*J ∧
+      (-B^4+7*A*B^3-13*A^2*B^2+5*A^3*B)*c^(2*6-4)=M*F + N*J := by
+  dsimp only
   refine ⟨B*P^6+
       (B+A)*P^5*c+
       (-3*B+A)*P^4*c^2+
@@ -223,12 +238,12 @@ theorem certificate6B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
   unfold orbitCubic
   ring
 
-theorem certificate7B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
+theorem certificate6B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
     let A := H*d^2
     let B := A+d*(H+1)
-    OrbitCertificate 7 A B B := by
+    OrbitCertificate 6 A B B := by
   intro A B
-  refine ⟨B,A,-2*B,-A,-B^5+9*A*B^4-26*A^2*B^3+27*A^3*B^2-8*A^4*B,?_,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨B,B+A,-2*B+A,-B-A,-B^4+7*A*B^3-13*A^2*B^2+5*A^3*B,?_,?_,?_,?_,?_,?_,bezout6B A B⟩
   · dsimp [B,A]
     rcases hd with rfl | rfl <;> nlinarith
   · dsimp [B,A]
@@ -237,7 +252,12 @@ theorem certificate7B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
   · dsimp [B,A]; certificate_sign H hd
   · dsimp [B,A]; certificate_sign H hd
   · dsimp [B,A]; certificate_sign H hd
-  intro P c
+
+theorem bezout7B (A B : ℤ) (P c : ℤ) :
+    let F := orbitCubic (B) (A) (-2*B) (-A) P c
+    ∃ J M N : ℤ, orbitValue 7 P c A B B=c^2*F*J ∧
+      (-B^5+9*A*B^4-26*A^2*B^3+27*A^3*B^2-8*A^4*B)*c^(2*7-4)=M*F + N*J := by
+  dsimp only
   refine ⟨B*P^8+
       (2*B+A)*P^7*c+
       (-4*B+2*A)*P^6*c^2+
@@ -262,6 +282,21 @@ theorem certificate7B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
     ring
   unfold orbitCubic
   ring
+
+theorem certificate7B {H d : ℤ} (hh : 2 ≤ H) (hd : d=1 ∨ d=2) :
+    let A := H*d^2
+    let B := A+d*(H+1)
+    OrbitCertificate 7 A B B := by
+  intro A B
+  refine ⟨B,A,-2*B,-A,-B^5+9*A*B^4-26*A^2*B^3+27*A^3*B^2-8*A^4*B,?_,?_,?_,?_,?_,?_,bezout7B A B⟩
+  · dsimp [B,A]
+    rcases hd with rfl | rfl <;> nlinarith
+  · dsimp [B,A]
+    rcases hd with rfl | rfl <;> nlinarith
+  · dsimp [B,A]; certificate_sign H hd
+  · dsimp [B,A]; certificate_sign H hd
+  · dsimp [B,A]; certificate_sign H hd
+  · dsimp [B,A]; certificate_sign H hd
 
 theorem certificate5Special : OrbitCertificate 5 2 5 2 := by
   refine ⟨1,4,2,-3,625,?_,?_,?_,?_,?_,?_,?_⟩
