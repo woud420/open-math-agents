@@ -1,0 +1,74 @@
+"""Check the generated Lean 4.34.1 sources in an existing OpenAI Math Lake environment."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from graphlib import TopologicalSorter
+import os
+from pathlib import Path
+import subprocess
+
+
+def dependencies(directory, targets):
+    pending = list(targets)
+    deps = {}
+    while pending:
+        m = pending.pop()
+        if m in deps:
+            continue
+        file = directory / (m + '.lean')
+        if not file.is_file():
+            raise SystemExit(f'Missing {file}. Run prepare.py first.')
+        deps[m] = []
+        for line in file.read_text().splitlines():
+            if line.startswith(('public import ', 'import ')):
+                child = line.split()[-1]
+                if (directory / (child + '.lean')).is_file():
+                    deps[m].append(child)
+        pending.extend(deps[m])
+    return deps
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('targets', nargs='*', default=['A211384BridgeShort'])
+    args = parser.parse_args()
+    directory = args.output.resolve()
+    version = subprocess.check_output(['lean', '--version'], text=True).strip()
+    if not version.startswith('Lean (version 4.34.1,'):
+        raise SystemExit(f'Expected Lean v4.34.1, got {version}')
+    deps = dependencies(directory, args.targets)
+    if any(directory.glob('*.olean')):
+        raise SystemExit('Please prepare a fresh output directory for this build.')
+    env = os.environ.copy()
+    env['LEAN_PATH'] = os.pathsep.join(filter(None, [str(directory), env.get('LEAN_PATH')]))
+
+    def check(m):
+        f = directory / (m + '.lean')
+        with f.with_suffix('.log').open('w') as log:
+            result = subprocess.run(['lean', '--root=' + str(directory), '-j1',
+                                     '-o', f.with_suffix('.olean'), f],
+                                    env=env, stdout=log, stderr=subprocess.STDOUT)
+        msg = f.with_suffix('.log').read_text()
+        if msg:
+            print(msg, end='', flush=True)
+        if result.returncode:
+            raise SystemExit(f'Failed to check {f}')
+        print(f'Checked {m}', flush=True)
+
+    graph = TopologicalSorter(deps)
+    graph.prepare()
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        pending = {}
+        while graph.is_active():
+            for m in graph.get_ready():
+                pending[pool.submit(check, m)] = m
+            first = next(as_completed(pending))
+            first.result()
+            graph.done(pending.pop(first))
+    print(f'Checked {len(deps)} Lean modules in {directory}')
+
+
+if __name__ == '__main__':
+    main()

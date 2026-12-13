@@ -1,0 +1,191 @@
+"""Reproduce the Lean sources needed to use the WeakPNT proof with Lean v4.34.1."""
+
+import argparse
+from hashlib import sha256
+from pathlib import Path
+
+
+HASHES = {
+    'Analysis/Distribution/SchwartzSpace/CompactSupport':
+        'da20ec04c88296d572e12ec8eccd8341ec0965b6b1af5a61162045842fe83fea',
+    'NumberTheory/LSeries/WienerIkehara':
+        '9b9ca1808e4ade0b5f451a28e97c0bb1eb633f0248c32294cb265b51d642fe61',
+    'NumberTheory/LSeries/WeakPNT':
+        'bd640757904ef7308aec299b7f54f145f51d23b35d5226c200063a108767da1f',
+    'NumberTheory/Chebyshev':
+        'd3a4521dc9c5bcf1b557028b9f25ba39251dfc364339bbddf98461f614d9b7f9',
+}
+
+
+def upstream(path, module):
+    file = path / 'Mathlib' / (module + '.lean')
+    content = file.read_bytes()
+    if sha256(content).hexdigest() != HASHES[module]:
+        raise SystemExit(f'{file} does not match Mathlib v4.36.0')
+    return content.decode()
+
+
+def patches(s, *changes):
+    for a, b in changes:
+        if a not in s:
+            raise SystemExit(f'Cannot locate {a!r} in source')
+        s = s.replace(a, b)
+    return s
+
+
+def backport(mathlib):
+    if (mathlib / 'lean-toolchain').read_text().strip() != 'leanprover/lean4:v4.36.0':
+        raise SystemExit('Please supply a local Mathlib v4.36.0 source tree')
+    def read(m):
+        return upstream(mathlib, m)
+
+    yield 'BridgeCompact', read('Analysis/Distribution/SchwartzSpace/CompactSupport')
+    ch = read('NumberTheory/Chebyshev').splitlines()
+    text = '\n'.join([
+        *ch[:9],
+        'public import Mathlib.NumberTheory.Chebyshev',
+        'import Mathlib.Algebra.Order.Floor.Semifield',
+        '',
+        '-- Five estimates used by WeakPNT, ported from Mathlib 4.36 Chebyshev.lean.',
+        *ch[58:66], *ch[499:505], *ch[653:673],
+        'open Asymptotics Filter MeasureTheory',
+        *ch[922:950],
+        'end Chebyshev'
+    ])
+    yield 'BridgeChebyshev', patches(text, (
+        'isLittleO_id_iff_tendsto (by simp)', 'isLittleO_iff_tendsto (by simp)'))
+    yield 'BridgeIkehara', patches(read('NumberTheory/LSeries/WienerIkehara'),
+        ('import Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport',
+         'import BridgeCompact'),
+        ('namespace WienerIkehara', """namespace WienerIkehara
+
+-- Adapted from Mathlib 4.36, Analysis/SpecialFunctions/ImproperIntegrals.lean
+-- by David Loeffler and Analysis/Fourier/Notation.lean by Moritz Doll under Apache 2.0.
+private lemma integral_cexp_neg_mul_Ioi_neg_log {x : ℝ} (hx : 0 < x) {s : ℂ} (hs : 0 < s.re) :
+    ∫ u in Ioi (-log x), Complex.exp (-s * u) = (x : ℂ) ^ s / s := by
+  rw [integral_exp_mul_complex_Ioi (by simpa using hs), neg_div_neg_eq,
+    Complex.cpow_def_of_ne_zero (mod_cast hx.ne'), Complex.ofReal_neg, neg_mul_neg,
+    Complex.ofReal_log hx.le, mul_comm s]
+
+private theorem fourier_sub (f g : 𝓢(ℝ, ℂ)) : 𝓕 (f - g) = 𝓕 f - 𝓕 g :=
+  map_sub (AddMonoidHom.mk' 𝓕 fourier_add) f g"""),
+        ('      fun_prop (disch := simp [hn])', """      exact (continuous_const.div
+        (Complex.continuous_ofReal.const_cpow (Or.inl (by exact_mod_cast hn)))
+        (fun _ => fun h => (show (n : ℂ) ≠ 0 by exact_mod_cast hn) ((Complex.cpow_eq_zero_iff _ _).mp h).1)).mul
+          continuous_const"""),
+        ('(fun _ ↦ (h2 (mem_range_self x)).2) (by grind)',
+         '(fun _ ↦ (h2 (mem_range_self x)).2) (fun hx => le_of_eq (notMem_support.1 (by rwa [h3])))'))
+    yield 'BridgeWeakPNT', patches(read('NumberTheory/LSeries/WeakPNT'),
+        ('public import Mathlib.NumberTheory.LSeries.WienerIkehara', 'public import BridgeIkehara'),
+        ('public import Mathlib.NumberTheory.Chebyshev', 'public import BridgeChebyshev'))
+
+
+def growth(sources):
+    pending = ['A211384BoxConclusion']
+    done = set()
+    while pending:
+        m = pending.pop()
+        if m in done:
+            continue
+        done.add(m)
+        s = (sources / (m + '.lean')).read_text()
+        s = s.replace('Mathlib.NumberTheory.LSeries.WeakPNT', 'BridgeWeakPNT')
+        if m == 'A211384Super':
+            # Use the sequence definitions already in the ABC proof.
+            s = s[:s.index('/-!\n# Consecutive terms')] + s[s.index('open Filter Finset'):]
+            s = patches(s, ('Standalone file for Lean and Mathlib v4.36.0.',
+                            'Ported to Lean and Mathlib v4.34.1 using A211384ABCSequence.'),
+                        ('import BridgeWeakPNT', 'import BridgeWeakPNT\nimport A211384ABCSequence'))
+            s = s.replace('| ind ', '| h ')
+        pending.extend(line.split()[1] for line in s.splitlines()
+                       if line.startswith('import A211384') and 'ABC' not in line)
+        yield m, s
+
+
+def low(sources):
+    s = patches((sources / 'A211384SquareInterval.lean').read_text(),
+        ('import A211384Descent', """import A211384ABCSequence
+
+namespace A211384Prefix
+open OMA.S_oeis_a211384
+theorem increasing : StrictMono a := A211384ABC.increasing
+end A211384Prefix
+
+namespace A211384Research
+open OMA.S_oeis_a211384
+theorem positive (n : ℕ) (hn : 0 < n) : 0 < a n := A211384ABC.pos n hn
+def modulus (n : ℕ) := n.properDivisors.lcm a
+end A211384Research"""),
+        ('a (p^2) = a (p^2-1)+1 ↔ a p ∣ T-1 := by',
+         'a (p^2) = a (p^2-1)+1 → a p ∣ T-1 := by'))
+    # Only the forward implication is needed by the low-multiplicity argument.
+    s = s[:s.index('  have h₀ : 3 ≤ p^2')] + """  intro hu
+  have hv : a p ∣ a (p^2) := term_dvd (by rw [sq]; exact dvd_mul_right ..)
+  rw [hu,hw,add_assoc,Nat.dvd_add_right (term_dvd (dvd_mul_right p (p-1)))] at hv
+  exact (Nat.dvd_add_right hv).mp (by rw [hm]; exact dvd_mul_right ..)
+
+""" + s[s.index('theorem decomposition'):s.index('theorem dichotomy')]
+    yield 'BridgeFoundations', patches(s, ('(criterion hp hp3 hT hw).mp hu',
+                                            'criterion hp hp3 hT hw hu')) + 'end A211384SquareInterval'
+    modules = 'Half Mass Maximal Exact Trichotomy Sieve Tail Prefix Intersection Fresh Prime Many Event'
+    for name in modules.split():
+        m = 'A211384Low' + name
+        s = (sources / (m + '.lean')).read_text()
+        s = s.replace('import A211384FreeResidue', 'import BridgeFoundations')
+        if name == 'Mass':
+            s = patches(s, ('rcases hr.dvd_lcm.mp h',
+                            'rcases hr.dvd_mul.mp (h.trans (Nat.lcm_dvd_mul _ _))'))
+        if name == 'Exact':
+            s = s.replace('if_neg ', 'ite_eq_right ')
+        if name == 'Intersection':
+            s = patches(s, ('Finset.lcm_dvd_prod I f',
+                            'Finset.lcm_dvd (fun _ hi => Finset.dvd_prod_of_mem f hi)'))
+        if name == 'Prime':
+            s = patches(s, ('import A211384LowFresh',
+                            'import A211384LowFresh\nimport Mathlib.NumberTheory.Primorial'))
+        yield m, s
+
+
+def main():
+    here = Path(__file__).resolve().parent
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--mathlib', type=Path, default=here.parent / 'mathlib436')
+    parser.add_argument('--sources', type=Path, default=here.parent)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--check', action='store_true', help='Check the generated sources without writing')
+    args = parser.parse_args()
+    modules = dict(backport(args.mathlib))
+    modules.update(growth(args.sources))
+    modules.update(low(args.sources))
+    for file in here.glob('A211384Bridge*.lean'):
+        modules[file.stem] = file.read_text()
+    # Recheck the abc modules in the same output tree, sharing one definition of a.
+    pending = list(modules)
+    while pending:
+        m = pending.pop()
+        for line in modules[m].splitlines():
+            if line.startswith('import A211384ABC'):
+                dep = line.split()[1]
+                if dep not in modules:
+                    modules[dep] = (args.sources / (dep + '.lean')).read_text()
+                    pending.append(dep)
+    bad = []
+    for m, text in modules.items():
+        f = args.output / (m + '.lean')
+        data = (text.rstrip() + '\n').encode()
+        if f.exists():
+            if f.read_bytes() != data:
+                bad.append(f)
+        elif args.check:
+            bad.append(f)
+        else:
+            f.parent.mkdir(exist_ok=True, parents=True)
+            with f.open('xb') as dest:
+                dest.write(data)
+    if bad:
+        raise SystemExit('Missing or different files:\n' + '\n'.join(map(str, bad)))
+    print(f'{len(modules)} generated Lean modules verified in {args.output}')
+
+
+if __name__ == '__main__':
+    main()
