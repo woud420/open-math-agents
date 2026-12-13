@@ -90,6 +90,37 @@ U(F−E) < E² by [Convex](A211384Convex.lean). Its `root` theorem
 gives U a(d) < E² for d dividing both p−1 and s when p±s and U
 are prime and a(p+s) < 2U.
 
+## Unit steps at prime squares with unrestricted terms
+
+For p prime and p ≥ 5 write X = a(p), Y = X−1, A = a(p²) and B = a(p²−1).
+At a unit step, A = X(YH+1) and B = Y(XH+1) with H ≥ 1. Put V = XH+1.
+
+- [FreeResidue](A211384FreeResidue.lean) gives 6 ∣ Y, 216 ∣ B and
+  H+2 ≡ X modulo 216/gcd(216,Y). Either X ≡ 1 modulo 54 or H ≡ 2 modulo 3.
+- [FreeSemi](A211384FreeSemi.lean) proves V has at least three prime factors
+  counted with multiplicity. For a first composite counterexample p² after 25,
+  let q = (p+1)/2 ≥ 26, E = a(q), F = a(q−1) and choose M with a(p+1) ≤ X+MF.
+  [FreeCommon](A211384FreeCommon.lean) splits V at U = gcd(V,a(p+1)).
+  Writing W = V/U gives both X ≤ (M+1)²U(U−1)²gcd(E,F) and
+  X < W²(W+1)M²(E−F). These bounds allow large U and W simultaneously.
+- [ResidueCRT](A211384ResidueCRT.lean) computes the shared divisor
+  gcd(XY,(YH+1)(XH+1)) = gcd(XY,H+X+Y).
+  [ResidueLift](A211384ResidueLift.lean) uses a third power of Y to constrain
+  the cofactor remaining after removal of Xᵏ.
+- If A divides X⁴, [ResidueFourth](A211384ResidueFourth.lean) gives
+  A ∈ {X²,X³,X⁴} and 9 ∣ Y. If A divides X⁵ and 9 ∤ Y, the descent in
+  [ResidueFifth](A211384ResidueFifth.lean) and [ResiduePair](A211384ResiduePair.lean)
+  gives X = ts and A = t⁵s with t,s coprime and s ≡ t modulo 72.
+  [ResidueQuartic](A211384ResidueQuartic.lean) finds a divisor G of Y
+  with G⁴ > X whose odd prime factors are 1 modulo 4.
+  [ResiduePell](A211384ResiduePell.lean) yields 144A < X³ or 36X³ < A.
+- [FreeJump](A211384FreeJump.lean) and [FreeSparse](A211384FreeSparse.lean)
+  give necessary tests using earlier terms and selected rounding steps.
+- [Reverse](A211384Reverse.lean) and [FourBoxes](A211384FourBoxes.lean)
+  exclude A = X² given four suitable primes and an earlier growth inequality.
+  [PrimeBoxes](A211384PrimeBoxes.md) proposes an asymptotic argument for
+  finding the primes. The analytic argument has not been formalized in Lean.
+
 ## Effective abc
 
 The [OpenAI effective abc proof](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean)
@@ -108,6 +139,21 @@ finite computations do not cover the interval up to that threshold.
   rad(a(n−1))² ≤ a(n−1), n must be p² for a prime p, with X prime
   and a(n)=X². [ABCCross](A211384ABCCross.lean) bounds the sum of
   a(p+s)−X+1 for 2 ≤ s, s² ≤ p, p+s prime by a strict upper bound X.
+
+For unrestricted unit steps at p² the following results use both
+B+1 = A and (YH+1)+H = XH+1. Let N be the product of all distinct
+primes dividing AB that do not divide XY.
+
+- [ABCFresh](A211384ABCFresh.lean) proves A < N⁸ for H ≥ 2 when
+  log X exceeds both the effective threshold at η = 1/100 and 110 log 2.
+  [ABCOutside](A211384ABCOutside.lean) identifies log N with the difference
+  of the two log radicals and combines the result with the residue test.
+- [ABCSix](A211384ABCSix.lean), `eventually_six`, gives a dichotomy
+  for all sufficiently large primes with a unit step at p². Either
+  X ≡ 1 modulo 54 and A = X², or some prime dividing N has exponent
+  between one and six in AB. If every exponent were at least seven,
+  N⁶ rad((YH+1)(XH+1)) would be at most (YH+1)(XH+1), contradicting
+  the two abc estimates. A prime of low multiplicity is still allowed.
 
 ## Counting results
 
@@ -167,9 +213,28 @@ build_a211384 Million MillionBound MillionData MillionLinks MillionBatch{01..15}
   MillionPrefix MillionPrime OrderData OrderGap SmallExponent ExponentTest \
   LongData LongUpper SquareBound SquareResidue Cubic CubicData SquareCubic \
   MillionBatch{16..19} MillionChecked
+build_a211384 FreeResidue ResidueJoint ResidueCRT ResidueLift ResidueRigid \
+  ResidueFourth ResidueFifth ResiduePair ResidueQuartic ResidueDisparity \
+  ResiduePell FreeJump FreeSparse FreeSemi FreeLargest FreeGeneral FreeCommon \
+  Reverse FourBoxes Extended
 printf '%s\n' 'import A211384SquareBound' 'import A211384MillionChecked' \
   '#print axioms A211384SquareBound.squarefree' \
   '#print axioms A211384Million.bounded' | lake env lean --stdin
+```
+
+The optional [extended checker](A211384Extended.lean) takes a proposed
+table, verifies each hint and term against the recurrence and rejects
+any extra composite unit step. The following small reproducibility test
+uses the same prefix through 500000. Larger generated bounds are only
+proved after every batch and the final module have passed.
+
+```sh
+python3 "$src/extend211384.py" "$out" 625000
+for suffix in ExtData00 ExtLookup ExtBatch{000..004} ExtChecked
+do
+  name="A211384$suffix"
+  lake env lean -j1 --root="$out" -o "$out/$name.olean" "$out/$name.lean" || break
+done
 ```
 
 For the standalone abc development, use the `lean` project in
@@ -180,8 +245,10 @@ applications. The sequence here is a standalone copy of the recurrence.
 
 ```sh
 lake build OAI.NumberTheory.ABC.Effective.Main
-build_a211384 ABCSequence ABCRadical ABCSquare ABCPredecessor ABCCross
-printf '%s\n' 'import A211384ABCCross' \
+build_a211384 ABCSequence ABCRadical ABCSquare ABCPredecessor ABCCross \
+  ABCFresh ABCOutside ABCSix
+printf '%s\n' 'import A211384ABCSix' \
+  '#print axioms A211384ABC.eventually_six' \
   '#print axioms A211384ABC.eventually_not_power' | lake env lean --stdin
 ```
 
