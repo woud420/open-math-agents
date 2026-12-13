@@ -411,6 +411,14 @@ divisor d≤p of i. [LateCharge](A211384WideLateCharge.lean) places their
 origin at divisors larger than p, after [counting](A211384WideEarlyCount.lean)
 the contributions of smaller divisors.
 
+If e≥5D+7, [PrimeBudget](A211384WidePrimeBudget.lean) instead uses
+[prime factors of the binomial coefficient](A211384WidePrimePopulation.lean)
+C(p²−1,p). For any fixed ε>0, at least (1/2−ε)p distinct primes q>p
+have a multiple qt in I for all sufficiently large p. For each of these,
+the product in a(qt) of the selected primes exceeds √A.
+[PrimeCharge](A211384WidePrimeCharge.lean) places them in rounding
+multipliers at qj for j dividing t.
+
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
 a set S of primes q in [n,p) with gcd(X,a(q)a(q−1)) ≤ G satisfies
@@ -464,6 +472,10 @@ In the large option, [PellGap](A211384CompositePellGap.lean) and
 and X≤16(a(mp+1)−a(mp))³. A [descent](A211384CompositeDescent.lean)
 and [elimination](A211384CompositeReduced.lean) give the stronger
 [bound](A211384CompositeStrong.lean) Y³≤10²⁴(a(mp+1)−a(mp))⁴.
+The next [quadratic](A211384CompositeQuadratic.lean) has a
+[nonzero remainder](A211384CompositeResidual.lean) by reduction modulo 13.
+A [bound on that remainder](A211384CompositeNinth.lean) gives
+[NinthJump](A211384CompositeNinthJump.lean), Y⁷≤10^326(a(mp+1)−a(mp))⁹.
 
 At n=p³ retain the same multiplicity hypothesis, without requiring
 either quotient to be a square. If Φ=p²+p+1 gives a unit step
@@ -494,6 +506,14 @@ with no condition on D. It uses [propagation](A211384ABCPhiCarry.lean)
 of an increment to a multiple and the [cubic specialization](A211384ABCPhiGap.lean).
 The other possibility a(p³)=X a(p²) would imply X² divides a(p³),
 contradicting the radical bounds.
+
+At the opposite endpoint, if a(p²)−a(p²−1)=X, [PhiFull](A211384ABCPhiFull.lean)
+gives a(p²)=X(4Y+1), a(p²−1)=4XY, A=X(4Y+1)² and B=Y(4Y+3)².
+The two successive quotients are both 1 modulo Y, so the [determinant
+estimate](A211384ABCPhiParallel.lean) forces them equal. The resulting
+[quadratic identity](A211384ABCPhiMaximum.lean) fixes the coefficient.
+This endpoint cannot occur when D=1, since that would force Z=16Y+8
+and both Y and Z are divisible by three.
 
 For unrestricted unit steps at p² the following results use both
 B+1 = A and (YH+1)+H = XH+1. Let N be the product of all distinct
@@ -836,6 +856,10 @@ for k≥1, 2≤u≤v and P the number of primes in (u,v].
 [Amplification](A211384TightAmplification.lean) gives the additional
 bound min(2a(k),P+2)·a(u) when k≥4, (k−1)(v−u)≤u and a(i+1)≤2a(i)
 for every 4≤i<k.
+For j≥2 such that a(j²)/a(j) is prime and coprime to a(j), the
+[scaling argument](A211384TightStable.lean) gives
+a(j²v)≥min(j·a(j²),P+2)·a(u) if (j²−1)(v−u)≤u. The [examples](A211384TightNineteen.lean)
+j=3,5,19 have j·a(j²)=60,1085,1206577273 respectively.
 
 The [coloring argument](A211384BoxColor.lean) selects primes whose terms
 are coprime to each other's predecessors. The [cost of separated pairs](A211384BoxColorCross.lean)
@@ -1004,7 +1028,8 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxColor BoxColorCross BoxColorCount BoxColorGrowth BoxPolynomial \
   ShiftQuotient ShiftMargin BoxHalf BoxHalfStep \
   BoxFactors BoxHalfBound BoxCubic BoxChain
-build_a211384 TightProduct TightAmplification TightDifference TightExponential TightAtReal TightKernel TightCheb \
+build_a211384 TightProduct TightAmplification TightStable TightNineteen \
+  TightDifference TightExponential TightAtReal TightKernel TightCheb \
   TightMoments TightBilinear TightWave TightBand TightCover TightCutoff
 ```
 

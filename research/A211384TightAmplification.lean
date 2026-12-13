@@ -45,7 +45,7 @@ private theorem quarter (ht : 3≤t) (he : a t = a (t-1)+1)
     (increasing (by omega : 0<2*(2*t-1)))) hd'
   omega
 
-private theorem stable (hj : 0<j) (ht : 3≤t) (he : a t = a (t-1)+1)
+theorem stable (hj : 0<j) (ht : 3≤t) (he : a t = a (t-1)+1)
     (h₁ : Q j t < a (t-1)) (h₂ : a (j*t) < a (j*(t-1))+a t) :
     Q j t = Q j (t-1) ∧ a j ∣ Q j t := by
   have h₀ := increasing (Nat.mul_lt_mul_of_pos_left (show t-1<t by omega) hj)
@@ -105,7 +105,7 @@ theorem increment (hk : 4≤k) (hg : Gradual k) (ht : t.Prime) (ht₃ : 3≤t)
     rw [mul_comm 2]
     exact Nat.mul_le_mul_left _ h₂
 
-private theorem count {u v k : ℕ} {S : Finset ℕ} (hu : 0<u)
+theorem count {u v k : ℕ} {S : Finset ℕ} (hu : 0<u)
     (hS : ∀ t∈S, u<t ∧ t≤v) (hw : (k-1)*(v-u)≤u)
     (h : ∀ t∈S, ∃ j, 2≤j ∧ j≤k ∧ a (j*(t-1))+a u≤a (j*t)) :
     (#S+2)*a u ≤ a (k*v) ∨ k<2 ∨ v<u := by

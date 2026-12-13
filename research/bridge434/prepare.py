@@ -92,9 +92,10 @@ def growth(sources):
                'A211384ABCFineScale', 'A211384ABCHessian',
                'A211384ABCCubicSplit', 'A211384ABCSixthRad',
                'A211384ABCDivisorInterval',
-               'A211384WideJointBudget', 'A211384WideLateSquare',
+               'A211384CompositeNinthJump',
+               'A211384WideJointBudget', 'A211384WidePrimeBudget',
                'A211384CompositeStrong',
-               'A211384ABCPhiLower', 'A211384CompositeTwice',
+               'A211384ABCPhiFull', 'A211384CompositeTwice',
                'A211384CompositeOptions', 'A211384WideArcResult', 'A211384WideArcOffset', 'A211384WideArcLift',
                'A211384ABCArcOrder', 'A211384CompositeMixed',
                'A211384ABCEvenGap',
@@ -131,7 +132,7 @@ def growth(sources):
             s = patches(s, ('| ind n ih =>', '| h n ih =>'))
         pending.extend(line.split()[1] for line in s.splitlines()
                        if line.startswith('import A211384')
-                       and not line.startswith(('import A211384ABC', 'import A211384Bridge')))
+                       and not line.startswith(('import A211384ABC', 'import A211384Bridge', 'import A211384Low')))
         yield m, s
 
 
