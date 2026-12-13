@@ -206,21 +206,23 @@ theorem fine_scale {A B X Y H m : ℕ} (hx : X = Y+1) (hy : 0 < Y)
     (hh : 1 < H) (ha : A = X*(Y*H+1)) (hb : B = Y*(X*H+1))
     (ht : (heightThreshold (1/10000000000000) : ℝ) ≤ L X) (hl : 25000000000000*L 2 ≤ L X)
     (hm : ¬ A < mass (A*B) (X*Y) 5 ^ 10000000000000) (hs : m^100000000 ≤ H) :
-    ∃ N D K Z : ℕ, 100≤N ∧ N^100000000≤H ∧ m≤N ∧
+    ∃ N D K Z J C : ℕ, 100≤N ∧ N^100000000≤H ∧ m≤N ∧
       H^3≤N*X ∧ X≤N*H^3 ∧ 0<D ∧ D≤N ∧ 0<K ∧ K≤N ∧
-      H^2-1 ∣ D*(H*(X+Y)+1) ∧ D*(X*H+1)=(H+1)*K*Z^6 := by
+      H^2-1 ∣ D*(H*(X+Y)+1) ∧ D*(X*H+1)=(H+1)*K*Z^6 ∧
+      J≤N ∧ D*(Y*H+1)=(H-1)*J*C^6 := by
   let T := (Y*H+1)*(X*H+1)
   let G := radical (Nat.gcd (X*Y) T)
   obtain ⟨P,R,D,_,hr,hd,hT,hG,hs'⟩ := fine_residual hx hy hh ha hb ht hl hm
   obtain ⟨_,h₁,h₂⟩ := fine hx hy hh ha hb ht hl hm
   have hg₁ : G ∣ X*Y := (rad_dvd _).trans (Nat.gcd_dvd_left ..)
   have hg₂ : G ∣ T := (rad_dvd _).trans (Nat.gcd_dvd_right ..)
-  obtain ⟨J,K,_,Z,hj,hk,_,_,hjk,_,_,hz⟩ := A211384Sixth.split hx hh hg₁ hT hG
+  obtain ⟨J,K,C,Z,hj,hk,_,_,hjk,_,hc,hz⟩ := A211384Sixth.split hx hh hg₁ hT hG
   obtain ⟨N,hn,hn',hrd,hsm,hx₁,hx₂⟩ := common_scale hh (by omega : 0<X)
     (Nat.mul_pos hr hd) hs' hl h₁ h₂ hs
   have hd' := (Nat.le_mul_of_pos_left D hr).trans hrd
   have hk' : K ≤ N := (Nat.le_mul_of_pos_left K hj).trans (hjk ▸ hrd)
-  refine ⟨N,D,K,Z,by omega,hn',hsm,hx₂,hx₁,hd,hd',hk,hk',?_,hz⟩
+  have hj' : J ≤ N := (Nat.le_mul_of_pos_right J hk).trans (hjk ▸ hrd)
+  refine ⟨N,D,K,Z,J,C,by omega,hn',hsm,hx₂,hx₁,hd,hd',hk,hk',?_,hz,hj',hc⟩
   have h₃ : G ∣ H*(X+Y)+1 := by
     apply (Nat.dvd_add_right (dvd_mul_of_dvd_left hg₁ (H^2))).mp
     rw [show X*Y*H^2+(H*(X+Y)+1)=T by unfold T;ring]

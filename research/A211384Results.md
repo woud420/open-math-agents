@@ -402,11 +402,27 @@ r occurs exactly once in H+1 and V and exactly twice in B.
 It cannot divide a(p+1)/E. When K<E the two possibilities are K+1
 and K+2. [BridgeSquareSize](bridge434/A211384BridgeSquareSize.lean)
 gives H^139 < K^100 and H^19 < ((H+1)/r)^100.
+[BridgeSquareGap](bridge434/A211384BridgeSquareGap.lean) gives |K−E| > rn
+for n⁵ ≤ H². [BridgeSquareCommon](bridge434/A211384BridgeSquareCommon.lean)
+gives E¹⁰⁰ < (8K gcd(H+1,a(q−1)))¹⁰⁰ H.
+
+If E=r³ for r prime and A ≥ M₅²⁰⁰⁰⁰,
+[BridgeUpperCube](bridge434/A211384BridgeUpperCube.lean) gives r∣Y,
+E²⁰ < X⁹, or the exact identities V=(H+1)E², E+1=mH,
+K=m(H+1) and a(p+1)=KE for some m>0.
 
 If A ≥ M₅^(10^13), [FineScale](A211384ABCFineScale.lean) uses the
 [sharpened abc bounds](A211384ABCFine.lean) to bound both X/H³ and H³/X
 by N=⌊H^(1/100000000)⌋. Here D V=(H+1)K'Z⁶ with D,K' ≤ N and
-H²−1 dividing D(H(X+Y)+1). Auxiliary tools for divisors near Y include
+H²−1 dividing D(H(X+Y)+1). For each 1 ≤ s ≤ N,
+[DivisorInterval](A211384ABCDivisorInterval.lean) excludes divisors of
+sB below Y or above X at distance ≤ NH from Y. It excludes every divisor
+of sA except X itself at distance ≤ NH from X. In particular a(p+1) > Y+NH,
+so if p+1=2q with q prime, then 4a(q)>NH.
+More generally, [rational_divisor_gap and rational_dual_gap](A211384ABCPellDivisor.lean)
+exclude every nonzero offset of magnitude at most NH from bY or bX
+for divisors of sB or sA respectively, where 1 ≤ b,s ≤ N.
+Auxiliary tools for divisors near Y include
 a [Hessian identity with a uniform gcd bound](A211384ABCHessian.lean),
 [linear factors of binary cubics](A211384ABCCubicSplit.lean) and
 [radical bounds for factors of sixth powers](A211384ABCSixthRad.lean).
