@@ -357,6 +357,26 @@ H−1 ∣ 2DX and H+1 ∣ 2DY. For E = F+1 and K ≥ 4 this rules out
 EHd² + K(H+1) = HK² for d = 1,2. These results use the displayed
 height tests in `critical_first` and `critical_modulus`.
 
+[ABCPellCriticalPair](A211384ABCPellCriticalPair.lean) eliminates both
+first roots of the descent using [CriticalRoots](A211384ABCPellCriticalRoots.lean).
+For sufficiently large prime pairs with A ≥ M₅²⁰⁰⁰⁰, if K < E then
+L=K+d, 0 ≤ d ≤ 2 and ER+K(H+1)=HK² for a positive R. The product
+(R−Hd²)(R−Hd²−d(H+1)) is a **nonzero** multiple of L.
+
+For the same primes [BridgeHalf](bridge434/A211384BridgeHalf.lean)
+shows E does not divide Y. If E divides sY for s positive then
+E < (4s)^100000. Every squarefree divisor T of E coprime to Y satisfies
+T⁴⁰ < X⁷. [BridgePrimeHalf](bridge434/A211384BridgePrimeHalf.lean)
+proves X³³ < E¹⁰⁰ in the exceptional case, so for prime E one necessarily
+has A < M₅²⁰⁰⁰⁰. The [paired result](bridge434/A211384BridgePaired.lean)
+shows that if p² and q² both give unit steps then at least one of
+the two satisfies its own strict mass inequality.
+
+[SixthRelative](A211384SixthRelative.lean) compares two exceptional
+steps with bases X,Z and multipliers H < J ≤ 2H. For sufficiently
+large H and |X−Z|¹⁰ ≤ H¹⁹, the gcd of either sixth root from one step
+with either root at the other has fortieth power less than H.
+
 ## Counting results
 
 [Single](A211384Single.lean) bounds the number of powers of each fixed prime
