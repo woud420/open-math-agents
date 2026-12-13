@@ -375,6 +375,9 @@ first roots of the descent using [CriticalRoots](A211384ABCPellCriticalRoots.lea
 For sufficiently large prime pairs with A ≥ M₅²⁰⁰⁰⁰, if K < E then
 L=K+d, 0 ≤ d ≤ 2 and ER+K(H+1)=HK² for a positive R. The product
 (R−Hd²)(R−Hd²−d(H+1)) is a **nonzero** multiple of L.
+Under the stronger condition A ≥ M₅^20000000,
+[ABCPellTinyPair](A211384ABCPellTinyPair.lean) gives
+X^1667 < K^7500 and H^4001 < K^6000. When K < E it also gives H < R^1600.
 
 For the same primes [BridgeHalf](bridge434/A211384BridgeHalf.lean)
 shows E does not divide Y. If E divides sY for s positive then
@@ -384,6 +387,9 @@ proves X³³ < E¹⁰⁰ in the exceptional case, so for prime E one necessarily
 has A < M₅²⁰⁰⁰⁰. The [paired result](bridge434/A211384BridgePaired.lean)
 shows that if p² and q² both give unit steps then at least one of
 the two satisfies its own strict mass inequality.
+If E=r² with r prime and A ≥ M₅²⁰⁰⁰⁰, [BridgeSquareHalf](bridge434/A211384BridgeSquareHalf.lean)
+forces r∣Y, r²∤Y and r∣H+1. In every twist D V = (H+1) K' F⁶
+one has r∤K'F⁶.
 
 [SixthRelative](A211384SixthRelative.lean) compares two exceptional
 steps with bases X,Z and multipliers H < J ≤ 2H. For sufficiently

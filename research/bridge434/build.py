@@ -41,7 +41,8 @@ def main():
                         'A211384BridgeRecord', 'A211384BridgeShifts',
                         'A211384SixthRawLoss', 'A211384BridgeSeparate',
                         'A211384ABCPellGapModulus', 'A211384ABCPellCriticalPair',
-                        'A211384BridgePrimeHalf', 'A211384SixthRelative'])
+                        'A211384BridgeSquareHalf', 'A211384ABCPellTinyPair',
+                         'A211384SixthRelative'])
     args = parser.parse_args()
     directory = args.output.resolve()
     version = subprocess.check_output(['lean', '--version'], text=True).strip()

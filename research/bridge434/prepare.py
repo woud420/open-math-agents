@@ -87,7 +87,7 @@ def growth(sources):
                'A211384ABCPellGapConclusion', 'A211384SixthRays', 'A211384SixthShiftResidue',
                'A211384SixthPredecessor', 'A211384SixthRawLoss',
                'A211384SixthPowerGap', 'A211384ABCPellGapModulus', 'A211384ABCPellCriticalPair',
-               'A211384SixthRelative']
+               'A211384SixthRelative', 'A211384ABCPellTinyPair']
     done = set()
     while pending:
         m = pending.pop()
@@ -175,7 +175,8 @@ def main():
     for suffix in ('', 'Prune', 'Short', 'Discrepancy', 'Zero', 'Shift', 'Window', 'Last',
                    'Exceptions', 'Ratio', 'Source', 'Relations', 'Cubic', 'Early',
                    'Bilateral', 'Shifts', 'Record', 'Separate', 'Shared', 'Crossed', 'Paired',
-                   'Denominator', 'Linear', 'DenomAvoid', 'HalfSize', 'Half', 'PrimeHalf'):
+                   'Denominator', 'Linear', 'DenomAvoid', 'HalfSize', 'Half', 'PrimeHalf',
+                   'CubeHalf', 'CubeDivisor', 'CubeIncrement', 'SquareHalf'):
         name = 'A211384Bridge' + suffix
         modules[name] = (here / (name + '.lean')).read_text()
     # Recheck the abc modules in the same output tree, sharing one definition of a.
