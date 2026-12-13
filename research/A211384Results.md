@@ -18,6 +18,7 @@ prime-power **term** matters throughout.
 | [Extended](A211384Extended.lean) with [generated certificates](extend211384.py), `A211384Extended.checked`, `square` | The conjecture holds through 2250000. Among primes p ≤ 1500, p² gives a unit step exactly when p = 5. |
 | [ResidueBound](A211384ResidueBound.lean) with [generated certificates](residue211384.py), `A211384ResidueBound.checked`, `strict` | Every odd prime p ≤ 2250000 gives a(p)² < a(p²). At a unit step with 1000 < p ≤ 2250000, a(p)⁵ < a(p²)². If also p ≤ 1125000, then a(p)³ < a(p²). |
 | [MillionPrime](A211384MillionPrime.lean), `prime_lower`, `floor`, `even_lower` | For primes p ≡ 11 mod 12 with a(p)=4ʲ, p ≥ 1000151 and j ≥ 451. A composite unit step at n ≥ 26 with a(n) an even prime power requires n ≥ 3000906068403. |
+| [FourCheck](A211384FourCheck.lean) with [generated certificates](crossings211384.py), `A211384FourCheck.strict` | Every odd prime p ≤ 7500000 gives a(p)² < a(p²). No assumption on the factorization of a(p²) or its increment is required. |
 | [SquareBound](A211384SquareBound.lean), `no_square_factor`, `squarefree` | For any n, if a(n) is a prime power and p² divides n with p prime then p > 500000. Hence all indices of prime-power terms through 250000000000 are squarefree. |
 | [SquareBound](A211384SquareBound.lean), `strict`, `exponent` | For odd primes p ≤ 500000, a(p)² < a(p²). At a unit step with 1000 < p ≤ 500000, the equality a(p²)=a(p)ᵐ forces m > 256. |
 | [SquareCubic](A211384SquareCubic.lean), `A211384SquareBound.cubic` | For every prime 500 < p ≤ 144900, a(p)³ < a(p²−1). |
@@ -155,8 +156,8 @@ generally, `growth` shows that for any p in this range either
 a(2p)² < a(p²) or a(2p) < a(p²) − a(p(p−1)). The proof uses
 [explicit estimates](A211384BoxEffective.lean), a [dense interval](A211384BoxEffectiveBand.lean)
 and a [cover by short intervals](A211384BoxEffectiveIntervals.lean).
-Together with the finite proof through 2250000 this still leaves
-2250000 < p < 10^3600 for odd primes.
+Together with the finite proof through 7500000 this still leaves
+7500000 < p < 10^3600 for odd primes.
 
 The [prime-box argument](A211384PrimeBoxes.md) uses cancellation in
 weighted sums over primes with phase hp²/t. The Lean proof combines
@@ -519,7 +520,7 @@ build_a211384 Million MillionBound MillionData MillionLinks MillionBatch{01..15}
 build_a211384 FreeResidue ResidueJoint ResidueCRT ResidueLift ResidueRigid \
   ResidueFourth ResidueFifth ResiduePair ResidueQuartic ResidueDisparity \
   ResiduePell FreeJump FreeSparse FreeSemi Reverse FourBoxes Extended ResidueBound
-build_a211384 ExactCover ChebFloor ChebWeight ChebPrime ExactThree \
+build_a211384 ExactCover FourCheck ChebFloor ChebWeight ChebPrime ExactThree \
   FreeLargest FreeGeneral FreeCommon ExactHalf LowPredecessor LowHalf SixthGap \
   SixthSplit SixthSquare ExactScale ExactVieta LowGap LowMass SixthCount \
   SixthScaled ExactLattice ExactOrbit LowBound LowMaximal SixthCube \
@@ -565,6 +566,13 @@ After checking the extended table through 2250000, run
 loop with suffixes `ResBatch{000..044} ResChecked`. The final module
 proves the growth bounds and excludes equality A=X². The latter uses
 the unit step forced by equality and the direct check of the small cases.
+
+With `ResChecked` in the output directory, run
+`python3 "$src/crossings211384.py" "$out" 7500000` and repeat the Lean
+loop with suffixes `FourBatch{000..104} FourChecked`. This checks 342180
+additional prime indices by the four-crossing comparison. Lean checks
+the arithmetic witnesses and composite exclusions independently of
+the generator's sieve, then combines all 105 batches with the earlier bound.
 
 For the standalone abc development, use the `lean` project in
 [openai/math at 0a7d702](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean)
