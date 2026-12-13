@@ -118,8 +118,39 @@ At a unit step, A = X(YH+1) and B = Y(XH+1) with H ≥ 1. Put V = XH+1.
   give necessary tests using earlier terms and selected rounding steps.
 - [Reverse](A211384Reverse.lean) and [FourBoxes](A211384FourBoxes.lean)
   exclude A = X² given four suitable primes and an earlier growth inequality.
-  [PrimeBoxes](A211384PrimeBoxes.md) proposes an asymptotic argument for
-  finding the primes. The analytic argument has not been formalized in Lean.
+  [ExactCover](A211384ExactCover.lean) obtains strict growth directly
+  from four reversed crossings, using a(2t) ≥ 3a(t) at odd primes t.
+  [ExactLattice](A211384ExactLattice.lean) and [ExactShort](A211384ExactShort.lean)
+  constrain the earlier terms at jp and jp+1 when j divides p−1.
+
+## Excluding exact squares for sufficiently large primes
+
+[BoxStrict](A211384BoxStrict.lean), `A211384Vaughan.prime_square_strict`,
+proves a(p)² < a(p²) for every sufficiently large prime p, without a
+unit-step or prime-power assumption. In particular the set of prime
+exceptions is finite. The proof uses asymptotic estimates. It provides
+no numerical cutoff that connects to the finite proof through 500000.
+
+The [prime-box argument](A211384PrimeBoxes.md) uses cancellation in
+weighted sums over primes with phase hp²/t. The Lean proof combines
+the prime number theorem, Vaughan's identity, estimates for reciprocal
+phases and a trigonometric polynomial that selects the required primes.
+[BoxSequence](A211384BoxSequence.lean) turns the prime estimates into
+a strict inequality using the divisibility and monotonicity of a.
+
+For each fixed nonnegative integer D, [BoxConclusion](A211384BoxConclusion.lean)
+proves that at all sufficiently large prime-square unit steps either
+A − a(p(p−1)) ≥ X² or that difference is X and A > (pᴰX)², H > p^(2D).
+[ShiftQuotient](A211384ShiftQuotient.lean) gives related estimates for
+the intervals from cp to c(p+1), where c = (p±1)/q and q^1601 ≤ p.
+[BoxProducts](A211384BoxProducts.lean) bounds products of earlier
+terms at reciprocal scales using primes in arithmetic progressions.
+
+[BoxDensity](A211384BoxDensity.lean) gives relative lower density zero
+among primes for unit steps satisfying A ≤ f(p)X², for a positive
+nondecreasing integral cap f eventually bounded by p^α with α < 1/4.
+[BoxScales](A211384BoxScales.lean) separates possible dense clusters.
+Neither conclusion implies finiteness.
 
 ## Effective abc
 
@@ -154,6 +185,25 @@ primes dividing AB that do not divide XY.
   between one and six in AB. If every exponent were at least seven,
   N⁶ rad((YH+1)(XH+1)) would be at most (YH+1)(XH+1), contradicting
   the two abc estimates. A prime of low multiplicity is still allowed.
+
+For the sharper results write Mₖ for the product of primes dividing AB
+but not XY whose exponent in AB is at most k. The [combined Lean
+development](bridge434/README.md) uses a single sequence definition for
+the analytic and abc results. At sufficiently large prime-square unit steps
+
+* [ABCWindow](A211384ABCWindow.lean) and [BridgeWindow](bridge434/A211384BridgeWindow.lean)
+  give A < M₆⁴⁵. If A ≥ M₅¹⁰⁰⁰ then X³² < H¹⁰⁰ < X³⁵. The radical
+  of the gcd of XY and (YH+1)(XH+1) exceeds X^(64/100).
+* [ABCResidual](A211384ABCResidual.lean) and [SixthSplit](A211384SixthSplit.lean)
+  then yield D(YH+1) = (H−1)JC⁶ and D(XH+1) = (H+1)KF⁶ for positive
+  integers D,J,K,C,F with D ≤ JK and (JK)¹⁰ < H.
+  [SixthTwist](A211384SixthTwist.lean) excludes square JK and cube J²K.
+  [SixthInterval](A211384SixthInterval.lean) bounds the number of
+  possible X with T < H ≤ 2T by (8192T)^(1/4) for T ≥ 3456.
+* [ABCRange](A211384ABCRange.lean) gives A < M₂²⁵ if H⁸ ≤ X.
+  [ABCWindow](A211384ABCWindow.lean) gives A < M₂¹²⁰ if X²¹ ≤ A⁵.
+  The existence of low-multiplicity primes is compatible with the recurrence
+  unless one can exclude their sources in the earlier rounding steps.
 
 ## Counting results
 
@@ -217,6 +267,14 @@ build_a211384 FreeResidue ResidueJoint ResidueCRT ResidueLift ResidueRigid \
   ResidueFourth ResidueFifth ResiduePair ResidueQuartic ResidueDisparity \
   ResiduePell FreeJump FreeSparse FreeSemi FreeLargest FreeGeneral FreeCommon \
   Reverse FourBoxes Extended
+build_a211384 ExactCover ExactHalf LowPredecessor LowHalf SixthGap \
+  SixthSplit SixthSquare ExactScale ExactVieta LowGap LowMass SixthCount \
+  SixthScaled ExactLattice ExactOrbit LowBound LowMaximal SixthCube \
+  ExactShort ExactNested LowSharp LowExact SixthTwist ExactDouble \
+  ExactMiddle LowTrichotomy SixthInterval ExactCRT ExactDrop ExactSecond \
+  LowSieve ExactChain ExactAfter ExactParity LowTail ExactQuarter \
+  LowPrefix ExactFall LowIntersection ExactPrevious LowFresh ExactFactor \
+  LowPrime LowMany LowEvent
 printf '%s\n' 'import A211384SquareBound' 'import A211384MillionChecked' \
   '#print axioms A211384SquareBound.squarefree' \
   '#print axioms A211384Million.bounded' | lake env lean --stdin
@@ -246,7 +304,8 @@ applications. The sequence here is a standalone copy of the recurrence.
 ```sh
 lake build OAI.NumberTheory.ABC.Effective.Main
 build_a211384 ABCSequence ABCRadical ABCSquare ABCPredecessor ABCCross \
-  ABCFresh ABCOutside ABCSix
+  ABCFresh ABCOutside ABCSix ABCMass ABCTwo ABCRange ABCWindow ABCSlack \
+  ABCResidual
 printf '%s\n' 'import A211384ABCSix' \
   '#print axioms A211384ABC.eventually_six' \
   '#print axioms A211384ABC.eventually_not_power' | lake env lean --stdin
@@ -260,6 +319,14 @@ separately, as each root defines its own copy of the sequence.
 build_a211384 Sieve LogCount Strong Single Uniform AllPowers Many \
   SquareSieve Before Collisions Conflict
 build_a211384 Super Windows
+build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
+  BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
+  BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
+  BoxUniformHit BoxSplit BoxCorr BoxLimit BoxFejer BoxPrimeError BoxStrict \
+  BoxVariable BoxConstants BoxGrowth BoxBudget BoxScaled BoxConclusion \
+  BoxPacking ShiftBox BoxCount ShiftCover BoxDensity ShiftGrowth BoxScales \
+  ShiftPrefix ShiftPrime ShiftAbel ShiftTransfer ShiftFejer ShiftVariable \
+  ShiftInterval ShiftQuotient
 ```
 
 To reproduce the extended table from this directory, run

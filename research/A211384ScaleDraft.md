@@ -1,9 +1,10 @@
 # Growth at a square using four primes at a variable scale
 
-This is a paper argument. The finite four-prime implication is in
-[A211384ExactScale.lean](A211384ExactScale.lean) and the growth lemma is
-in [A211384Super.lean](A211384Super.lean). The uniform estimate for
-primes below has not been formalized in Lean.
+This paper argument treats a range of scales. The finite implication is
+in [ExactScale](A211384ExactScale.lean). A Lean proof at one growing
+scale gives the second displayed conclusion and its unit-step consequence
+in [BoxConclusion](A211384BoxConclusion.lean). The estimate for the whole
+range with the precise exponents below is a separate claim.
 
 Write \(a\) for A211384 and, for any positive integer \(p\), put
 \[

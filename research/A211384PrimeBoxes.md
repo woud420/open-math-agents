@@ -1,10 +1,9 @@
 # Growth at square indices in A211384 from primes in prescribed intervals
 
-This is a proposed mathematical proof. The estimate for primes in Section 1
-is a paper argument. A separate Lean result, A211384Reverse.four_boxes,
-checks the finite implication in Section 2. Section 3 gives a stronger
-argument when the final interval has bounded width relative to the term
-at its square root.
+The Lean proofs of the two main conclusions are in
+[BoxStrict](A211384BoxStrict.lean) and [BoxConclusion](A211384BoxConclusion.lean).
+The formal proof uses the same reciprocal-phase idea with its own choices
+of auxiliary parameters and a cover by four reversed crossings.
 
 Write \(a\) for A211384. We use strict increase, divisibility
 \(d\mid n\Rightarrow a(d)\mid a(n)\), and the unit increment
