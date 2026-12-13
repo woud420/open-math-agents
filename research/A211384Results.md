@@ -58,6 +58,23 @@ the one at n. This leaves exactly 1.
 The descent leaves prime squares and indices without the paired divisor
 conditions. A unit step alone also does not imply that a(n) is a prime power.
 
+### Intermediate divisors at a unit step
+
+Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
+If U a(n) = V a(d)ᵏ for positive V and k, [Carry](A211384ABCCarry.lean)
+shows that U and VΔᵏ differ by at least a(d−1) unless d also gives a unit
+step and a(n) = a(d)ᵏ. This requires no factorization assumption.
+
+If a(n) = rˢ with r prime, write a(d) = rᵗ and a(d/minFac(d)) = rᵛ.
+When d does not give a unit step, [DivisorPower](A211384ABCDivisorPower.lean)
+proves Δᵏ ≥ r^(tk−s) + a(d−1) for k = ⌈s/t⌉. The largest proper divisor
+controls the rounding modulus by [MaxDivisor](A211384ABCMaxDivisor.lean).
+Combining the two, [ExponentStep](A211384ABCExponentStep.lean) gives
+t < vk and t² < v(s+t). In particular if some m satisfies
+a(n) ≤ a(d)ᵐ and a(d/minFac(d))ᵐ ≤ a(d), then d gives a unit step
+and a(n) is a power of a(d) with exponent at most m. These files are
+part of the [combined build](bridge434/README.md).
+
 ## A square without a unit step
 
 Write X = a(p), Y = X−1 and g = a(p²)−a(p²−1), with p an odd prime.
