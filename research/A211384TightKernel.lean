@@ -227,19 +227,19 @@ private theorem close (hN : 0<N) (hB : 0≤B) {r : ℝ} (hr : 0<r) (hr' : r≤1/
   exact hm.not_ge ((mul_le_mul_of_nonneg_left (by linarith only [h₁,h₃])
     (by positivity : 0≤(6*r)^2)).trans (hu.trans (by linarith only [h₂])))
 
-theorem hit {b c δ : ℝ} {p : ℕ} (hb : 0<b) (hw : b/29≤W b c p)
-    (hh : ∀ h : ℤ, h≠0 → |h|≤340 →
-      ‖∑ t ∈ primes b c p, (weight p t : ℂ)*E ((h*δ)*phase p t)‖ ≤ 8*b/10^5) :
-    ∃ t ∈ primes b c p, |δ*phase p t - round (δ*phase p t)| < 1/280 := by
+theorem hit {b c δ : ℝ} {p : ℕ} (hb : 0<b) (hw : b/14≤W b c p)
+    (hh : ∀ h : ℤ, h≠0 → |h|≤250 →
+      ‖∑ t ∈ primes b c p, (weight p t : ℂ)*E ((h*δ)*phase p t)‖ ≤ 23*b/10^5) :
+    ∃ t ∈ primes b c p, |δ*phase p t - round (δ*phase p t)| < 1/200 := by
   let x (t : ℕ) := δ*phase p t
   have h₁ (t) (ht : t ∈ primes b c p) : 0≤weight p t :=
     div_nonneg (Real.log_nonneg (by exact_mod_cast (prime_mem hb ht).1.one_le))
       (Nat.cast_nonneg p)
-  have h₂ (h : ℤ) (hne : h≠0) (h' : |h|≤↑(2*170:ℕ)) :
-      ‖coef (primes b c p) (weight p) x h‖ ≤ 8*b/10^5 := by
+  have h₂ (h : ℤ) (hne : h≠0) (h' : |h|≤↑(2*125:ℕ)) :
+      ‖coef (primes b c p) (weight p) x h‖ ≤ 23*b/10^5 := by
     simp only [coef,x,←mul_assoc]
     exact hh h hne (by norm_num at h';exact h')
-  apply close (by decide : 0<170) (by positivity) (by norm_num) (by norm_num) h₁ h₂
+  apply close (by decide : 0<125) (by positivity) (by norm_num) (by norm_num) h₁ h₂
   unfold W at hw
   push_cast
   linarith

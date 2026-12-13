@@ -1,4 +1,5 @@
 import A211384BoxStrict
+import A211384TightCheb
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 
 /-!
@@ -399,6 +400,82 @@ private theorem square_sum (N K : ℕ) :
   intro i _
   rw [Nat.cast_mul,mul_inv,div_eq_mul_inv,mul_comm]
 
+private theorem approximation (hK : 0<K) (hN : K^2≤N) :
+    |(∑ n ∈ Ioc 0 N, (S K n)^2/n) -
+      (∑ r ∈ Ioc 0 K, term K r (log N + eulerMascheroniConstant - 2*log K))| ≤ 2 := by
+  let T := log N + eulerMascheroniConstant - 2*log K
+  have hN₀ := (pow_pos hK 2).trans_le hN
+  have h₁ : |(∑ n ∈ Ioc 0 N, (S K n)^2/n) -
+      ∑ d ∈ Ioc 0 K, ∑ e ∈ Ioc 0 K, ∑ r ∈ Ioc 0 K, entry K r T d e| ≤
+      ∑ _d ∈ Ioc 0 K, ∑ _e ∈ Ioc 0 K, 2/(N:ℝ) := by
+    rw [square_sum,←sum_sub_distrib]
+    apply (abs_sum_le_sum_abs ..).trans
+    apply sum_le_sum
+    intro d hd
+    rw [←sum_sub_distrib]
+    apply (abs_sum_le_sum_abs ..).trans
+    apply sum_le_sum
+    intro e he
+    rw [entry_sum hd he,←mul_sub,
+      show T+2*log K = log N + eulerMascheroniConstant by unfold T;ring]
+    obtain ⟨hd,hd'⟩ := mem_Ioc.mp hd
+    obtain ⟨he,he'⟩ := mem_Ioc.mp he
+    have hl := (Nat.lcm_le_mul hd he).trans ((Nat.mul_le_mul hd' he').trans
+      (show K*K≤N by rwa [←sq]))
+    rw [abs_mul,abs_mul]
+    have ha (m : ℕ) : |(μ m:ℝ)| ≤ 1 := by exact_mod_cast abs_moebius_le_one
+    exact (mul_le_of_le_one_left (abs_nonneg _)
+      ((mul_le_of_le_one_left (abs_nonneg _) (ha d)).trans (ha e))).trans
+        (harmonic_error (Nat.lcm_pos hd he) hl)
+  have hh : (∑ r ∈ Ioc 0 K, term K r T) =
+      ∑ d ∈ Ioc 0 K, ∑ e ∈ Ioc 0 K, ∑ r ∈ Ioc 0 K, entry K r T d e := by
+    conv => rhs; arg 2; ext; rw [sum_comm]
+    rw [sum_comm (s:=Ioc 0 K) (t:= Ioc 0 K)]
+    simp_rw [←term_eq]
+  rw [hh]
+  apply h₁.trans
+  simp only [sum_const,Nat.card_Ioc,tsub_zero,nsmul_eq_mul]
+  have hs : (K:ℝ)^2 ≤ N := by exact_mod_cast hN
+  field_simp
+  linarith
+
+theorem interval_mu {M : ℕ} (hK : 0<K) (hM : K^2≤M) (hN : M≤N) :
+    (∑ n ∈ Ioc M N, |longMu K n|^2/n) ≤
+      (log N-log M)*(1+log K)+4 := by
+  have hM₀ := (pow_pos hK _).trans_le hM
+  have hN₀ := hM₀.trans_le hN
+  have he : (∑ n ∈ Ioc M N, |longMu K n|^2/n) ≤
+      ∑ n ∈ Ioc M N, (S K n)^2/n :=
+    sum_le_sum fun i hi => div_le_div_of_nonneg_right
+      (longMu_S hK (hM₀.trans (mem_Ioc.mp hi).1)) (by positivity)
+  have ht : 0≤log N-log M := sub_nonneg.mpr (log_le_log (by positivity)
+    (by exact_mod_cast hN))
+  let f (n : ℕ) := log n + eulerMascheroniConstant - 2*log K
+  have hs : ((∑ r ∈ Ioc 0 K, term K r (f N)) - ∑ r ∈ Ioc 0 K, term K r (f M)) ≤
+      (log N-log M)*(1+log K) := by
+    apply le_trans _ (mul_le_mul_of_nonneg_left (harmonic_bound hK) ht)
+    rw [mul_sum,←sum_sub_distrib]
+    apply sum_le_sum
+    intro r hr
+    obtain ⟨hr,hr'⟩ := mem_Ioc.mp hr
+    have h₁ : (r.totient:ℝ) ≤ r := by exact_mod_cast Nat.totient_le r
+    have h₂ := (cell_bounds hr hr').1
+    have h₃ : term K r (f N) - term K r (f M) =
+        (log N-log M)*((r.totient:ℝ)*cells K r (fun _ => 1)^2) := by
+      unfold term f
+      ring
+    rw [h₃]
+    apply mul_le_mul_of_nonneg_left _ ht
+    rw [←sq_abs]
+    apply le_trans (mul_le_mul h₁ (pow_le_pow_left₀ (abs_nonneg _) h₂ _) (sq_nonneg _) (by positivity))
+    apply le_of_eq
+    field_simp
+  have ha := (abs_le.mp (approximation hK hM)).1
+  have hb := (abs_le.mp (approximation hK (hM.trans hN))).2
+  have hc := sum_Ioc_consecutive (f:=fun n => (S K n)^2/n) (Nat.zero_le M) hN
+  unfold f at hs
+  linarith only [ha,hb,hc,hs,he]
+
 private theorem mu_main (hK : 0<K) (hN : K^2≤N) :
     moment N (longMu K) ≤
       (1+log N)*(1+log K)+2 := by
@@ -416,70 +493,43 @@ private theorem mu_main (hK : 0<K) (hN : K^2≤N) :
     apply sum_le_sum
     intro i hi
     exact div_le_div_of_nonneg_right (longMu_S hK (mem_Ioc.mp hi).1) (by positivity)
-  have h₁ : (∑ n ∈ Ioc 0 N, (S K n)^2/n) ≤
-      ∑ d ∈ Ioc 0 K, ∑ e ∈ Ioc 0 K,
-        ((∑ r ∈ Ioc 0 K, entry K r T d e)+2/(N:ℝ)) := by
-    rw [square_sum]
-    apply sum_le_sum
-    intro d hd
-    apply sum_le_sum
-    intro e he
-    rw [entry_sum hd he,←sub_le_iff_le_add',←mul_sub,
-      show T+2*log K = log N + eulerMascheroniConstant by unfold T;ring]
-    obtain ⟨hd,hd'⟩ := mem_Ioc.mp hd
-    obtain ⟨he,he'⟩ := mem_Ioc.mp he
-    have hl := (Nat.lcm_le_mul hd he).trans ((Nat.mul_le_mul hd' he').trans
-      (show K*K≤N by rwa [←sq]))
-    apply (le_abs_self _).trans
-    rw [abs_mul,abs_mul]
-    have ha (m : ℕ) : |(μ m:ℝ)| ≤ 1 := by exact_mod_cast abs_moebius_le_one
-    exact (mul_le_of_le_one_left (abs_nonneg _)
-      ((mul_le_of_le_one_left (abs_nonneg _) (ha d)).trans (ha e))).trans
-        (harmonic_error (Nat.lcm_pos hd he) hl)
-  apply (he.trans h₁).trans
-  simp_rw [sum_add_distrib]
-  apply add_le_add
-  · conv => lhs; arg 2; ext; rw [sum_comm]
-    rw [sum_comm]
-    simp_rw [←term_eq]
-    have hlog := log_nonneg (by exact_mod_cast hK : (1:ℝ) ≤ K)
-    have hl := log_nonneg (by exact_mod_cast hN₀ : (1:ℝ) ≤ N)
-    apply le_trans _ (mul_le_mul_of_nonneg_left (harmonic_bound hK) (by positivity))
-    rw [mul_sum]
-    apply sum_le_sum
-    intro r hr
-    obtain ⟨hr,hr'⟩ := mem_Ioc.mp hr
-    apply (term_le hT hr hr').trans
-    rw [←div_eq_mul_inv]
-    apply div_le_div_of_nonneg_right _ (by positivity)
-    unfold T
-    linarith [eulerMascheroniConstant_lt_two_thirds]
-  simp only [sum_const,Nat.card_Ioc,tsub_zero,nsmul_eq_mul]
-  have hs : (K:ℝ)^2 ≤ N := by exact_mod_cast hN
-  field_simp
-  linarith
+  have h₁ := (abs_le.mp (approximation hK hN)).2
+  apply he.trans
+  apply le_trans ((sub_le_iff_le_add'.mp h₁))
+  apply add_le_add_left
+  have hlog := log_nonneg (by exact_mod_cast hK : (1:ℝ) ≤ K)
+  have hl := log_nonneg (by exact_mod_cast hN₀ : (1:ℝ) ≤ N)
+  apply le_trans _ (mul_le_mul_of_nonneg_left (harmonic_bound hK) (by positivity))
+  rw [mul_sum]
+  apply sum_le_sum
+  intro r hr
+  obtain ⟨hr,hr'⟩ := mem_Ioc.mp hr
+  apply (term_le hT hr hr').trans
+  rw [←div_eq_mul_inv]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  unfold T
+  linarith [eulerMascheroniConstant_lt_two_thirds]
 
-theorem mu {p : ℕ} {c : ℝ} (hK : 0<K) (hN : K^6≤⌊c*p⌋₊)
+theorem mu {p : ℕ} {c : ℝ} (hK : 0<K) (hN : K^5≤⌊c*p⌋₊)
     (hb : 150 ≤ budget c p) :
-    moment ⌊c*p⌋₊ (longMu K) ≤ 18/100 * budget c p ^ 2 := by
+    moment ⌊c*p⌋₊ (longMu K) ≤ 21/100 * budget c p ^ 2 := by
   have hN₀ := (pow_pos hK _).trans_le hN
-  have hl : 6 * log K ≤ log ⌊c*p⌋₊ := by
-    have hh := log_le_log (by positivity : 0<(K:ℝ)^6)
-      (by exact_mod_cast hN : (K:ℝ)^6 ≤ ⌊c*p⌋₊)
+  have hl : 5 * log K ≤ log ⌊c*p⌋₊ := by
+    have hh := log_le_log (by positivity : 0<(K:ℝ)^5)
+      (by exact_mod_cast hN : (K:ℝ)^5 ≤ ⌊c*p⌋₊)
     rw [log_pow] at hh
     norm_num at hh
     exact hh
   have hl' : 1+log ⌊c*p⌋₊ ≤ budget c p := by
     unfold budget
     exact add_le_add_right (log_le_log (by positivity) (by linarith)) _
-  have hu : 1+log K ≤ 175/1000 * budget c p := by linarith
-  apply (mu_main hK ((Nat.pow_le_pow_right hK (by decide : 2≤6)).trans hN)).trans
+  have hu : 1+log K ≤ 206/1000 * budget c p := by linarith
+  apply (mu_main hK ((Nat.pow_le_pow_right hK (by decide : 2≤5)).trans hN)).trans
   have hk₀ := log_nonneg (by exact_mod_cast hK : (1:ℝ)≤K)
   nlinarith only [mul_le_mul hl' hu (by positivity) (by positivity),hb]
 
-private theorem high_main (K : ℕ) (hN : 0<N) :
-    moment N (high K Λ) ≤ (log N + 6) * log N := by
-  have hn : 0 ≤ log N := log_nonneg (by exact_mod_cast hN)
+private theorem upper_mass (hN : 0<N) (hN' : 10^12 ≤ N) :
+    (∑ n ∈ Ioc 0 N, Λ n / n) ≤ log N + 2 := by
   have he : (∑ n ∈ Ioc 0 N, Λ n * ↑(N/n)) ≤ (N:ℝ)*log N := by
     rw [←sum_Ioc_mul_zeta_eq_sum,vonMangoldt_mul_zeta]
     apply le_trans (b := ∑ _ ∈ Ioc 0 N, log N) _ (by simp)
@@ -488,41 +538,88 @@ private theorem high_main (K : ℕ) (hN : 0<N) :
     exact log_le_log (by have := (mem_Ioc.mp hn).1;positivity)
       (by exact_mod_cast (mem_Ioc.mp hn).2)
   apply le_of_mul_le_mul_right _ (show (0:ℝ)<N by positivity)
-  have hψ : (∑ n ∈ Ioc 0 N, Λ n) ≤ 6*(N:ℝ) := by
-    have hh := Chebyshev.psi_le_const_mul_self (Nat.cast_nonneg (α:=ℝ) N)
-    rw [Chebyshev.psi,Nat.floor_natCast] at hh
-    have h₄ : Real.log 4 ≤ 2 := by
-      rw [show (4:ℝ)=2^2 by norm_num,Real.log_pow]
+  have hψ : (∑ n ∈ Ioc 0 N, Λ n) ≤ 2*(N:ℝ) := by
+    have hx : (10:ℝ)^12 ≤ N := by exact_mod_cast hN'
+    have h := Chebyshev.psi_le (by linarith : (1:ℝ) ≤ N)
+    rw [Chebyshev.psi,Nat.floor_natCast] at h
+    have h₄ : Real.log 4 ≤ 3/2 := by
+      rw [show (4:ℝ)=2^2 by norm_num, Real.log_pow]
       push_cast
       linarith [Real.log_two_lt_d9]
-    exact hh.trans (mul_le_mul_of_nonneg_right (by linarith) (by positivity))
-  have hx : (log N + 6) * log N * N = log N * ((N:ℝ)*log N + 6*N) := by ring
-  rw [hx, moment, sum_mul]
-  apply le_trans _ (mul_le_mul_of_nonneg_left (add_le_add he hψ) (by positivity))
-  rw [←sum_add_distrib,mul_sum]
+    have hs : 10^6 ≤ Real.sqrt N := (le_sqrt (by norm_num) (by positivity)).mpr
+      (by rw [←pow_mul];exact hx)
+    have ht : log (√N/10^6) ≤ √N/10^6 -1 := log_le_sub_one_of_pos (by positivity)
+    rw [log_div (by positivity) (by positivity),log_pow,log_sqrt (by positivity)] at ht
+    push_cast at ht
+    rw [log_ten_eq] at ht
+    have hu : log N ≤ √N/4 := by linarith [log_two_lt_d9,log_five_lt_d9]
+    have hu' : 2*√N*log N ≤ N/2 := by
+      linarith only [sq_sqrt (Nat.cast_nonneg (α:=ℝ) N),
+        mul_le_mul_of_nonneg_left hu (Real.sqrt_nonneg N)]
+    linarith only [h,mul_le_mul_of_nonneg_right h₄ (Nat.cast_nonneg (α:=ℝ) N),hu']
+  rw [add_mul,mul_comm (log N),sum_mul]
+  apply le_trans _ (add_le_add he hψ)
+  rw [←sum_add_distrib]
   apply sum_le_sum
-  intro n hn'
-  obtain ⟨hn',hn''⟩ := mem_Ioc.mp hn'
-  have hΛ : 0 ≤ Λ n := vonMangoldt_nonneg
-  by_cases hs : n≤K
-  · rw [high_zero _ hs,abs_zero,zero_pow (by decide : 2≠0),zero_div,zero_mul]
-    positivity
-  change |Λ n - low K Λ n|^2 / n * N ≤ _
-  rw [low_zero _ (not_le.mp hs),sub_zero,abs_of_nonneg hΛ,div_mul_eq_mul_div,mul_div_assoc]
-  have h₁ : Λ n ≤ log N := vonMangoldt_le_log.trans
-    (log_le_log (by positivity) (by exact_mod_cast hn''))
+  intro n hn
+  have hn' := (mem_Ioc.mp hn).1
   have h₂ : (N:ℝ)/n ≤ ↑(N/n)+1 := by
     rw [div_le_iff₀ (by positivity)]
     exact_mod_cast (by simpa [mul_comm] using (Nat.lt_mul_div_succ N hn').le : N≤(N/n+1)*n)
-  apply (mul_le_mul _ h₂ (by positivity) (mul_nonneg hn hΛ)).trans
-  · exact le_of_eq (by ring)
-  exact (sq (Λ n)).le.trans (mul_le_mul_of_nonneg_right h₁ hΛ)
+  rw [div_mul_eq_mul_div,mul_div_assoc]
+  linarith only [mul_le_mul_of_nonneg_left h₂ (show 0 ≤ Λ n from vonMangoldt_nonneg)]
 
-theorem high_log (K : ℕ) {p : ℕ} {c : ℝ} (hN : 0<⌊c*p⌋₊) (hb : 150 ≤ budget c p) :
+private theorem lower_mass (hN : 0<N) :
+    log N - 1 ≤ ∑ n ∈ Ioc 0 N, Λ n / n := by
+  have hf := (Cheb.fac_error hN).1
+  rw [Cheb.main,Cheb.fac_sum N N le_rfl] at hf
+  apply le_of_mul_le_mul_left _ (show (0:ℝ)<N by positivity)
+  rw [mul_sub,mul_one,mul_sum]
+  apply hf.trans
+  apply sum_le_sum
+  intro n hn
+  rw [←mul_div_assoc,mul_comm (N:ℝ),mul_div_assoc,mul_comm _ (Λ n)]
+  exact mul_le_mul_of_nonneg_left Nat.cast_div_le vonMangoldt_nonneg
+
+theorem interval_log {M : ℕ} (K : ℕ) (hM : 0<M) (hN : M≤N) (hN' : 10^12 ≤ N) :
+    (∑ n ∈ Ioc M N, |high K Λ n|^2/n) ≤
+      log N*(log N-log M+3) := by
+  have hN₀ := hM.trans_le hN
+  have hl : 0 ≤ log N := log_nonneg (by exact_mod_cast hN₀)
+  have ht : (∑ n ∈ Ioc M N, Λ n/n) ≤ log N-log M+3 := by
+    linarith only [sum_Ioc_consecutive (fun n => Λ n/n) (Nat.zero_le M) hN,
+      upper_mass hN₀ hN',lower_mass hM]
+  apply le_trans _ (mul_le_mul_of_nonneg_left ht hl)
+  rw [mul_sum]
+  apply sum_le_sum
+  intro n hn
+  have hΛ : 0 ≤ Λ n := vonMangoldt_nonneg
+  have hn₀ := hM.trans (mem_Ioc.mp hn).1
+  by_cases hs : n≤K
+  · rw [high_zero _ hs,abs_zero,zero_pow (by decide : 2≠0),zero_div]
+    positivity
+  change |Λ n - low K Λ n|^2 / n ≤ _
+  rw [low_zero _ (not_le.mp hs),sub_zero,abs_of_nonneg hΛ,sq,←mul_div_assoc]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  exact mul_le_mul_of_nonneg_right (vonMangoldt_le_log.trans
+    (log_le_log (by positivity) (by exact_mod_cast (mem_Ioc.mp hn).2))) hΛ
+
+theorem high_log (K : ℕ) {p : ℕ} {c : ℝ} (hN : 10^12≤⌊c*p⌋₊) (hb : 150 ≤ budget c p) :
     moment ⌊c*p⌋₊ (high K Λ) ≤ 21/20 * budget c p ^ 2 := by
-  apply (high_main K hN).trans
-  have hl : log ⌊c*p⌋₊ ≤ budget c p := log_le_budget (by omega) hN
-  rw [sq,←mul_assoc]
-  exact mul_le_mul (by linarith) hl (log_nonneg (by exact_mod_cast hN)) (by positivity)
+  have hN₀ : 0<⌊c*p⌋₊ := by omega
+  have he := interval_log K (by decide : 0<1) hN₀ hN
+  rw [Nat.cast_one,log_one,sub_zero] at he
+  have h₁ : high K Λ 1 = 0 := by
+    rw [high,sub_apply,vonMangoldt_apply_one]
+    by_cases h : 1≤K
+    · rw [show low K Λ 1=Λ 1 from ite_eq_left h,vonMangoldt_apply_one,sub_zero]
+    rw [low_zero _ (by omega),sub_zero]
+  rw [moment,←sum_Ioc_consecutive _ (show 0≤1 by decide) hN₀]
+  simp [h₁]
+  simp only [sq_abs] at he
+  apply he.trans
+  have hl : log ⌊c*p⌋₊ ≤ budget c p := log_le_budget (by omega) hN₀
+  rw [sq,←mul_assoc,mul_comm (log _)]
+  exact mul_le_mul (by linarith) hl (log_nonneg (by exact_mod_cast hN₀)) (by positivity)
 
 end A211384Tight.Moments

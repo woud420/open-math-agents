@@ -117,8 +117,8 @@ private theorem level {x : ℕ → ℝ} {L R : ℕ} {d U θ : ℝ} (j : ℤ)
 
 private theorem reciprocal_pos {L R : ℕ} {θ M U d : ℝ}
     (hd : 0<d) (hM : 0<M) (hU : 0<U) (ht : 0 < θ)
-    (hl : M ≤ L) (hr : (R:ℝ) ≤ U) :
-    ‖∑ m ∈ Ico L R, E (-(θ/m))‖ ≤ (θ/M^2+1) * (1/d+2*(d*U^3/θ+1)) := by
+    (hl : M ≤ L) (hr : (R:ℝ) ≤ U) (hu : U ≤ (63/50)*M) :
+    ‖∑ m ∈ Ico L R, E (-(θ/m))‖ ≤ (2/5*(θ/M^2)+2) * (1/d+2*(d*U^3/θ+1)) := by
   let x (i : ℕ) := θ/((i:ℝ)*(i+1))
   have hx (i) (hi : i∈Ico L R) : M ≤ (i:ℝ) ∧ (i:ℝ)+1 ≤ U :=
     ⟨hl.trans (by exact_mod_cast (mem_Ico.mp hi).1),
@@ -145,7 +145,7 @@ private theorem reciprocal_pos {L R : ℕ} {θ M U d : ℝ}
     congr 1
     field_simp
     ring
-  let s := range (⌊θ/M^2⌋₊+1)
+  let s := Icc ⌊3/5*(θ/M^2)⌋₊ ⌊θ/M^2⌋₊
   have hm : ∀ i∈Ico L R, ⌊x i⌋.toNat ∈ s := by
     intro i hi
     have h₀ := (hx i hi).1
@@ -154,10 +154,16 @@ private theorem reciprocal_pos {L R : ℕ} {θ M U d : ℝ}
       unfold x
       apply div_le_div_of_nonneg_left ht.le (by positivity)
       rw [sq];gcongr;linarith
-    apply mem_range.mpr
-    apply Nat.lt_succ_of_le
-    rw [← Int.floor_toNat]
-    exact Int.toNat_le_toNat (Int.floor_mono h₂)
+    have h₃ : 3/5*(θ/M^2) ≤ x i := by
+      apply le_trans _ (show θ/U^2 ≤ x i by
+        unfold x
+        apply div_le_div_of_nonneg_left ht.le (by positivity)
+        rw [sq]
+        gcongr <;> linarith [(hx _ hi).2])
+      field_simp
+      nlinarith [pow_le_pow_left₀ hU.le hu 2]
+    rw [Int.floor_toNat]
+    exact mem_Icc.mpr ⟨Nat.floor_mono h₃,Nat.floor_mono h₂⟩
   rw [←sum_fiberwise_of_maps_to (g:=fun i => ⌊x i⌋.toNat) hm]
   apply (norm_sum_le ..).trans
   apply le_trans (b:= ∑ _j ∈ s, (1/d+2*(d*U^3/θ+1)))
@@ -172,14 +178,18 @@ private theorem reciprocal_pos {L R : ℕ} {θ M U d : ℝ}
       omega
     rw [he]
     exact level j hd hU ht _ (by simp) hstep hs
-  rw [sum_const,nsmul_eq_mul,show #s=⌊θ/M^2⌋₊+1 by simp [s],Nat.cast_add,Nat.cast_one]
-  exact mul_le_mul_of_nonneg_right (add_le_add_left (Nat.floor_le (by positivity)) _) (by positivity)
+  have h₁ : ⌊3/5*(θ/M^2)⌋₊ ≤ ⌊θ/M^2⌋₊+1 :=
+    (Nat.floor_mono (mul_le_of_le_one_left (by positivity) (by norm_num))).trans (Nat.le_succ _)
+  rw [sum_const,nsmul_eq_mul,show #s=⌊θ/M^2⌋₊+1-⌊3/5*(θ/M^2)⌋₊ from Nat.card_Icc _ _,
+    Nat.cast_sub h₁,Nat.cast_add,Nat.cast_one]
+  apply mul_le_mul_of_nonneg_right _ (by positivity)
+  linarith only [Nat.lt_floor_add_one (3/5*(θ/M^2)),Nat.floor_le (by positivity : 0 ≤ θ/M^2)]
 
 theorem reciprocal {L R : ℕ} {θ M U d : ℝ}
     (hd : 0<d) (hM : 0<M) (hU : 0<U) (ht : θ≠0)
-    (hl : M ≤ L) (hr : (R:ℝ) ≤ U) :
-    ‖∑ m ∈ Ico L R, E (θ/m)‖ ≤ (|θ|/M^2+1) * (1/d+2*(d*U^3/|θ|+1)) := by
-  have h := reciprocal_pos hd hM hU (abs_pos.mpr ht) hl hr
+    (hl : M ≤ L) (hr : (R:ℝ) ≤ U) (hu : U ≤ (63/50)*M) :
+    ‖∑ m ∈ Ico L R, E (θ/m)‖ ≤ (2/5*(|θ|/M^2)+2) * (1/d+2*(d*U^3/|θ|+1)) := by
+  have h := reciprocal_pos hd hM hU (abs_pos.mpr ht) hl hr hu
   rcases lt_or_gt_of_ne ht with ht'|ht'
   · simpa only [abs_of_neg ht',neg_div,neg_neg] using h
   rw [abs_of_pos ht'] at h ⊢

@@ -42,13 +42,13 @@ def weight (m : ℕ) := fac (30*m) - fac (15*m) - fac (10*m) - fac (6*m) + fac m
 
 private theorem floor_rule (t : ℕ) :
     let w : ℤ := (t:ℤ) - ↑(t/2) - ↑(t/3) - ↑(t/5) + ↑(t/30)
-    0 ≤ w ∧ w ≤ 1 ∧ (1 ≤ t → t < 6 → w=1) := by
+    0 ≤ w ∧ w ≤ 1 ∧ (1 ≤ t → t < 6 ∨ 7 ≤ t ∧ t < 10 → w=1) := by
   dsimp
   omega
 private theorem factor (m i : ℕ) :
     let x (j : ℕ) := (↑((j*m)/i) : ℝ)*Λ i
     let y := x 30 - x 15 - x 10 - x 6 + (↑(m/i) : ℝ)*Λ i
-    y ≤ Λ i ∧ (5*m < i → i ≤ 30*m → y = Λ i) ∧ 0 ≤ y := by
+    y ≤ Λ i ∧ (5*m < i ∨ (3*m < i ∧ 7*i≤30*m) → i ≤ 30*m → y = Λ i) ∧ 0 ≤ y := by
   let t := 30*m/i
   let w : ℤ := (t:ℤ) - ↑(t/2) - ↑(t/3) - ↑(t/5) + ↑(t/30)
   have a : t/2=15*m/i := by unfold t; rw [Nat.div_div_eq_div_mul,mul_comm i,← Nat.div_div_eq_div_mul,show 30*m=2*(15*m) by ring,Nat.mul_div_cancel_left _ (by decide)]
@@ -69,7 +69,11 @@ private theorem factor (m i : ℕ) :
     mul_nonneg (by exact_mod_cast (show 0 ≤ w from h₀)) vonMangoldt_nonneg⟩
   intro hi hi'
   have hl : 1 ≤ t := Nat.div_pos hi' (by omega)
-  have hu : t < 6 := (Nat.div_lt_iff_lt_mul (by omega : 0 < i)).mpr (by omega)
+  have hu : t < 6 ∨ 7≤t ∧ t<10 := by
+    rcases hi with hi|hi
+    · exact Or.inl ((Nat.div_lt_iff_lt_mul (by omega : 0 < i)).mpr (by omega))
+    exact Or.inr ⟨(Nat.le_div_iff_mul_le (by omega : 0 < i)).mpr hi.2,
+      (Nat.div_lt_iff_lt_mul (by omega : 0 < i)).mpr (by omega)⟩
   rw [show w = 1 from h₂ hl hu,Int.cast_one,one_mul]
 
 theorem cheb (m : ℕ) :
@@ -89,6 +93,28 @@ theorem cheb (m : ℕ) :
     exact le_add_of_nonneg_left (factor m i).2.2
   rw [ite_eq_right h,add_zero]
   exact ((factor m i).2.1 (by omega) (mem_Ioc.mp hi).2).ge
+
+private theorem sharpen (m : ℕ) :
+    ψ (30*(7*m):ℕ) + ψ (30*m:ℕ) ≤
+      weight (7*m) + ψ (5*(7*m):ℕ) + ψ (3*(7*m):ℕ) := by
+  have h (k : ℕ) (hk : k≤30*(7*m)) :
+      ψ (k:ℕ) = ∑ i ∈ Ioc 0 (30*(7*m)), if i ≤ k then Λ i else 0 := by
+    rw [psi,Nat.floor_natCast,←sum_filter]
+    congr 1
+    ext i
+    simp only [mem_Ioc,mem_filter]
+    omega
+  rw [h (30*m) (by omega),h (5*(7*m)) (by omega),h (3*(7*m)) (by omega),
+    psi,Nat.floor_natCast,weight,fac_sum _ _ (le_refl (30*(7*m))),
+    fac_sum _ (30*(7*m)) (by omega),fac_sum _ (30*(7*m)) (by omega),
+    fac_sum _ (30*(7*m)) (by omega),fac_sum _ (30*(7*m)) (by omega),
+    ←sum_add_distrib,←sum_sub_distrib,←sum_sub_distrib,
+    ←sum_sub_distrib,←sum_add_distrib,←sum_add_distrib,←sum_add_distrib]
+  apply sum_le_sum
+  intro i hi
+  obtain ⟨h₁,h₂,h₃⟩ := factor (7*m) i
+  have h₄ := (mem_Ioc.mp hi).2
+  split_ifs <;> first | omega | linarith only [h₃] | linarith only [h₂ (by omega) h₄]
 
 def main (y : ℝ) := y * log y - y
 
@@ -115,14 +141,14 @@ theorem fac_error {n : ℕ} (hn : 0 < n) :
 
 def rate := 15*log 2 + 10*log 3 + 6*log 5 - log 30
 
-theorem rate_lower : 27 ≤ rate := by
-  have h₃ : log ((2:ℝ)^11) ≤ log ((3:ℝ)^7) := log_le_log (by norm_num) (by norm_num)
-  have h₃₀ : log 30 ≤ log ((2:ℝ)^5) := log_le_log (by norm_num) (by norm_num)
-  rw [log_pow,log_pow] at h₃
-  rw [log_pow] at h₃₀
+theorem rates : 2763/100 ≤ rate ∧ rate ≤ 2764/100 := by
   unfold rate
-  norm_num at h₃ h₃₀
-  linarith [log_two_gt_d9,log_five_gt_d9]
+  rw [show (30:ℝ) = 2*3*5 by norm_num,log_mul (by norm_num) (by norm_num),
+    log_mul (by norm_num) (by norm_num)]
+  constructor <;> linarith [log_two_gt_d9,log_two_lt_d9,
+    log_three_gt_d9,log_three_lt_d9,log_five_gt_d9,log_five_lt_d9]
+
+theorem rate_lower : 27 ≤ rate := by linarith [rates.1]
 
 private theorem scales {x : ℝ} (hx : 0 < x) :
     main (30*x) - main (15*x) - main (10*x) - main (6*x) + main x = rate * x := by
@@ -197,48 +223,78 @@ private theorem light {x y : ℝ} (hx : 10^64 ≤ x) (hy : x ≤ y) :
   have h₃ := log_nonneg h₀
   constructor <;> linarith
 
-private theorem wide {m : ℕ} (hm : (10:ℝ)^64 ≤ m) :
-    25*(m+1:ℝ) ≤ θ (30*(30*m):ℕ) - θ (30*(24*(m+1)):ℕ) := by
-  have hm' : (1:ℝ) ≤ m := by linarith
-  have hm₀ : 1≤m := by exact_mod_cast hm'
-  have h₁ := (weight_error (show 0<30*m by omega)).1.trans (cheb (30*m)).1
-  have h₂ := (cheb (24*(m+1))).2.trans
-    (add_le_add_left (weight_error (show 0<24*(m+1) by omega)).2 _)
-  rw [show 5*(24*(m+1))=30*(4*(m+1)) by ring] at h₂
-  have h₃ := (cheb (4*(m+1))).2.trans
-    (add_le_add_left (weight_error (show 0<4*(m+1) by omega)).2 _)
-  have h₄ := psi_le (show (1:ℝ) ≤ ↑(5*(4*(m+1))) by exact_mod_cast (by omega : 1 ≤ 5*(4*(m+1))))
-  have h₅ := psi_sub_theta_le
-    (show (1:ℝ) ≤ ↑(30*(30*m)) by exact_mod_cast (by omega : 1 ≤ 30*(30*m)))
-  have h₆ := theta_le_psi (↑(30*(24*(m+1)):ℕ))
-  have h₇ : log 4 ≤ 14/10 := by
-    rw [show (4:ℝ) = 2^2 by norm_num,log_pow]
-    norm_num
-    linarith [log_two_lt_d9]
-  have he (x : ℝ) (h : (m:ℝ) ≤ x) (h' : x ≤ 1000*(m:ℝ)) :=
-    light (hm.trans h) h'
-  have he₁ := he (30*(30*m)) (by linarith) (by linarith)
-  have he₂ := (he (30*(24*(m+1))) (by linarith) (by linarith)).1
-  have he₃ := (he (30*(4*(m+1))) (by linarith) (by linarith)).1
-  have he₄ := (he (5*(4*(m+1))) (by linarith) (by linarith)).2
-  push_cast at h₁ h₂ h₃ h₄ h₅ h₆ ⊢
-  linarith only [h₁,h₂,h₃,h₄,h₅,h₆,he₁,he₂,he₃,he₄,hm,
-    mul_le_mul_of_nonneg_right rate_lower (show 0≤2*(m:ℝ)-28 by linarith),
-    mul_le_mul_of_nonneg_right h₇ (show 0≤5*(4*((m:ℝ)+1)) by positivity)]
+private theorem upper_step (i j n : ℕ) (hn : 64≤n) (hi : i ≤ 1400)
+    (hj : 1000*790 + 267*i ≤ 1000*j) (hi' : 1000≤ i)
+    (h : ∀ {x : ℝ}, 10^n ≤ x → ψ x ≤ i/1000*x)
+    {x : ℝ} (hx : 10^(n+1) ≤ x) : ψ x ≤ j/1000*x := by
+  have h₀ : (10:ℝ)^64 ≤ 10^n := pow_le_pow_right₀ (by norm_num) hn
+  rw [pow_succ] at hx
+  let m := ⌊x/210⌋₊+1
+  have hx₀ : 0 < x := by linarith
+  have h₁ : x ≤ 210*(m:ℝ) := by
+    have hm := Nat.lt_floor_add_one (x/210)
+    unfold m
+    push_cast
+    linarith
+  have h₂ : 210*(m:ℝ) ≤ x+210 := by
+    have hm := Nat.floor_le (show 0≤x/210 by positivity)
+    unfold m
+    push_cast
+    linarith
+  have hm₀ : 0<m := Nat.succ_pos _
+  have h₃ := h (x:=35*m) (by linarith)
+  have h₄ := h (x:=21*m) (by linarith)
+  have h₅ := (weight_error hm₀).1.trans (cheb m).1
+  have h₆ := (weight_error (Nat.mul_pos (by decide : 0<7) hm₀)).2
+  have h₇ := psi_mono (show x ≤ ↑(30*(7*m):ℕ) by push_cast;linarith)
+  have h₈ := sharpen m
+  have h₉ := (light (x:=210*m) (y:=2*x) (by linarith) (by linarith)).1
+  have h₁₀ := (light (x:=30*m) (y:=2*x) (by linarith) (by linarith)).1
+  have hs : 1000*790 + 267*(i:ℝ) ≤ 1000*j := by exact_mod_cast hj
+  have hi₀ : (1000:ℝ)≤ i := by exact_mod_cast hi'
+  have hi₁ : (i:ℝ)≤1400 := by exact_mod_cast hi
+  push_cast at h₅ h₆ h₇ h₈
+  rw [show (5:ℝ)*(7*m)=35*m by ring,show (3:ℝ)*(7*m)=21*m by ring] at h₈
+  rw [show (30:ℝ)*(7*m)=210*m by ring] at h₆ h₇ h₈
+  linarith only [h₃,h₄,h₅,h₆,h₇,h₈,h₉,h₁₀,h₀,hx,h₂,
+    mul_le_mul_of_nonneg_right h₂ (Nat.cast_nonneg (α:=ℝ) i),
+    mul_le_mul_of_nonneg_right hi₀ hx₀.le,hi₁,mul_le_mul_of_nonneg_right hs hx₀.le,
+    mul_le_mul_of_nonneg_right rates.2 (Nat.cast_nonneg (α:=ℝ) m)]
+
+private theorem upper {x : ℝ} (hx : 10^69 ≤ x) : ψ x ≤ 1079/1000*x := by
+  have h₀ {x : ℝ} (hx : 10^64 ≤ x) : ψ x ≤ (1400:ℝ)/1000*x := by
+    have h₁ := psi_le (show 1≤x by linarith)
+    have h₂ : log 4 ≤ 139/100 := by
+      rw [show (4:ℝ) = 2^2 by norm_num,log_pow]
+      norm_num
+      linarith [log_two_lt_d9]
+    linarith only [h₁,mul_le_mul_of_nonneg_right h₂ (by linarith : 0≤x),
+      (light hx le_rfl).2,hx]
+  have h₁ := @upper_step 1400 1164 64 (by decide) (by decide) (by decide) (by decide) @h₀
+  have h₂ := @upper_step 1164 1101 65 (by decide) (by decide) (by decide) (by decide) h₁
+  have h₃ := @upper_step 1101 1084 66 (by decide) (by decide) (by decide) (by decide) h₂
+  have h₄ := @upper_step 1084 1080 67 (by decide) (by decide) (by decide) (by decide) h₃
+  have h₅ := @upper_step 1080 1079 68 (by decide) (by decide) (by decide) (by decide) h₄
+  simpa only [Nat.cast_ofNat] using h₅ hx
 
 theorem broad {b : ℝ} {p : ℕ} (hb : 1 ≤ b) (hp : (10:ℝ)^69 ≤ p) :
-    b/29 ≤ A211384Box.W b (5*b/4) p := by
+    b/14 ≤ A211384Box.W b (5*b/4) p := by
   have hp₀ : (0:ℝ)<p := by linarith
   have hbp := hp.trans (le_mul_of_one_le_left hp₀.le hb)
-  let m := ⌊b*p/720⌋₊
-  have hl : (m:ℝ)≤b*p/720 := Nat.floor_le (by linarith)
-  have hu : b*p/720 < (m:ℝ)+1 := Nat.lt_floor_add_one _
+  let m := ⌊b*p/24⌋₊
+  have hl : (m:ℝ)≤b*p/24 := Nat.floor_le (by linarith)
+  have hu : b*p/24 < (m:ℝ)+1 := Nat.lt_floor_add_one _
   have hm : (10:ℝ)^64 ≤ m := by linarith
-  have hv := wide hm
-  have h₁ : θ (30*(30*m):ℕ) ≤ θ (5*b/4*p) :=
+  have hm' : 0<m := by exact_mod_cast (by linarith : (0:ℝ)<m)
+  have h₁ : θ (30*m:ℕ) ≤ θ (5*b/4*p) :=
     theta_mono (by push_cast;linarith)
-  have h₂ : θ (b*p) ≤ θ (30*(24*(m+1)):ℕ) := theta_mono (by push_cast;linarith)
+  have h₂ : θ (b*p) ≤ 1079/1000*(b*p) := (theta_le_psi _).trans (upper hbp)
+  have h₃ := psi_sub_theta_le (by push_cast;linarith : (1:ℝ) ≤ ↑(30*m:ℕ))
+  have h₄ := (weight_error hm').1.trans (cheb m).1
+  have he := light (x:=30*m) (y:=30*m) (by linarith) le_rfl
+  push_cast at h₁ h₃ h₄
   rw [mass_eq (by linarith : b<5*b/4),le_div_iff₀ hp₀]
-  linarith
+  linarith only [h₁,h₂,h₃,h₄,he.1,he.2,hu,hm,
+    mul_le_mul_of_nonneg_right rates.1 (Nat.cast_nonneg (α:=ℝ) m)]
 
 end A211384Tight.Cheb
