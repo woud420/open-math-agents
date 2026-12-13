@@ -102,15 +102,17 @@ private theorem fine {A B X Y H : ℕ} (hx : X = Y+1) (hy : 0 < Y)
   refine ⟨?_,?_,?_⟩ <;>
     linarith only [h₁₁,h₃,h₄,h₅,h₇,h₈,h₉,h₁₀,h₂,hbound,hv',hx',hl,hp,hgain,hr]
 
-private theorem fine_residual {A B X Y H : ℕ} (hx : X = Y+1) (hy : 0 < Y)
+theorem fine_residual {A B X Y H : ℕ} (hx : X = Y+1) (hy : 0 < Y)
     (hh : 1 < H) (ha : A = X*(Y*H+1)) (hb : B = Y*(X*H+1))
     (ht : (heightThreshold (1/10000000000000) : ℝ) ≤ L X) (hl : 25000000000000*L 2 ≤ L X)
     (hm : ¬ A < mass (A*B) (X*Y) 5 ^ 10000000000000) :
     let T := (Y*H+1)*(X*H+1)
     let G := radical (Nat.gcd (X*Y) T)
-    ∃ P R D : ℕ, 0 < P ∧ 0 < R ∧ 0 < D ∧
+    let P := ∏ r ∈ outside (A*B) (X*Y) \ light (A*B) (X*Y) 5, r
+    ∃ R D : ℕ, 0 < P ∧ 0 < R ∧ 0 < D ∧
       T = G * P^6 * R ∧ H^2 - 1 = G*D ∧ (R*D)^1000000000 < H := by
   intro T G
+  rw [show A*B=X*Y*T by unfold T;rw [ha,hb];ring]
   let S := X*Y
   let P := ∏ r ∈ outside (S*T) S \ light (S*T) S 5, r
   have ht' : 0 < T := by unfold T; positivity
@@ -128,7 +130,7 @@ private theorem fine_residual {A B X Y H : ℕ} (hx : X = Y+1) (hy : 0 < Y)
     by_contra! hn
     rw [show P=0 by omega] at h₀
     simp at h₀
-  refine ⟨P,R,D,hp,hr,hd,hR,hD,?_⟩
+  refine ⟨R,D,hp,hr,hd,hR,hD,?_⟩
   have h := fine hx hy hh ha hb ht hl hm
   dsimp only at h
   rw [show A*B=S*T by unfold S T; rw [ha,hb]; ring] at h
@@ -212,7 +214,8 @@ theorem fine_scale {A B X Y H m : ℕ} (hx : X = Y+1) (hy : 0 < Y)
       J≤N ∧ D*(Y*H+1)=(H-1)*J*C^6 := by
   let T := (Y*H+1)*(X*H+1)
   let G := radical (Nat.gcd (X*Y) T)
-  obtain ⟨P,R,D,_,hr,hd,hT,hG,hs'⟩ := fine_residual hx hy hh ha hb ht hl hm
+  let P := ∏ r ∈ outside (A*B) (X*Y) \ light (A*B) (X*Y) 5, r
+  obtain ⟨R,D,_,hr,hd,hT,hG,hs'⟩ := fine_residual hx hy hh ha hb ht hl hm
   obtain ⟨_,h₁,h₂⟩ := fine hx hy hh ha hb ht hl hm
   have hg₁ : G ∣ X*Y := (rad_dvd _).trans (Nat.gcd_dvd_left ..)
   have hg₂ : G ∣ T := (rad_dvd _).trans (Nat.gcd_dvd_right ..)

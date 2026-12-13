@@ -77,12 +77,11 @@ private theorem more {T S G R : ℕ} (hs : 0<S)
     rw [Nat.factorization_eq_zero_of_not_dvd hn] at hb
     omega, hr.ne'⟩
 
-theorem sixth_cover {T S U G H R : ℕ} (hu : 0<U) (hs : 0<S)
+theorem sixth_cover_dvd {T S U G R : ℕ} (hu : 0<U) (hs : 0<S)
     (hg : G ∣ S) (hr : 0<R)
     (ht : T = S * (G * (∏ r ∈ outside T S \ light T S 5, r)^6 * R))
-    (hd : U ∣ G * (∏ r ∈ outside T S \ light T S 5, r)^6 * R)
-    (hG : U.gcd G ≤ H+1) :
-    U ≤ (H+1) * (sixthProduct T S U * R)^6 * R := by
+    (hd : U ∣ G * (∏ r ∈ outside T S \ light T S 5, r)^6 * R) :
+    U ∣ (U.gcd G) * (sixthProduct T S U * R)^6 * R := by
   let J := outside T S \ light T S 5
   let J₁ := J.filter (fun r => r ∣ U)
   let J₂ := J.filter (fun r => ¬r ∣ U)
@@ -119,13 +118,20 @@ theorem sixth_cover {T S U G H R : ℕ} (hu : 0<U) (hs : 0<S)
     unfold P sixthProduct
     rw [← Finset.prod_sdiff (f:=fun x => x) hi,mul_comm]
     exact Nat.mul_dvd_mul (dvd_refl _) hk
-  have hz := Nat.mul_pos (sixth_pos T S U) hr
-  have h₀ := Nat.le_of_dvd hz he'
-  have h₁ := Nat.pos_of_dvd_of_pos he' hz
-  have h₂ := Nat.le_of_dvd (Nat.mul_pos (Nat.gcd_pos_of_pos_left _ hu)
-    (Nat.mul_pos (pow_pos h₁ 6) hr)) (isolate hu hu')
-  rw [mul_assoc (H+1)]
-  exact h₂.trans (Nat.mul_le_mul hG (Nat.mul_le_mul_right _ (Nat.pow_le_pow_left h₀ _)))
+  rw [mul_assoc (U.gcd G)]
+  exact (isolate hu hu').trans
+    (Nat.mul_dvd_mul dvd_rfl (Nat.mul_dvd_mul (pow_dvd_pow_of_dvd he' 6) dvd_rfl))
+
+theorem sixth_cover {T S U G H R : ℕ} (hu : 0<U) (hs : 0<S)
+    (hg : G ∣ S) (hr : 0<R)
+    (ht : T = S * (G * (∏ r ∈ outside T S \ light T S 5, r)^6 * R))
+    (hd : U ∣ G * (∏ r ∈ outside T S \ light T S 5, r)^6 * R)
+    (hG : U.gcd G ≤ H+1) :
+    U ≤ (H+1) * (sixthProduct T S U * R)^6 * R := by
+  have h := Nat.le_of_dvd (Nat.mul_pos
+    (Nat.mul_pos (Nat.gcd_pos_of_pos_left _ hu) (pow_pos (Nat.mul_pos (sixth_pos ..) hr) 6)) hr)
+    (sixth_cover_dvd hu hs hg hr ht hd)
+  exact h.trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ hG))
 
 private theorem precise {A B X Y H : ℕ} (hx : X = Y+1) (hy : 0 < Y)
     (hh : 1 < H) (ha : A = X*(Y*H+1)) (hb : B = Y*(X*H+1))

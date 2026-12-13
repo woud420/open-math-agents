@@ -18,7 +18,7 @@ def gapDivisor (q r : ℕ) := if r=2 then q/r else 2*(q/r)
 
 def gapModulus (q : ℕ) := q.primeFactors.lcm (fun r => a (gapDivisor q r))
 
-private theorem gap_divisors {q W : ℕ} (hq : 0<q)
+theorem gap_divisors {q W : ℕ} (hq : 0<q)
     (hw : ∀ r ∈ q.primeFactors, a (gapDivisor q r) ∣ W) :
     q.properDivisors.lcm a ∣ (a q).gcd W ∧
     (2*q).properDivisors.lcm a ∣ (a q).lcm W := by

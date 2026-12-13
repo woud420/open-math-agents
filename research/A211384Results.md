@@ -443,6 +443,25 @@ a [Hessian identity with a uniform gcd bound](A211384ABCHessian.lean),
 [linear factors of binary cubics](A211384ABCCubicSplit.lean) and
 [radical bounds for factors of sixth powers](A211384ABCSixthRad.lean).
 
+Still assuming A ≥ M₅^(10^13), let p+1=2q, E=a(q), W=a(p+1)/E and
+G=E−a(q−1). Suppose q is prime, or G and some J with a(p+1) ≤ Y+JE
+both have 100000000th power at most H.
+[Outer](A211384ABCOuter.lean) proves that a(p+1)/gcd(a(p+1),Y(H+1))
+has 100000000th power greater than H.
+[OuterProduct](A211384ABCOuterProduct.lean) then proves C^2000000000 > H,
+where C is the product of distinct primes dividing a(p+1) but not XY
+with exponent **exactly six in AB**. This locates some of the primes
+from the predecessor B already at index p+1.
+[DiagonalPair](A211384ABCDiagonalPair.lean) and
+[DiagonalGap](A211384ABCDiagonalGap.lean) also prove
+(rad(E) rad(W))^500000000 < X^499999999, including W=K.
+Thus some prime repeats within E or within W. The two conclusions
+alone do not establish that the repeated prime belongs to C.
+
+[UpperCube](A211384ABCPellUpperCube.lean) proves that for any fixed
+positive d,j the equation jr³+4dm²+j=2dm³+(j+d)m has no solutions
+for all sufficiently large m.
+
 [SixthRelative](A211384SixthRelative.lean) compares two exceptional
 steps with bases X,Z and multipliers H < J ≤ 2H. For sufficiently
 large H and |X−Z|¹⁰ ≤ H¹⁹, the gcd of either sixth root from one step

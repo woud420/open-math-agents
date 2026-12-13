@@ -92,6 +92,8 @@ def growth(sources):
                'A211384ABCFineScale', 'A211384ABCHessian',
                'A211384ABCCubicSplit', 'A211384ABCSixthRad',
                'A211384ABCDivisorInterval',
+               'A211384ABCDiagonalGap', 'A211384ABCOuterProduct',
+               'A211384ABCPellUpperCube',
                'A211384ABCRadPair']
     done = set()
     while pending:
