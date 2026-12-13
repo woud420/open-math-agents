@@ -90,6 +90,19 @@ terms exceed T. This uses [divisibility at two earlier indices](A211384Composite
 a [resultant](A211384CompositeResultant.lean), a [sharper estimate](A211384CompositeSharp.lean)
 and [bounds on the quotients](A211384CompositePhi.lean).
 
+At p⁴, [Quartic](A211384ABCQuartic.lean) gives a(p⁴)>X³(Y+⌊√Y⌋)
+at a unit step whenever p is an odd prime with a(p²)>X². If the three
+successive quotients after X are Y+g, Y+w and Y+z, at least one of
+wz, g² and g(w+z) exceeds Y. For 1<g≤Y the second modulus is
+a(p²−1)=Y(Y+g+1). After dividing gwz−1 by Y, the remainder of the
+unit-step equation modulo Y+g+1 gives the obstruction.
+
+For every sufficiently large prime p and **all** even exponents k+2≥4,
+[EvenGap](A211384ABCEvenGap.lean) proves that a unit step implies
+a(p^(k+2)) > X^(k+1)(Y+M) whenever (k+1)Mᵏ ≤ Y. The
+[polynomial estimate](A211384ABCEvenList.lean) uses the same second
+modulus and a divided difference of the product of the last k quotients.
+
 For odd primes p ≤ q ≤ Qp with q sufficiently large and Q^1601 ≤ q,
 [CompositeWindow](A211384CompositeWindow.lean) shows that a unit step at
 pq with p−1 dividing q−1 forces a(pq) ≥ (2a(p)−1)a(q). More generally

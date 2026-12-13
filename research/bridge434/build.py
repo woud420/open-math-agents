@@ -46,6 +46,7 @@ def main():
                         'A211384ABCFineScale', 'A211384ABCHessian',
                         'A211384ABCCubicSplit', 'A211384ABCSixthRad',
                         'A211384ABCDivisorInterval',
+                        'A211384ABCEvenGap',
                         'A211384WideStaggerWidth',
                         'A211384CompositeImproved', 'A211384WideLinearPower',
                         'A211384ABCExponentStep',
