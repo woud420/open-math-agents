@@ -35,6 +35,7 @@ theorem exact_cost {p m : ℕ} (hp : 100≤p) (hs : Squarefree (a p))
   unfold window
   omega
 
+set_option exponentiation.threshold 10000 in
 theorem odd_power_test :
     ∀ᶠ p : ℕ in atTop, ∀ m : ℕ, 11≤ m → Odd m → Squarefree (a p) →
       a (p^2)=a p^m → window p≤a p → GrowthTest p := by

@@ -46,6 +46,7 @@ def main():
                         'A211384ABCFineScale', 'A211384ABCHessian',
                         'A211384ABCCubicSplit', 'A211384ABCSixthRad',
                         'A211384ABCDivisorInterval',
+                        'A211384CompositeImproved', 'A211384WideLinearPower',
                         'A211384ABCExponentStep',
                         'A211384CompositeMass', 'A211384WideLocal',
                         'A211384ABCCommonSize', 'A211384WideBand',

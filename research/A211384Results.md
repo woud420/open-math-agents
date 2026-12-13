@@ -73,6 +73,14 @@ p^(k+1) gives a(p^(k+1)) ≥ a(p)(a(p)−1+t)ᵏ whenever 0 < tᵏ ≤ a(p).
 The successive quotients are a(p)−1 plus positive integers whose product
 is 1 modulo a(p)−1. If that product equals 1, a(p²) = a(p)².
 
+At p³ write X=a(p), Y=X−1 and Φ=p²+p+1. For sufficiently large primes p,
+[CompositeImproved](A211384CompositeImproved.lean) gives a further test
+at a unit step. For any T≥5 with T⁵≤Y, if a(p³) ≤ X²(Y+⌊T³/32⌋), then
+Φ is composite and both its increment and the lcm of its proper-divisor
+terms exceed T. This uses [divisibility at two earlier indices](A211384CompositeTop.lean),
+a [resultant](A211384CompositeResultant.lean), a [sharper estimate](A211384CompositeSharp.lean)
+and [bounds on the quotients](A211384CompositePhi.lean).
+
 For odd primes p ≤ q ≤ Qp with q sufficiently large and Q^1601 ≤ q,
 [CompositeWindow](A211384CompositeWindow.lean) shows that a unit step at
 pq with p−1 dividing q−1 forces a(pq) ≥ (2a(p)−1)a(q). More generally
@@ -297,6 +305,19 @@ second strengthened to A ≤ (a(h)+1)W, A=a(p²), subject to two exceptions.
 
 [WideOdd](A211384WideOdd.lean) removes both exceptions if W ≤ X,
 A=Xᵐ, X squarefree and m odd with m ≥ 11.
+
+Suppose W=X and A=Xᵐ with m≥11. For j dividing p−1 and 1≤t≤j put
+x=a(pj) and y=a(pj+t). For all sufficiently large p,
+[Endpoint](A211384WideEndpoint.lean) and [EndpointGap](A211384WideEndpointGap.lean)
+give one of the following.
+
+* There is a positive u with xu=A−X, yu<A and (y−x)u<X.
+* Some K>X satisfies x²K < (y−x)²A and A^499 < X^1000 K^4100.
+
+At a unit step with p prime and j=t=(p−1)/2, [Linear](A211384WideLinear.lean)
+and [LinearPower](A211384WideLinearPower.lean) strengthen the first alternative.
+Here 2≤u, u divides m, a(j)u divides X−1, and a(2n)=u a(n) throughout
+pj ≤ n ≤ pj+j. A prime in (pj,pj+j] forces 3 to divide u.
 
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
