@@ -3,7 +3,7 @@ import A211384FreeGeneral
 /-!
 # Bounds on both sides of a common factor
 
-For a first composite unit step p² beyond 25 write p+1=2q,
+For a prime square p² with a unit step write p+1=2q,
 X=a(p), Y=a(p−1), E=a(q), F=a(q−1), P=a(p+1), and a(p²−1)=YV.
 Put U=gcd(V,P), W=V/U. Both U and W must be large. In fact, if
 P−X ≤ MF, each must satisfy a cubic inequality involving only
@@ -127,12 +127,11 @@ private theorem upper {K E F X P H M U W : ℕ} (hF : 0 < F) (hE : F < E)
         (Nat.mul_le_mul_left _ (Nat.add_le_add_right hk.le _)) hk.le)
     _ = _ := by unfold D; ring
 
-theorem split {p q U W M : ℕ} (hp : p.Prime) (hq : 26 ≤ q)
+theorem split {p q U W M : ℕ} (hp : p.Prime) (hq : 3 ≤ q)
     (h : p+1=2*q) (hu : a (p^2) = a (p^2-1)+1)
     (hv : U ∣ a (p+1)) (hd : a (p+1) ∣ a (p-1)*U)
     (he : a (p^2-1) = a (p-1)*(W*U))
-    (hM : a (p+1) ≤ a p + M*a (q-1))
-    (hmin : ∀ j : ℕ, 26 ≤ j → j < p^2 → ¬ j.Prime → a j ≠ a (j-1)+1) :
+    (hM : a (p+1) ≤ a p + M*a (q-1)) :
     a p ≤ (M+1)^2*U*(U-1)^2*Nat.gcd (a q) (a (q-1)) ∧
     a p < W^2*(W+1)*M^2*(a q - a (q-1)) ∧
     ∃ K : ℕ, a (p-1) = K*a (q-1) ∧ K ≤ (M+1)*(U-1) ∧ K < W*M ∧
@@ -153,39 +152,26 @@ theorem split {p q U W M : ℕ} (hp : p.Prime) (hq : 26 ≤ q)
     omega
   obtain ⟨k,w,hk,_,hb,_,ha⟩ := A211384SquareInterval.decomposition hp (by omega) hu
   have hV := Nat.eq_of_mul_eq_mul_left (positive _ (by omega : 0 < p-1)) (hb.symm.trans he)
-  have hp2 : p+1 < p^2 := by nlinarith
   have hreg : ¬ (k+w=1 ∧ K=2 ∧ a q=a (q-1)+1) := by
     rintro ⟨hH,hK',hEq⟩
-    have hq' : q.Prime := by
-      by_contra hn
-      exact hmin q hq (by omega) hn hEq
     rw [hH,mul_one,← hp',← sq] at ha
-    have h2 : a p+1 = 2*a q := by rw [hX,hK',hEq]; omega
-    have hbad := A211384Largest.descent hp hq' (by omega) h ha h2
-    apply hmin (q*p) (by nlinarith) (by rw [sq]; exact Nat.mul_lt_mul_of_pos_right (by omega) hp.pos) _ hbad
-    intro hpr
-    rcases (Nat.dvd_prime hpr).mp (dvd_mul_right q p) with h₁|h₁
-    · omega
-    have := Nat.mul_lt_mul_of_pos_left hp.one_lt hq'.pos
+    have hs := A211384ExactThree.lower_unit hp (by omega) h hEq ha
+    rw [hK,hK'] at hs
     omega
   have hlt' : a p+2 ≤ a (p+1) := by
-    by_contra! hh
-    have hc : ¬ (p+1).Prime := by
-      intro hh'
-      have := (Nat.dvd_prime hh').mp (show 2 ∣ p+1 from ⟨q,h⟩)
-      omega
-    exact hmin (p+1) (by omega) hp2 hc (by rw [Nat.add_sub_cancel]; omega)
+    have ht := OMA.A211384.even_after_prime (p+1) (by omega) ⟨q,h⟩ (by simpa using hp)
+    rw [Nat.add_sub_cancel] at ht
+    omega
   have hu0 := Nat.pos_of_mul_pos_left (show 0 < W*U by omega)
   rw [hK] at hd
   obtain ⟨hl₁,hl₂,hl₃⟩ := lower hF hE hK2 hX hu0 hd hPE hlt hM
   obtain ⟨hu₁,hu₂,hu₃⟩ := upper hF hE hK2 hX (by omega) hV hv hPE hlt' hM hreg
   exact ⟨hl₃,hu₃,K,hK,hl₁,hu₁,hl₂,hu₂⟩
 
-theorem common {p q V M : ℕ} (hp : p.Prime) (hq : 26 ≤ q)
+theorem common {p q V M : ℕ} (hp : p.Prime) (hq : 3 ≤ q)
     (h : p+1=2*q) (hu : a (p^2) = a (p^2-1)+1)
     (he : a (p^2-1) = a (p-1)*V)
-    (hM : a (p+1) ≤ a p + M*a (q-1))
-    (hmin : ∀ j : ℕ, 26 ≤ j → j < p^2 → ¬ j.Prime → a j ≠ a (j-1)+1) :
+    (hM : a (p+1) ≤ a p + M*a (q-1)) :
     let U := Nat.gcd V (a (p+1))
     let W := V/U
     a p ≤ (M+1)^2*U*(U-1)^2*Nat.gcd (a q) (a (q-1)) ∧
@@ -202,7 +188,7 @@ theorem common {p q V M : ℕ} (hp : p.Prime) (hq : 26 ≤ q)
     exact Nat.dvd_gcd hP (dvd_mul_left ..)
   have hV : a (p^2-1) = a (p-1)*(W*U) := by
     rw [he,show W*U = V from Nat.div_mul_cancel (Nat.gcd_dvd_left ..)]
-  obtain ⟨h₁,h₂,_⟩ := split hp hq h hu (Nat.gcd_dvd_right ..) hU hV hM hmin
+  obtain ⟨h₁,h₂,_⟩ := split hp hq h hu (Nat.gcd_dvd_right ..) hU hV hM
   exact ⟨h₁,h₂⟩
 
 end A211384FreeCommon

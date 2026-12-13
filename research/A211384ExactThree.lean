@@ -1,5 +1,5 @@
 import A211384ChebPrime
-import A211384ExactNested
+import A211384ExactCover
 import A211384SquareBound
 import A211384Largest
 
@@ -40,10 +40,11 @@ theorem gain {n : ℕ} (hn : 210000000 ≤ n) (j : ℕ) :
     rw [hu,mul_comm _ u]
     exact Nat.mul_le_mul_right _ h₄
 
-theorem lower {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (h : p+1=2*q)
+theorem lower_unit {p q : ℕ} (hp : p.Prime) (hq : 2 ≤ q) (h : p+1=2*q)
+    (hq' : a q = a (q-1)+1)
     (he : a (p^2) = (a p)^2) :
     3*a (q-1) ≤ a (p-1) := by
-  have hp₃ : 3 ≤ p := by have := hq.two_le; omega
+  have hp₃ : 3 ≤ p := by omega
   have hp' : 500000 < p := by
     by_contra! hn
     exact (A211384SquareBound.strict hp hp₃ hn).ne he.symm
@@ -59,7 +60,6 @@ theorem lower {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (h : p+1=2*q)
   apply Nat.mul_le_mul_right
   by_contra! hk
   have hx := OMA.A211384.prime_increment p hp₃ hp
-  have hq' := OMA.A211384.prime_increment q (by omega) hq
   have hb := (A211384SquareInterval.equality hp hp₃
     (A211384GapDescent.equality hp hp₃ he) he).2.1
   rw [show K=2 by omega] at hK
@@ -78,6 +78,14 @@ theorem lower {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (h : p+1=2*q)
   rw [ht,hb] at h₁
   have hh := positive (q*(q-1)) (by omega)
   nlinarith only [hh,hl,h₁]
+
+theorem lower {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (h : p+1=2*q)
+    (he : a (p^2) = (a p)^2) :
+    3*a (q-1) ≤ a (p-1) := by
+  have h₀ := hq.two_le
+  by_cases ht : q=2
+  · exact ((A211384SquareBound.strict hp (by omega) (by omega)).ne he.symm).elim
+  exact lower_unit hp h₀ h (OMA.A211384.prime_increment q (by omega) hq) he
 
 theorem no_double {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (h : p+1=2*q)
     (he : a (p^2) = (a p)^2) : a p+1 ≠ 2*a q := by

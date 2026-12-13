@@ -99,11 +99,15 @@ At a unit step, A = X(YH+1) and B = Y(XH+1) with H ≥ 1. Put V = XH+1.
 - [FreeResidue](A211384FreeResidue.lean) gives 6 ∣ Y, 216 ∣ B and
   H+2 ≡ X modulo 216/gcd(216,Y). Either X ≡ 1 modulo 54 or H ≡ 2 modulo 3.
 - [FreeSemi](A211384FreeSemi.lean) proves V has at least three prime factors
-  counted with multiplicity. For a first composite counterexample p² after 25,
-  let q = (p+1)/2 ≥ 26, E = a(q), F = a(q−1) and choose M with a(p+1) ≤ X+MF.
+  counted with multiplicity. For every prime-square unit step with p ≥ 5,
+  let q = (p+1)/2, E = a(q), F = a(q−1) and choose M with a(p+1) ≤ X+MF.
   [FreeCommon](A211384FreeCommon.lean) splits V at U = gcd(V,a(p+1)).
   Writing W = V/U gives both X ≤ (M+1)²U(U−1)²gcd(E,F) and
   X < W²(W+1)M²(E−F). These bounds allow large U and W simultaneously.
+  If V=ℓr with r prime, [FreeGeneral](A211384FreeGeneral.lean) separates
+  the cases according to where r occurs. When q ≥ 5 is prime,
+  [FreeLargest](A211384FreeLargest.lean) gives a(q) ≤ 4ℓ(ℓ−1) and
+  X ≤ 16ℓ(ℓ−1)², with no assumption of minimality.
 - [ResidueCRT](A211384ResidueCRT.lean) computes the shared divisor
   gcd(XY,(YH+1)(XH+1)) = gcd(XY,H+X+Y).
   [ResidueLift](A211384ResidueLift.lean) uses a third power of Y to constrain
@@ -437,13 +441,12 @@ build_a211384 Million MillionBound MillionData MillionLinks MillionBatch{01..15}
   MillionBatch{16..19} MillionChecked
 build_a211384 FreeResidue ResidueJoint ResidueCRT ResidueLift ResidueRigid \
   ResidueFourth ResidueFifth ResiduePair ResidueQuartic ResidueDisparity \
-  ResiduePell FreeJump FreeSparse FreeSemi FreeLargest FreeGeneral FreeCommon \
-  Reverse FourBoxes Extended ResidueBound
-build_a211384 ExactCover ExactHalf LowPredecessor LowHalf SixthGap \
+  ResiduePell FreeJump FreeSparse FreeSemi Reverse FourBoxes Extended ResidueBound
+build_a211384 ExactCover ChebFloor ChebWeight ChebPrime ExactThree \
+  FreeLargest FreeGeneral FreeCommon ExactHalf LowPredecessor LowHalf SixthGap \
   SixthSplit SixthSquare ExactScale ExactVieta LowGap LowMass SixthCount \
   SixthScaled ExactLattice ExactOrbit LowBound LowMaximal SixthCube \
-  ExactShort ExactNested ChebFloor ChebWeight ChebPrime ExactThree \
-  LowSharp LowExact SixthTwist ExactDouble \
+  ExactShort ExactNested LowSharp LowExact SixthTwist ExactDouble \
   ExactMiddle LowTrichotomy SixthInterval ExactCRT ExactDrop ExactSecond \
   LowSieve ExactChain ExactAfter ExactParity LowTail ExactQuarter \
   LowPrefix ExactFall LowIntersection ExactPrevious LowFresh ExactFactor \

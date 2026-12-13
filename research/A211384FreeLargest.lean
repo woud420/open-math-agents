@@ -1,12 +1,12 @@
 import A211384FreeSemi
-import A211384Largest
+import A211384ExactThree
 
 /-!
 # A largest-prime obstruction for the unrestricted normalized predecessor
 
 At a prime upper half-index q=(p+1)/2, take any prime factor r of
-V=a(p²−1)/a(p−1)=XH+1 and write V=lr. Unless a smaller composite unit
-step occurs, l must satisfy a(q) ≤ 4l(l−1) and X ≤ 16l(l−1)².
+V=a(p²−1)/a(p−1)=XH+1 and write V=lr. At any such unit step,
+l must satisfy a(q) ≤ 4l(l−1) and X ≤ 16l(l−1)².
 This has no prime-power hypothesis on a(p²) and no bound on H.
 -/
 
@@ -49,10 +49,10 @@ private theorem away {K E X P l : ℕ} (hE : 5 ≤ E) (hK : 2 ≤ K)
     _ ≤ 4*(l-1)*(4*l*(l-1)) := Nat.mul_le_mul h5 h6
     _ = _ := by ring
 
-theorem bound {p q l r : ℕ} (hp : p.Prime) (hq : q.Prime) (hq5 : 5 ≤ q)
+theorem unconditional {p q l r : ℕ} (hp : p.Prime) (hq : q.Prime) (hq5 : 5 ≤ q)
     (h : p+1=2*q) (hu : a (p^2) = a (p^2-1)+1)
     (hr : r.Prime) (he : a (p^2-1) = a (p-1)*(l*r)) :
-    (a q ≤ 4*l*(l-1) ∧ a p ≤ 16*l*(l-1)^2) ∨ a (q*p) = a (q*p-1)+1 := by
+    (a q ≤ 4*l*(l-1) ∧ a p ≤ 16*l*(l-1)^2) := by
   have hp' := OMA.A211384.prime_increment p (by omega) hp
   have hq' := OMA.A211384.prime_increment q (by omega) hq
   have hE : 5 ≤ a q := (show 5 ≤ q by omega).trans (increasing.id_le q)
@@ -87,7 +87,7 @@ theorem bound {p q l r : ℕ} (hp : p.Prime) (hq : q.Prime) (hq5 : 5 ≤ q)
     · obtain ⟨hH,hK'⟩ := A211384FreeSemi.force hE3 hE hX hw.1 (by omega)
         hV hl hr hrp hPE hP3 hlt hup
       rw [hH,mul_one,← hp',← sq] at ha
-      exact Or.inr (A211384Largest.descent hp hq (by omega) h ha (by rw [hX,hK']; omega))
+      exact (A211384ExactThree.no_double hp hq h ha (by rw [hX,hK']; omega)).elim
     have hd : a (p+1) ∣ a (p-1)*l*r := by
       rw [mul_assoc,← he]
       apply term_dvd
@@ -96,7 +96,7 @@ theorem bound {p q l r : ℕ} (hp : p.Prime) (hq : q.Prime) (hq5 : 5 ≤ q)
     have hd' := (hr.coprime_iff_not_dvd.mpr hrp).symm.dvd_of_dvd_mul_right hd
     have hy : a (p-1) = K*(a q-1) := by omega
     rw [hy] at hd'
-    exact Or.inl (away hE hw.1 hX hlo hd' hPE hlt hup)
+    exact (away hE hw.1 hX hlo hd' hPE hlt hup)
   have h2 := hr.two_le
   have hr' : r ≤ 2*(l-1) := by omega
   have hmin : l*r ≤ 2*l*(l-1) := by
@@ -106,7 +106,13 @@ theorem bound {p q l r : ℕ} (hp : p.Prime) (hq : q.Prime) (hq5 : 5 ≤ q)
   have hpq := increasing (show q < p by omega)
   have h₁ := Nat.le_mul_of_pos_right (2*l*(l-1)) (by omega : 0 < l-1)
   rw [show 16*l*(l-1)^2=8*(2*l*(l-1)*(l-1)) by ring,show 4*l*(l-1)=2*(2*l*(l-1)) by ring]
-  exact Or.inl ⟨by omega,by omega⟩
+  exact ⟨by omega,by omega⟩
+
+theorem bound {p q l r : ℕ} (hp : p.Prime) (hq : q.Prime) (hq5 : 5 ≤ q)
+    (h : p+1=2*q) (hu : a (p^2) = a (p^2-1)+1)
+    (hr : r.Prime) (he : a (p^2-1) = a (p-1)*(l*r)) :
+    (a q ≤ 4*l*(l-1) ∧ a p ≤ 16*l*(l-1)^2) ∨ a (q*p) = a (q*p-1)+1 :=
+  Or.inl (unconditional hp hq hq5 h hu hr he)
 
 theorem minimal {p q l r : ℕ} (hp : p.Prime) (hq : q.Prime) (hq5 : 5 ≤ q)
     (h : p+1=2*q) (hu : a (p^2) = a (p^2-1)+1)

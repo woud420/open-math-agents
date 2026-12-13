@@ -3,7 +3,7 @@ import A211384FreeLargest
 /-!
 # Largest prime factor with arbitrary half-index
 
-Assume a prime square p² is the first composite unit step beyond 25.
+Assume a unit step at a prime square p².
 Write q=(p+1)/2, F=a(q−1), E=a(q), X=a(p), Y=a(p−1), P=a(p+1).
 Let M be any integer for which P−X ≤ MF. If B=a(p²−1)=Yℓr with r
 prime then X has an explicit upper bound depending only on ℓ, M, E−F,
@@ -122,11 +122,10 @@ private theorem away {K E F X P M l : ℕ} (hF : 0 < F) (hE : F < E)
     _ ≤ (M+1)*(l-1)*((M+1)*(l-1)*l*E.gcd F) := Nat.mul_le_mul h5 h6
     _ = _ := by ring
 
-theorem alternatives {p q l r M : ℕ} (hp : p.Prime) (hq : 26 ≤ q)
+theorem alternatives {p q l r M : ℕ} (hp : p.Prime) (hq : 3 ≤ q)
     (h : p+1=2*q) (hu : a (p^2) = a (p^2-1)+1)
     (hr : r.Prime) (he : a (p^2-1) = a (p-1)*(l*r))
-    (hM : a (p+1) ≤ a p + M*a (q-1))
-    (hmin : ∀ j : ℕ, 26 ≤ j → j < p^2 → ¬ j.Prime → a j ≠ a (j-1)+1) :
+    (hM : a (p+1) ≤ a p + M*a (q-1)) :
     (r ∣ a q ∧ a p < l*(l+1)*(a q - a (q-1))) ∨
     (r ∣ a (p+1) ∧ a p < l*(l+1)*M) ∨
     (¬ r ∣ a (p+1) ∧ a p ≤ (M+1)^2*l*(l-1)^2*Nat.gcd (a q) (a (q-1))) := by
@@ -147,36 +146,23 @@ theorem alternatives {p q l r M : ℕ} (hp : p.Prime) (hq : 26 ≤ q)
   obtain ⟨k,w,hk,_,hb,_,ha⟩ := A211384SquareInterval.decomposition hp (by omega) hu
   have hV := Nat.eq_of_mul_eq_mul_left (positive _ (by omega : 0 < p-1)) (hb.symm.trans he)
   have hlo : 0 < l := Nat.pos_of_mul_pos_right (show 0 < l*r by omega)
-  have hp2 : p+1 < p^2 := by nlinarith
   by_cases hreq : r ∣ a q
   · left
     refine ⟨hreq,?_⟩
     rcases half hF hE hK2 hX (by omega) hV hreq with hle|⟨hH,hK',hEq⟩
     · exact hle
-    have hq' : q.Prime := by
-      by_contra hn
-      exact hmin q hq (by omega) hn hEq
     rw [hH,mul_one,← hp',← sq] at ha
-    have h2 : a p+1 = 2*a q := by rw [hX,hK',hEq]; omega
-    have hbad := A211384Largest.descent hp hq' (by omega) h ha h2
-    exfalso
-    apply hmin (q*p) (by nlinarith) (by rw [sq]; exact Nat.mul_lt_mul_of_pos_right (by omega) hp.pos) _ hbad
-    intro hpr
-    rcases (Nat.dvd_prime hpr).mp (dvd_mul_right q p) with h₁|h₁
-    · omega
-    have := Nat.mul_lt_mul_of_pos_left hp.one_lt hq'.pos
+    have hs := A211384ExactThree.lower_unit hp (by omega) h hEq ha
+    rw [hK,hK'] at hs
     omega
   right
   by_cases hrp : r ∣ a (p+1)
   · left
     have hdp := (hr.coprime_iff_not_dvd.mpr hreq).mul_dvd_of_dvd_of_dvd hrp hPE
     have hlt' : a p+2 ≤ a (p+1) := by
-      by_contra! hh
-      have hc : ¬ (p+1).Prime := by
-        intro hh'
-        have := (Nat.dvd_prime hh').mp (show 2 ∣ p+1 from ⟨q,h⟩)
-        omega
-      exact hmin (p+1) (by omega) hp2 hc (by rw [Nat.add_sub_cancel]; omega)
+      have ht := OMA.A211384.even_after_prime (p+1) (by omega) ⟨q,h⟩ (by simpa using hp)
+      rw [Nat.add_sub_cancel] at ht
+      omega
     exact ⟨hrp,multiple hF hE (by omega) hV hrp
       (Nat.le_of_dvd (by omega) hdp) hlt' hM⟩
   right
