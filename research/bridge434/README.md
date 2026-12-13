@@ -65,6 +65,9 @@ step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
   divisors in the inherited terms and multiplier when the product of
   primes of multiplicity at most five outside XY is small. In this
   range the multiplier H determines the prime p.
+* [A211384ABCPellConclusion](../A211384ABCPellConclusion.lean)
+  removes all the stopping cases for bounded H. The size condition
+  and the alternative of a large product of simple primes remain.
 
 These are necessary conditions. They do not exclude every prime square.
 

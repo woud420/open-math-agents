@@ -223,6 +223,12 @@ and v² divides H, then (uv)²⁰⁰ < H. This applies in particular to u²
 dividing a(d) at any divisor d of p−1. By [SixthCompare](A211384SixthCompare.lean),
 two such exceptional primes with the same multiplier must coincide.
 The comparison allows different twists for the two primes.
+[SixthRays](A211384SixthRays.lean) shows that two distinct sufficiently
+large multipliers have ratio with arbitrarily large reduced numerator
+when the larger multiplier is in the numerator. For each fixed pair
+of positive integers m,n, [SixthShiftLoss](A211384SixthShiftLoss.lean)
+bounds the product of the radicals of mH−n and mH+n below by H^1.97
+for all sufficiently large such H.
 
 [SixthTransfer](A211384SixthTransfer.lean) proves a **conditional** restriction.
 Write U = YH+1, V = XH+1, UV = GP⁶R and H²−1 = GD as in the residual
@@ -264,6 +270,15 @@ with parameter P > (200H)^(100m). For H ≤ C the depth starts at 4.
 depths 3 through min(12,n+2) and gives exponent 123. These are
 alternatives. The proofs use the [descent](A211384BoxChain.lean)
 and run with the combined development.
+
+For H ≤ C, [ABCPellConclusion](A211384ABCPellConclusion.lean)
+now eliminates **all** of the short stopping orbits from the
+multiplicity-one alternative. Thus for every fixed n and C, eventually
+E^(n+1) < H^(n+1) K^(n+2) or A < M₁^145. The proof uses explicit
+[cubic factors and Bézout identities](A211384ABCPellSmall.lean)
+and a [depressed cubic estimate](A211384BoxDepressed.lean).
+The height threshold in this argument depends on the coefficients.
+For H ≤ pᴰ it leaves possible stopping depths 3 through 7 with H > C.
 
 ## Counting results
 
@@ -384,7 +399,8 @@ lake build OAI.NumberTheory.ABC.Effective.Main
 build_a211384 ABCSequence ABCRadical ABCSquare ABCPredecessor ABCCross \
   ABCFresh ABCOutside ABCSix ABCMass ABCTwo ABCRange ABCWindow ABCSlack \
   ABCResidual ABCDifference ABCDepressed ABCThin ABCCubic ABCHeight \
-  BoxCubic ABCNonsplit ABCRoots ABCEarly SixthCompare SixthRatio
+  BoxCubic ABCNonsplit ABCRoots ABCEarly SixthCompare SixthRatio \
+  SixthLogarithm SixthRays SixthShift SixthPeak SixthShiftLoss
 printf '%s\n' 'import A211384ABCSix' \
   '#print axioms A211384ABC.eventually_six' \
   '#print axioms A211384ABC.eventually_not_power' | lake env lean --stdin
