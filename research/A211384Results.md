@@ -58,6 +58,15 @@ the one at n. This leaves exactly 1.
 The descent leaves prime squares and indices without the paired divisor
 conditions. A unit step alone also does not imply that a(n) is a prime power.
 
+[CompositeProduct](A211384CompositeProduct.lean) removes the prime-power
+term hypothesis in the product bound for odd unit steps whenever every
+prime p dividing n has p−1 dividing n−1. In particular a(p)ᵏ ≤ a(pᵏ)
+at any unit step with odd prime base. Even without a unit step,
+[CompositeCube](A211384CompositeCube.lean) gives
+a(p)⁵ ≤ a(p)a(p²)² ≤ a(p³)² at every odd prime. The proof uses the
+terms at p²(p−1) and p(p²−1). The two gcds lost in forming the products
+are coprime and both divide the rounding gap at p².
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -205,6 +214,15 @@ d ≥ 2, there are arbitrarily large N with an integer t > 1 satisfying
 ⌊log₂ t⌋ᵈ ≥ ⌊log₂ N⌋^(d−1) and t a(tN)² < a(N²). Throughout the entire
 interval N ≤ m ≤ tN this gives t a(m)² < a(m²), including composite m.
 
+For fixed β > 1, ε > 0 and natural D, [WideLocal](A211384WideLocal.lean)
+gives a necessary condition for a(p²)−a(p(p−1)) ≤ a(p)ᴰ for every
+sufficiently large integer p. Write L(i) = log a(i) and
+b = ⌊p²/2⌋−⌊p/4⌋. Then 2L(b) < (1+ε)L(p²) or some i with p ≤ i ≤ p²/2
+satisfies L(2i) < β L(i). The proof uses an [averaging argument](A211384WideRough.lean),
+a [bound on the rounding cost](A211384WideDouble.lean) and
+[comparison at doubled indices](A211384WideWindow.lean).
+These theorems use the [combined build](bridge434/README.md).
+
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
 a set S of primes q in [n,p) with gcd(X,a(q)a(q−1)) ≤ G satisfies
@@ -229,6 +247,13 @@ finite computations do not cover the interval up to that threshold.
   rad(a(n−1))² ≤ a(n−1), n must be p² for a prime p, with X prime
   and a(n)=X². [ABCCross](A211384ABCCross.lean) bounds the sum of
   a(p+s)−X+1 for 2 ≤ s, s² ≤ p, p+s prime by a strict upper bound X.
+
+For any sufficiently large composite unit step n, let Pⱼ be the product
+of the distinct prime factors of a(n)a(n−1) outside a(minFac(n)) with
+multiplicity at most j in the product. [CompositeMass](A211384CompositeMass.lean)
+gives a(n) < P₃⁷. If n has at least three prime factors counted with
+multiplicity, it gives a(n) < P₂¹¹. The excluded term here is just
+a(minFac(n)), so the result at n=p² allows primes dividing a(p−1).
 
 For unrestricted unit steps at p² the following results use both
 B+1 = A and (YH+1)+H = XH+1. Let N be the product of all distinct

@@ -47,6 +47,7 @@ def main():
                         'A211384ABCCubicSplit', 'A211384ABCSixthRad',
                         'A211384ABCDivisorInterval',
                         'A211384ABCExponentStep',
+                        'A211384CompositeMass', 'A211384WideLocal',
                         'A211384ABCCubeRange',
                         'A211384ABCUpperFactors', 'A211384ABCPellUpperCount',
                         'A211384ABCRepeatedOld',
