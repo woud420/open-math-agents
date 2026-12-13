@@ -396,6 +396,14 @@ steps with bases X,Z and multipliers H < J ≤ 2H. For sufficiently
 large H and |X−Z|¹⁰ ≤ H¹⁹, the gcd of either sixth root from one step
 with either root at the other has fortieth power less than H.
 
+The [coloring argument](A211384BoxColor.lean) selects primes whose terms
+are coprime to each other's predecessors. The [cost of separated pairs](A211384BoxColorCross.lean)
+gives a [recurrence](A211384BoxColorCount.lean) for sufficiently large
+k and d=⌊k/20000⌋. Either a(2ᵏ)>dᵈ or a(4ᵏ)>2ᵈa(2ᵏ⁻¹)².
+[BoxColorGrowth](A211384BoxColorGrowth.lean) deduces bᵇ ≤ a(n)^262144
+for b=⌊log₂ n⌋ and all sufficiently large n. This gives a quantitative
+superpolynomial lower bound without a unit-step assumption.
+
 ## Counting results
 
 [Single](A211384Single.lean) bounds the number of powers of each fixed prime
@@ -540,7 +548,8 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxVariable BoxConstants BoxGrowth BoxBudget BoxScaled BoxConclusion \
   BoxPacking ShiftBox BoxCount ShiftCover BoxDensity ShiftGrowth BoxScales \
   ShiftPrefix ShiftPrime ShiftAbel ShiftTransfer ShiftFejer ShiftVariable \
-  ShiftInterval BoxTransverse BoxLargest ShiftQuotient ShiftMargin BoxHalf BoxHalfStep \
+  ShiftInterval BoxTransverse BoxLargest \
+  BoxColor BoxColorCross BoxColorCount BoxColorGrowth ShiftQuotient ShiftMargin BoxHalf BoxHalfStep \
   BoxFactors BoxHalfBound BoxCubic BoxChain
 ```
 
