@@ -1,4 +1,5 @@
 import A211384TightBilinear
+import A211384TightMoments
 
 /-!
 # Vaughan's identity with the block length equal to the cutoff
@@ -13,11 +14,11 @@ open A211384Box A211384Vaughan Finset ArithmeticFunction
 open scoped ComplexConjugate ArithmeticFunction.zeta
 set_option maxHeartbeats 1500000
 
-variable {b c : ℝ} {p K d e L R N δ j : ℕ} {h : ℤ}
+variable {b c : ℝ} {p K d e L R N δ j : ℕ} {h : ℝ}
 
 private theorem light (A : Parameters b c p K h) :
-    ‖bilinear b c h p (smallMu K) log‖ ≤ 2400 * budget c p ^ 2 / K ∧
-    ‖bilinear b c h p (smallPair K) ζ‖ ≤ 2400 * budget c p ^ 2 / K := by
+    ‖bilinear b c h p (smallMu K) log‖ ≤ 4 * budget c p ^ 2 / K ∧
+    ‖bilinear b c h p (smallPair K) ζ‖ ≤ 4 * budget c p ^ 2 / K := by
   constructor
   · apply rows_le A.hp A.positive (by norm_num)
     intro d hd hne
@@ -51,14 +52,14 @@ private theorem light (A : Parameters b c p K h) :
   exact mul_le_mul ((smallPair_bound ..).trans (log_le_budget (by omega) hd₀))
     (short_row A hd₀ hd' le_rfl le_rfl) (norm_nonneg _) (budget_pos ..).le
 
-private def row (b c : ℝ) (h : ℤ) (p K δ : ℕ) (g : ℕ → ℝ) (d m : ℕ) : ℂ :=
+private def row (b c : ℝ) (h : ℝ) (p K δ : ℕ) (g : ℕ → ℝ) (d m : ℕ) : ℂ :=
   if K < d ∧ m ∈ J b c p δ d then (g d:ℂ)*E (h*phase p (d*m)) else 0
 
-private def tri (b c : ℝ) (h : ℤ) (p K δ : ℕ) (f g : ℕ → ℝ) :=
+private def tri (b c : ℝ) (h : ℝ) (p K δ : ℕ) (f g : ℕ → ℝ) :=
   (∑ j ∈ range (⌊c*p⌋₊+1), ∑ m ∈ Ioc 0 ⌊c*p⌋₊,
     (f m:ℂ)*∑ d ∈ S K ⌊c*p⌋₊ j, row b c h p K δ g d m) / (p:ℂ)
 
-private theorem regroup (b c : ℝ) (h : ℤ) (p K δ : ℕ) (f g : ℕ → ℝ) :
+private theorem regroup (b c : ℝ) (h : ℝ) (p K δ : ℕ) (f g : ℕ → ℝ) :
     tri b c h p K δ f g =
       ∑ m ∈ Ioc 0 ⌊c*p⌋₊, ∑ d ∈ Ioc 0 ⌊c*p⌋₊,
         (f m:ℂ)*row b c h p K δ g d m / (p:ℂ) := by
@@ -70,7 +71,7 @@ private theorem regroup (b c : ℝ) (h : ℤ) (p K δ : ℕ) (f g : ℕ → ℝ)
   intro m _
   rw [← mul_sum, sum_fiberwise_of_maps_to (g:=fun d => d/K) hmap, mul_sum, Finset.sum_div]
 
-private theorem split_tri (b c : ℝ) (h : ℤ) (p K : ℕ) (f g : ArithmeticFunction ℝ)
+private theorem split_tri (b c : ℝ) (h : ℝ) (p K : ℕ) (f g : ArithmeticFunction ℝ)
     (hf : ∀ n ≤ K, f n = 0) (hg : ∀ n ≤ K, g n = 0) :
     bilinear b c h p f g =
       tri b c h p K 0 f g + tri b c h p K 1 g f := by
@@ -203,7 +204,7 @@ private theorem row_diag (hc : 0 < c) (g : ℕ → ℝ) :
 
 private theorem row_off (A : Parameters b c p K h) (hde : d < e) (he : e ≤ d+K) (g : ℕ → ℝ) :
     ‖corr (Ioc 0 ⌊c*p⌋₊) (row b c h p K δ g) d e‖ ≤
-      (2400 * p / K) * (|g d|^2/d + |g e|^2/e) := by
+      (4 * p / K) * (|g d|^2/d + |g e|^2/e) := by
   have hK := A.positive
   by_cases hd : K < d
   case neg =>
@@ -217,7 +218,7 @@ private theorem row_off (A : Parameters b c p K h) (hde : d < e) (he : e ≤ d+K
   rcases (J b c p δ d ∩ J b c p δ e).eq_empty_or_nonempty with h₀|⟨m,hm⟩
   · rw [h₀,sum_empty,norm_zero,mul_zero]
     positivity
-  have hep : (e:ℝ)^2 ≤ 12 * p := by
+  have hep : (e:ℝ)^2 ≤ 5 * p := by
     obtain ⟨hem,htm⟩ := (mem_J he').mp (mem_inter.mp hm).2
     have hce : e^2 ≤ ⌊c*p⌋₊ := by
       rw [sq]
@@ -231,19 +232,35 @@ private theorem row_off (A : Parameters b c p K h) (hde : d < e) (he : e ≤ d+K
       (le_max_of_le_left (le_max_right _ _)) (min_le_left _ _)) (by positivity)).trans ?_
   have hw := weight_pair hd' hde (he.trans (Nat.add_le_add_left hkd d)) (g d) (g e)
   apply le_trans _ (mul_le_mul_of_nonneg_left hw (by positivity :
-    (0:ℝ) ≤ 2400 * p / K))
+    (0:ℝ) ≤ 4 * p / K))
   apply le_of_eq
   ring
 
 
+private theorem normalize {S : ℂ} {c D : ℝ} {p K : ℕ} {F G : ℝ}
+    (hc : 0 < c) (hD : 0 ≤ D) (hp : 0 < p)
+    (hf : F ≤ 2 * budget c p ^ 2) (hg : G ≤ 2 * budget c p ^ 2) (hg₀ : 0 ≤ G)
+    (hs : ‖S‖^2 ≤ 2*(c*p/K)*F*(D*p*G)) :
+    ‖S / (p:ℂ)‖^2 ≤ 8*c*D * (budget c p ^ 4 / K) := by
+  rw [norm_div, Complex.norm_natCast, div_pow]
+  apply (div_le_div_of_nonneg_right hs (by positivity)).trans
+  calc
+    _ ≤ 2*(c*p/K)*(2*budget c p ^ 2)*(D*p*(2*budget c p ^ 2))/(p:ℝ)^2 := by
+      apply div_le_div_of_nonneg_right _ (by positivity)
+      exact mul_le_mul (mul_le_mul_of_nonneg_left hf (by positivity))
+        (mul_le_mul_of_nonneg_left hg (by positivity)) (by positivity) (by positivity)
+    _ = _ := by
+      rw [div_eq_iff (by positivity)]
+      ring
+
 private theorem tri_bound (A : Parameters b c p K h) (δ : ℕ) {f g : ℕ → ℝ}
-    (hf : moment ⌊c*p⌋₊ f ≤ budget c p ^ 4) (hg : moment ⌊c*p⌋₊ g ≤ budget c p ^ 4) :
-    ‖tri b c h p K δ f g‖^2 ≤ 120000 * (budget c p^8/K) := by
+    (hf : moment ⌊c*p⌋₊ f ≤ 2 * budget c p ^ 2) (hg : moment ⌊c*p⌋₊ g ≤ 2 * budget c p ^ 2) :
+    ‖tri b c h p K δ f g‖^2 ≤ 520 * (budget c p^4/K) := by
   have hc := A.hc
   have hk := A.positive
   have hb := budget_pos c p
-  apply le_trans (b:= 2*c*(c+2*2400) * (budget c p^8/K))
-  · apply normalized A.hc (by positivity) A.hp hf hg (moment_nonneg _ _)
+  apply le_trans (b:= 8*c*(c+2*4) * (budget c p^4/K))
+  · apply normalize A.hc (by positivity) A.hp hf hg (moment_nonneg _ _)
     apply block hk (Nat.floor_le (by positivity))
     · intro j _
       rw [add_mul,mul_assoc 2]
@@ -272,27 +289,30 @@ private theorem tri_bound (A : Parameters b c p K h) (δ : ℕ) {f g : ℕ → �
   nlinarith [A.upper]
 
 theorem wave_small (A : Parameters b c p K h)
-    (hl : budget c p^8 / K ≤ 1 / (10:ℝ)^26) :
-    ‖wave b c h p Λ‖ ≤ 4 / 10^10 := by
+    (hb' : 30 ≤ budget c p) (hl : budget c p^4 / K ≤ 1 / (4*10^12)) :
+    ‖wave b c h p Λ‖ ≤ 24 / 10^6 := by
   have hN := A.positive.trans_le (A.cut.trans (Nat.floor_mono
     (mul_le_mul_of_nonneg_right A.ordered.le (Nat.cast_nonneg p))))
   have hk := A.positive
   have hb := budget_one c p
-  have h₀ : 2400 * budget c p^2 / K ≤ 1/10^10 := by
+  have h₀ : 4 * budget c p^2 / K ≤ 1/10^7 := by
     rw [mul_div_assoc]
     have hl' := (div_le_div_of_nonneg_right (pow_le_pow_right₀ hb
-      (by decide : 2≤8)) (Nat.cast_nonneg (α:=ℝ) K)).trans hl
+      (by decide : 2≤4)) (Nat.cast_nonneg (α:=ℝ) K)).trans hl
     linarith only [hl']
   have h₁ := (light A).1.trans h₀
   have h₂ := (light A).2.trans h₀
-  have f := longMu_budget K hN
-  have g := high_budget K hN
+  have hp : K^6≤p := (Nat.le_mul_of_pos_left _ (by decide : 0<10^14)).trans A.size
+  have hu : K^6≤⌊c*p⌋₊ := Nat.le_floor (le_trans (by exact_mod_cast hp)
+    (le_mul_of_one_le_left (by positivity) (A.lower.trans A.ordered.le)))
+  have f := Moments.mu hk hu hb'
+  have g := Moments.high_log K hN
   have h₃ := le_of_sq_le_sq ((tri_bound A 0 f g).trans (by
-    linarith only [hl] : 120000 * (budget c p^8/K) ≤ (1/10^10)^2))
-    (by norm_num : (0:ℝ) ≤ 1/10^10)
+    linarith only [hl] : 520 * (budget c p^4/K) ≤ (115/10^7)^2))
+    (by norm_num : (0:ℝ) ≤ 115/10^7)
   have h₄ := le_of_sq_le_sq ((tri_bound A 1 g f).trans (by
-    linarith only [hl] : 120000 * (budget c p^8/K) ≤ (1/10^10)^2))
-    (by norm_num : (0:ℝ) ≤ 1/10^10)
+    linarith only [hl] : 520 * (budget c p^4/K) ≤ (115/10^7)^2))
+    (by norm_num : (0:ℝ) ≤ 115/10^7)
   rw [wave_split c h A.cut,wave_mul,wave_mul,wave_mul,split_tri _ _ _ _ K _ _
       (fun _ hn => longMu_zero hn) (fun _ hn => high_zero _ hn)]
   refine ((norm_add_le ..).trans (add_le_add (norm_sub_le ..) (norm_add_le ..))).trans ?_

@@ -1,7 +1,7 @@
 import A211384BoxEffective
 
 /-!
-# An elementary three-halves prime interval
+# An elementary five-fourths prime interval
 
 The factorial quotient at 30m, 15m, 10m, 6m and m gives the first
 Chebyshev weight. Its value is zero or one on each prime power, and
@@ -163,16 +163,42 @@ theorem weight_error {m : ℕ} (hm : 0 < m) :
 
 open A211384Effective
 
-private theorem light {x y : ℝ} (hx : 10^180 ≤ x) (hy : x ≤ y) :
-    log x + 1 ≤ y/10^20 ∧ 2 * √x * log x ≤ y/10^20 := by
-  have h₀ : 1 ≤ x := (by norm_num : (1:ℝ)≤10^180).trans hx
-  have h := theta_gap hx
+theorem theta_error {x : ℝ} (hx : 10^64 ≤ x) :
+    Real.log (x+2) + 2 * Real.sqrt x * Real.log x ≤ x / 10^12 := by
+  have h₀ : 1 ≤ x := (by norm_num : (1:ℝ) ≤ 10^64).trans hx
+  have hx₀ : 0 < x := by linarith
+  let y := x^((4:ℝ)⁻¹)
+  have hy : y^4 = x := by
+    simpa [y] using Real.rpow_inv_natCast_pow hx₀.le (by decide : 4≠0)
+  have hy₀ : 10^16 ≤ y := by
+    apply le_of_pow_le_pow_left₀ (n:=4) (by decide) (by unfold y; positivity)
+    rw [hy,←pow_mul]
+    exact hx
+  have ht : Real.log x ≤ 4*y := by
+    have h := Real.log_le_rpow_div hx₀.le (by norm_num : 0 < (4:ℝ)⁻¹)
+    rwa [div_inv_eq_mul,mul_comm] at h
+  have hl := Real.log_le_log (by positivity : 0 < x+2) (by linarith : x+2 ≤ 3*x)
+  rw [Real.log_mul (by norm_num) hx₀.ne'] at hl
+  have hr : Real.sqrt x = y^2 := by rw [←hy,show y^4=(y^2)^2 by ring,
+    Real.sqrt_sq (by positivity)]
+  rw [hr]
+  have he := mul_le_mul_of_nonneg_left ht (show 0 ≤ 2*y^2 by positivity)
+  have hy₁ : 1 ≤ y := (by norm_num : (1:ℝ) ≤ 10^16).trans hy₀
+  have hs := mul_le_mul_of_nonneg_right hy₀ (show 0 ≤ y^3 by unfold y; positivity)
+  linarith only [hl,Real.log_le_sub_one_of_pos (by norm_num : 0 < (3:ℝ)),ht,he,
+    le_self_pow₀ hy₁ (by decide : 3≠0),hy₁,hs,hy]
+
+
+private theorem light {x y : ℝ} (hx : 10^64 ≤ x) (hy : x ≤ y) :
+    log x + 1 ≤ y/10^8 ∧ 2 * √x * log x ≤ y/10^8 := by
+  have h₀ : 1 ≤ x := (by norm_num : (1:ℝ)≤10^64).trans hx
+  have h := theta_error hx
   have h₁ : log x ≤ log (x+2) := log_le_log (by linarith) (by linarith)
   have h₂ : 0 ≤ 2 * √x * log x := mul_nonneg (by positivity) (log_nonneg h₀)
   have h₃ := log_nonneg h₀
   constructor <;> linarith
 
-private theorem wide {m : ℕ} (hm : (10:ℝ)^180 ≤ m) :
+private theorem wide {m : ℕ} (hm : (10:ℝ)^64 ≤ m) :
     16*(m+1:ℝ) ≤ θ (30*(30*m):ℕ) - θ (30*(24*(m+1)):ℕ) := by
   have hm' : (1:ℝ) ≤ m := by linarith
   have hm₀ : 1≤m := by exact_mod_cast hm'
@@ -201,14 +227,14 @@ private theorem wide {m : ℕ} (hm : (10:ℝ)^180 ≤ m) :
     mul_le_mul_of_nonneg_right rate_lower (show 0≤2*(m:ℝ)-28 by linarith),
     mul_le_mul_of_nonneg_right h₇ (show 0≤5*(4*((m:ℝ)+1)) by positivity)]
 
-theorem broad {b : ℝ} {p : ℕ} (hb : 1 ≤ b) (hp : (10:ℝ)^185 ≤ p) :
+theorem broad {b : ℝ} {p : ℕ} (hb : 1 ≤ b) (hp : (10:ℝ)^69 ≤ p) :
     b/50 ≤ A211384Box.W b (5*b/4) p := by
   have hp₀ : (0:ℝ)<p := by linarith
   have hbp := hp.trans (le_mul_of_one_le_left hp₀.le hb)
   let m := ⌊b*p/720⌋₊
   have hl : (m:ℝ)≤b*p/720 := Nat.floor_le (by linarith)
   have hu : b*p/720 < (m:ℝ)+1 := Nat.lt_floor_add_one _
-  have hm : (10:ℝ)^180 ≤ m := by linarith
+  have hm : (10:ℝ)^64 ≤ m := by linarith
   have hv := wide hm
   have h₁ : θ (30*(30*m):ℕ) ≤ θ (5*b/4*p) :=
     theta_mono (by push_cast;linarith)

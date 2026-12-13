@@ -1,12 +1,13 @@
 import A211384TightCheb
 import A211384TightWave
+import A211384TightKernel
 
 /-!
 # Effective prime hits on short subintervals of a Chebyshev band
 
-The cutoff is the largest integer K with 10²⁶K⁶ ≤ p. For
-p≥10³²⁶ it is at least 10⁵⁰. The normalized weighted prime sum
-is at most 5/10¹⁰ for frequencies up to 10⁶.
+The cutoff is the largest integer K with 10¹⁴K⁶ ≤ p. For p≥10¹⁵²
+it is at least 10²³. The real frequency shift centers each arc at a
+prescribed remainder uniformly over the whole band.
 -/
 
 noncomputable section
@@ -17,46 +18,46 @@ set_option exponentiation.threshold 700
 
 variable {p K t : ℕ} {b c x : ℝ}
 
-def Large (p : ℕ) := (10:ℝ)^326 ≤ p
+def Large (p : ℕ) := (10:ℝ)^152 ≤ p
 
-theorem Large.bound (hp : Large p) : (10:ℝ)^185 ≤ p :=
-  (by norm_num : (10:ℝ)^185 ≤ 10^326).trans hp
+theorem Large.bound (hp : Large p) : (10:ℝ)^69 ≤ p :=
+  (by norm_num : (10:ℝ)^69 ≤ 10^152).trans hp
 
 theorem Large.size (hp : Large p) : 10000 ≤ p :=
-  by exact_mod_cast (show (10000:ℝ) ≤ p from (by norm_num : (10000:ℝ) ≤ 10^185).trans hp.bound)
+  by exact_mod_cast (show (10000:ℝ) ≤ p from (by norm_num : (10000:ℝ) ≤ 10^69).trans hp.bound)
 
 theorem Large.pos (hp : Large p) : (0:ℝ)<p := lt_of_lt_of_le (by norm_num) hp.bound
 
 private theorem choose (hp : Large p) (hc : c ≤ 12) :
-    ∃ K : ℕ, 0 < K ∧ 10^26*K^6 ≤ p ∧ budget c p ^ 8 / K ≤ 1/(10:ℝ)^26 := by
-  let y := ((p:ℝ)/10^26)^((6:ℝ)⁻¹)
-  have hy : y^6 = p/(10:ℝ)^26 := by
+    ∃ K : ℕ, 0 < K ∧ 10^14*K^6 ≤ p ∧ budget c p ^ 4 / K ≤ 1/(4*(10:ℝ)^12) := by
+  let y := ((p:ℝ)/10^14)^((6:ℝ)⁻¹)
+  have hy : y^6 = p/(10:ℝ)^14 := by
     simpa [y] using Real.rpow_inv_natCast_pow
-      (by positivity : 0 ≤ (p:ℝ)/10^26) (by decide : 6 ≠ (0:ℕ))
-  have hy₀ : (10:ℝ)^50 ≤ y := by
+      (by positivity : 0 ≤ (p:ℝ)/10^14) (by decide : 6 ≠ (0:ℕ))
+  have hy₀ : (10:ℝ)^23 ≤ y := by
     apply le_of_pow_le_pow_left₀ (n:=6) (by decide) (by unfold y;positivity)
     rw [hy,le_div_iff₀ (by positivity),←pow_mul,←pow_add]
     exact hp
   let K := ⌊y⌋₊
-  have hK : 10^50 ≤ K := Nat.le_floor (by exact_mod_cast hy₀)
-  have hK' : (10:ℝ)^50 ≤ K := by exact_mod_cast hK
+  have hK : 10^23 ≤ K := Nat.le_floor (by exact_mod_cast hy₀)
+  have hK' : (10:ℝ)^23 ≤ K := by exact_mod_cast hK
   have hK₀ : 0<K := by omega
   have hy' : (K:ℝ) ≤ y := Nat.floor_le (lt_of_lt_of_le (by norm_num) hy₀).le
-  have hl : (10:ℝ)^26 * K^6 ≤ p := by
+  have hl : (10:ℝ)^14 * K^6 ≤ p := by
     have hu := pow_le_pow_left₀ (Nat.cast_nonneg _) hy' 6
     rw [hy,le_div_iff₀ (by positivity),mul_comm] at hu
     exact hu
   refine ⟨K,hK₀,by exact_mod_cast hl,?_⟩
-  let z := ((K:ℝ)/10^50)^((8:ℝ)⁻¹)
-  have hz : z^8 = K/(10:ℝ)^50 := by
+  let z := ((K:ℝ)/10^23)^((4:ℝ)⁻¹)
+  have hz : z^4 = K/(10:ℝ)^23 := by
     simpa [z] using Real.rpow_inv_natCast_pow
-      (by positivity : 0 ≤ (K:ℝ)/10^50) (by decide : 8 ≠ (0:ℕ))
+      (by positivity : 0 ≤ (K:ℝ)/10^23) (by decide : 4 ≠ (0:ℕ))
   have hz₁ : 1≤z := by
     apply Real.one_le_rpow _ (by norm_num)
     rw [le_div_iff₀ (by positivity),one_mul]
     exact hK'
   have hz₀ : 0<z := by linarith
-  have h₁ : (p:ℝ) ≤ 10^26*(2*(K:ℝ))^6 := by
+  have h₁ : (p:ℝ) ≤ 10^14*(2*(K:ℝ))^6 := by
     rw [←div_le_iff₀' (by positivity),←hy]
     exact pow_le_pow_left₀ (by unfold y;positivity)
       (by linarith [show y<(K:ℝ)+1 from Nat.lt_floor_add_one _]) 6
@@ -69,106 +70,116 @@ private theorem choose (hp : Large p) (hc : c ≤ 12) :
       mul_le_mul_of_nonneg_right hc (Nat.cast_nonneg (α:=ℝ) p),hp.bound]
   have h₃ := Real.log_le_log (by positivity) (h₂.trans
     (mul_le_mul_of_nonneg_left h₁ (by norm_num)))
-  rw [show (K:ℝ)=10^50*z^8 by rw [hz,mul_div_cancel₀ _ (by positivity)],
+  rw [show (K:ℝ)=10^23*z^4 by rw [hz,mul_div_cancel₀ _ (by positivity)],
       Real.log_mul (by norm_num) (by positivity),
       Real.log_mul (by positivity) (by positivity),Real.log_pow,Real.log_pow,
       Real.log_mul (by positivity) (by positivity),
       Real.log_mul (by positivity) (by positivity),Real.log_pow,Real.log_pow] at h₃
   push_cast at h₃
-  have h₄ : budget c p ≤ 1000*z := by
+  have h₄ : budget c p ≤ 395*z := by
     unfold budget
     rw [Real.log_ten_eq] at h₃
     linarith only [h₃,hz₁,Real.log_le_sub_one_of_pos hz₀,Real.log_two_lt_d9,
       Real.log_five_lt_d9,Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<13)]
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  apply le_trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (budget_pos c p).le h₄ 8) (by positivity))
+  apply le_trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (budget_pos c p).le h₄ 4) (by positivity))
   rw [mul_pow,hz]
-  exact le_of_eq (by ring)
+  linarith only [Nat.cast_nonneg (α:=ℝ) K]
 
-private theorem prime_bound {h : ℤ} (hb : 1 ≤ b) (hc : b < c) (hu : c ≤ 12)
-    (hp : Large p) (hne : h ≠ 0) (hh : |h| ≤ 1000000) :
-    ‖primeSum b c p h‖ ≤ 5/10^10 := by
-  obtain ⟨K,hK,hK',hl⟩ := choose hp hu
+private theorem prime_bound {h : ℝ} (hb : 4/3 ≤ b) (hu : b ≤ 10/3)
+    (hp : Large p) (hne : 1/2 ≤ |h|) (hh : |h| ≤ 1000) :
+    ‖∑ t ∈ primes b (5*b/4) p, (weight p t:ℂ)*E (h*phase p t)‖ ≤ 25/10^6 := by
+  let c := 5*b/4
+  have hc : b<c := by unfold c;linarith
+  have hu' : c≤5 := by unfold c;linarith
+  obtain ⟨K,hK,hK',hl⟩ := choose hp (by linarith : c≤12)
   have h₀ := error hc h p
-  change ‖wave b c h p ArithmeticFunction.vonMangoldt - primeSum b c p h‖ ≤ _ - W b c p at h₀
+  change ‖wave b c h p ArithmeticFunction.vonMangoldt - _‖ ≤ _ - W b c p at h₀
   rw [mass_eq hc,←sub_div] at h₀
   have hp₀ := hp.pos
-  have hx : (10:ℝ)^180 ≤ c*p :=
-    (by norm_num : (10:ℝ)^180 ≤ 10^185).trans
-      (hp.bound.trans (le_mul_of_one_le_left hp₀.le (hb.trans hc.le)))
-  have hx' := (by norm_num : (1:ℝ) ≤ 10^180).trans hx
-  have h₁ : ‖wave b c h p ArithmeticFunction.vonMangoldt - primeSum b c p h‖ ≤ 12/10^30 := by
-    refine h₀.trans ((div_le_iff₀ hp₀).mpr ?_)
+  have hx : (10:ℝ)^64 ≤ c*p :=
+    (by norm_num : (10:ℝ)^64 ≤ 10^69).trans
+      (hp.bound.trans (le_mul_of_one_le_left hp₀.le (by linarith)))
+  have hx' := (by norm_num : (1:ℝ) ≤ 10^64).trans hx
+  have h₁ := h₀.trans (c:=5/10^12) (by
+    rw [div_le_iff₀ hp₀]
     linarith only [Chebyshev.theta_le_psi (b*p),Chebyshev.psi_sub_theta_le hx',
-      theta_gap hx,Real.log_nonneg (by linarith : 1≤c*p+2),mul_le_mul_of_nonneg_right hu hp₀.le]
-  have A : Parameters b c p K h := ⟨hb,hu,hc,hK,hK',
-    by exact_mod_cast (show 1≤|h| by have := abs_pos.mpr hne;omega),by exact_mod_cast hh⟩
-  rw [← sub_sub_cancel (wave b c h p ArithmeticFunction.vonMangoldt) (primeSum b c p h)]
-  exact (norm_sub_le ..).trans ((add_le_add (wave_small A hl) h₁).trans (by norm_num))
+      Cheb.theta_error hx,Real.log_nonneg (by linarith : 1≤c*p+2),
+      mul_le_mul_of_nonneg_right hu' hp₀.le])
+  have A : Parameters b c p K h := ⟨by linarith,hu',hu,le_rfl,hc,hK,hK',hne,hh⟩
+  have h₂ : 30 ≤ budget c p := by
+    have hi := Real.log_le_log (by positivity : (0:ℝ)<10^64)
+      (hx.trans (Nat.lt_floor_add_one _).le)
+    rw [Real.log_pow,Real.log_ten_eq] at hi
+    push_cast at hi
+    unfold budget
+    linarith [Real.log_two_gt_d9,Real.log_five_gt_d9]
+  have hw := wave_small A h₂ hl
+  generalize wave b c h p ArithmeticFunction.vonMangoldt = Z at hw h₁
+  rw [← sub_sub_cancel Z (∑ t ∈ primes b (5*b/4) p, (weight p t:ℂ)*E (h*phase p t))]
+  exact (norm_sub_le ..).trans ((add_le_add hw h₁).trans (by norm_num))
 
-
-/-- The factor 4 in `E_separation` improves the required frequency count. -/
-theorem hit (hb : 1 ≤ b) (hc : b<c) (hu : c≤12)
-    (hp : Large p) (hw : 1/250 ≤ W b c p) (hx : 1/1000 < x) (hx' : x+1/1000 < 1) :
-    ∃ t∈primes b c p, x-1/1000 < frac p t ∧ frac p t < x+1/1000 := by
-  by_contra! hmiss
-  have hb₀ : 0<b := by linarith
-  have hi : kernelSum b c x 1000000 p ≤ 250000 * W b c p := by
-    unfold kernelSum W
-    rw [mul_sum]
-    apply sum_le_sum
-    intro t ht
-    have ht' := (prime_mem hb₀ ht).1
-    have ht₀ : (0:ℝ)<t := by exact_mod_cast ht'.pos
-    have hw₀ : 0 ≤ weight p t :=
-      div_nonneg (Real.log_nonneg (by exact_mod_cast ht'.one_le)) (Nat.cast_nonneg p)
-    have hf : frac p t ∈ Set.Icc (0:ℝ) 1 := by
-      unfold frac
-      exact ⟨by positivity,le_of_lt ((div_lt_one ht₀).mpr (by exact_mod_cast Nat.mod_lt _ ht'.pos))⟩
-    let m := round (frac p t - x)
-    have hd : 1/1000 ≤ |frac p t-x-m| := by
-      rcases lt_trichotomy m 0 with hm|hm|hm
-      · have hm' : (m:ℝ) ≤ -1 := by exact_mod_cast (show m≤-1 by omega)
-        exact le_trans (by linarith [hf.1]) (le_abs_self _)
-      · rw [hm,Int.cast_zero,sub_zero]
-        apply le_of_not_gt
-        intro he
-        obtain ⟨h₁,h₂⟩ := abs_lt.mp he
-        have := hmiss t ht (by linarith)
-        linarith
-      have hm' : 1 ≤ (m:ℝ) := by exact_mod_cast (show 1≤m by omega)
-      exact le_trans (by linarith [hf.2]) (neg_le_abs _)
-    have hd' : 1/250 ≤ ‖E (frac p t-x)-1‖ := by
-      exact le_trans (by change 1/250 ≤ 4*|frac p t-x-m|;linarith) (E_separation _)
-    rw [mul_comm (250000:ℝ)]
-    exact mul_le_mul_of_nonneg_left ((tail_bound (by norm_num) hd' _).trans (by norm_num)) hw₀
-  have he := (abs_le.mp (kernel_error (a:=x) (N:=1000000) (p:=p)
-    (b:=b) (c:=c) hb₀ (by norm_num : (0:ℝ)≤5/10^10)
-    (fun h hne hh => prime_bound hb hc hu hp hne (by exact_mod_cast hh)))).1
-  push_cast at he
-  linarith
-
-theorem first (hp : Large p) :
-    ∃ t : ℕ, t.Prime ∧ 4*p ≤ 3*t ∧ 3*t ≤ 5*p ∧
-      6*p^2 ≤ 100*(p^2%t)*t ∧ 100*(p^2%t)*t ≤ 10*p^2 := by
-  have hw := Cheb.broad (by norm_num : 1≤(4:ℝ)/3) hp.bound
-  obtain ⟨t,ht,hl,hu⟩ := hit (x:=35/1000) (by norm_num : 1≤(4:ℝ)/3)
-    (by norm_num : (4:ℝ)/3 < 5*(4/3)/4) (by norm_num) hp
-    ((by norm_num : (1:ℝ)/250 ≤ (4/3)/50).trans hw) (by norm_num) (by norm_num)
-  obtain ⟨hpr,h₀,h₁⟩ := prime_mem (by norm_num) ht
-  have ht₀ : (0:ℝ)<t := by exact_mod_cast hpr.pos
-  unfold frac at hl hu
-  rw [lt_div_iff₀ ht₀] at hl
-  rw [div_lt_iff₀ ht₀] at hu
+theorem hit (hp : Large p) (hb : 4/3 ≤ b) (hu : b ≤ 10/3)
+    (hx : 1/60 ≤ x) (hx' : x ≤ 1) :
+    ∃ t : ℕ, t.Prime ∧ b*p<t ∧ (t:ℝ)≤5*b/4*p ∧
+      |(p^2%t:ℕ) - x*p| < (t:ℝ)/300 := by
+  let δ := 1-x/p
   have hp₀ := hp.pos
-  refine ⟨t,hpr,?_,?_,?_,?_⟩
-  · exact_mod_cast (by linarith : (4:ℝ)*p ≤ 3*t)
-  · exact_mod_cast (by linarith : (3:ℝ)*t ≤ 5*p)
-  · have h₂ := pow_le_pow_left₀ (by positivity) h₀.le 2
-    exact_mod_cast (by nlinarith only [h₂,mul_le_mul_of_nonneg_right hl.le ht₀.le,
-                          sq_nonneg (p:ℝ)] : (6:ℝ)*p^2 ≤ 100*(p^2%t:ℕ)*t)
-  · have h₂ := pow_le_pow_left₀ ht₀.le h₁ 2
-    exact_mod_cast (by linarith only [h₂,mul_le_mul_of_nonneg_right hu.le ht₀.le] :
-      (100:ℝ)*(p^2%t:ℕ)*t ≤ 10*p^2)
+  have hδ : 1/2≤δ := by
+    unfold δ
+    rw [le_sub_iff_add_le,←le_sub_iff_add_le',div_le_iff₀ hp₀]
+    linarith [hp.bound]
+  have hδ' : δ≤1 := sub_le_self _ (div_nonneg (by linarith) hp₀.le)
+  have hB := Cheb.broad (by linarith : 1≤b) hp.bound
+  have hhit := Kernel.hit (δ:=δ) (by linarith : 0<b)
+    ((by linarith : 2/75≤b/50).trans hB)
+    (fun h hne hh => prime_bound hb hu hp (by
+      have hi : (1:ℝ)≤|(h:ℝ)| := by exact_mod_cast (show (1:ℤ)≤|h| by
+        have := abs_pos.mpr hne;omega)
+      rw [abs_mul,abs_of_pos (by linarith : 0<δ)]
+      exact hδ.trans (le_mul_of_one_le_left (by linarith) hi)) (by
+      rw [abs_mul,abs_of_pos (by linarith : 0<δ)]
+      exact (mul_le_of_le_one_right (abs_nonneg _) hδ').trans
+        (by exact_mod_cast (show |h|≤1000 by omega))))
+  obtain ⟨t,ht,he⟩ := hhit
+  obtain ⟨hpr,h₁,h₂⟩ := prime_mem (by linarith) ht
+  have ht₀ : (0:ℝ)<t := by exact_mod_cast hpr.pos
+  let k := round (δ*phase p t)
+  have he' : |(p:ℝ)^2-x*p-k*t| < (t:ℝ)/300 := by
+    have h := mul_lt_mul_of_pos_right he ht₀
+    rw [←abs_of_pos ht₀,←abs_mul] at h
+    rw [abs_of_pos ht₀] at h
+    convert h using 1
+    · congr 1
+      change _ = (δ*phase p t-k)*t
+      unfold δ phase
+      field_simp
+    ring
+  have h₃ : (t:ℝ)/300 < x*p := by
+    linarith only [h₂,h₁,mul_le_mul_of_nonneg_right hu hp₀.le,
+      mul_le_mul_of_nonneg_right hx hp₀.le,hp₀]
+  have h₄ : x*p + (t:ℝ)/300 < t := by
+    linarith only [h₁,mul_le_mul_of_nonneg_right hb hp₀.le,
+      mul_le_mul_of_nonneg_right hx' hp₀.le,hp₀]
+  obtain ⟨he₁,he₂⟩ := abs_lt.mp he'
+  have hf : (p:ℝ)^2 = (p^2%t:ℕ)+(p^2/t:ℕ)*(t:ℝ) :=
+    by exact_mod_cast (Nat.mod_add_div' (p^2) t).symm
+  have hk : k = ↑(p^2/t) := by
+    have hr' : (↑(p^2%t:ℕ):ℝ) < t := by exact_mod_cast Nat.mod_lt _ hpr.pos
+    have hr := Nat.cast_nonneg (α:=ℝ) (p^2%t)
+    rcases lt_trichotomy k ↑(p^2/t) with h|h|h
+    · have hu : (k:ℝ)+1 ≤ (p^2/t:ℕ) := by
+        have h' := (Int.cast_le (R:=ℝ)).mpr (show k+1 ≤ ↑(p^2/t) by omega)
+        push_cast at h'
+        exact h'
+      linarith only [mul_le_mul_of_nonneg_right hu ht₀.le,he₂,h₄,hf,hr]
+    · exact h
+    have hu : (↑(p^2/t:ℕ):ℝ)+1 ≤ k := by
+      have h' := (Int.cast_le (R:=ℝ)).mpr (show ↑(p^2/t)+1≤k by omega)
+      push_cast at h'
+      exact h'
+    linarith only [mul_le_mul_of_nonneg_right hu ht₀.le,he₁,h₃,hf,hr']
+  rw [hk,Int.cast_natCast,hf] at he'
+  exact ⟨t,hpr,h₁,h₂,by convert he' using 2;ring⟩
 
 end A211384Tight

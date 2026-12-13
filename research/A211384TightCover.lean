@@ -1,96 +1,35 @@
 import A211384TightBand
 
 /-!
-# Three covering intervals in one narrow band
+# A crossing covered by three overlapping intervals
 
-Let q=p²/t. The first reverse crossing has length ⌊q⌋ and right
-endpoint at offset r between 0.06q and 0.10q from p². In a band of
-relative width 1/50 starting between 2t and 2.46t we can prescribe
-the other offsets to within 0.03q. The covering lengths lie between
-0.399q and 0.5q. Three overlapping intervals therefore suffice.
+Use q=p²/t as unit length. The first crossing ends at offset r between
+0.06q and 0.10q from p². The three covering crossings have lengths at
+least 0.399q and can be prescribed within 0.024q of the desired offsets
+on the full band (2t,5t/2].
 -/
 
 noncomputable section
 namespace A211384Tight
-open A211384Box A211384Effective
+open A211384Box
 set_option maxHeartbeats 2000000
 
-variable {p t : ℕ} {b : ℝ}
+variable {p t : ℕ}
 
-private def Dense (p : ℕ) (a b : ℝ) :=
-  2*a ≤ b ∧ b+a/26 ≤ 5*a/2 ∧ 1/250 ≤ W b (b+a/26) p
-
-private theorem dense (hp : Large p) {a : ℝ} (ha : 4/3 ≤ a) :
-    ∃ b : ℝ, Dense p a b := by
-  by_contra! h
-  let B (i : ℕ) := 2*a+i*(a/26)
-  let Z (b : ℝ) := Chebyshev.theta (b*p)/p
-  have he {b c : ℝ} (hc : b<c) : W b c p = Z c - Z b := by
-    unfold Z
-    rw [mass_eq hc,sub_div]
-  have hu (i : ℕ) (hi : i≤13) : Z (B i) ≤ Z (2*a)+i/250 := by
-    induction i with
-    | zero => simp [B]
-    | succ i ih =>
-      have h₀ : (i:ℝ)+1 ≤ 13 := by exact_mod_cast hi
-      have h₁ : B (i+1) = B i + a/26 := by unfold B;push_cast;ring
-      have h₂ : W (B i) (B i+a/26) p < 1/250 := by
-        by_contra! hn
-        apply h (B i)
-        refine ⟨?_,?_,hn⟩
-        · unfold B
-          have ha₀ : 0<a := by linarith
-          exact le_add_of_nonneg_right (by positivity)
-        unfold B
-        nlinarith
-      rw [he (by linarith)] at h₂
-      rw [h₁,Nat.cast_add,Nat.cast_one]
-      linarith only [h₂,ih (by omega)]
-  have h₁ := hu 13 (le_refl _)
-  have h₂ := Cheb.broad (show 1≤2*a by linarith) hp.bound
-  rw [he (by linarith), show (5:ℝ)*(2*a)/4=5*a/2 by ring] at h₂
-  rw [show B 13=5*a/2 by unfold B;push_cast;ring] at h₁
-  push_cast at h₁
-  linarith
-
-private theorem selected (hp : Large p) {a : ℝ} (ha : 4/3 ≤ a) (ha' : a ≤ 5/3)
-    (h : Dense p a b) {x : ℝ} (hx : 1/30 ≤ x) (hx' : x ≤ 3/4) :
-    ∃ u : ℕ, u.Prime ∧ (2*a)*p ≤ u ∧ (u:ℝ) ≤ 5*a/2*p ∧
-      (x-1/80)*p ≤ a*(p^2%u:ℕ) ∧ a*(p^2%u:ℕ) ≤ (x+1/40)*p := by
-  obtain ⟨hb,hb',hw⟩ := h
-  have h₀ : 1≤b := by linarith
-  have h₁ : 1<a*b := by nlinarith
-  have h₂ : a*b≤7 := by nlinarith
-  have h₃ : 0<a := by linarith
-  have h₄ : 0<b := by linarith
-  have h₅ : 1/1000 < x/(a*b) := (lt_div_iff₀ (by positivity)).mpr (by linarith)
-  have h₆ : x/(a*b)+1/1000<1 := by
-    rw [←lt_sub_iff_add_lt,div_lt_iff₀ (by positivity)]
-    linarith
-  obtain ⟨u,hu,hl,hr⟩ := hit h₀ (by linarith : b<b+a/26)
-    (by linarith) hp hw h₅ h₆
-  obtain ⟨hpr,h₇,h₈⟩ := prime_mem h₄ hu
-  have hu₀ : (0:ℝ)<u := by exact_mod_cast hpr.pos
+theorem first (hp : Large p) :
+    ∃ t : ℕ, t.Prime ∧ 4*p ≤ 3*t ∧ 3*t ≤ 5*p ∧
+      6*p^2 ≤ 100*(p^2%t)*t ∧ 100*(p^2%t)*t ≤ 10*p^2 := by
+  obtain ⟨t,hpr,h₀,h₁,he⟩ := hit (x:=53/1000) hp (by norm_num : (4:ℝ)/3≤4/3)
+    (by norm_num) (by norm_num) (by norm_num)
+  obtain ⟨hl,hu⟩ := abs_lt.mp he
   have hp₀ := hp.pos
-  unfold frac at hl hr
-  rw [lt_div_iff₀ hu₀] at hl
-  rw [div_lt_iff₀ hu₀] at hr
-  have he : a*(x/(a*b))*b=x := by field_simp
-  refine ⟨u,hpr,(mul_le_mul_of_nonneg_right hb hp₀.le).trans h₇.le,
-    h₈.trans (mul_le_mul_of_nonneg_right hb' hp₀.le),?_,?_⟩
-  · apply le_trans _ (mul_le_mul_of_nonneg_left hl.le h₃.le)
-    apply le_trans _ (mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_left h₇.le (sub_nonneg.mpr h₅.le)) h₃.le)
-    rw [←mul_assoc,←mul_assoc]
-    exact mul_le_mul_of_nonneg_right (by linarith) hp₀.le
-  have h₉ : (u:ℝ) ≤ (51/50)*b*p := by
-    apply h₈.trans (mul_le_mul_of_nonneg_right (by linarith) hp₀.le)
-  apply le_trans (mul_le_mul_of_nonneg_left hr.le h₃.le)
-  apply le_trans (mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_left h₉ (by linarith)) h₃.le)
-  rw [←mul_assoc,←mul_assoc,←mul_assoc]
-  exact mul_le_mul_of_nonneg_right (by linarith) hp₀.le
-
+  have h₂ : (47:ℝ)/1000*p ≤ (p^2%t:ℕ) := by linarith
+  have h₃ : (↑(p^2%t:ℕ):ℝ) ≤ 59/1000*p := by linarith
+  refine ⟨t,hpr,?_,?_,?_,?_⟩
+  · exact_mod_cast (by linarith : (4:ℝ)*p ≤ 3*t)
+  · exact_mod_cast (by linarith : (3:ℝ)*t ≤ 5*p)
+  · exact_mod_cast (by linarith only [mul_le_mul h₂ h₀.le (by positivity) (by positivity), sq_nonneg (p:ℝ)] : (6:ℝ)*p^2 ≤ 100*(p^2%t:ℕ)*t)
+  · exact_mod_cast (by linarith only [mul_le_mul h₃ h₁ (by positivity) (by positivity), sq_nonneg (p:ℝ)] : (100:ℝ)*(p^2%t:ℕ)*t ≤ 10*p^2)
 
 private theorem range_cover {u : ℕ} (hp : Large p)
     (ht₁ : 4*p≤3*t) (ht₂ : 3*t≤5*p)
@@ -124,27 +63,39 @@ theorem four (hp : Large p) :
     linarith [show (4:ℝ)*p≤3*t by exact_mod_cast ht₁])
   have ha' : a≤5/3 := (div_le_iff₀ hp₀).mpr (by
     linarith [show (3:ℝ)*t≤5*p by exact_mod_cast ht₂])
-  obtain ⟨b,hb⟩ := dense hp ha
+  have ht₀ : (0:ℝ)<t := by exact_mod_cast ht.pos
+  have he : a*p=t := div_mul_cancel₀ _ hp₀.ne'
   have select (k : ℕ) (hk : 34≤k) (hk' : k≤750) :
       ∃ u : ℕ, u.Prime ∧ 2*t≤u ∧
-        (2*k-25)*p^2 ≤ 2000*(p^2%u)*t ∧ 1000*(p^2%u)*t ≤ (k+25)*p^2 ∧
+        (k-24)*p^2 ≤ 1000*(p^2%u)*t ∧ 1000*(p^2%u)*t ≤ (k+24)*p^2 ∧
         399*p^2≤1000*(p^2/u)*t ∧ 2*(p^2/u)*t≤p^2 := by
     have hk₀ : (34:ℝ)≤k := by exact_mod_cast hk
     have hk₁ : (k:ℝ)≤750 := by exact_mod_cast hk'
-    obtain ⟨u,hu,hu₁,hu₂,hu₃,hu₄⟩ := selected hp ha ha' hb
-      (x:=k/1000) (by linarith) (by linarith)
-    unfold a at hu₁ hu₂ hu₃ hu₄
-    field_simp at hu₁ hu₂ hu₃ hu₄
-    have hu₁' : 2*t≤u := by exact_mod_cast hu₁
+    have hx : 1/60 ≤ (k:ℝ)/(1000*a) := by
+      rw [le_div_iff₀ (by linarith)]
+      linarith
+    obtain ⟨u,hu,hu₁,hu₂,hu₃⟩ := hit hp (by linarith : 4/3≤2*a)
+      (by linarith) hx (by rw [div_le_iff₀ (by linarith)];linarith)
+    have hu₁' : 2*t≤u := by exact_mod_cast (by linarith : (2:ℝ)*t≤u)
     have hu₂' : 2*u≤5*t := by exact_mod_cast (by linarith : (2:ℝ)*u≤5*t)
+    have huv : (u:ℝ)/300 * t ≤ 24/1000*(p:ℝ)^2 := by
+      have hh : (u:ℝ) ≤ 25/6*p := by linarith [mul_le_mul_of_nonneg_right ha' hp₀.le]
+      linarith only [mul_le_mul hh (show (t:ℝ)≤5/3*p by
+        linarith [mul_le_mul_of_nonneg_right ha' hp₀.le]) ht₀.le (by positivity),
+        sq_nonneg (p:ℝ)]
+    have hi : k/(1000*a)*p*(t:ℝ)=k/1000*(p:ℝ)^2 := by
+      unfold a
+      field_simp
+    obtain ⟨hl,hr⟩ := abs_lt.mp hu₃
     refine ⟨u,hu,hu₁',?_,?_,range_cover hp ht₁ ht₂ hu₁' hu₂'⟩
     · apply Nat.cast_le (α:=ℝ) |>.mp
-      rw [Nat.cast_mul,Nat.cast_sub (by omega : 25≤2*k)]
+      rw [Nat.cast_mul,Nat.cast_sub (by omega : 24≤k)]
       push_cast
-      linarith
-    · exact_mod_cast (by linarith : (1000:ℝ)*(p^2%u:ℕ)*t ≤ (k+25)*p^2)
-  obtain ⟨u,hu,hu₁,hu₂,hu₃,hu₄,hu₅⟩ := select 720 (by decide) (by decide)
-  obtain ⟨v,hv,hv₁,hv₂,hv₃,hv₄,hv₅⟩ := select 370 (by decide) (by decide)
+      linarith only [mul_le_mul_of_nonneg_right hl.le ht₀.le,huv,hi]
+    · exact_mod_cast (by linarith only [mul_le_mul_of_nonneg_right hr.le ht₀.le,huv,hi] :
+        (1000:ℝ)*(p^2%u:ℕ)*t ≤ (k+24)*p^2)
+  obtain ⟨u,hu,hu₁,hu₂,hu₃,hu₄,hu₅⟩ := select 727 (by decide) (by decide)
+  obtain ⟨v,hv,hv₁,hv₂,hv₃,hv₄,hv₅⟩ := select 381 (by decide) (by decide)
   obtain ⟨w,hw,hw₁,hw₂,hw₃,hw₄,hw₅⟩ := select 34 (by decide) (by decide)
   have hm : 0<p^2 := pow_pos (by omega) _
   have ht₅ := Nat.mul_div_le (p^2) t
