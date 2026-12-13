@@ -15,7 +15,7 @@ prime-power **term** matters throughout.
 | [Powers](A211384Powers.lean), `no_power` | For prime q with 97 < q ≤ 125000, a(q) is never a perfect power with base and exponent greater than one. |
 | [Even](A211384Even.lean), `lower` | If n ≥ 26 is composite, a(n) is an even prime power and n gives a unit step, then n ≥ 750333036963. |
 | [MillionChecked](A211384MillionChecked.lean), `A211384Million.bounded`, `square` | The conjecture holds through 1000000. Among primes p ≤ 1000, p² gives a unit step exactly when p = 5. |
-| [Extended](A211384Extended.lean) with [generated certificates](extend211384.py), `A211384Extended.checked`, `square` | The conjecture holds through 1500000. Among primes p ≤ 1224, p² gives a unit step exactly when p = 5. |
+| [Extended](A211384Extended.lean) with [generated certificates](extend211384.py), `A211384Extended.checked`, `square` | The conjecture holds through 1750000. Among primes p ≤ 1322, p² gives a unit step exactly when p = 5. |
 | [MillionPrime](A211384MillionPrime.lean), `prime_lower`, `floor`, `even_lower` | For primes p ≡ 11 mod 12 with a(p)=4ʲ, p ≥ 1000151 and j ≥ 451. A composite unit step at n ≥ 26 with a(n) an even prime power requires n ≥ 3000906068403. |
 | [SquareBound](A211384SquareBound.lean), `no_square_factor`, `squarefree` | For any n, if a(n) is a prime power and p² divides n with p prime then p > 500000. Hence all indices of prime-power terms through 250000000000 are squarefree. |
 | [SquareBound](A211384SquareBound.lean), `strict`, `exponent` | For odd primes p ≤ 500000, a(p)² < a(p²). At a unit step with 1000 < p ≤ 500000, the equality a(p²)=a(p)ᵐ forces m > 256. |
@@ -123,6 +123,16 @@ At a unit step, A = X(YH+1) and B = Y(XH+1) with H ≥ 1. Put V = XH+1.
   from four reversed crossings, using a(2t) ≥ 3a(t) at odd primes t.
   [ExactLattice](A211384ExactLattice.lean) and [ExactShort](A211384ExactShort.lean)
   constrain the earlier terms at jp and jp+1 when j divides p−1.
+
+For primes p+1=2q with a(p²)=a(p)², [ExactThree](A211384ExactThree.lean)
+excludes a(p)+1=2a(q) unconditionally. In particular K=a(p−1)/a(q−1)
+is at least 3. If a(p)+1=kr for a prime r then r ≤ 16k², without a
+minimality hypothesis. The proof derives a prime in (n,3n/2) for
+n ≥ 210000000 in [ChebPrime](A211384ChebPrime.lean) using the
+[classical factorial quotient](A211384ChebFloor.lean) and
+[Stirling estimates](A211384ChebWeight.lean). This forces
+a(jn) ≥ (j+1)a(n) for every j ≥ 3. Set n=q(q−1) and j=4 to contradict
+the proposed equality. The finite strictness theorem covers smaller p.
 
 ## Excluding exact squares for sufficiently large primes
 
@@ -412,7 +422,8 @@ build_a211384 FreeResidue ResidueJoint ResidueCRT ResidueLift ResidueRigid \
 build_a211384 ExactCover ExactHalf LowPredecessor LowHalf SixthGap \
   SixthSplit SixthSquare ExactScale ExactVieta LowGap LowMass SixthCount \
   SixthScaled ExactLattice ExactOrbit LowBound LowMaximal SixthCube \
-  ExactShort ExactNested LowSharp LowExact SixthTwist ExactDouble \
+  ExactShort ExactNested ChebFloor ChebWeight ChebPrime ExactThree \
+  LowSharp LowExact SixthTwist ExactDouble \
   ExactMiddle LowTrichotomy SixthInterval ExactCRT ExactDrop ExactSecond \
   LowSieve ExactChain ExactAfter ExactParity LowTail ExactQuarter \
   LowPrefix ExactFall LowIntersection ExactPrevious LowFresh ExactFactor \
@@ -441,9 +452,9 @@ do
 done
 ```
 
-To reproduce the checked prefix through 1500000, generate with limit
-2250000, then run the generator again with `2250000 --through 1500000`
-in the same output directory. Use `ExtData{00..13} ExtLookup ExtBatch{000..039} ExtChecked`
+To reproduce the checked prefix through 1750000, generate with limit
+2250000, then run the generator again with `2250000 --through 1750000`
+in the same output directory. Use `ExtData{00..13} ExtLookup ExtBatch{000..049} ExtChecked`
 as the suffixes. The shorter final module uses only the checked prefix.
 
 [ResidueBound](A211384ResidueBound.lean) proves a separate test at
