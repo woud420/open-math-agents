@@ -419,6 +419,17 @@ the product in a(qt) of the selected primes exceeds √A.
 [PrimeCharge](A211384WidePrimeCharge.lean) places them in rounding
 multipliers at qj for j dividing t.
 
+For any subset S of those multiples, [PrimeSources](A211384WidePrimeSources.lean)
+gives each term its own prime r of multiplicity one. This r exceeds u,
+does not divide Z, and divides no other selected term, provided Z>0
+and (4ᵘZ W^(|S|−1))²≤A. With e≥9D+13, [PrimeAlternatives](A211384WidePrimeAlternatives.lean)
+gives at least (1/2−ε)p positions qt with both (q−1)t and qt in I.
+For each, either a(q)≥A/W or a(q)²<A. In the latter case, the product
+of primes of multiplicity one arising at qj with j>1 dividing t
+exceeds A^(1/4). For W≤X and e≥22, [BandTail](A211384WidePrimeBandTail.lean)
+forces this second case for at least δp/log(Kp) primes q in (2p,Kp],
+for every fixed integer K≥3 and some δ>0 depending on K.
+
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
 a set S of primes q in [n,p) with gcd(X,a(q)a(q−1)) ≤ G satisfies
@@ -477,6 +488,10 @@ The next [quadratic](A211384CompositeQuadratic.lean) has a
 A [bound on that remainder](A211384CompositeNinth.lean) gives
 [NinthJump](A211384CompositeNinthJump.lean), Y⁷≤10^326(a(mp+1)−a(mp))⁹.
 
+For this same large option, [CrossOrder](A211384CompositeCrossOrder.lean)
+and [CrossPair](A211384CompositeCrossPair.lean) give
+a(p(q−1))=cX a(q−1), a((p−1)q)=dY a(q) with 1≤d<c≤3.
+
 At n=p³ retain the same multiplicity hypothesis, without requiring
 either quotient to be a square. If Φ=p²+p+1 gives a unit step
 (in particular if Φ is prime), [PhiFactor](A211384ABCPhiFactor.lean)
@@ -514,6 +529,14 @@ estimate](A211384ABCPhiParallel.lean) forces them equal. The resulting
 [quadratic identity](A211384ABCPhiMaximum.lean) fixes the coefficient.
 This endpoint cannot occur when D=1, since that would force Z=16Y+8
 and both Y and Z are divisible by three.
+
+If also D^1000≤X at the maximal jump, [PhiUpper](A211384ABCPhiUpper.lean)
+forces 3∣D and q=(p+1)/2 composite. More precisely,
+[PhiGcd](A211384ABCPhiGcd.lean) gives a(p+1)∣8DX.
+For every N>0 with a(p+1)∣NX, [PhiAdjacent](A211384ABCPhiAdjacent.lean)
+and [PhiHalf](A211384ABCPhiHalf.lean) give X≤2N³ W², where
+W=[gapModulus](A211384ABCPellGapModulus.lean) at q. Here W is the lcm
+over primes r dividing q of a(q/r) for r=2 and a(2q/r) otherwise.
 
 For unrestricted unit steps at p² the following results use both
 B+1 = A and (YH+1)+H = XH+1. Let N be the product of all distinct
@@ -861,6 +884,12 @@ For j≥2 such that a(j²)/a(j) is prime and coprime to a(j), the
 a(j²v)≥min(j·a(j²),P+2)·a(u) if (j²−1)(v−u)≤u. The [examples](A211384TightNineteen.lean)
 j=3,5,19 have j·a(j²)=60,1085,1206577273 respectively.
 
+Two explicit consequences hold at every index beyond the stated cutoffs.
+[Power](A211384TightPower.lean) gives n^17<a(n)^5 for n≥945.
+[Sextic](A211384TightSextic.lean) gives n^6<a(n) for n≥23940.
+Both proofs use a [prime count](A211384TightSupply.lean). The second
+uses a [verified prefix](A211384TightTable.lean) for the [initial bounds](A211384TightSexticSeeds.lean).
+
 The [coloring argument](A211384BoxColor.lean) selects primes whose terms
 are coprime to each other's predecessors. The [cost of separated pairs](A211384BoxColorCross.lean)
 gives a [recurrence](A211384BoxColorCount.lean) for sufficiently large
@@ -1030,6 +1059,7 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxFactors BoxHalfBound BoxCubic BoxChain
 build_a211384 TightProduct TightAmplification TightStable TightNineteen \
   TightDifference TightExponential TightAtReal TightKernel TightCheb \
+  TightSupply TightSeeds TightPower TightTable TightSexticSeeds TightSextic \
   TightMoments TightBilinear TightWave TightBand TightCover TightCutoff
 ```
 
