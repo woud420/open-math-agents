@@ -27,7 +27,7 @@ theorem rough_site {p : ℕ} (hp : 2^1330≤p) :
   exact ⟨u,by omega,by omega,by omega,fun _ hq hs => (h _ hq hs).1,
     fun _ hq hs => (h _ hq hs).2.1,fun _ hq hs => (h _ hq hs).2.2⟩
 
-private theorem rough_tail {p t : ℕ} {T : Finset ℕ} (hp : 2^1330≤p)
+theorem rough_tail {p t : ℕ} {T : Finset ℕ} (hp : 2^1330≤p)
     (ht : 0<t) (ht' : t≤p^2) (hs : T⊆t.primeFactors)
     (h : ∀ q∈T, p/8<q^1326) :
     ∃ y, 0<y ∧ y^1400 < p^2799 ∧ (∏ q∈T,a (t/q)) ≤ a y^2800 := by

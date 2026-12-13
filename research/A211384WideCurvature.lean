@@ -45,17 +45,18 @@ private theorem equal_drops {x y z t d f A W D F P Q : ℤ}
   have h₆ : t*W≤t^2*(f*W) := mul_le_mul (by nlinarith) (by nlinarith) hW.le (sq_nonneg _)
   linarith only [h₁,hq',h₅,h₆]
 
-theorem distinct_drops {x y z t d f A W D F P Q Z : ℤ}
+theorem distinct_pair {x y z t d f A W D F P Q Z I : ℤ}
     (hx : 0<x) (hy : x<y) (hz : y<z) (ht : z<t)
     (hd : 0<d) (hf : 0<f) (hW : 0<W) (hA : 0<A) (hF : 0≤F)
     (h₀ : A*d=x*y*D+P) (h₁ : A*f=z*t*F+Q)
     (hp : 0≤P) (hp' : P≤y*W) (hq : 0≤Q) (hq' : Q≤t*W)
-    (hd' : d≤Z) (hf' : f≤Z) (hw : 4*Z*W<x) (h : D*f≠F*d) :
-    x^3 ≤ 4*A*Z^2*(t-x) := by
+    (hd' : d≤Z) (hf' : f≤I) (hI : I≤Z) (hw : 4*Z*W<x) (h : D*f≠F*d) :
+    x^3 ≤ 4*A*Z*I*(t-x) := by
   have hy₀ : 0<y := by omega
   have hz₀ : 0<z := by omega
   have ht₀ : 0<t := by omega
   have hZ : 0<Z := by omega
+  have hI₀ : 0<I := by omega
   have h₂ : x*y*(D*f-F*d)=d*F*(z*t-x*y)+d*Q-f*P := by
     linear_combination -f*h₀ + d*h₁
   have h₃ : 0<z*t-x*y := sub_pos.mpr ((mul_lt_mul_of_pos_right
@@ -78,7 +79,7 @@ theorem distinct_drops {x y z t d f A W D F P Q Z : ℤ}
     have h₈ : x^2≤A*Z := by
       have h₈ := mul_le_mul (show x≤y by omega) (show 1≤D by omega) zero_le_one hy₀.le
       linarith only [h₀,mul_le_mul_of_nonneg_left h₈ hx.le,hp,mul_le_mul_of_nonneg_left hd' hA.le]
-    have h₉ : x≤4*Z*(t-x) := by nlinarith
+    have h₉ : x≤4*I*(t-x) := by nlinarith
     linarith only [mul_le_mul h₈ h₉ hx.le (by positivity)]
   have h₇ : 2*(d*t*W)≤x*y := by
     have h₇ := mul_le_mul (show 4*d*W≤x by nlinarith) hy.le hx.le hx.le
@@ -89,7 +90,7 @@ theorem distinct_drops {x y z t d f A W D F P Q Z : ℤ}
       mul_le_mul_of_nonneg_left ht.le ht₀.le]
   have h₉ : x*y≤4*d*F*t*(t-x) := by
     linarith only [h₅,h₇,mul_le_mul_of_nonneg_left h₈ (mul_nonneg hd.le hF)]
-  have h₁₀ : z*t*F ≤ A*Z := by linarith only [h₁,hq,mul_le_mul_of_nonneg_left hf' hA.le]
+  have h₁₀ : z*t*F ≤ A*I := by linarith only [h₁,hq,mul_le_mul_of_nonneg_left hf' hA.le]
   have h₁₁ := mul_le_mul_of_nonneg_right (mul_le_mul hd' h₁₀ (by positivity) hZ.le)
     (show 0≤t-x by omega)
   have h₁₂ : x^3 ≤ x*y*z := by
@@ -97,6 +98,16 @@ theorem distinct_drops {x y z t d f A W D F P Q Z : ℤ}
     exact mul_le_mul (mul_le_mul_of_nonneg_left hy.le hx.le) (by omega) hx.le (by positivity)
   linarith only [h₁₁,h₁₂,mul_le_mul_of_nonneg_right h₉ hz₀.le]
 
+
+theorem distinct_drops {x y z t d f A W D F P Q Z : ℤ}
+    (hx : 0<x) (hy : x<y) (hz : y<z) (ht : z<t)
+    (hd : 0<d) (hf : 0<f) (hW : 0<W) (hA : 0<A) (hF : 0≤F)
+    (h₀ : A*d=x*y*D+P) (h₁ : A*f=z*t*F+Q)
+    (hp : 0≤P) (hp' : P≤y*W) (hq : 0≤Q) (hq' : Q≤t*W)
+    (hd' : d≤Z) (hf' : f≤Z) (hw : 4*Z*W<x) (h : D*f≠F*d) :
+    x^3 ≤ 4*A*Z^2*(t-x) := by
+  rw [sq Z,←mul_assoc (4*A)]
+  exact distinct_pair hx hy hz ht hd hf hW hA hF h₀ h₁ hp hp' hq hq' hd' hf' le_rfl hw h
 
 theorem curvature_int {x y z t u v s r A W Z : ℤ}
     (hx : 0<x) (hy : x<y) (hz : y<z) (ht : z<t)

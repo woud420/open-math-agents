@@ -303,6 +303,18 @@ u,y with b+2 ≤ 6u < h and y^1400 < p^2799 such that at least one holds.
 * a(p²) ≤ 2W a(h)².
 * a(b)³a(u) ≤ 12a(p²)a(y)^8400 a(3u)a(2u).
 
+A second choice of [indices](A211384WideStagger.lean) with
+[a bound at the quarter index](A211384WideStaggerBlock.lean) yields
+[StaggerWidth](A211384WideStaggerWidth.lean). For p≥2^1330 there are
+positive u,v,y with b≤2u−2, 2u+1≤h, 2u=3v+1, y^1400<p^2799.
+Write x=a(2u−2) and A=a(p²). At least one of the following holds.
+
+* x ≤ 4a(v)a(y)^2800 W.
+* A ≤ (a(2u−1)+1)W.
+* x³ ≤ 12A a(v)a(u)a(y)^8400.
+* a(2u+1) ≤ x+W, x² ≤ AW and A ≤ (x+1)²W. In this case at least one of
+  a(u−1)≤W, a(2u)≤(a(u)+1)W and a(u−1)²<a(2u)a(y)^2800 also holds.
+
 Using the [quadratic identity](A211384WideTwist.lean) and
 [its equality case](A211384WideTangent.lean),
 [TwistWidth](A211384WideTwistWidth.lean) and [WideABC](A211384WideABC.lean)

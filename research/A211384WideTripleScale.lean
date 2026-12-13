@@ -117,10 +117,10 @@ private theorem avoids (n : ℕ) : Sieve.regular (large (cut (n+1))) 36 := by
   have h₃ : ¬ q∣3 := fun h => by have := Nat.le_of_dvd (by decide : 0<3) h;omega
   tauto
 
-theorem survivors {w n : ℕ} (hw : cut (n+1) ^663≤w) (i : ℕ) :
-    0<count i w 36 6 (large (cut (n+1))) := by
+theorem survivors_mod {w n : ℕ} (hw : cut (n+1) ^663≤w) (i r : ℕ) :
+    0<count i w 36 r (large (cut (n+1))) := by
   have h₀ := cut_four n
-  have h₁ := good_cut i w n 1 36 6 (avoids n)
+  have h₁ := good_cut i w n 1 36 r (avoids n)
   have h₂ := (abs_le.mp h₁).1
   have h₃ := density_cut n
   unfold Sieve.bits err main allowance at h₂
@@ -140,6 +140,9 @@ theorem survivors {w n : ℕ} (hw : cut (n+1) ^663≤w) (i : ℕ) :
   have h₆ : 0<y^633 := by positivity
   unfold y at h₅ h₆
   linarith only [h₂,h₅,h₆]
+
+theorem survivors {w n : ℕ} (hw : cut (n+1) ^663≤w) (i : ℕ) :
+    0<count i w 36 6 (large (cut (n+1))) := survivors_mod hw i 6
 
 #print axioms survivors
 end A211384Wide.Triple
