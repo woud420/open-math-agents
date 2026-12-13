@@ -500,6 +500,50 @@ Even at A ≥ M₅²⁰⁰⁰⁰, [FreshBound](bridge434/A211384BridgeFreshBound
 gives E^500 < X^293 at prime pairs with gcd(E,Y)=1.
 This does not require E to be a perfect power.
 
+For the same prime pairs with A ≥ M₅^(10^13), let c=gcd(E,Y)
+and g=gcd(E/c,H+1). [GcdHalf](bridge434/A211384BridgeGcdHalf.lean)
+shows g divides c and c^4000 ≤ H implies E^500 < X^293 (cg)^250.
+This uses the [quadratic residue](bridge434/A211384BridgeGcdQuadratic.lean)
+and [cubic approximation](bridge434/A211384BridgeGcdAvoid.lean).
+
+For any z, let C(z) be the product of primes outside XY of exponent
+exactly six in AB whose **squares** divide z. Let D(z) use primes
+dividing gcd(Y,H+1) of exponent exactly two in AB whose squares divide z.
+[RepeatedOld](A211384ABCRepeatedOld.lean) proves the following under
+the same hypotheses.
+
+* For K=W, H < C(E)^1000000000. If K^100 ≤ X^27, X < C(E)^1000.
+* For K≠W, X < (C(E)C(W))^400 or X < (D(E)D(W))^61.
+  The latter product divides both gcd(Y,H+1) and EW−Y. Its primes
+  occur twice in just one of E,W and never in B/(EW).
+
+Return to sufficiently large primes p with a(p²)=a(p²−1)+1 and A ≥ M₅^(10^13).
+Suppose p+1=2q with q prime, E=a(q)=r³ with r prime, and E²⁰ ≥ X⁹.
+Put m=(E+1)/H.
+[UpperFactors](A211384ABCUpperFactors.lean) gives m=gh with g=gcd(m,r+1),
+g^1000 ≤ m^401 and m^599 ≤ h^1000. Here h divides r²−r+1,
+every prime divisor of h is 1 modulo 6 and (r+1)/g divides H.
+The [count](A211384ABCPellUpperCount.lean) bounds the number of
+such sufficiently large p with T ≤ m ≤ 2T by (2T)^(3/1000000)
+for T ≥ 10^10. For integers T ≥ 1 the count with m ≤ T is at most
+(1+⌊log₂ T⌋)(2T)^(3/1000000).
+
+For the same upper cubes, the weaker hypothesis A ≥ M₅²⁰⁰⁰⁰ suffices
+for [CubeCopy](A211384ABCCubeCopy.lean). The exponent of r is three
+in a(p+1) and six in B. Put Z=a(2(p−1))/Y. For k=4,5,6 either rᵏ divides Z
+or the [first divisor](A211384ABCLocate.lean) t of 2(p−1) with rᵏ dividing
+a(tq) satisfies t ≥ 3. In the second case, the lcm L of the terms at proper
+divisors of tq has r-adic valuation j with 3 ≤ j < k. The rounding factor
+supplies the missing copies and (r^(k−j)−1)L ≤ a(tq−1).
+
+If A−a(p(p−1)) ≤ X, [CubeShort](A211384ABCCubeShort.lean) proves
+Z < r², so all three powers enter by rounding.
+[CubeRange](A211384ABCCubeRange.lean) shows that r⁵ dividing a(tq)
+with t positive implies p < (8t)^400. Indeed, a(t(p+1)) inherits
+three copies from a(p+1) and its quotient must be at least r². The
+prime estimates at the growing scale exclude this for small t.
+This still permits a late occurrence at p²−1 itself.
+
 [SixthRelative](A211384SixthRelative.lean) compares two exceptional
 steps with bases X,Z and multipliers H < J ≤ 2H. For sufficiently
 large H and |X−Z|¹⁰ ≤ H¹⁹, the gcd of either sixth root from one step

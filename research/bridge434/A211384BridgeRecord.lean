@@ -14,7 +14,7 @@ open OMA.S_oeis_a211384 OMA.R_oeis_a211384_R1_H1_R1 A211384ABC
 open A211384Research Finset
 set_option maxHeartbeats 1800000
 
-private theorem attained {s : Finset ℕ} {r : ℕ}
+theorem lcm_attained {s : Finset ℕ} {r : ℕ}
     (hp : ∀ i ∈ s, 0 < a i) :
     (s.lcm a).factorization r = 0 ∨
     ∃ i ∈ s, (s.lcm a).factorization r = (a i).factorization r := by
@@ -60,7 +60,7 @@ theorem record {N r : ℕ} (hn : 0<N) (hr : r.Prime) (ht : r ≠ 3) :
       rfl
     have h₁ : ∃ s : Finset ℕ, Record N r s ∧ (∀ i ∈ s, i<N) ∧
         ∑ d ∈ s, copies r d = (modulus N).factorization r := by
-      rcases attained (r:=r) hz with h₀|⟨i,hi,h₀⟩
+      rcases lcm_attained (r:=r) hz with h₀|⟨i,hi,h₀⟩
       · exact ⟨∅,by simp [Record],by simp,by rw [sum_empty];exact h₀.symm⟩
       obtain ⟨hd,hi'⟩ := Nat.mem_properDivisors.mp hi
       obtain ⟨s,⟨hs,hc⟩,he'⟩ := ih i hi' (Nat.pos_of_dvd_of_pos hd hn)
