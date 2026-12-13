@@ -91,6 +91,7 @@ def batch(a, moduli, n, lo, hi):
 
 def theorem(n):
     yield "import A211384ExtChecked"
+    yield "import A211384MillionChecked"
     for i in range(n // STEP):
         yield f"import A211384ResBatch{i:03}"
     yield from header()
@@ -103,8 +104,27 @@ def theorem(n):
     yield f"    (a p)^5 < (a (p^2))^2 ∧ (p ≤ {n//2} → (a p)^3 < a (p^2)) := by"
     yield f"  have h := result exact_table cover{n} hp hl hu hs"
     yield "  exact ⟨h.1,fun h' => h.2 (by omega)⟩\n"
+    yield f"""theorem strict {{p : ℕ}} (hp : p.Prime) (hl : 3 ≤ p) (hu : p ≤ {n}) :
+    (a p)^2 < a (p^2) := by
+  have h := (A211384Strict.product hp.one_lt hp hl (dvd_refl _)).1
+  rw [← sq,← sq] at h
+  refine lt_of_le_of_ne h ?_
+  intro he
+  have hs := A211384GapDescent.equality hp hl he.symm
+  by_cases hi : p ≤ 1000
+  · have h5 := (A211384Million.square hp hi).mp hs
+    subst p
+    rw [← exact_table 5 (by decide) (by decide),
+      ← exact_table (5^2) (by decide) (by decide)] at he
+    exact (by decide +kernel : ¬ (lookup 5)^2 = lookup (5^2)) he
+  have hh := (checked hp (by omega) hu hs).1
+  rw [← he, ← pow_mul] at hh
+  exact (Nat.pow_le_pow_right (A211384Research.positive _ hp.pos)
+    (by decide : 2*2 ≤ 5)).not_gt hh
+"""
     yield "end A211384ResidueBound"
     yield "\n#print axioms A211384ResidueBound.checked"
+    yield "#print axioms A211384ResidueBound.strict"
 
 
 def main():

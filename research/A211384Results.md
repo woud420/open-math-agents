@@ -15,7 +15,8 @@ prime-power **term** matters throughout.
 | [Powers](A211384Powers.lean), `no_power` | For prime q with 97 < q ≤ 125000, a(q) is never a perfect power with base and exponent greater than one. |
 | [Even](A211384Even.lean), `lower` | If n ≥ 26 is composite, a(n) is an even prime power and n gives a unit step, then n ≥ 750333036963. |
 | [MillionChecked](A211384MillionChecked.lean), `A211384Million.bounded`, `square` | The conjecture holds through 1000000. Among primes p ≤ 1000, p² gives a unit step exactly when p = 5. |
-| [Extended](A211384Extended.lean) with [generated certificates](extend211384.py), `A211384Extended.checked`, `square` | The conjecture holds through 2000000. Among primes p ≤ 1414, p² gives a unit step exactly when p = 5. |
+| [Extended](A211384Extended.lean) with [generated certificates](extend211384.py), `A211384Extended.checked`, `square` | The conjecture holds through 2250000. Among primes p ≤ 1500, p² gives a unit step exactly when p = 5. |
+| [ResidueBound](A211384ResidueBound.lean) with [generated certificates](residue211384.py), `A211384ResidueBound.checked`, `strict` | Every odd prime p ≤ 2250000 gives a(p)² < a(p²). At a unit step with 1000 < p ≤ 2250000, a(p)⁵ < a(p²)². If also p ≤ 1125000, then a(p)³ < a(p²). |
 | [MillionPrime](A211384MillionPrime.lean), `prime_lower`, `floor`, `even_lower` | For primes p ≡ 11 mod 12 with a(p)=4ʲ, p ≥ 1000151 and j ≥ 451. A composite unit step at n ≥ 26 with a(n) an even prime power requires n ≥ 3000906068403. |
 | [SquareBound](A211384SquareBound.lean), `no_square_factor`, `squarefree` | For any n, if a(n) is a prime power and p² divides n with p prime then p > 500000. Hence all indices of prime-power terms through 250000000000 are squarefree. |
 | [SquareBound](A211384SquareBound.lean), `strict`, `exponent` | For odd primes p ≤ 500000, a(p)² < a(p²). At a unit step with 1000 < p ≤ 500000, the equality a(p²)=a(p)ᵐ forces m > 256. |
@@ -154,8 +155,8 @@ generally, `growth` shows that for any p in this range either
 a(2p)² < a(p²) or a(2p) < a(p²) − a(p(p−1)). The proof uses
 [explicit estimates](A211384BoxEffective.lean), a [dense interval](A211384BoxEffectiveBand.lean)
 and a [cover by short intervals](A211384BoxEffectiveIntervals.lean).
-Together with the finite proof through 500000 this still leaves
-500000 < p < 10^3600 for odd primes.
+Together with the finite proof through 2250000 this still leaves
+2250000 < p < 10^3600 for odd primes.
 
 The [prime-box argument](A211384PrimeBoxes.md) uses cancellation in
 weighted sums over primes with phase hp²/t. The Lean proof combines
@@ -512,19 +513,19 @@ do
 done
 ```
 
-To reproduce the checked prefix through 2000000, generate with limit
-2250000, then run the generator again with `2250000 --through 2000000`
-in the same output directory. Use `ExtData{00..13} ExtLookup ExtBatch{000..059} ExtChecked`
-as the suffixes. The shorter final module uses only the checked prefix.
+To reproduce the full check, use 2250000 in place of 625000
+and the suffixes `ExtData{00..13} ExtLookup ExtBatch{000..069} ExtChecked`.
 
 [ResidueBound](A211384ResidueBound.lean) proves a separate test at
 prime squares. Given d dividing p²−1, let m = a(d)/gcd(a(d), X−1).
 The unit step forces m to divide XH+1. If gcd(X,m)>1 this is impossible.
 Otherwise any r in [1,m] with m dividing Xr+1 is a lower bound on H.
 [residue211384.py](residue211384.py) supplies d,r pairs to the kernel.
-The target bounds are A² > X⁵ and, when 2p is within the table, A > X³
-for primes above 1000 giving unit steps. The test requires a matching
-extended table and the final ResChecked module.
+After checking the extended table through 2250000, run
+`python3 "$src/residue211384.py" "$out" 2250000` and repeat the Lean
+loop with suffixes `ResBatch{000..044} ResChecked`. The final module
+proves the growth bounds and excludes equality A=X². The latter uses
+the unit step forced by equality and the direct check of the small cases.
 
 For the standalone abc development, use the `lean` project in
 [openai/math at 0a7d702](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean)
