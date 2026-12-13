@@ -110,6 +110,11 @@ if a(p) and a(q−1) are coprime, or a(q) and a(p−1) are coprime, then
 a(pq) ≥ a(p)a(q) + lcm(a(p),a(q))a(d) for every common divisor d of
 p−1 and q−1.
 
+When p < q and p−1 divides q−1, [CompositeMixed](A211384CompositeMixed.lean)
+gives a(pq) ≥ a(p)(a(p−1)+⌊√a(p)⌋)² under the same size conditions.
+Writing g=gcd(a(p),a(q)), the proof uses the spacing of the two
+coprime quotients and g+a(p)/g ≥ 2⌊√a(p)⌋.
+
 ### Prime factors on opposite sides
 
 Let p and q be odd primes dividing n and n−1 respectively at a unit step.
@@ -352,6 +357,19 @@ At a unit step with p prime and j=t=(p−1)/2, [Linear](A211384WideLinear.lean)
 and [LinearPower](A211384WideLinearPower.lean) strengthen the first alternative.
 Here 2≤u, u divides m, a(j)u divides X−1, and a(2n)=u a(n) throughout
 pj ≤ n ≤ pj+j. A prime in (pj,pj+j] forces 3 to divide u.
+
+For a unit step at p² with prime p≥15, W=X² and A=X^(2e), e≥11,
+write j=(p−1)/2, x=a(pj), y=a(pj+j), u=a(p(p−1))/x,
+v=a(p²−1)/y. Assume v<u and put R=max(W,(y−x)(u−v)).
+If no mA with 1≤m≤4R is at positive distance at most 4R² from
+a positive square, [Arc](A211384WideArc.lean) and [ArcTop](A211384WideArcTop.lean)
+give a positive Q dividing 2e with Qx+2X=Qy+2=2Xᵉ.
+[ArcCurve](A211384WideArcCurve.lean) then gives, for every pj≤n≤pj+j,
+an E in [1,X] satisfying Q a(n)+2E=2Xᵉ and a(2n)+E²=A.
+[ArcOrder](A211384ABCArcOrder.lean) tests consecutive exponents.
+For b dividing a(d) and d dividing pj, if gcd(b,2X)=1 then the order
+of X modulo b divides e−1. For odd b dividing a(d) and d dividing
+pj+j, the order divides e.
 
 For fixed positive C and fixed T, suppose p is large, p ≤ Cn and
 a(p²) ≤ H X² with H ≤ pᵀ. By [BoxTransverse](A211384BoxTransverse.lean),
