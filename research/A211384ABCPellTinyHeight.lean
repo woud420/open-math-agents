@@ -1,5 +1,5 @@
 import A211384ABCPellTinyMod
-import A211384ABCPellTinyBound
+import A211384ABCPellTinyReflect
 
 /-!
 # Heights after the two congruences
@@ -78,25 +78,53 @@ private theorem height_w (hn : 2^32≤N) (hR : 1≤R) (hr : R≤N)
     _ ≤ N*N^2*K*(N^3*H^2) := by gcongr; omega
     _ = N^6*K*H^2 := by ring
 
-private theorem coeffs (hn : 2^32≤N) (hR : 1≤R) (hr : R≤N) (hd : d=1 ∨ d=2) :
+private theorem coeffs (hn : 2^32≤N) (hR : 1≤R) (hr : R≤N)
+    (hd : 1≤d) (hd' : d^8≤N) :
     |α R d|≤N^3 ∧ |β R d|≤N^3 ∧ |γ R d|≤N^3 ∧
       |d^2*f R d|≤N^2 ∧ |d*(d+1)*g R d|≤N^2 ∧ (R+d^2)^2≤N^3 := by
-  have hd' : |d|≤2 := by rw [abs_le]; omega
-  have h₀ : |R-d^2|≤N := by rw [abs_le]; rcases hd with rfl|rfl <;> omega
-  have h₁ : |R-d*(d+2)|≤N := by rw [abs_le]; rcases hd with rfl|rfl <;> omega
-  have h₂ : |f R d|≤6*N := by unfold f; rw [abs_le]; rcases hd with rfl|rfl <;> omega
-  have h₃ : |g R d|≤6*N := by unfold g; rw [abs_le]; rcases hd with rfl|rfl <;> omega
-  have h₄ : |d+1|≤3 := by rw [abs_le]; omega
-  have h₅ : R+d^2≤2*N := by rcases hd with rfl|rfl <;> omega
-  have h₆ := prod (pw hd' 2) h₂
-  have h₇ := prod (prod hd' h₄) h₃
+  have hd₂ := (pow_le_pow_right₀ hd (by decide : 2≤8)).trans hd'
+  have h₀ : |R-d^2|≤N := by rw [abs_le]; constructor <;> nlinarith
+  have h₁ : |R-d*(d+2)|≤3*N := by rw [abs_le]; constructor <;> nlinarith
+  have h₂ : |f R d|≤5*d*N := by
+    unfold f; rw [abs_le]
+    constructor <;> nlinarith only [mul_le_mul_of_nonneg_left hr (show 0≤2*d+1 by positivity),
+      mul_le_mul_of_nonneg_left hd₂ (show 0≤2*(d+1) by positivity),hn,hd,
+      show 0≤(2*d+1)*R by positivity,show 0≤2*d^2*(d+1) by positivity,
+      le_mul_of_one_le_left (by omega : 0≤N) hd]
+  have h₃ : |g R d|≤6*d*N := by
+    unfold g; rw [abs_le]
+    constructor <;> nlinarith only [mul_le_mul_of_nonneg_left hr (show 0≤2*d+1 by positivity),
+      mul_le_mul_of_nonneg_left hd₂ (show 0≤2*(d+2) by positivity),hn,hd,
+      show 0≤(2*d+1)*R by positivity,show 0≤2*d^2*(d+2) by positivity,
+      le_mul_of_one_le_left (by omega : 0≤N) hd]
+  have h₄ : |d+1|≤2*d := by rw [abs_le]; omega
+  have h₅ : R+d^2≤2*N := by omega
+  have h₆ := prod (show |d^2|≤d^2 by rw [abs_of_nonneg (sq_nonneg _)]) h₂
+  have hd₀ := show |d|≤d by rw [abs_of_pos (by omega : 0<d)]
+  have h₇ := prod (prod hd₀ h₄) h₃
   have h₈ : 2^32*N≤N^2 := by nlinarith
   have h₉ : 2^32*N^2≤N^3 := by nlinarith [mul_le_mul_of_nonneg_right hn (sq_nonneg N)]
+  have h₁₀ : 60*d^6*N^2≤N^3 := by
+    have h₁ : (60*d^6)^4≤N^4 := calc
+      _ = 60^4*(d^8)^3 := by ring
+      _ ≤ N*N^3 := by gcongr;omega
+      _ = _ := by ring
+    exact (mul_le_mul_of_nonneg_right
+      (le_of_pow_le_pow_left₀ (by decide : 4≠0) (by omega) h₁) (sq_nonneg _)).trans
+      (by apply le_of_eq;ring)
+  have h₁₁ := (mul_le_mul_of_nonneg_right
+    (show 60*d^3≤N by
+      rw [show N^3=N*N^2 by ring] at h₁₀
+      have h := le_of_mul_le_mul_right h₁₀ (show 0<N^2 by positivity)
+      linarith only [h,pow_le_pow_right₀ hd (by decide : 3≤6)])
+      (by omega : 0≤N))
   unfold α β γ
   refine ⟨(prod h₀ h₁).trans ?_, (sum (prod h₆ h₁) (prod h₇ h₀)).trans ?_,
-    (prod (prod (prod (pw hd' 3) h₄) h₂) h₃).trans ?_, h₆.trans ?_, h₇.trans ?_,
+    (prod (prod (prod (pw hd₀ 3) h₄) h₂) h₃).trans ?_, h₆.trans ?_, h₇.trans ?_,
     (pow_le_pow_left₀ (by positivity) h₅ 2).trans ?_⟩ <;>
-    linarith only [h₈,h₉,hn,sq_nonneg N]
+    linarith only [h₈,h₉,hn,sq_nonneg N,h₁₀,h₁₁,
+      mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hd (by decide : 3≤6)) (sq_nonneg N),
+      show 0≤d^3*N by positivity,show 0≤d^3*N^2 by positivity]
 
 private theorem not_zero {a b : ℤ} (hn : 2^32≤N) (hw : N^500<w)
     (hd : 1≤D) (hd' : D≤N) (hb : |b|≤N^2)
@@ -116,7 +144,7 @@ private theorem not_zero {a b : ℤ} (hn : 2^32≤N) (hw : N^500<w)
   omega
 
 private theorem height_j (hn : 2^32≤N) (hR : 1≤R) (hr : R≤N)
-    (hD : 1≤D) (hd : D≤N) (hK : N≤K) (hd' : d=1 ∨ d=2)
+    (hD : 1≤D) (hd : D≤N) (hK : N≤K) (hd₁ : 1≤d) (hd' : d^8≤N)
     (hw : N^500<w) (hw' : w^2≤N^6*K)
     (hj : j*(K+d)=(R+d^2)^2*(α R d*w^2+β R d*D*w+γ R d*D^2)) :
     j≠0 ∧ α R d≠0 ∧ |j|≤N^13 := by
@@ -127,17 +155,19 @@ private theorem height_j (hn : 2^32≤N) (hR : 1≤R) (hr : R≤N)
   have hw₀ : 0<w := by omega
   have hw₁ : |w|≤w := by rw [abs_of_pos hw₀]
   have hw₂ : |w^2|≤w^2 := by rw [abs_of_nonneg (sq_nonneg _)]
-  obtain ⟨ha,hb,hc,hf,hg,hv⟩ := coeffs hn hR hr hd'
+  obtain ⟨ha,hb,hc,hf,hg,hv⟩ := coeffs hn hR hr hd₁ hd'
   have hv' : |(R+d^2)^2|≤N^3 := by rw [abs_of_nonneg (sq_nonneg _)]; exact hv
   have hj₀ : j≠0 := by
     have h₁ := not_zero (a:=R-d^2) hn hw hD hd hf (by
       intro h
       unfold f
-      rcases hd' with rfl|rfl <;> omega)
+      rw [show R=d^2 by omega,show (2*d+1)*d^2-2*d^2*(d+1)= -(d^2) by ring]
+      exact mul_ne_zero (by positivity) (neg_ne_zero.mpr (by positivity)))
     have h₂ := not_zero (a:=R-d*(d+2)) hn hw hD hd hg (by
       intro h
       unfold g
-      rcases hd' with rfl|rfl <;> omega)
+      rw [show R=d*(d+2) by omega,show (2*d+1)*(d*(d+2))-2*d^2*(d+2)=d*(d+2) by ring]
+      positivity)
     intro h
     have h₃ : (R+d^2)^2*((R-d^2)*w+d^2*f R d*D)*((R-d*(d+2))*w+d*(d+1)*g R d*D)=0 := by
       rw [h,zero_mul] at hj
@@ -181,26 +211,28 @@ private theorem height_j (hn : 2^32≤N) (hR : 1≤R) (hr : R≤N)
     _ = N^13*K := by ring
     _ ≤ _ := by gcongr; omega
 
-theorem impossible {X Y E F : ℤ}
+theorem impossible_shift {X Y : ℤ}
     (hn : 2^32≤N) (hR : 1≤R) (hr : R≤N)
     (hD : 1≤D) (hd : D≤N) (hK : N^2<K)
     (hk : 16*K≤H) (hk' : N^500*H<K^2) (hk'' : K^3≤N^3*H^2)
-    (hd' : d=0 ∨ d=1 ∨ d=2)
-    (hx : X=Y+1) (hy : Y=K*F) (he : E=F+1)
-    (her : E*R+K*(H+1)=H*K^2)
+    (hd₀ : 0≤d) (hd' : d^8≤N)
+    (hx : X=Y+1) (her : X*R=K^3*H-K^2*(H+1)+(1-K)*R)
     (hmod : H^2-1 ∣ D*(H*(X+Y)+1))
     (hp : K+d ∣ (R-H*d^2)*(R-H*d^2-d*(H+1))) : False := by
   have hn₀ : 1≤N := by omega
   have hK' : N≤K := (le_self_pow₀ hn₀ (by decide : 2≠0)).trans hK.le
-  rcases hd' with rfl|hd'
-  · simp only [zero_pow (by decide : 2≠0),mul_zero,zero_mul,sub_zero,add_zero,←sq] at hp
+  by_cases hdz : d=0
+  · subst d
+    simp only [zero_pow (by decide : 2≠0),mul_zero,zero_mul,sub_zero,add_zero,←sq] at hp
     have := (Int.le_of_dvd (by positivity) hp).trans (pow_le_pow_left₀ (by omega) hr _)
     omega
-  obtain ⟨w,hw⟩ := first hx hy he her hmod
+  have hd₁ : 1≤d := by omega
+  have hd₂ : d≤N := (le_self_pow₀ hd₁ (by decide : 8≠0)).trans hd'
+  obtain ⟨w,hw⟩ := first_normalized hx her hmod
   obtain ⟨hw₁,hw₂,hu⟩ := height_w hn hR hr hD hd hK' hk hk' hk'' hw
   obtain ⟨j,hj⟩ := quotient (second hw hp)
-  obtain ⟨hj₀,ha₀,hj₁⟩ := height_j hn hR hr hD hd hK' hd' hw₁ hw₂ hj
-  obtain ⟨ha,hb,hc,_,_,hv⟩ := coeffs hn hR hr hd'
+  obtain ⟨hj₀,ha₀,hj₁⟩ := height_j hn hR hr hD hd hK' hd₁ hd' hw₁ hw₂ hj
+  obtain ⟨ha,hb,hc,_,_,hv⟩ := coeffs hn hR hr hd₁ hd'
   let n := (R+d^2)^2*D^2
   have hn' : 0<n := by unfold n; positivity
   have hn'' : |n|≤N^5 := by
@@ -217,14 +249,14 @@ theorem impossible {X Y E F : ℤ}
   have h₄ : N^13≤N^16 := pow_le_pow_right₀ hn₀ (by decide)
   have h₅ : N≤N^16 := le_self_pow₀ hn₀ (by decide)
   have h₆ : |γ R d*n-d*j|≤N^16 := by
-    apply (diff (prod hc hn'') (prod (show |d|≤2 by rw [abs_le]; omega) hj₁)).trans
+    apply (diff (prod hc hn'') (prod (show |d|≤N by rw [abs_le]; omega) hj₁)).trans
     have h₆ : N^3*N^5≤N^13 := by rw [← pow_add]; exact pow_le_pow_right₀ hn₀ (by decide)
-    have h₇ : 3*N^13≤N^16 := calc
-      _ ≤ N^3*N^13 := by
+    have h₇ : 2*N^14≤N^16 := calc
+      _ ≤ N^2*N^14 := by
         exact mul_le_mul_of_nonneg_right
-          ((show 3≤N by omega).trans (le_self_pow₀ hn₀ (by decide))) (by positivity)
+          ((show 2≤N by omega).trans (le_self_pow₀ hn₀ (by decide))) (by positivity)
       _ = _ := by ring
-    omega
+    linarith only [h₆,h₇,pow_le_pow_right₀ hn₀ (by decide : 13≤14)]
   have h₇ : j*D^2*K=α R d*n*w^2+β R d*n*D*w+(γ R d*n-d*j)*D^2 := by
     unfold n
     linear_combination D^2*hj
@@ -232,13 +264,27 @@ theorem impossible {X Y E F : ℤ}
     unfold S T at hw
     unfold S
     linear_combination 4*w*hw
-  obtain ⟨p,q⟩ := leading h₀ h₁ h₂ hu
+  exact no_quadratic h₀ h₁ h₂ hu (by omega)
     (show |R|≤N^16 by rw [abs_of_pos (by omega : 0<R)]; omega)
     ((prod ha hn'').trans h₃) ((prod hb hn'').trans h₃) h₆ (hj₁.trans h₄)
     (show |D|≤N^16 by rw [abs_of_pos (by omega : 0<D)]; omega)
     hj₀ (by omega) (mul_ne_zero ha₀ hn'.ne') h₇ h₈
-  exact no_common hd' hn'.ne' p q
+
+theorem impossible {X Y E F : ℤ}
+    (hn : 2^32≤N) (hR : 1≤R) (hr : R≤N)
+    (hD : 1≤D) (hd : D≤N) (hK : N^2<K)
+    (hk : 16*K≤H) (hk' : N^500*H<K^2) (hk'' : K^3≤N^3*H^2)
+    (hd' : d=0 ∨ d=1 ∨ d=2)
+    (hx : X=Y+1) (hy : Y=K*F) (he : E=F+1)
+    (her : E*R+K*(H+1)=H*K^2)
+    (hmod : H^2-1 ∣ D*(H*(X+Y)+1))
+    (hp : K+d ∣ (R-H*d^2)*(R-H*d^2-d*(H+1))) : False := by
+  have h₁ : X*R=K^3*H-K^2*(H+1)+(1-K)*R := by
+    linear_combination R*hx+R*hy-K*R*he+K*her
+  exact impossible_shift hn hR hr hD hd hK hk hk' hk'' (by omega)
+    (by rcases hd' with rfl|rfl|rfl <;> omega) hx h₁ hmod hp
 
 end A211384ABC.Tiny
 
+#print axioms A211384ABC.Tiny.impossible_shift
 #print axioms A211384ABC.Tiny.impossible

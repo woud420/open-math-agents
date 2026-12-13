@@ -40,14 +40,14 @@ private theorem tiny_geometry {K R H X Y E F : ℕ}
     _ ≤ 4*(2*X)*R := by gcongr
     _ = _ := by ring
 
-private theorem tiny_scale {D H K R X : ℕ}
+private theorem tiny_scale {D H K R X d : ℕ}
     (hX : 0<X) (hk : 2≤K) (hh : 1<H) (hr : 0<R)
     (hd : 0<D) (hd' : D^100000<H)
     (hl : 50000000*L 2≤L X)
     (h₁ : 29999*L H<10000*L X) (h₂ : 10000*L X<30001*L H)
     (h₃ : X*R≤H*K^3) (h₄ : H*K^3≤8*X*R)
-    (hR : R^1600≤H) :
-    ∃ N : ℕ, 2^32≤N ∧ R≤N ∧ D≤N ∧ N^2<K ∧ 16*K≤H ∧
+    (hR : R^1600≤H) (hd₀ : (d^8)^1600≤H) :
+    ∃ N : ℕ, 2^32≤N ∧ R≤N ∧ D≤N ∧ d^8≤N ∧ N^2<K ∧ 16*K≤H ∧
       N^500*H<K^2 ∧ K^3≤N^3*H^2 := by
   have hH : 0<H := by omega
   have hK : 0<K := by omega
@@ -64,12 +64,13 @@ private theorem tiny_scale {D H K R X : ℕ}
   have h₁₀ : 0≤L D := by simpa [L] using lmono (by decide : 0<(1:ℕ)) hd
   have hp := lpos (by decide : 1<(2:ℕ))
   let T := X/H^3+1
-  let N := max (2^32) (max R (max D T))
+  let N := max (2^32) (max R (max D (max T (d^8))))
   have hn₀ : 2^32≤N := le_max_left _ _
   have hn : 0<N := lt_of_lt_of_le (by decide) hn₀
   have hnr : R≤N := (le_max_left ..).trans (le_max_right ..)
   have hnd : D≤N := (le_max_left ..).trans ((le_max_right ..).trans (le_max_right ..))
-  have hnt : T≤N := (le_max_right ..).trans ((le_max_right ..).trans (le_max_right ..))
+  have hnt : T≤N := by unfold N;omega
+  have hnd₀ : d^8≤N := by unfold N;omega
   have ht : 1600*L T≤L H := by
     by_cases h : X/H^3=0
     · simpa [T,h,L] using (lpos hh).le
@@ -82,15 +83,21 @@ private theorem tiny_scale {D H K R X : ℕ}
     norm_num at h₁₁
     linarith only [h₁₁,h₂,hl,hp]
   have hN : 1600*L N≤L H := by
-    have hn' : N=2^32 ∨ N=R ∨ N=D ∨ N=T := by unfold N; omega
-    rcases hn' with h|h|h|h <;> rw [h]
+    have hn' : N=2^32 ∨ N=R ∨ N=D ∨ N=T ∨ N=d^8 := by unfold N; omega
+    rcases hn' with h|h|h|h|h <;> rw [h]
     · rw [lpow]
       norm_num
       linarith only [h₂,hl,hp]
     · exact h₇
     · linarith only [h₈,h₁₀]
     · exact ht
-  refine ⟨N,hn₀,hnr,hnd,?_,?_,?_,?_⟩
+    by_cases hd : d=0
+    · subst d;norm_num at h;omega
+    have h := lmono (pow_pos (pow_pos (show 0<d by omega) 8) 1600) hd₀
+    rw [lpow] at h
+    norm_num at h
+    exact h
+  refine ⟨N,hn₀,hnr,hnd,hnd₀,?_,?_,?_,?_⟩
   · by_contra! h
     have h₁₁ := lmono hK h
     rw [lpow] at h₁₁
@@ -114,37 +121,36 @@ private theorem tiny_scale {D H K R X : ℕ}
     _ ≤ N*(N*H^3)*N := by gcongr
     _ = H*(N^3*H^2) := by ring
 
-theorem tiny {A B X Y E F H K R d : ℕ}
+theorem tiny_shift {A B X Y H K R d : ℕ}
     (hx : X=Y+1) (hy : 0<Y) (hh : 1<H)
     (ha : A=X*(Y*H+1)) (hb : B=Y*(X*H+1))
     (ht : (heightThreshold (1/20000000) : ℝ) ≤ L X) (hl : 50000000*L 2 ≤ L X)
     (hm : ¬ A < mass (A*B) (X*Y) 5 ^ 20000000)
-    (he : E=F+1) (hy' : Y=K*F) (hk : 2≤K)
-    (hr : 0<R) (her : E*R+K*(H+1)=H*K^2)
-    (hd : d≤2)
+    (hk : 2≤K) (hr : 0<R)
+    (her : (X:ℤ)*R=K^3*H-K^2*(H+1)+(1-(K:ℤ))*R)
+    (h₃ : X*R≤H*K^3) (h₄ : H*K^3≤8*X*R)
+    (hd : (d^8)^1600≤H)
     (hp : (K:ℤ)+d ∣ ((R:ℤ)-H*d^2)*(R-H*d^2-d*(H+1))) :
     H<R^1600 ∧ H^4001<K^6000 ∧ X^6668<K^30000 := by
   obtain ⟨D,hD,hD',hmod,h₁,h₂⟩ := tight_modulus hx hy hh ha hb ht hl hm
-  obtain ⟨h₃,h₄⟩ := tiny_geometry hx hy he hy' hk hh her
   have hH : 0<H := by omega
   have hX : 0<X := by omega
   have hK : 0<K := by omega
   have hR : H<R^1600 := by
     by_contra! h
-    obtain ⟨N,hn,hNR,hND,hNK,hKH,h₅,h₆⟩ :=
-      tiny_scale hX hk hh hr hD hD' hl h₁ h₂ h₃ h₄ h
+    obtain ⟨N,hn,hNR,hND,hNd,hNK,hKH,h₅,h₆⟩ :=
+      tiny_scale hX hk hh hr hD hD' hl h₁ h₂ h₃ h₄ h hd
     have h₇ : (H:ℤ)^2-1 ∣ D*((H:ℤ)*(X+Y)+1) := by
       rw [←show ((H^2-1:ℕ):ℤ)=H^2-1 by
         rw [Nat.cast_sub ((one_lt_pow₀ hh (by decide : 2≠0)).le)]
         push_cast
         rfl]
       exact_mod_cast hmod
-    exact Tiny.impossible (N:=N) (R:=R) (D:=D) (K:=K) (d:=d) (H:=H)
-      (E:=E) (F:=F) (X:=X) (Y:=Y)
+    exact Tiny.impossible_shift (N:=N) (R:=R) (D:=D) (K:=K) (d:=d) (H:=H)
+      (X:=X) (Y:=Y)
       (by exact_mod_cast hn) (by omega) (by omega) (by omega) (by omega)
       (by exact_mod_cast hNK) (by exact_mod_cast hKH) (by exact_mod_cast h₅)
-      (by exact_mod_cast h₆) (by omega) (by exact_mod_cast hx) (by exact_mod_cast hy')
-      (by exact_mod_cast he) (by exact_mod_cast her) h₇ hp
+      (by exact_mod_cast h₆) (by omega) (by exact_mod_cast hNd) (by exact_mod_cast hx) her h₇ hp
   have h₅ := lmono (Nat.mul_pos hX hr) h₃
   have h₆ := lmono hH hR.le
   rw [lmul hX hr,lmul hH (by positivity),lpow] at h₅
@@ -161,6 +167,33 @@ theorem tiny {A B X Y E F H K R d : ℕ}
   rw [lpow,lpow] at h₇
   norm_num at h₇
   linarith only [h₁,h₅,h₆,h₇,lpos hh]
+
+theorem tiny {A B X Y E F H K R d : ℕ}
+    (hx : X=Y+1) (hy : 0<Y) (hh : 1<H)
+    (ha : A=X*(Y*H+1)) (hb : B=Y*(X*H+1))
+    (ht : (heightThreshold (1/20000000) : ℝ) ≤ L X) (hl : 50000000*L 2 ≤ L X)
+    (hm : ¬ A < mass (A*B) (X*Y) 5 ^ 20000000)
+    (he : E=F+1) (hy' : Y=K*F) (hk : 2≤K)
+    (hr : 0<R) (her : E*R+K*(H+1)=H*K^2)
+    (hd : d≤2)
+    (hp : (K:ℤ)+d ∣ ((R:ℤ)-H*d^2)*(R-H*d^2-d*(H+1))) :
+    H<R^1600 ∧ H^4001<K^6000 ∧ X^6668<K^30000 := by
+  by_cases h : H<2^12800
+  · obtain ⟨_,_,_,_,_,hi⟩ := tight_modulus hx hy hh ha hb ht hl hm
+    have h₀ := lmono (by omega : 0<H) h.le
+    rw [lpow] at h₀
+    norm_num at h₀
+    linarith only [h₀,hi,hl,lpos (by decide : 1<(2:ℕ))]
+  have h₀ : (d^8)^1600≤H := by
+    rw [←pow_mul]
+    exact (Nat.pow_le_pow_left hd _).trans (not_lt.mp h)
+  obtain ⟨h₃,h₄⟩ := tiny_geometry hx hy he hy' hk hh her
+  have h₁ : (X:ℤ)*R=K^3*H-K^2*(H+1)+(1-(K:ℤ))*R := by
+    have h₁ : (X:ℤ)=K*F+1 := by rw [hy'] at hx; exact_mod_cast hx
+    have h₂ : (E:ℤ)=F+1 := by exact_mod_cast he
+    have h₅ : (E:ℤ)*R+K*(H+1)=H*K^2 := by exact_mod_cast her
+    linear_combination R*h₁-K*R*h₂+K*h₅
+  exact tiny_shift hx hy hh ha hb ht hl hm hk hr h₁ h₃ h₄ h₀ hp
 
 end A211384ABC
 

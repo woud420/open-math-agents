@@ -378,6 +378,13 @@ L=K+d, 0 ≤ d ≤ 2 and ER+K(H+1)=HK² for a positive R. The product
 Under the stronger condition A ≥ M₅^20000000,
 [ABCPellTinyPair](A211384ABCPellTinyPair.lean) gives
 X^1667 < K^7500 and H^4001 < K^6000. When K < E it also gives H < R^1600.
+For arbitrary q=(p+1)/2 put G=E−F and W=a(p+1)/E. Under the same
+stronger mass condition, [TinyGap](A211384ABCPellTinyGap.lean)
+gives these two bounds on GK in place of K whenever
+(G max(0,W−K))^12800 ≤ H. The proof uses a [polynomial identity](A211384ABCPellTinyReflect.lean)
+and the rational root theorem. Without restricting W,
+[Slope](A211384ABCPellSlope.lean) shows |uH−vGK|>m for every
+pair of positive integers u,v ≤ m with m^1700 ≤ H.
 
 For the same primes [BridgeHalf](bridge434/A211384BridgeHalf.lean)
 shows E does not divide Y. If E divides sY for s positive then
@@ -389,7 +396,11 @@ shows that if p² and q² both give unit steps then at least one of
 the two satisfies its own strict mass inequality.
 If E=r² with r prime and A ≥ M₅²⁰⁰⁰⁰, [BridgeSquareHalf](bridge434/A211384BridgeSquareHalf.lean)
 forces r∣Y, r²∤Y and r∣H+1. In every twist D V = (H+1) K' F⁶
-one has r∤K'F⁶.
+one has r∤K'F⁶. By [BridgeSquarePower](bridge434/A211384BridgeSquarePower.lean),
+r occurs exactly once in H+1 and V and exactly twice in B.
+It cannot divide a(p+1)/E. When K<E the two possibilities are K+1
+and K+2. [BridgeSquareSize](bridge434/A211384BridgeSquareSize.lean)
+gives H^139 < K^100 and H^19 < ((H+1)/r)^100.
 
 [SixthRelative](A211384SixthRelative.lean) compares two exceptional
 steps with bases X,Z and multipliers H < J ≤ 2H. For sufficiently
@@ -403,6 +414,9 @@ k and d=⌊k/20000⌋. Either a(2ᵏ)>dᵈ or a(4ᵏ)>2ᵈa(2ᵏ⁻¹)².
 [BoxColorGrowth](A211384BoxColorGrowth.lean) deduces bᵇ ≤ a(n)^262144
 for b=⌊log₂ n⌋ and all sufficiently large n. This gives a quantitative
 superpolynomial lower bound without a unit-step assumption.
+[BoxPolynomial](A211384BoxPolynomial.lean) then gives arbitrarily large n,t
+with n ≤ t^(32(⌊log₂⌊log₂ n⌋⌋+1)) such that a(u²) > u^(1/1048576) a(u)²
+for every integer u in [n,nt].
 
 ## Counting results
 
@@ -549,7 +563,8 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxPacking ShiftBox BoxCount ShiftCover BoxDensity ShiftGrowth BoxScales \
   ShiftPrefix ShiftPrime ShiftAbel ShiftTransfer ShiftFejer ShiftVariable \
   ShiftInterval BoxTransverse BoxLargest \
-  BoxColor BoxColorCross BoxColorCount BoxColorGrowth ShiftQuotient ShiftMargin BoxHalf BoxHalfStep \
+  BoxColor BoxColorCross BoxColorCount BoxColorGrowth BoxPolynomial \
+  ShiftQuotient ShiftMargin BoxHalf BoxHalfStep \
   BoxFactors BoxHalfBound BoxCubic BoxChain
 ```
 

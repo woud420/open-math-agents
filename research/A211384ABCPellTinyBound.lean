@@ -91,7 +91,7 @@ private theorem gap {A W : ℤ} (ha : 0 < A) (h : |A^2-W^2| < A) : A^2-W^2=0 := 
 
 private theorem vanish {P Q R S : ℤ} (hw : 1≤w)
     (hq : |Q|<w) (hr : |R|<w) (hs : |S|<w)
-    (he : P*w^3+Q*w^2+R*w+S=0) : P=0 ∧ Q=0 := by
+    (he : P*w^3+Q*w^2+R*w+S=0) : P=0 ∧ Q=0 ∧ R=0 ∧ S=0 := by
   have aux : ∀ a b : ℤ, |b|<w → a*w+b=0 → a=0 := by
     intro a b hb h
     by_contra ha
@@ -104,14 +104,19 @@ private theorem vanish {P Q R S : ℤ} (hw : 1≤w)
   have h₂ := aux (P*w+Q) R hr h₁
   have h₃ := aux P Q hq h₂
   rw [h₃,zero_mul,zero_add] at h₂
-  exact ⟨h₃,h₂⟩
+  refine ⟨h₃,h₂,?_,?_⟩
+  · rw [h₃,h₂] at h₁
+    simpa using h₁
+  rw [h₃,h₂] at h₁ he
+  simp at h₁
+  simpa [h₁] using he
 
 private theorem residual {P Q R S W A : ℤ}
     (hM : 65536≤M) (hw : M^25<w) (hk : w^2≤M*K) (hu : K^2≤A)
     (hp : |P|≤M^12) (hq : |Q|≤M^12) (hr : |R|≤M^12) (hs : |S|≤M^12)
     (hj : |j|≤M) (hD : |D|≤M) (hj' : j≠0) (hD' : D≠0)
     (he : A^2-W^2=j^3*D^5*(P*w^3+Q*w^2+R*w+S)) :
-    P=0 ∧ Q=0 := by
+    P=0 ∧ Q=0 ∧ R=0 ∧ S=0 := by
   have hm : 1≤M := by omega
   have hw₀ : 1≤w := (one_le_pow₀ hm).trans hw.le
   have hw₁ : w≤w^3 := le_self_pow₀ hw₀ (by decide)
@@ -144,12 +149,12 @@ private theorem residual {P Q R S W A : ℤ}
   exact (mul_eq_zero.mp (he.symm.trans h₃)).resolve_left
     (mul_ne_zero (pow_ne_zero _ hj') (pow_ne_zero _ hD'))
 
-theorem leading (hM : 65536≤M) (hw : M^25<w) (hk : w^2≤M*K) (hu : K^2≤U)
+theorem all_zero (hM : 65536≤M) (hw : M^25<w) (hk : w^2≤M*K) (hu : K^2≤U)
     (hR : |R|≤M) (ha : |a|≤M) (hb : |b|≤M) (hc : |c|≤M)
     (hj : |j|≤M) (hD : |D|≤M) (hj' : j≠0) (hD' : 0<D) (ha' : a≠0)
     (hk' : j*D^2*K=a*w^2+b*D*w+c*D^2)
     (hu' : U^2=D^2*(2*K^2+2*K*R-R)^2-4*D*w*(2*K^3-2*K^2+R)+4*w^2) :
-    p₃ R a b c j=0 ∧ p₂ R a b c j=0 := by
+    p₃ R a b c j=0 ∧ p₂ R a b c j=0 ∧ p₁ R a b c j=0 ∧ p₀ R a b c j=0 := by
   have hm : 1≤M := by omega
   obtain ⟨W,hW⟩ := expansion_square hk' rfl rfl hu'
   have h₀ : K^2≤4*a^2*j^2*D^3*U :=
@@ -175,7 +180,18 @@ theorem leading (hM : 65536≤M) (hw : M^25<w) (hk : w^2≤M*K) (hu : K^2≤U)
     (prod (pw hD 3) h₀').trans (by linarith only [h₄,show 0≤M^11 by positivity])
   have h := residual hM hw hk h₀ hp hq hr hs hj hD hj' hD'.ne' hW
   exact ⟨(mul_eq_zero.mp h.1).resolve_left (by positivity),
-    (mul_eq_zero.mp h.2).resolve_left (by positivity)⟩
+    (mul_eq_zero.mp h.2.1).resolve_left (by positivity),
+    (mul_eq_zero.mp h.2.2.1).resolve_left (by positivity),
+    (mul_eq_zero.mp h.2.2.2).resolve_left (by positivity)⟩
+
+theorem leading (hM : 65536≤M) (hw : M^25<w) (hk : w^2≤M*K) (hu : K^2≤U)
+    (hR : |R|≤M) (ha : |a|≤M) (hb : |b|≤M) (hc : |c|≤M)
+    (hj : |j|≤M) (hD : |D|≤M) (hj' : j≠0) (hD' : 0<D) (ha' : a≠0)
+    (hk' : j*D^2*K=a*w^2+b*D*w+c*D^2)
+    (hu' : U^2=D^2*(2*K^2+2*K*R-R)^2-4*D*w*(2*K^3-2*K^2+R)+4*w^2) :
+    p₃ R a b c j=0 ∧ p₂ R a b c j=0 := by
+  obtain ⟨h₁,h₂,_⟩ := all_zero hM hw hk hu hR ha hb hc hj hD hj' hD' ha' hk' hu'
+  exact ⟨h₁,h₂⟩
 
 end A211384ABC.Tiny
 

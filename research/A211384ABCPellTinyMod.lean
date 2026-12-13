@@ -16,14 +16,21 @@ variable {H R E F X Y K D d w : ℤ}
 def S (K R : ℤ) := 2*K^2+2*K*R-R
 def T (K R : ℤ) := 2*K^3-2*K^2+R
 
-theorem first (hx : X=Y+1) (hy : Y=K*F) (he : E=F+1)
-    (hr : E*R+K*(H+1)=H*K^2)
+theorem first_normalized (hx : X=Y+1)
+    (hr : X*R=K^3*H-K^2*(H+1)+(1-K)*R)
     (hd : H^2-1 ∣ D*(H*(X+Y)+1)) :
     ∃ w : ℤ, w*(H^2-1)=D*(H*S K R-T K R) := by
   obtain ⟨z,hz⟩ := hd
   refine ⟨2*D*K^2*(K-1)-z*R, ?_⟩
   unfold S T
-  linear_combination -D*H*R*hx - 2*D*H*R*hy+2*D*H*K*R*he-2*D*H*K*hr+R*hz
+  linear_combination D*H*R*hx-2*D*H*hr+R*hz
+
+theorem first (hx : X=Y+1) (hy : Y=K*F) (he : E=F+1)
+    (hr : E*R+K*(H+1)=H*K^2)
+    (hd : H^2-1 ∣ D*(H*(X+Y)+1)) :
+    ∃ w : ℤ, w*(H^2-1)=D*(H*S K R-T K R) := by
+  apply first_normalized hx _ hd
+  linear_combination R*hx + R*hy-K*R*he+K*hr
 
 private theorem piece {u v s t f L : ℤ}
     (ht : w*(H^2-1)=D*(H*s-t)+(K+d)*L)

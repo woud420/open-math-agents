@@ -87,7 +87,8 @@ def growth(sources):
                'A211384ABCPellGapConclusion', 'A211384SixthRays', 'A211384SixthShiftResidue',
                'A211384SixthPredecessor', 'A211384SixthRawLoss',
                'A211384SixthPowerGap', 'A211384ABCPellGapModulus', 'A211384ABCPellCriticalPair',
-               'A211384SixthRelative', 'A211384ABCPellTinyPair']
+               'A211384SixthRelative', 'A211384ABCPellTinyPair',
+               'A211384ABCPellTinyGap', 'A211384ABCPellSlope']
     done = set()
     while pending:
         m = pending.pop()
@@ -106,7 +107,8 @@ def growth(sources):
         if m == 'A211384BoxUpper':
             s = patches(s, ('| ind n ih =>', '| h n ih =>'))
         pending.extend(line.split()[1] for line in s.splitlines()
-                       if line.startswith('import A211384') and 'ABC' not in line)
+                       if line.startswith('import A211384')
+                       and not line.startswith(('import A211384ABC', 'import A211384Bridge')))
         yield m, s
 
 
@@ -176,7 +178,8 @@ def main():
                    'Exceptions', 'Ratio', 'Source', 'Relations', 'Cubic', 'Early',
                    'Bilateral', 'Shifts', 'Record', 'Separate', 'Shared', 'Crossed', 'Paired',
                    'Denominator', 'Linear', 'DenomAvoid', 'HalfSize', 'Half', 'PrimeHalf',
-                   'CubeHalf', 'CubeDivisor', 'CubeIncrement', 'SquareHalf'):
+                   'CubeHalf', 'CubeDivisor', 'CubeIncrement', 'SquareHalf',
+                   'SquareSize', 'SquarePower'):
         name = 'A211384Bridge' + suffix
         modules[name] = (here / (name + '.lean')).read_text()
     # Recheck the abc modules in the same output tree, sharing one definition of a.
