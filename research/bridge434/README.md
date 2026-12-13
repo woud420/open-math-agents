@@ -27,6 +27,14 @@ step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
 * [A211384BridgeShift](A211384BridgeShift.lean) rules out zero
   discrepancy at every q with q^1601 ≤ p if H ≤ p^(2D), for each
   fixed D and sufficiently large p.
+* [A211384BridgeLast](A211384BridgeLast.lean) proves that at most
+  one contributing prime q can have zero discrepancy, for every H.
+  It must be the largest contributing q and no new factor can be
+  assigned to the final rounding step.
+  [A211384BridgeExceptions](A211384BridgeExceptions.lean) shows that
+  for H ≤ p^(2D) and sufficiently large p, at most 400 prime divisors
+  can give zero discrepancy, including those that contribute nothing.
+  Every such q divides p−1 and satisfies q^401 > p.
 * [A211384BridgeWindow](A211384BridgeWindow.lean) strengthens the
   estimate to A < M⁴⁵ and studies the same product M₅ with multiplicity
   at most five. Failure of A < M₅¹⁰⁰⁰ forces X³² < H¹⁰⁰ < X³⁵.

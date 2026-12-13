@@ -32,7 +32,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=2)
-    parser.add_argument('targets', nargs='*', default=['A211384BridgeWindow'])
+    parser.add_argument('targets', nargs='*', default=['A211384BridgeWindow', 'A211384BridgeExceptions'])
     args = parser.parse_args()
     directory = args.output.resolve()
     version = subprocess.check_output(['lean', '--version'], text=True).strip()

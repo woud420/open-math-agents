@@ -143,6 +143,9 @@ proves that at all sufficiently large prime-square unit steps either
 A − a(p(p−1)) ≥ X² or that difference is X and A > (pᴰX)², H > p^(2D).
 [ShiftQuotient](A211384ShiftQuotient.lean) gives related estimates for
 the intervals from cp to c(p+1), where c = (p±1)/q and q^1601 ≤ p.
+[ShiftMargin](A211384ShiftMargin.lean) treats q dividing p−1 with
+q^401 ≤ p. [BoxHalfStep](A211384BoxHalfStep.lean) bounds the
+multiplier at p−1 up to two explicit cases when (p+1)/2 is prime.
 [BoxProducts](A211384BoxProducts.lean) bounds products of earlier
 terms at reciprocal scales using primes in arithmetic progressions.
 
@@ -274,7 +277,7 @@ build_a211384 ExactCover ExactHalf LowPredecessor LowHalf SixthGap \
   ExactMiddle LowTrichotomy SixthInterval ExactCRT ExactDrop ExactSecond \
   LowSieve ExactChain ExactAfter ExactParity LowTail ExactQuarter \
   LowPrefix ExactFall LowIntersection ExactPrevious LowFresh ExactFactor \
-  LowPrime LowMany LowEvent
+  LowPrime LowMany LowEvent SixthError
 printf '%s\n' 'import A211384SquareBound' 'import A211384MillionChecked' \
   '#print axioms A211384SquareBound.squarefree' \
   '#print axioms A211384Million.bounded' | lake env lean --stdin
@@ -326,7 +329,7 @@ build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxVariable BoxConstants BoxGrowth BoxBudget BoxScaled BoxConclusion \
   BoxPacking ShiftBox BoxCount ShiftCover BoxDensity ShiftGrowth BoxScales \
   ShiftPrefix ShiftPrime ShiftAbel ShiftTransfer ShiftFejer ShiftVariable \
-  ShiftInterval ShiftQuotient
+  ShiftInterval ShiftQuotient ShiftMargin BoxHalf BoxHalfStep
 ```
 
 To reproduce the extended table from this directory, run
