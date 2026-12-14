@@ -238,6 +238,83 @@ the divisors of n and n−1.
   T≥k+⌊(n−1)/2⌋−⌊j/2⌋. Indeed every intervening even index has
   increment at least two. These inequalities still allow large W or LG.
 
+### Using both rounding constraints
+
+[GreedySpacing](A211384GreedySpacing.lean) uses the congruences
+x≡0 modulo M(n) and x≡1 modulo M(n−1). At a bad n, a(n) solves them
+and any two distinct solutions are at least M(n)M(n−1) apart.
+
+Start at a(i) for 26≤i<n. At each subsequent index j, round up to the
+first multiple of M(j) at least one above the previous value if j is
+prime and at least two above otherwise. Denote the resulting value at
+n−1 by B. Keep the original proper-divisor terms for every M(j).
+Write U for a(i)+1 plus the sum of M(j) over i<j<n. If some solution x
+satisfies x≤B and U<x+M(n)M(n−1), then
+[GreedyBarrier](A211384GreedyBarrier.lean) gives descent, and
+[GreedyLocate](A211384GreedyLocate.lean) finds a bad j in (i,n)
+with the modified sequence agreeing with a up to j−1. A least bad n
+would have B=a(n−1), so the missing part is to force a solution in
+the stated range.
+
+Use the notation of the block argument above, and set R=M(n)/X and
+t=L mod R. Then R divides K. [GreedyDivide](A211384GreedyDivide.lean)
+and [GreedyRemainder](A211384GreedyRemainder.lean) give a sharper
+test. If W<(R−t)X+2L and LG<tX+k, there is a smaller bad index.
+Indeed either K+t≤L, so LG≥tX+T, or K≥L+R−t, so W≥(R−t)X+LG.
+Independently, W≤X and LG<X+k force K=L, T=LG and M(n−1)∣LX−1.
+
+Suppose n=kd and n−1=(k−1)q. Put U=a(n−k)/a(q−1),
+V=a(n−1)/a(q), D=a(q)−a(q−1). By
+[GreedyShared](A211384GreedyShared.lean) and
+[GreedyFork](A211384GreedyFork.lean), L≤K, V≤U and UD+1<2L imply
+descent to composite d≥26. When q is prime, at a least bad n either
+K<L and LG≥X+k, or U<V and W≥a(q)+U+1. The proof uses U<L, since
+q>d and both quotients have numerator a(n−k).
+
+### Crossing to the right of a unit step
+
+Suppose d≥25, d+1<n, d∣n and d+1∣n−1 with d+1 composite. Write
+X=a(d), P=a(d+1), E=P−X. If n is bad, at n+d both X and P divide
+the term and they are coprime. By [GreedyForward](A211384GreedyForward.lean)
+either d+1 gives a smaller bad index and a(n+d)=a(n)+X, or
+a(n+d)=a(n)+Xs with Es=Pr+1 for positive r. Thus in the latter
+case the sum of M(j) over n<j≤n+d is at least X(P+1)/E.
+
+At a least bad prime square n=p² with p≥25 take d=p,
+Y=X−1, H defined by a(n−1)=Y(XH+1), z=a(n+p)/(XP).
+[GreedyCrossing](A211384GreedyCrossing.lean) and
+[GreedyRight](A211384GreedyRight.lean) give
+
+* YH+1+s=Pz and (E+1)(EH−1)+PEz=Pr+PEH.
+* For a(n)=X², P divides E²−1 and s=E+P(z−1).
+
+### Descent to a smaller product
+
+Let q<p be odd primes with q−1 dividing p−1. If p divides n, q divides
+n−1 and qp<n, at a least bad n one has **a(qp) ≥ 2a(q)a(p)**.
+[GreedyProduct](A211384GreedyProduct.lean) uses the argument of
+[SquareRatios](A211384SquareRatios.lean) for equality with the single
+product. The step at qp would then be a unit step.
+[GreedyProducts](A211384GreedyProducts.lean) uses coprimality to force
+the next multiple or more.
+
+For a least bad prime square p², assume p≥25 and q divides p+1.
+Write E=a(q), X=a(p), P=a(p+1), Y=X−1. With H,z as above,
+[GreedySide](A211384GreedySide.lean) gives m≥2 with a(qp)=mEX,
+mE+p−1−q≤YH, and mEr=Pz for an integer r≥(p+1)/q.
+If p+1=2q and a(p²)=X² then [GreedyDouble](A211384GreedyDouble.lean)
+gives m<K=Y/F, F=a(q−1), and mr=Lz where L=P/E.
+
+Assume in addition K≤L and K≤E. Set Z=a(p+2), D=Z−P,
+d=Z/gcd(Z,F) and C=D−1+(L−K)E. The factorization
+qp−1=(q−1)(p+2) gives a(qp)−a(qp−1)=m+Fℓ for some ℓ≥0
+by [GreedyOffset](A211384GreedyOffset.lean).
+Since 3 divides p+2, one has D≥2. Then d divides mC+ℓ and
+M(qp)≥m+F max(0,d−mC). See [GreedyLower](A211384GreedyLower.lean),
+[GreedyThird](A211384GreedyThird.lean) and
+[GreedyTest](A211384GreedyTest.lean). The case d≤mC leaves only
+the lower bound m.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -1262,6 +1339,9 @@ build_a211384 GreedyRoots GreedyRootBound GreedyMissing GreedyNormalize GreedyCr
 build_a211384 GreedyEgyptian GreedyDenominators GreedyRatio GreedyQuotient GreedyDefect \
   GreedyDirect GreedyLattice GreedyAligned GreedyLocation GreedyAlternative
 build_a211384 GreedyEven GreedyBlock GreedyWindow GreedyPrefix GreedyGrowth
+build_a211384 GreedySpacing GreedyBarrier GreedyLocate GreedyDivide GreedyRemainder \
+  GreedyShared GreedyFork GreedyForward GreedyCrossing GreedyRight GreedyProduct \
+  GreedyProducts GreedySide GreedyDouble GreedyOffset GreedyLower GreedyThird GreedyTest
 ```
 
 To reproduce the extended table from this directory, run
