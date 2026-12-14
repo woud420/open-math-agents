@@ -443,6 +443,45 @@ and [GreedyReflectedPair](A211384GreedyReflectedPair.lean). Here
 a(p+2)=a(p+1)+1. See [GreedyOffsets](A211384GreedyOffsets.lean),
 `offset_descent`, for the combined necessary conditions.
 
+### A second block before a unit step
+
+At a least bad n, [GreedyMesh](A211384GreedyMesh.lean) shows that, for
+every 26≤i<n, the difference T=a(n)−a(i) is a multiple of gcd(M(n),M(i))
+and T−1 is a multiple of gcd(M(n−1),M(i)). The two divisors are coprime.
+The block estimates bound T on both sides.
+
+Suppose d≥26, 3d≤n, d∣n and d−1∣n−1. Put X=a(d), Y=a(d−1),
+j=n−2d+1 and g=a(j)−a(j−1). Both progressions pass through n−d.
+[GreedyShift](A211384GreedyShift.lean) and [GreedyRepeat](A211384GreedyRepeat.lean)
+give positive integers u,v,r,s with
+
+* S=a(n)−a(n−d)=uX=vY+1,
+* R=a(n−d)−a(j−1)=rX=sY+g,
+* r≡gu modulo Y and s≡gv modulo X.
+
+Thus [GreedySecondDescent](A211384GreedySecondDescent.lean) gives a
+**strictly smaller counterexample at j** unless R≥2S or XY+R≤M(j)S.
+In particular R<2X and M(j)(cost(n−d,d−1)+1)≤XY suffice. When d is prime, R<2X alone
+suffices by [GreedyOnce](A211384GreedyOnce.lean), since X=Y+1.
+
+### The preceding composite square
+
+For a least bad n=p² with p prime and p≥26 take d=p, so j=(p−1)².
+Write Z=a(2(p−1))/Y and a(n−1)=Y(XH+1).
+[GreedyOverlap](A211384GreedyOverlap.lean) uses 2(p−1)∣gcd(j,n−1).
+[GreedyTwoSquares](A211384GreedyTwoSquares.lean) gives a(n−p)=XYc
+with 1≤c≤H, r≥2 and **Z∣sH+c**. Either g=r=s, g≥Y+r with s<r,
+or r≥Y+g with r<s. No additional assumption on a(n) is required.
+
+If a(n)=X² then H=c=1. In this case [GreedyPreceding](A211384GreedyPreceding.lean)
+gives s≤r<Y and
+**Y²−a((p−1)²)=Y(s−1)≥Y(Z−2)**.
+Thus if a((p−1)²)≥Y² at such a least bad square, equality is necessary,
+Z=2 and the increment at (p−1)² is at least Y+2.
+[GreedyDichotomy](A211384GreedyDichotomy.lean), `earlier_square`, proves
+descent if a((p−1)²)≥Y² and either this inequality is strict, Z>2 or
+M(j)≤Y+1. No uniform lower bound of Y² for the preceding square is known here.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -1480,6 +1519,8 @@ build_a211384 GreedyReverse GreedyRewind GreedyRanges GreedyCover GreedyBackOrde
   GreedySingleSplit GreedyTwoBounds
 build_a211384 GreedyResiduals GreedyStability GreedyCoprimeGaps GreedyCountGap \
   GreedyDirection GreedySlope GreedyFlat GreedyJumpAlternative GreedyClose
+build_a211384 GreedyMesh GreedyShift GreedyRepeat GreedySecondDescent GreedyOnce \
+  GreedyOverlap GreedyTwoSquares GreedyPreceding GreedyDichotomy
 ```
 
 To reproduce the extended table from this directory, run
