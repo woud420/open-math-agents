@@ -372,6 +372,21 @@ Write j=q−1, b=pj, X=a(p), Y=X−1, x=a(b), y=a(b+j).
   after every prime in the interval. The size and location restrictions
   still allow n=b+j.
 
+In the second case, write D=a(p+1)−X. For every odd s≥3 with s²<p,
+the index (p²−s²)/2 is a multiple of both p−s and p+s.
+[GreedyReflect](A211384GreedyReflect.lean) places its term z in
+x<z<x+D−2 or y−(D−2)≤z<y. Write U=a(p−s), V=a(p+s).
+Since V>X+D and y=(D−2)(X+D), [GreedyLcm](A211384GreedyLcm.lean)
+forces **U<(D−2)gcd(U,V)** for every such s.
+
+At s=3 the two allowed intervals impose
+**a(p)−a(p−3)≥D** and **a(p+3)−a(p+1)≥D+3** by
+[GreedySides](A211384GreedySides.lean), [GreedyUpper](A211384GreedyUpper.lean)
+and [GreedyReflectedPair](A211384GreedyReflectedPair.lean). Here
+4 divides a(p+2), while a(p+1)=D²−1 is 3 modulo 4. Minimality excludes
+a(p+2)=a(p+1)+1. See [GreedyOffsets](A211384GreedyOffsets.lean),
+`offset_descent`, for the combined necessary conditions.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -1404,6 +1419,7 @@ build_a211384 GreedyQuadratic GreedyOrbit GreedyParity GreedyBranch GreedyGain \
   GreedySplit GreedyBalanced GreedyPowerPair GreedyNoGain GreedyForce GreedySystem GreedyRoute
 build_a211384 GreedyRectangle GreedyDiagonal GreedyEndpoints GreedyCliff \
   GreedyPoint GreedyRightTail GreedyTail
+build_a211384 GreedySides GreedyReflect GreedyUpper GreedyReflectedPair GreedyLcm GreedyOffsets
 ```
 
 To reproduce the extended table from this directory, run
