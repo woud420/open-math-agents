@@ -348,6 +348,30 @@ See [GreedySystem](A211384GreedySystem.lean).
   In both remaining cases a(p+1)>a(q)². A general upper bound in
   the opposite direction would suffice here.
 
+### A forced jump in the half interval
+
+Continue with the prime-power half term, q≥32 and no smaller bad index.
+Write j=q−1, b=pj, X=a(p), Y=X−1, x=a(b), y=a(b+j).
+[GreedyTail](A211384GreedyTail.lean), `tail_descent`, gives either
+**y≥x+FX** or all the following conditions.
+
+* For D=E+1 or D=3E−1, x=(D−2)X, y=(D−1)Y and y−x=D(D−2).
+  Indeed [GreedyRectangle](A211384GreedyRectangle.lean) factors x=cFX,
+  y=dY using the terms at twice the endpoints. With w=1 or 3,
+  D=wF+2, K=w(D+1), one has Y=(D+1)(D−2) and
+  a(p+1)=(D+1)(D−1) dividing dY. Thus d=(D−1)t for a divisor t of D.
+  [GreedyDiagonal](A211384GreedyDiagonal.lean) forces either c<wt
+  or c=w and t=1, yielding the alternatives in
+  [GreedyEndpoints](A211384GreedyEndpoints.lean).
+* The quotient a(2i)/a(i) drops from D+1 to D in the interval.
+  By [GreedyCliff](A211384GreedyCliff.lean), every a(i) lies within
+  D−2 of x or y. [GreedyPoint](A211384GreedyPoint.lean) forces
+  b<n≤b+j with M(n)≥a(n)−a(n−1)≥(D−2)².
+* [GreedyRightTail](A211384GreedyRightTail.lean) gives a(2i)=D a(i),
+  3∣a(i) and i composite for all n≤i≤b+j. Thus the jump must come
+  after every prime in the interval. The size and location restrictions
+  still allow n=b+j.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -1378,6 +1402,8 @@ build_a211384 GreedySpacing GreedyBarrier GreedyLocate GreedyDivide GreedyRemain
 build_a211384 GreedyQuadratic GreedyOrbit GreedyParity GreedyBranch GreedyGain \
   GreedyThree GreedyTriple GreedyCollapse GreedyBand GreedyGapSquare GreedyClassify \
   GreedySplit GreedyBalanced GreedyPowerPair GreedyNoGain GreedyForce GreedySystem GreedyRoute
+build_a211384 GreedyRectangle GreedyDiagonal GreedyEndpoints GreedyCliff \
+  GreedyPoint GreedyRightTail GreedyTail
 ```
 
 To reproduce the extended table from this directory, run
