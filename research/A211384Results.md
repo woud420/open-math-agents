@@ -16,6 +16,8 @@ prime-power **term** matters throughout.
 | [Even](A211384Even.lean), `lower` | If n ≥ 26 is composite, a(n) is an even prime power and n gives a unit step, then n ≥ 750333036963. |
 | [MillionChecked](A211384MillionChecked.lean), `A211384Million.bounded`, `square` | The conjecture holds through 1000000. Among primes p ≤ 1000, p² gives a unit step exactly when p = 5. |
 | [Extended](A211384Extended.lean) with [generated certificates](extend211384.py), `A211384Extended.checked`, `square` | The conjecture holds through 2250000. Among primes p ≤ 1500, p² gives a unit step exactly when p = 5. |
+| [GreedyConclusion](A211384GreedyConclusion.lean), `A211384GreedyTable.Fifth.finite_claim`, `descent_iff` | The statement with both directions holds through 5000000. The full conjecture is equivalent to proving `Earlier n` from `Bad n` for n>5000000. |
+| [GreedyCompositePower](A211384GreedyCompositePower.lean), `composite_power` | For composite d≤10000 and k≥2, a bad dᵏ requires either d even and 4∤k, or d=3481 and k coprime to six. For even d≤2236 and even k only 822 and 1998 remain. |
 | [GreedyFive](A211384GreedyFive.lean), `A211384GreedyTable.Fifth.bounded`, `composite_gap` | No counterexample through **5000000**. At every composite index from 170 through 5000000 the increment is at least seven. |
 | [GreedyFive](A211384GreedyFive.lean), `growth`, `square` | For 26≤q≤2500000, 8a(2q)≤a(q−1)². Thus in this range a bad prime square p² with 2q=p+1 forces the strict budget inequality a(q−1)<budget(q,H,r) below. |
 | [GreedyFive](A211384GreedyFive.lean), `powers`, `remaining` | At pᵏ for **every odd prime p<59 and every k≥2**, the step is one exactly at 5². Among odd primes p<179 the only bases left for a bad power are 59, 83 and 107. |
@@ -554,6 +556,28 @@ a common multiple i of d,e with 2≤i<n−1 or j with n<j.
 [GreedyNested](A211384GreedyNested.lean) gives a separate bound when
 a divisor of n−d exceeds a divisor of n−1, and
 [GreedySpaced](A211384GreedySpaced.lean) handles the left test at d=e+1.
+
+For d>e, [GreedyCrossLift](A211384GreedyCrossLift.lean) gives
+a(dx)≥a(x)(Y+1) at every positive divisor x of n. More generally
+take 2≤y<d with e∣y. By [GreedyLocalInverse](A211384GreedyLocalInverse.lean),
+a(n)−a(i)=Xu with u positive and (X−a(y))u≡1 modulo Y.
+If (X−a(y))(a(n)−a(i))<X(Y+1) then u=1, d=y+1 and the step at d
+is one. [GreedyLocalDescent](A211384GreedyLocalDescent.lean) gives
+strict descent for d composite and d≥26 with the two differences
+replaced by their greedy upper bounds. This size condition can fail.
+
+### Composite bases
+
+[GreedyWindowCheck](A211384GreedyWindowCheck.lean) tests pairs i,j
+with i∣dʰ, j∣dᵉ−1 and gcd(a(i),a(j))>1. No bad n can have both
+dʰ∣n and dᵉ−1∣n−1. This excludes n=dᵏ if k≥h and e∣k.
+[GreedyClues](A211384GreedyClues.lean) and
+[GreedyCompositeScan](A211384GreedyCompositeScan.lean) check every
+composite d through 10000. Most use i=d and j=d−1. For odd d the
+three tests are (h,e)=(2,2),(3,3),(5,1), skipping the last at 59².
+For even d they use (4,4) or (4,2), using the finite base case as
+needed at k=2. [GreedyCompositePower](A211384GreedyCompositePower.lean)
+also states the consequences for arbitrary n in `composite_clue`.
 
 ### Intermediate divisors at a unit step
 
@@ -1598,6 +1622,7 @@ build_a211384 GreedyPenultimate GreedyDoubleFactor GreedyDoubling GreedyDoubleGa
   GreedyDoubleGeneral GreedyNested GreedySpaced GreedyFactorChain GreedyChainDescent \
   GreedySquared GreedySquareWidth GreedyQuartic GreedyResidueShape GreedyQuarticSharp
 build_a211384 GreedyMeans GreedyPowerMean GreedyHigher GreedyCrossPair GreedyCrossRight GreedyFlank
+build_a211384 GreedyCrossLift GreedyLocalInverse GreedyLocalDescent
 ```
 
 For the five-million proof, continue from the 4.33.1 greedy modules.
@@ -1632,7 +1657,8 @@ check_greedy_data() {
 }
 check_greedy_data FourData{00..19} FourLookup FourBatch{000..159} FourComplete
 check_greedy_data FiveLookup FiveBatch{00..59} FiveComplete
-for suffix in GreedyScan GreedyFive GreedyReader GreedyRows GreedyAllowed GreedyBaseLists
+for suffix in GreedyScan GreedyFive GreedyReader GreedyRows GreedyAllowed GreedyBaseLists \
+  GreedyConclusion GreedyWindowCheck GreedyClues GreedyCompositeScan GreedyCompositePower
 do
   build_a211384 "$suffix" || break
 done
