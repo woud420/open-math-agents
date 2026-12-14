@@ -166,8 +166,25 @@ smaller such step. Write M(i) for the lcm of terms at proper divisors of i.
   `Earlier (p^2)` if q≥26 is composite, E divides Y, H≥4 and
   F≥`budget q H 1`.
 
-These criteria are conditional. In particular the recurrence does not yet
-give the needed size comparison or the divisibility E∣Y in general.
+[GreedyNormalize](A211384GreedyNormalize.lean) derives H>0 directly
+from a bad prime square. Take r=E/gcd(E,Y), the
+[least possible multiplier](A211384GreedyMissing.lean). Then r divides
+XH+1 and is coprime to H. Under the same budget inequality,
+[GreedyRoots](A211384GreedyRoots.lean) exchanges d with the second
+root tG/C−d. Using the [smaller root](A211384GreedyRootBound.lean),
+[GreedyCriterion](A211384GreedyCriterion.lean) proves descent to a
+composite q≥26 if 2H>2r+(r+1)².
+
+There is a stronger restriction. Since r is minimal, gcd(r,d)=1.
+Writing f=F/C, the original divisibility a(p+1)∣Y(XH+1) gives
+ft+d∣d(XH+1). Subtracting from the multiple of a(p+1) in
+[GreedyCancel](A211384GreedyCancel.lean) gives r∣Cd²H, hence r∣C.
+Now r divides both G and H+1. [GreedyReduce](A211384GreedyReduce.lean)
+divides the equation by r and reuses the two roots.
+[GreedyAbsolute](A211384GreedyAbsolute.lean) proves **H≤5**, r≤6 and
+G≤4r whenever the budget inequality holds, even for composite q.
+If H≥4 then G=C=r, giving descent for r=1 and composite q≥26.
+The case F below the budget and the remaining small parameters are open.
 
 ### Intermediate divisors at a unit step
 
@@ -1188,6 +1205,8 @@ fresh output directory with the same shell setup.
 ```sh
 build_a211384 ABCSequence SplitEarlier SplitHalf SplitOdd SplitCarry SplitPower SplitParity SplitOrder SplitPair SplitScale SplitFinal SplitGcd SplitBound SplitCases
 build_a211384 GreedyMirror GreedyStep GreedyScaled GreedyTransfer GreedyLarge GreedySmall GreedyHalf
+build_a211384 GreedyRoots GreedyRootBound GreedyMissing GreedyNormalize GreedyCriterion \
+  GreedyCancel GreedyReduce GreedyAbsolute
 ```
 
 To reproduce the extended table from this directory, run
