@@ -671,6 +671,53 @@ a((q−1)x)=a(q−1)a(x). [GreedyMixedTriple](A211384GreedyMixedTriple.lean)
 also gives descent for every tight product of three primes, choosing
 p≥x and treating p=x separately. These tests do not yet bound S in general.
 
+### Descent to an aligned prime square
+
+For k,d≥2 put R(k,d)=(a(kd)−a((k−1)d))/a(d). At a bad kd, the
+product of R(k,d) and the jump at d is one modulo every common divisor
+of a(kd−1), a((k−1)d) and a(d−1). See
+[GreedyStride](A211384GreedyStride.lean). When d=qx≥26 with q,x>1,
+[GreedyRisePair](A211384GreedyRisePair.lean) gives descent to d if
+(R(q,x)a(x)−x+1)R(k,d) does not exceed such a common divisor.
+
+Take n=kp² bad, k≥2, p≥41 prime, with p²−1 dividing n−1. Write
+X=a(p), Y=X−1, A=a(p²), B=a(p²−1), g=A−B and w=R(k,p²).
+If p² is not bad then 1<g<Y, B=Y(Xl+g) for some positive l and
+gw≡1 modulo B. [GreedyRiseRoot](A211384GreedyRiseRoot.lean) and
+[GreedyRiseSquare](A211384GreedyRiseSquare.lean) give
+w=Y+Xl+e with e>Y−g and e²≥Y. This uses the size of the increase
+from (k−1)p², allowing a(p²)>X².
+
+[GreedyRiseBound](A211384GreedyRiseBound.lean), `square_or_large`,
+strengthens the conclusion. Either **p² is bad**, or
+**(w−Y−X)²+1≥37X**, or the following conditions hold simultaneously.
+
+* Y=e² with 18 dividing e.
+* g+e=X, A=X(2Y+1−e) and B=Y(2X−e).
+
+Indeed if the increase is small then l=1 and there is a positive
+integer j<37 with e²+e+1=j(X+e). The divisibilities 3∣Y and 27∣B
+leave only j=1. See [GreedyRiseSmall](A211384GreedyRiseSmall.lean),
+[GreedyRiseFilter](A211384GreedyRiseFilter.lean),
+[GreedyRiseRigidity](A211384GreedyRiseRigidity.lean) and
+[GreedyRiseException](A211384GreedyRiseException.lean).
+
+In this exception set P=a(p+1), D=P−Y, G=gcd(P,Y). Then P divides
+D(2D+e−2) and the quotient is at least two by
+[GreedyRiseNeighbor](A211384GreedyRiseNeighbor.lean). This forces
+1521Y<2500D² and 39P<128GD. Thus for z²+1<37X and
+cost((k−1)p²,p²−1)+1<(Y+X+z+1)A,
+[GreedyRiseWidth](A211384GreedyRiseWidth.lean), `width_descent`,
+proves descent to p² whenever 324 does not divide Y or either strict
+inequality fails with D replaced by M(p+1)+1.
+
+For a least bad n=p^(2(m+1)) with m≥1,
+[GreedyRiseTail](A211384GreedyRiseTail.lean) gives
+a(n)≥A(B+t)^m for positive t with t^m≤Y+X+z and z²≤Y.
+Outside the same exception, `even_strong` allows z²+1≤37X instead.
+This argument uses the product of the m offsets above p² in place
+of the single increase w. The large-increase cases remain open.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -1717,6 +1764,9 @@ build_a211384 GreedyMeans GreedyPowerMean GreedyHigher GreedyCrossPair GreedyCro
 build_a211384 GreedyCrossLift GreedyLocalInverse GreedyLocalDescent
 build_a211384 GreedyMixedStep GreedyMixedChain GreedyMixedPerm GreedyMixedDescent \
   GreedyMixedSquare GreedyMixedPrimes GreedyMixedSplit GreedyMixedJump GreedyMixedTriple
+build_a211384 GreedyStride GreedyRisePair GreedyRiseRoot GreedyRiseSquare GreedyRiseTail \
+  GreedyRiseSmall GreedyRiseFilter GreedyRiseRigidity GreedyRiseException \
+  GreedyRiseBound GreedyRiseNeighbor GreedyRiseWidth
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
