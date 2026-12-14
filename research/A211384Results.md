@@ -711,6 +711,12 @@ cost((k−1)p²,p²−1)+1<(Y+X+z+1)A,
 proves descent to p² whenever 324 does not divide Y or either strict
 inequality fails with D replaced by M(p+1)+1.
 
+In the same exception [GreedyRisePrevious](A211384GreedyRisePrevious.lean)
+forces a(p(p−1))=XY and a((p−1)²)≤Y². Equality in the latter requires
+a(2(p−1))/Y to divide four, since it divides both Y=e² and 2X−e.
+The theorem `previous_test` gives descent if this condition fails
+and a((p−1)²)≥Y², or if a((p−1)²)>Y², under the same cost bound.
+
 For a least bad n=p^(2(m+1)) with m≥1,
 [GreedyRiseTail](A211384GreedyRiseTail.lean) gives
 a(n)≥A(B+t)^m for positive t with t^m≤Y+X+z and z²≤Y.
@@ -1766,7 +1772,7 @@ build_a211384 GreedyMixedStep GreedyMixedChain GreedyMixedPerm GreedyMixedDescen
   GreedyMixedSquare GreedyMixedPrimes GreedyMixedSplit GreedyMixedJump GreedyMixedTriple
 build_a211384 GreedyStride GreedyRisePair GreedyRiseRoot GreedyRiseSquare GreedyRiseTail \
   GreedyRiseSmall GreedyRiseFilter GreedyRiseRigidity GreedyRiseException \
-  GreedyRiseBound GreedyRiseNeighbor GreedyRiseWidth
+  GreedyRiseBound GreedyRiseNeighbor GreedyRiseWidth GreedyRisePrevious
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
