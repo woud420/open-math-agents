@@ -671,6 +671,11 @@ a((q−1)x)=a(q−1)a(x). [GreedyMixedTriple](A211384GreedyMixedTriple.lean)
 also gives descent for every tight product of three primes, choosing
 p≥x and treating p=x separately. These tests do not yet bound S in general.
 
+[GreedyTightLarge](A211384GreedyTightLarge.lean) also forces a prime
+factor exceeding 53 in every tight counterexample, without using the
+executable check. Otherwise the prime exceeding 47 must be 53, so
+52 divides n−1 and the stronger bound for 4 dividing n−1 applies.
+
 ### Descent to an aligned prime square
 
 For k,d≥2 put R(k,d)=(a(kd)−a((k−1)d))/a(d). At a bad kd, the
@@ -1817,7 +1822,7 @@ check_greedy_data FiveLookup FiveBatch{00..59} FiveComplete
 for suffix in GreedyScan GreedyFive GreedyReader GreedyRows GreedyAllowed GreedyBaseLists \
   GreedyConclusion GreedyWindowCheck GreedyClues GreedyCompositeScan GreedyCompositePower \
   GreedySmooth GreedySmoothTables GreedySmoothBounds GreedyOddMember GreedySmoothTower \
-  GreedyTowerResidues GreedyOddTables GreedyOddShapes GreedyStreamLink
+  GreedyTowerResidues GreedyOddTables GreedyOddShapes GreedyStreamLink GreedyTightLarge
 do
   build_a211384 "$suffix" || break
 done
