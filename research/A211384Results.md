@@ -16,6 +16,9 @@ prime-power **term** matters throughout.
 | [Even](A211384Even.lean), `lower` | If n ≥ 26 is composite, a(n) is an even prime power and n gives a unit step, then n ≥ 750333036963. |
 | [MillionChecked](A211384MillionChecked.lean), `A211384Million.bounded`, `square` | The conjecture holds through 1000000. Among primes p ≤ 1000, p² gives a unit step exactly when p = 5. |
 | [Extended](A211384Extended.lean) with [generated certificates](extend211384.py), `A211384Extended.checked`, `square` | The conjecture holds through 2250000. Among primes p ≤ 1500, p² gives a unit step exactly when p = 5. |
+| [GreedyFive](A211384GreedyFive.lean), `A211384GreedyTable.Fifth.bounded`, `composite_gap` | No counterexample through **5000000**. At every composite index from 170 through 5000000 the increment is at least seven. |
+| [GreedyFive](A211384GreedyFive.lean), `growth`, `square` | For 26≤q≤2500000, 8a(2q)≤a(q−1)². Thus in this range a bad prime square p² with 2q=p+1 forces the strict budget inequality a(q−1)<budget(q,H,r) below. |
+| [GreedyFive](A211384GreedyFive.lean), `powers`, `remaining` | At pᵏ for **every odd prime p<59 and every k≥2**, the step is one exactly at 5². Among odd primes p<179 the only bases left for a bad power are 59, 83 and 107. |
 | [ResidueBound](A211384ResidueBound.lean) with [generated certificates](residue211384.py), `A211384ResidueBound.checked`, `strict` | Every odd prime p ≤ 2250000 gives a(p)² < a(p²). At a unit step with 1000 < p ≤ 2250000, a(p)⁵ < a(p²)². If also p ≤ 1125000, then a(p)³ < a(p²). |
 | [MillionPrime](A211384MillionPrime.lean), `prime_lower`, `floor`, `even_lower` | For primes p ≡ 11 mod 12 with a(p)=4ʲ, p ≥ 1000151 and j ≥ 451. A composite unit step at n ≥ 26 with a(n) an even prime power requires n ≥ 3000906068403. |
 | [FourCheck](A211384FourCheck.lean) with [generated certificates](crossings211384.py), `A211384FourCheck.strict` | Every odd prime p ≤ 7500000 gives a(p)² < a(p²). No assumption on the factorization of a(p²) or its increment is required. |
@@ -1521,6 +1524,40 @@ build_a211384 GreedyResiduals GreedyStability GreedyCoprimeGaps GreedyCountGap \
   GreedyDirection GreedySlope GreedyFlat GreedyJumpAlternative GreedyClose
 build_a211384 GreedyMesh GreedyShift GreedyRepeat GreedySecondDescent GreedyOnce \
   GreedyOverlap GreedyTwoSquares GreedyPreceding GreedyDichotomy
+```
+
+For the five-million proof, continue from the 4.33.1 greedy modules.
+Use a **fresh** directory for these generated modules because some names
+also occur in the unrelated proof from `crossings211384.py`. The Python
+scripts [four211384.py](four211384.py) and [five211384.py](five211384.py)
+write about 611 MB of Lean source. [GreedyTable](A211384GreedyTable.lean)
+checks the lookup table and the intervals between checkpoints 500 steps
+apart. [GreedyFifth](A211384GreedyFifth.lean) recovers 6∣a(47⁴) as well.
+[GreedyBoundary](A211384GreedyBoundary.lean) uses monotonicity to check
+growth in blocks, with [GreedyScan](A211384GreedyScan.lean) supplying the
+checks. [GreedyBases](A211384GreedyBases.lean) propagates common factors
+to every higher power. The generated data and Python are outside the
+trusted proof. The following commands use zsh or Bash.
+
+```sh
+build_a211384 GreedyTable GreedyFifth GreedyBoundary GreedyBases
+cert=$(mktemp -d)
+export LEAN_PATH="$cert:$LEAN_PATH"
+python3 "$src/four211384.py" "$cert"
+python3 "$src/five211384.py" "$cert"
+check_greedy_data() {
+  for suffix in "$@"
+  do
+    name="A211384$suffix"
+    lake env lean -j1 --root="$cert" -o "$cert/$name.olean" "$cert/$name.lean" || return 1
+  done
+}
+check_greedy_data FourData{00..19} FourLookup FourBatch{000..159} FourComplete
+check_greedy_data FiveLookup FiveBatch{00..59} FiveComplete
+for suffix in GreedyScan GreedyFive
+do
+  build_a211384 "$suffix" || break
+done
 ```
 
 To reproduce the extended table from this directory, run
