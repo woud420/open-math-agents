@@ -485,6 +485,46 @@ Z=2 and the increment at (p−1)² is at least Y+2.
 descent if a((p−1)²)≥Y² and either this inequality is strict, Z>2 or
 M(j)≤Y+1. No uniform lower bound of Y² for the preceding square is known here.
 
+Write U=a(p−2). [GreedyPenultimate](A211384GreedyPenultimate.lean) shows
+U/gcd(U,X) divides Y−r. Thus if gcd(U,X)=1 and Y<2U then r=Y−U,
+a(p(p−2))=XU and Z≤X−U. In this case
+[GreedyDoubleFactor](A211384GreedyDoubleFactor.lean) shows either
+
+* g=Y−U, a((p−1)²)=Y(U+1) and Z∣U+1, or
+* g≥2Y−U and a((p−1)²)≥Y(U+2).
+
+Independently at an exact square with p prime, p≥5, let B=a(2p)/X.
+[GreedyDoubling](A211384GreedyDoubling.lean) gives 3∣B, B∣Y, Z∣Y+2
+and **Z<B**. If the jump at 2p−1 is smaller than Z, in particular if
+2p−1 is prime, [GreedyDoubleGap](A211384GreedyDoubleGap.lean) forces
+B−Z=1 or 2. For arbitrary bad prime squares,
+[GreedyDoubleGeneral](A211384GreedyDoubleGeneral.lean) gives
+B∣Yc, Z∣XH+1 and gcd(B,Z)∣c(H+1).
+
+### Descent along a chain of powers
+
+Let n=dᵏm be bad, d≥2, m≥1, k≥1 and d−1∣n−1. Put Y=a(d−1).
+For 0≤i<k write zᵢ=a(dⁱ⁺¹m)/a(dⁱm)−Y. Then each zᵢ is strictly
+positive by [GreedyFactorChain](A211384GreedyFactorChain.lean). The
+proof uses a(dⁱm) coprime to Y and both dividing a((d−1)dⁱm).
+The product C=a(m)∏zᵢ equals 1 modulo Y. If C≤Y then m=1 and
+a(d)=Y+1. For composite d≥26 and k≥2 this proves strict descent to d
+by [GreedyChainDescent](A211384GreedyChainDescent.lean). No primality
+condition on the terms is needed.
+
+At a least bad n=d² with d composite and d≥26, let g=a(d)−Y. Then
+a(n)=a(d)(Y+w) for some w with gw≥Y+1. In particular g²≤Y implies
+a(d)²<a(n) by [GreedySquared](A211384GreedySquared.lean).
+
+At a least bad n=p⁴ with p prime, p≥7, put X=a(p), Y=X−1, A=a(p²),
+B=a(p²−1) and g=A−B. By [GreedySquareWidth](A211384GreedySquareWidth.lean)
+and [GreedyResidueShape](A211384GreedyResidueShape.lean), 1<g<Y,
+g²<B and A=X(Yl+g), B=Y(Xl+g) for a positive l. This yields
+a(p⁴)≥A(A+2) by [GreedyQuartic](A211384GreedyQuartic.lean).
+In fact [GreedyQuarticSharp](A211384GreedyQuarticSharp.lean) gives
+**a(p⁴)≥A(A+Xl+3)**. Indeed a(p⁴)=A(B+w) for some w with
+gw≥B+1 and gw≡1 modulo B, so w≥Y+Xl+2.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -1524,6 +1564,9 @@ build_a211384 GreedyResiduals GreedyStability GreedyCoprimeGaps GreedyCountGap \
   GreedyDirection GreedySlope GreedyFlat GreedyJumpAlternative GreedyClose
 build_a211384 GreedyMesh GreedyShift GreedyRepeat GreedySecondDescent GreedyOnce \
   GreedyOverlap GreedyTwoSquares GreedyPreceding GreedyDichotomy
+build_a211384 GreedyPenultimate GreedyDoubleFactor GreedyDoubling GreedyDoubleGap \
+  GreedyDoubleGeneral GreedyNested GreedySpaced GreedyFactorChain GreedyChainDescent \
+  GreedySquared GreedySquareWidth GreedyQuartic GreedyResidueShape GreedyQuarticSharp
 ```
 
 For the five-million proof, continue from the 4.33.1 greedy modules.
