@@ -19,6 +19,7 @@ prime-power **term** matters throughout.
 | [GreedyFive](A211384GreedyFive.lean), `A211384GreedyTable.Fifth.bounded`, `composite_gap` | No counterexample through **5000000**. At every composite index from 170 through 5000000 the increment is at least seven. |
 | [GreedyFive](A211384GreedyFive.lean), `growth`, `square` | For 26≤q≤2500000, 8a(2q)≤a(q−1)². Thus in this range a bad prime square p² with 2q=p+1 forces the strict budget inequality a(q−1)<budget(q,H,r) below. |
 | [GreedyFive](A211384GreedyFive.lean), `powers`, `remaining` | At pᵏ for **every odd prime p<59 and every k≥2**, the step is one exactly at 5². Among odd primes p<179 the only bases left for a bad power are 59, 83 and 107. |
+| [GreedyBaseLists](A211384GreedyBaseLists.lean), `A211384GreedyTable.Fifth.restrict` | For primes p≤2236 and k≥3, a unit at pᵏ with **60∣k or 72∣k** requires p=733. For 90∣k only 733 and 1187 survive. For 24∣k add 1297, and for 36∣k add 1987 to those two. |
 | [ResidueBound](A211384ResidueBound.lean) with [generated certificates](residue211384.py), `A211384ResidueBound.checked`, `strict` | Every odd prime p ≤ 2250000 gives a(p)² < a(p²). At a unit step with 1000 < p ≤ 2250000, a(p)⁵ < a(p²)². If also p ≤ 1125000, then a(p)³ < a(p²). |
 | [MillionPrime](A211384MillionPrime.lean), `prime_lower`, `floor`, `even_lower` | For primes p ≡ 11 mod 12 with a(p)=4ʲ, p ≥ 1000151 and j ≥ 451. A composite unit step at n ≥ 26 with a(n) an even prime power requires n ≥ 3000906068403. |
 | [FourCheck](A211384FourCheck.lean) with [generated certificates](crossings211384.py), `A211384FourCheck.strict` | Every odd prime p ≤ 7500000 gives a(p)² < a(p²). No assumption on the factorization of a(p²) or its increment is required. |
@@ -524,6 +525,35 @@ a(p⁴)≥A(A+2) by [GreedyQuartic](A211384GreedyQuartic.lean).
 In fact [GreedyQuarticSharp](A211384GreedyQuarticSharp.lean) gives
 **a(p⁴)≥A(A+Xl+3)**. Indeed a(p⁴)=A(B+w) for some w with
 gw≥B+1 and gw≡1 modulo B, so w≥Y+Xl+2.
+
+For arbitrary composite d≥26, let Y=a(d−1), g=a(d)−Y. If dᵏ is
+least bad with k≥2, [GreedyMeans](A211384GreedyMeans.lean) and
+[GreedyPowerMean](A211384GreedyPowerMean.lean) give
+
+* a(dᵏ)≥(Y+t)ᵏ whenever t>0 and tᵏ≤Y+1,
+* a(dᵏ)≥a(d)(Y+t)^(k−1) whenever t>0 and g(t^(k−1)−1)≤Y.
+
+The second bound uses the first offset separately. For a least bad
+p^(2k) with p≥7 prime and k≥2, put d=p². By
+[GreedyHigher](A211384GreedyHigher.lean) the second bound holds
+whenever t>0 and t^(k−1)≤a(p)+3.
+
+### Arbitrary divisors on opposite sides
+
+Let n be bad, d∣n and e∣n−1, write X=a(d), Y=a(e), and take
+a common multiple i of d,e with 2≤i<n−1 or j with n<j.
+[GreedyCrossPair](A211384GreedyCrossPair.lean),
+[GreedyCrossRight](A211384GreedyCrossRight.lean) and
+[GreedyFlank](A211384GreedyFlank.lean) give two tests.
+
+* If d>e, d≥26 and (X−Y)(cost(i,n−1−i)+1)<X(Y+1), then d=e+1,
+  a(n)=a(i)+X and d gives a unit step. If d is composite this is descent.
+* If d<e, 26≤e<n and (Y−X)(cost(n,j−n)+1)<Y(X+1), then e=d+1,
+  a(j)=a(n)+X and e gives a unit step. If e is composite this is descent.
+
+[GreedyNested](A211384GreedyNested.lean) gives a separate bound when
+a divisor of n−d exceeds a divisor of n−1, and
+[GreedySpaced](A211384GreedySpaced.lean) handles the left test at d=e+1.
 
 ### Intermediate divisors at a unit step
 
@@ -1567,6 +1597,7 @@ build_a211384 GreedyMesh GreedyShift GreedyRepeat GreedySecondDescent GreedyOnce
 build_a211384 GreedyPenultimate GreedyDoubleFactor GreedyDoubling GreedyDoubleGap \
   GreedyDoubleGeneral GreedyNested GreedySpaced GreedyFactorChain GreedyChainDescent \
   GreedySquared GreedySquareWidth GreedyQuartic GreedyResidueShape GreedyQuarticSharp
+build_a211384 GreedyMeans GreedyPowerMean GreedyHigher GreedyCrossPair GreedyCrossRight GreedyFlank
 ```
 
 For the five-million proof, continue from the 4.33.1 greedy modules.
@@ -1580,7 +1611,11 @@ apart. [GreedyFifth](A211384GreedyFifth.lean) recovers 6∣a(47⁴) as well.
 growth in blocks, with [GreedyScan](A211384GreedyScan.lean) supplying the
 checks. [GreedyBases](A211384GreedyBases.lean) propagates common factors
 to every higher power. The generated data and Python are outside the
-trusted proof. The following commands use zsh or Bash.
+trusted proof. [GreedyReader](A211384GreedyReader.lean) uses the checkpoints
+to check [divisibility witnesses](A211384GreedyRows.lean). Each witness
+finds an earlier term a(pʲ) sharing a divisor with a(d) for d∣pᵉ−1.
+[GreedyAllowed](A211384GreedyAllowed.lean) excludes the corresponding
+multiples of e once the finite check implies k≥j. The following commands use zsh or Bash.
 
 ```sh
 build_a211384 GreedyTable GreedyFifth GreedyBoundary GreedyBases
@@ -1597,7 +1632,7 @@ check_greedy_data() {
 }
 check_greedy_data FourData{00..19} FourLookup FourBatch{000..159} FourComplete
 check_greedy_data FiveLookup FiveBatch{00..59} FiveComplete
-for suffix in GreedyScan GreedyFive
+for suffix in GreedyScan GreedyFive GreedyReader GreedyRows GreedyAllowed GreedyBaseLists
 do
   build_a211384 "$suffix" || break
 done
