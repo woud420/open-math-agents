@@ -214,7 +214,29 @@ already exceeds the bound from H≤5.
 For q≥26, [GreedyAlternative](A211384GreedyAlternative.lean) therefore
 leaves a nonzero J, or the prime square with the displayed table.
 When J=0 and q is composite, either q gives a smaller counterexample
-or G is one of 2, 3, 4 and 6. The remaining cases are open.
+or G is one of 2, 3, 4 and 6. [GreedyGrowth](A211384GreedyGrowth.lean)
+shows that 8P≤F² excludes J=0 altogether. In the square case this
+forces F below the budget. No general lower bound for J sufficient
+to exclude all of the other cases has been proved.
+
+### Descent from a block of greedy steps
+
+Let n=kd be bad, k≥2 and d≥26 composite. Put j=k(d−1), X=a(d),
+Y=a(d−1), G=X−Y, K=a(n)/X, L=a(j)/Y and let W be one plus the sum
+of M(i) over j<i<n. The following results require no alignment of
+the divisors of n and n−1.
+
+* [GreedyEven](A211384GreedyEven.lean) treats halving.
+  [GreedyBlock](A211384GreedyBlock.lean) proves descent to d for general
+  k when W<2K and K M(d)≤Y+1. In particular, the second condition
+  prevents a decrease in the quotient from L to K.
+* [GreedyWindow](A211384GreedyWindow.lean) shows that T=a(n)−a(j)
+  is in [k,W], is divisible by a(k) and equals LG modulo X.
+  [GreedyPrefix](A211384GreedyPrefix.lean) proves descent to d
+  when W<2L and LG≤X, using only earlier terms in the test.
+  If n is the least bad index and W<X then T=LG mod X and
+  T≥k+⌊(n−1)/2⌋−⌊j/2⌋. Indeed every intervening even index has
+  increment at least two. These inequalities still allow large W or LG.
 
 ### Intermediate divisors at a unit step
 
@@ -1239,6 +1261,7 @@ build_a211384 GreedyRoots GreedyRootBound GreedyMissing GreedyNormalize GreedyCr
   GreedyCancel GreedyReduce GreedyAbsolute
 build_a211384 GreedyEgyptian GreedyDenominators GreedyRatio GreedyQuotient GreedyDefect \
   GreedyDirect GreedyLattice GreedyAligned GreedyLocation GreedyAlternative
+build_a211384 GreedyEven GreedyBlock GreedyWindow GreedyPrefix GreedyGrowth
 ```
 
 To reproduce the extended table from this directory, run
