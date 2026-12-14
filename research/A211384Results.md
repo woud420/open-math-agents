@@ -271,6 +271,35 @@ descent to composite d≥26. When q is prime, at a least bad n either
 K<L and LG≥X+k, or U<V and W≥a(q)+U+1. The proof uses U<L, since
 q>d and both quotients have numerator a(n−k).
 
+### Running the recurrence backwards
+
+For a bad n and a proposed value x of a(n), start at index n−1
+with the singleton [x−1,x−1]. To go from [L,U] at j to j−1, take
+[L−M(j),U−r(j)] and round both ends inward to multiples of M(j−1).
+Here r(j) is one at primes and two elsewhere and subtraction is
+truncated at zero. Write [L(x,t),U(x,t)] for the result after t steps.
+
+* [GreedyReverse](A211384GreedyReverse.lean) and
+  [GreedyRewind](A211384GreedyRewind.lean) prove that if x=a(n) and
+  a(n−1−t) is outside the interval, there is a bad index strictly
+  between n−1−t and n, for n>25+t.
+* [GreedyRanges](A211384GreedyRanges.lean) allows an entire range of
+  initial values and compares the result to forward bounds from i≥26.
+  [GreedyCover](A211384GreedyCover.lean) combines any number of such
+  tests. One can discard the open interval (x,x+P) whenever x solves
+  the two rounding congruences above, with P=M(n)M(n−1).
+* [GreedyBackOrder](A211384GreedyBackOrder.lean) proves that a strict
+  discrepancy on either side persists on moving backwards.
+  [GreedySingleSplit](A211384GreedySingleSplit.lean) shows one split
+  suffices when solutions x,x+P strictly bracket a(n−1)+1.
+  This last hypothesis already excludes a unit step at n.
+* [GreedyTwoBounds](A211384GreedyTwoBounds.lean), `gap_descent`,
+  needs only a solution x and two inequalities using earlier terms.
+  If U(x,t)<a(n−1−t) and a(n−1−u)<L(x+P,u), then there is a bad index
+  in (n−1−t,n). Here n>25+max(t,u) and the two depths are independent.
+  This gives a sufficient test. Proving that appropriate x,t,u always
+  exist at a counterexample remains open.
+
 ### Crossing to the right of a unit step
 
 Suppose d≥25, d+1<n, d∣n and d+1∣n−1 with d+1 composite. Write
@@ -1420,6 +1449,8 @@ build_a211384 GreedyQuadratic GreedyOrbit GreedyParity GreedyBranch GreedyGain \
 build_a211384 GreedyRectangle GreedyDiagonal GreedyEndpoints GreedyCliff \
   GreedyPoint GreedyRightTail GreedyTail
 build_a211384 GreedySides GreedyReflect GreedyUpper GreedyReflectedPair GreedyLcm GreedyOffsets
+build_a211384 GreedyReverse GreedyRewind GreedyRanges GreedyCover GreedyBackOrder \
+  GreedySingleSplit GreedyTwoBounds
 ```
 
 To reproduce the extended table from this directory, run
