@@ -579,6 +579,47 @@ For even d they use (4,4) or (4,2), using the finite base case as
 needed at k=2. [GreedyCompositePower](A211384GreedyCompositePower.lean)
 also states the consequences for arbitrary n in `composite_clue`.
 
+### Large prime factors at a counterexample
+
+A b-smooth integer has every prime factor at most b. At **any**
+counterexample n, one of n and n−1 has a prime divisor **greater than 53**.
+If n is odd, n itself has a prime divisor **greater than 47**. If n is
+odd and 53-smooth, the only family left here is **n=11·53^(4k+6)**
+for k≥0. In this family a(n) is even, so n−1 has a prime divisor
+greater than 131. These conclusions put no bound on the number of prime
+factors or their multiplicities.
+
+[GreedySmooth](A211384GreedySmooth.lean) verifies a finite list of
+integers is closed under multiplication by each allowed prime, except
+when the product is divisible by a forbidden divisor. Each forbidden
+divisor has a term with a specified common factor. The recurrence checks
+in [GreedySmoothTables](A211384GreedySmoothTables.lean) give the
+following [bounds](A211384GreedySmoothBounds.lean) for positive m.
+
+| Hypotheses | Upper bound on m |
+| --- | --- |
+| m is 41-smooth, 3 mod 4 and 3∤a(m) | 4890467 |
+| m is odd and 53-smooth, gcd(a(m),6)=1 | 3010867 |
+| m is odd and 131-smooth, a(2m) is odd | 324761 |
+
+At a bad n, the terms at the odd and even indices are coprime and the
+even index has term divisible by three. If that term is even as well,
+the odd index cannot be 53-smooth. Otherwise the even index is twice
+an odd integer and cannot be 131-smooth. See
+[GreedyOddMember](A211384GreedyOddMember.lean), `opposite` and `large_pair`.
+
+At an odd bad 53-smooth index, n is 3 mod 4. Start with a prime
+divisor that is 3 mod 4. [GreedyOddTables](A211384GreedyOddTables.lean)
+checks the transitions on 271 products. There are two cases where
+further multiplication is possible but only by a single prime.
+[GreedySmoothTower](A211384GreedySmoothTower.lean) extracts the
+corresponding powers. The family 43·29^(k+4) always has 7∣n−1 and
+36163∣n, impossible since 13 divides both terms. The other family
+11·53^(k+4) needs k≡2 mod 4 by tests at 3 and 5.
+[GreedyTowerResidues](A211384GreedyTowerResidues.lean) and
+[GreedyOddShapes](A211384GreedyOddShapes.lean), `smooth53_shape`, also
+eliminate the isolated case n=51184739 using 799∣n and 11∣n−1.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -1658,7 +1699,9 @@ check_greedy_data() {
 check_greedy_data FourData{00..19} FourLookup FourBatch{000..159} FourComplete
 check_greedy_data FiveLookup FiveBatch{00..59} FiveComplete
 for suffix in GreedyScan GreedyFive GreedyReader GreedyRows GreedyAllowed GreedyBaseLists \
-  GreedyConclusion GreedyWindowCheck GreedyClues GreedyCompositeScan GreedyCompositePower
+  GreedyConclusion GreedyWindowCheck GreedyClues GreedyCompositeScan GreedyCompositePower \
+  GreedySmooth GreedySmoothTables GreedySmoothBounds GreedyOddMember GreedySmoothTower \
+  GreedyTowerResidues GreedyOddTables GreedyOddShapes
 do
   build_a211384 "$suffix" || break
 done
