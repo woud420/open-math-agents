@@ -138,6 +138,37 @@ divisible by 3 and by gcd(a(t),a(k−1)).
 150 p^(3/2). In particular gcd(t,k−1)ᴰ < p for every fixed positive D
 and sufficiently large p.
 
+### Greedy descent
+
+[GreedyStep](A211384GreedyStep.lean) defines `Bad n` to mean a composite
+unit step other than 10 and 25, and `Earlier n` to mean there is a strictly
+smaller such step. Write M(i) for the lcm of terms at proper divisors of i.
+
+* Suppose d ≥ 26 divides n, d+1 < n and both d−1 and d+1 divide n−1.
+  Put X=a(d), Y=a(d−1), P=a(d+1), g=gcd(Y,P) and k=a(n−1)/lcm(Y,P).
+  If n is bad and k M(d) M(d+1) < X+g, `descent` proves `Earlier n`.
+  Indeed [GreedyMirror](A211384GreedyMirror.lean) gives
+  k(X−Y)(P−X) ≡ g modulo X. Equality forces both increments to be one,
+  so the even index among d and d+1 works.
+* For p prime with p+1=2q, put X=a(p), Y=a(p−1), E=a(q), F=a(q−1),
+  C=gcd(E,F), G=E−F and suppose a(p²−1)=Y(XH+1) with H positive.
+  For 0<r<E with E dividing rY put D=r M(2q)/E. The threshold
+  `budget q H r` is C D (D M(q) H + r(H+1) + C D² H).
+  If q≥3 and F is at least this threshold, the
+  [scaled congruence](A211384GreedyScaled.lean) and
+  [transfer](A211384GreedyTransfer.lean) give positive d≤D and t with
+  rY=E(F/C)t, r a(p+1)=rY+Ed and dtGH=tr(H+1)+Cd²H.
+  Then H divides tr and dGH≤(d+1)r(H+1).
+  For gcd(H,r)=1, [GreedyLarge](A211384GreedyLarge.lean) gives
+  H≤r+(r+1)d. For r=1 and H≥4,
+  [GreedySmall](A211384GreedySmall.lean) gives G=1.
+  Consequently [GreedyHalf](A211384GreedyHalf.lean) proves
+  `Earlier (p^2)` if q≥26 is composite, E divides Y, H≥4 and
+  F≥`budget q H 1`.
+
+These criteria are conditional. In particular the recurrence does not yet
+give the needed size comparison or the divisibility E∣Y in general.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -1156,6 +1187,7 @@ fresh output directory with the same shell setup.
 
 ```sh
 build_a211384 ABCSequence SplitEarlier SplitHalf SplitOdd SplitCarry SplitPower SplitParity SplitOrder SplitPair SplitScale SplitFinal SplitGcd SplitBound SplitCases
+build_a211384 GreedyMirror GreedyStep GreedyScaled GreedyTransfer GreedyLarge GreedySmall GreedyHalf
 ```
 
 To reproduce the extended table from this directory, run
