@@ -638,6 +638,39 @@ carries the implication over to all odd 53-smooth indices since
 53⁴ divides the entire exceptional family and 3 divides a(n−1) at
 every odd n. The test result remains an explicit hypothesis in Lean.
 
+### Descent through a factorization
+
+Factor a bad n into an ordered list of integers d. For each occurrence
+choose 0<e<d dividing n−1. Let x be the product of the factors after d.
+[GreedyMixedStep](A211384GreedyMixedStep.lean) proves that the offset
+a(dx)/a(x)−a(e) is at least d−e. Let S be the product of the offsets.
+For every common divisor b of a(n−1) and all the a(e),
+[GreedyMixedChain](A211384GreedyMixedChain.lean) gives S≡1 modulo b.
+
+If S≤b then all offsets are one and each e=d−1. For every sublist in
+any order, the term at its product equals the product of its terms.
+[GreedyMixedPerm](A211384GreedyMixedPerm.lean) proves this by reordering
+the lower bound. [GreedyMixedDescent](A211384GreedyMixedDescent.lean)
+gives descent to a proper composite factor d≥26, or to a proper
+two-prime subproduct qp≥26 for odd primes q<p with q−1 dividing p−1.
+[GreedyMixedSquare](A211384GreedyMixedSquare.lean) treats a repeated
+prime p with p²<n. Equality a(p²)=a(p)² forces a unit step at p².
+
+For the prime factorization with e=p−1 this leaves an odd squarefree
+index or an exact prime square at a least bad n, by
+[GreedyMixedPrimes](A211384GreedyMixedPrimes.lean). Here every p−1
+must divide n−1. Write `Tight n` for a bad n with these divisibilities
+and equality a(n)=∏(a(p−1)+1), counting multiplicities.
+[GreedyMixedSplit](A211384GreedyMixedSplit.lean) gives a(uv)=a(u)a(v)
+for every uv dividing n in this case.
+
+In fact for a tight n=pqx, p and q prime, 1<x<p, **qx is bad**.
+By [GreedyMixedJump](A211384GreedyMixedJump.lean) the jump at qx
+is one modulo a(p−1), and is strictly below a(x) since
+a((q−1)x)=a(q−1)a(x). [GreedyMixedTriple](A211384GreedyMixedTriple.lean)
+also gives descent for every tight product of three primes, choosing
+p≥x and treating p=x separately. These tests do not yet bound S in general.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -1682,6 +1715,8 @@ build_a211384 GreedyPenultimate GreedyDoubleFactor GreedyDoubling GreedyDoubleGa
   GreedySquared GreedySquareWidth GreedyQuartic GreedyResidueShape GreedyQuarticSharp
 build_a211384 GreedyMeans GreedyPowerMean GreedyHigher GreedyCrossPair GreedyCrossRight GreedyFlank
 build_a211384 GreedyCrossLift GreedyLocalInverse GreedyLocalDescent
+build_a211384 GreedyMixedStep GreedyMixedChain GreedyMixedPerm GreedyMixedDescent \
+  GreedyMixedSquare GreedyMixedPrimes GreedyMixedSplit GreedyMixedJump GreedyMixedTriple
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
