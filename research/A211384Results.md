@@ -271,6 +271,33 @@ descent to composite d≥26. When q is prime, at a least bad n either
 K<L and LG≥X+k, or U<V and W≥a(q)+U+1. The proof uses U<L, since
 q>d and both quotients have numerator a(n−k).
 
+### Comparing the earlier increments
+
+Keep n=kd, n−1=(k−1)q, k≥2, d≥26, n bad. Write Y=a(d−1),
+R=a(q−1), G=a(d)−Y, D=a(q)−R, C=a(n−k), L=C/Y and U=C/R.
+As above W is one plus the sum of M(i) over n−k<i<n. Suppose
+
+* LG<a(d)+k, and
+* W<a(q)+UD+1.
+
+Then [GreedyJumpAlternative](A211384GreedyJumpAlternative.lean)
+gives **LG=UD+1** or **UD+1≥LG+a(d)**. In the latter case the
+excess over LG is either exactly a(d) or at least min(2a(d),a(q)).
+The proof bounds the two quotient changes in opposite directions.
+
+If d or q is composite, [GreedyDirection](A211384GreedyDirection.lean)
+gives descent whenever D≤G. If UD+1<LG+a(d), then
+[GreedyClose](A211384GreedyClose.lean), `close_split`, forces descent
+or all the following conditions at once.
+
+* G<D, gcd(G,D)=gcd(L,U)=1 and LG=UD+1.
+* RG=YD+gcd(Y,R), equivalently a(d)R=a(q)Y+gcd(Y,R).
+
+This uses [GreedySlope](A211384GreedySlope.lean) and
+[GreedyCountGap](A211384GreedyCountGap.lean). In particular C=lcm(Y,R)
+by [GreedyResiduals](A211384GreedyResiduals.lean). The bounds do not
+cover all possible k, d and q.
+
 ### Running the recurrence backwards
 
 For a bad n and a proposed value x of a(n), start at index n−1
@@ -1451,6 +1478,8 @@ build_a211384 GreedyRectangle GreedyDiagonal GreedyEndpoints GreedyCliff \
 build_a211384 GreedySides GreedyReflect GreedyUpper GreedyReflectedPair GreedyLcm GreedyOffsets
 build_a211384 GreedyReverse GreedyRewind GreedyRanges GreedyCover GreedyBackOrder \
   GreedySingleSplit GreedyTwoBounds
+build_a211384 GreedyResiduals GreedyStability GreedyCoprimeGaps GreedyCountGap \
+  GreedyDirection GreedySlope GreedyFlat GreedyJumpAlternative GreedyClose
 ```
 
 To reproduce the extended table from this directory, run
