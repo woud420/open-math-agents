@@ -315,6 +315,39 @@ M(qp)≥m+F max(0,d−mC). See [GreedyLower](A211384GreedyLower.lean),
 [GreedyTest](A211384GreedyTest.lean). The case d≤mC leaves only
 the lower bound m.
 
+### Two quotients at an exact square
+
+Suppose p+1=2q with p,q prime, q≥5, p² bad and a(p²)=a(p)².
+Write E=a(q), F=E−1, K=a(p−1)/F, L=a(p+1)/E and D=a(p+1)−a(p).
+Then LE+K=KE+1+D, LE divides D²−1, 2≤D≤3E and 3 divides L and D+1.
+See [GreedySystem](A211384GreedySystem.lean).
+
+* If L=K+2<2E, [GreedyOrbit](A211384GreedyOrbit.lean) gives an integer
+  P with L²+4E²−PLE−6L−12E+8=0. When P is even, L is even and
+  (L/2,E) are consecutive values of the recurrence b(i+2)=(P/2)b(i+1)+3−b(i)
+  starting at b(0)=0 and b(1)=1 or 2. This is a descent on integer
+  solutions in [GreedyQuadratic](A211384GreedyQuadratic.lean).
+  If P is odd and L even, [GreedyParity](A211384GreedyParity.lean) forces
+  2^(t+2)∣L iff 2^t∣F for every t≥0. In particular 2∣L and 16∤L force
+  the recurrence case by [GreedyBranch](A211384GreedyBranch.lean).
+* If q−1∣d∣p²−1 and 3∣a(d)/F then 3∣K by
+  [GreedyGain](A211384GreedyGain.lean) and [GreedyThree](A211384GreedyThree.lean).
+  This includes d=p−1 when 3∣K is already known.
+  [GreedyClassify](A211384GreedyClassify.lean) forces D²=LE+1 and one of
+  three possibilities. Either K=L=E+2, K=9E=L+6, or K=L+3 with
+  (2D−E)²+8E=13E²+4. In this third case,
+  [GreedySplit](A211384GreedySplit.lean) and
+  [GreedyBalanced](A211384GreedyBalanced.lean) force E=rs with coprime
+  1<r<s<2r and 3s²+4=3r²+4E, excluding every prime power.
+* **Without assuming the factor of three**, suppose q≥32 and E is a
+  prime power. Then [GreedyRoute](A211384GreedyRoute.lean),
+  `half_power_descent`, gives a smaller bad index unless K=L=E+2 or
+  K=9E=L+6. Indeed minimality gives K≥3 by the smaller product qp.
+  Since E is odd and divides a(p)²−1 it divides K or K−2.
+  [GreedyForce](A211384GreedyForce.lean) then forces 3∣K.
+  In both remaining cases a(p+1)>a(q)². A general upper bound in
+  the opposite direction would suffice here.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -1342,6 +1375,9 @@ build_a211384 GreedyEven GreedyBlock GreedyWindow GreedyPrefix GreedyGrowth
 build_a211384 GreedySpacing GreedyBarrier GreedyLocate GreedyDivide GreedyRemainder \
   GreedyShared GreedyFork GreedyForward GreedyCrossing GreedyRight GreedyProduct \
   GreedyProducts GreedySide GreedyDouble GreedyOffset GreedyLower GreedyThird GreedyTest
+build_a211384 GreedyQuadratic GreedyOrbit GreedyParity GreedyBranch GreedyGain \
+  GreedyThree GreedyTriple GreedyCollapse GreedyBand GreedyGapSquare GreedyClassify \
+  GreedySplit GreedyBalanced GreedyPowerPair GreedyNoGain GreedyForce GreedySystem GreedyRoute
 ```
 
 To reproduce the extended table from this directory, run
