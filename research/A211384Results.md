@@ -184,7 +184,37 @@ divides the equation by r and reuses the two roots.
 [GreedyAbsolute](A211384GreedyAbsolute.lean) proves **H≤5**, r≤6 and
 G≤4r whenever the budget inequality holds, even for composite q.
 If H≥4 then G=C=r, giving descent for r=1 and composite q≥26.
-The case F below the budget and the remaining small parameters are open.
+[GreedyDenominators](A211384GreedyDenominators.lean) turns the roots
+into positive integers D,L with 1/D+1/L=H/(H+1) and G∣L.
+By [GreedyEgyptian](A211384GreedyEgyptian.lean) both are at most six.
+[GreedyRatio](A211384GreedyRatio.lean) gives G²Y=S E F for S=D+L
+with the following possibilities.
+
+| H | S |
+| --- | --- |
+| 1 | 8 or 9 |
+| 2 | 6 or 8 |
+| 3 | 6 |
+| 5 | 5 |
+
+Suppose more generally p≥19 is prime, p∣n, p<n and p±1 both divide n−1.
+Define H by a(n−1)=Y(XH+1), P=a(p+1), Q=P−Y, K=Y/F, W=P/E and
+J=(K−W)QH−K(H+1). In the original square case under the budget,
+[GreedyQuotient](A211384GreedyQuotient.lean) gives J=0.
+[GreedyDefect](A211384GreedyDefect.lean) gives a congruence for J.
+Without any budget, [GreedyLattice](A211384GreedyLattice.lean)
+shows gcd(K P/gcd(P,Y), W Q) divides J, so J vanishes if its absolute
+value is smaller than this gcd. In this case
+[GreedyDirect](A211384GreedyDirect.lean) recovers D,L and
+[GreedyAligned](A211384GreedyAligned.lean) recovers the same table.
+By [GreedyLocation](A211384GreedyLocation.lean), H≤5 then forces n=p².
+Indeed the next possible index is at least 8p(p−1), where the term
+already exceeds the bound from H≤5.
+
+For q≥26, [GreedyAlternative](A211384GreedyAlternative.lean) therefore
+leaves a nonzero J, or the prime square with the displayed table.
+When J=0 and q is composite, either q gives a smaller counterexample
+or G is one of 2, 3, 4 and 6. The remaining cases are open.
 
 ### Intermediate divisors at a unit step
 
@@ -1207,6 +1237,8 @@ build_a211384 ABCSequence SplitEarlier SplitHalf SplitOdd SplitCarry SplitPower 
 build_a211384 GreedyMirror GreedyStep GreedyScaled GreedyTransfer GreedyLarge GreedySmall GreedyHalf
 build_a211384 GreedyRoots GreedyRootBound GreedyMissing GreedyNormalize GreedyCriterion \
   GreedyCancel GreedyReduce GreedyAbsolute
+build_a211384 GreedyEgyptian GreedyDenominators GreedyRatio GreedyQuotient GreedyDefect \
+  GreedyDirect GreedyLattice GreedyAligned GreedyLocation GreedyAlternative
 ```
 
 To reproduce the extended table from this directory, run
