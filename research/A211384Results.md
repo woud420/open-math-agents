@@ -620,6 +620,24 @@ corresponding powers. The family 43·29^(k+4) always has 7∣n−1 and
 [GreedyOddShapes](A211384GreedyOddShapes.lean), `smooth53_shape`, also
 eliminate the isolated case n=51184739 using 799∣n and 11∣n−1.
 
+### Executable test beyond the certified range
+
+A separate Lean 4.33.1 `#eval A211384StreamTest.check` returned `true`.
+The run found no further composite unit step through **8000000** and
+gave **6∣a(53⁴)** at index 7890481. This is computational evidence.
+The unconditional kernel proof above still ends at 5000000.
+
+[GreedyStreamMod](A211384GreedyStreamMod.lean) checks prime cofactors
+up to eight million. The array loop in
+[GreedyStreamRun](A211384GreedyStreamRun.lean) returns no result on
+a failed hint or a composite unit step after index 25.
+[GreedyStreamCheck](A211384GreedyStreamCheck.lean) proves that a true
+test result entails both conclusions for *any* hint function.
+[GreedyStreamLink](A211384GreedyStreamLink.lean), `check_yields`,
+carries the implication over to all odd 53-smooth indices since
+53⁴ divides the entire exceptional family and 3 divides a(n−1) at
+every odd n. The test result remains an explicit hypothesis in Lean.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -1664,6 +1682,13 @@ build_a211384 GreedyPenultimate GreedyDoubleFactor GreedyDoubling GreedyDoubleGa
   GreedySquared GreedySquareWidth GreedyQuartic GreedyResidueShape GreedyQuarticSharp
 build_a211384 GreedyMeans GreedyPowerMean GreedyHigher GreedyCrossPair GreedyCrossRight GreedyFlank
 build_a211384 GreedyCrossLift GreedyLocalInverse GreedyLocalDescent
+build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
+```
+
+The optional eight-million computation needs only the preceding modules.
+
+```sh
+printf '%s\n' 'import A211384GreedyStreamCheck' '#eval A211384StreamTest.check' | lake env lean -j1 --stdin
 ```
 
 For the five-million proof, continue from the 4.33.1 greedy modules.
@@ -1701,7 +1726,7 @@ check_greedy_data FiveLookup FiveBatch{00..59} FiveComplete
 for suffix in GreedyScan GreedyFive GreedyReader GreedyRows GreedyAllowed GreedyBaseLists \
   GreedyConclusion GreedyWindowCheck GreedyClues GreedyCompositeScan GreedyCompositePower \
   GreedySmooth GreedySmoothTables GreedySmoothBounds GreedyOddMember GreedySmoothTower \
-  GreedyTowerResidues GreedyOddTables GreedyOddShapes
+  GreedyTowerResidues GreedyOddTables GreedyOddShapes GreedyStreamLink
 do
   build_a211384 "$suffix" || break
 done
