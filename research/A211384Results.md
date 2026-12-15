@@ -603,6 +603,22 @@ gives a forbidden coprime residue for every 2≤l≤1185 with a(l+1)=a(l)+1.
 These arguments leave larger quotient gaps and aligned pairs without a
 contradiction or smaller unit step.
 
+### Lower bounds for the difference of the quotients
+
+Suppose n=kp is bad, n−1=lq, 0<p<q, U=a(n)/a(p), V=a(n−1)/a(q).
+[AdjacentProduct](A211384AdjacentProduct.lean) gives
+U−V>m(a(q)−a(p)) whenever mpq<n. At a least bad index this gives
+**U−V≥k−l whenever pq<n**. The proof uses the extra increase in
+a block of six steps between even indices after 25. Each pair gains
+a multiple of three and a pair centered at a multiple of three gains
+at least six.
+
+[AdjacentRound](A211384AdjacentRound.lean) gives U−V≥k−l at any bad
+index if ∑ j(j−2)<p over l<j<k. Rounding to successive common multiples
+gives one unit of difference per step. [AdjacentLarge](A211384AdjacentLarge.lean)
+proves that any of (k−1)³<3p+l³, k⁴≤3n or (k−l−1)(k−1)²<p suffices.
+These estimates leave part of the range pq>n open.
+
 ### Composite bases
 
 [GreedyWindowCheck](A211384GreedyWindowCheck.lean) tests pairs i,j
@@ -1923,6 +1939,7 @@ done
 build_a211384 AdjacentWidth AdjacentAlign AdjacentPack AdjacentGap AdjacentAny \
   AdjacentReverse AdjacentSquare ScaleTransfer ScaleReverse AdjacentBoth \
   AdjacentPlateau AdjacentAvoid AdjacentTable
+build_a211384 AdjacentRound AdjacentLarge AdjacentProduct
 ```
 
 To reproduce the extended table from this directory, run
