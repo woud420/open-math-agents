@@ -1539,6 +1539,23 @@ and the only remaining case is twice a prime \(r\).
 Here \(Q_2(r)\le6\) gives \(a(3r)<a(4r)\le12a(r)\), a contradiction.
 A strict decrease of the displayed kind has not been excluded in general.
 
+### Powers of two times a prime
+
+Suppose \(m\ge4\) and \(Q_2\) falls from above two to two at \(2m\).
+Let \(b>0\) be a common multiple of \(Q_2(m/p)\) for all odd primes
+\(p\mid m\). [TriBudget](A211384TriBudget.lean) shows
+\(M(2m)\mid b\,a(m)\), so \(Q_2(m)\mid2b\).
+For \(m\le2^{128}\) this forces \(b>20\). When also \(b\le40\),
+the only option is \(Q_2(m)=2b,\ a(2m)=2M(2m),\ Q_2(2m-1)=3\).
+
+Consequently no such fall is possible at \(2^j q\le2^{129}\)
+with \(q\) prime and \(1\le j\le7\).
+[TriPowers](A211384TriPowers.lean) takes \(b=Q_2(2^{j-1})\le18\).
+Without any size cutoff, at \(8q\) with no bad index below \(16q\)
+one must have \(q>2^{126},\ Q_2(4q)=6,\ Q_2(8q-1)=3\),
+\(M(8q)=3a(4q)\) and \(18\nmid a(4q)\).
+These bounds use neither alignment nor a residue of the rise.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3060,6 +3077,7 @@ build_a211384 EdgeReduced EdgeHalfResidue EdgeResiduePrime EdgeResidueDescent Ed
 build_a211384 EdgeSevenFour
 build_a211384 TriEight TriFour
 build_a211384 TriSeed TriDrop
+build_a211384 TriBudget TriPowers
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
