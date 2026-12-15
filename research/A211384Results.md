@@ -1505,6 +1505,22 @@ Here \(m\equiv1\pmod3\) forces \(8a(m)\le a(3m)\).
 The upper bound \(a(3m)<3a(2m-1)\) excludes \(Q_2(m)=3\).
 Since \(a(m)\) is odd, \(Q_3(m)\) must be a multiple of four.
 
+### A drop at four times a prime forces descent
+
+If \(m\ge200\) and no bad index is strictly below \(4m\), then
+\(8a(m)<a(4m)\), with no upper bound on \(m\).
+[TriEight](A211384TriEight.lean) uses three primes \(m<t<4m/3\).
+If \(a(4m)\le8a(m)\), each has \(Q_2(t)=3,\ Q_2(t-1)=2\)
+and \(5a(t)\le a(3t)\). The two intervening rises would then make
+the last \(a(t)\) greater than \(9a(m)/4\).
+
+In particular, at \(d=2m\ge8\), a fall of \(Q_2\) to two forces
+\(Q_2(m)\ge5\) and \(M(d)>2a(m)\) if no bad index lies below \(2d\).
+At \(d=4q\) for prime \(q\), the terms at the maximal proper divisors
+all divide \(2a(2q)\). Thus **a fall at \(4q\) implies a bad index
+strictly below \(8q\)** by [TriFour](A211384TriFour.lean).
+This requires neither a residue bound nor alignment.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3024,6 +3040,7 @@ build_a211384 EdgeUniversalReset EdgeUnaligned
 build_a211384 GreedyDisjoint GreedyReduced GreedyBlockResidue
 build_a211384 EdgeReduced EdgeHalfResidue EdgeResiduePrime EdgeResidueDescent EdgeResidueFull
 build_a211384 EdgeSevenFour
+build_a211384 TriEight TriFour
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
