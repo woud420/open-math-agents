@@ -1014,6 +1014,36 @@ for d dividing n and s>0, then n/p cannot divide d and ℓˢ still divides
 a(n/p) after cancellation of gcd(a(n/p),a(d)). The supplying cofactor
 can depend on ℓ.
 
+### Testing a short final interval with nearby primes
+
+Suppose a bad square has a(p²) = a(p)². Put j = (p−1)/2 ≥ 3,
+b = pj, e = b+j, and Δ = a(e)−a(b). If the doubling quotients at
+b and e agree, [ProngParity](A211384ProngParity.lean) shows that
+every prime t = p+s with 2 ≤ s and s² < p satisfies either
+t ≡ p modulo 3 or t ≡ 11 modulo 12. If the quotients differ,
+[ProngSeparation](A211384ProngSeparation.lean) gives another test.
+Two ordered intervals [kt,(k+1)(t−1)] of positive length in
+[p(p−1),p²), with t > p prime and 4 dividing k for each, imply
+Δ > 2a(j)² or Δ > a(p−1). The intervals may meet at an endpoint.
+
+For the endpoint equations with q = (p+1)/2 prime, q ≥ 32,
+[ProngQuarterStep](A211384ProngQuarterStep.lean) restricts the
+doubling quotient and greedy multiplier at d = q(q−1). Assume
+a(p−1) = (D+1)(D−2), a(p+1) = (D+1)(D−1), a(e) = (D−1)a(p−1)
+and either D = a(q)+1 or D+1 = 3a(q). Then
+(a(2d)/a(d), a(d)/M(d)) is (3,1). Only when D+1 = 3a(q)
+can it also be (3,3) or (9,1).
+
+For the more general short final interval a(p²)−a(p(p−1)) = a(p),
+write H = scale p, K = a(2j)/a(j) and v = a(2e)/a(e).
+If j ≥ 6, HΔ ≤ 2a(j)², Δ ≤ a(p−1) and the quotients differ,
+[ProngAlignPower](A211384ProngAlignPower.lean) gives a single
+n in (b,e] with H M(n) > a(j)². For every i(t−1) < n ≤ it with
+both endpoints in [b,e], t is composite and M(t) ≥ K−2.
+If t = r^(k+1) with r prime, then j < 3(r^k+2).
+[ProngSimul](A211384ProngSimul.lean) also bounds the greedy multiplier
+at every such t by v for a common choice of n.
+
 ### Where the factors of a large jump enter
 
 For x positive put m(i)=a(i)/gcd(a(i),x) and
@@ -2109,6 +2139,7 @@ build_a211384 ProngClimb ProngEntry ProngFall ProngStart ProngTwice
 build_a211384 ProngThree ProngSix ProngSixGap ProngFinal
 build_a211384 ProngSharp
 build_a211384 DropCarry DropScale DropSource DropSplit
+build_a211384 ProngCross ProngParity ProngQuarter ProngQuarterStep ProngAlign ProngSimul ProngAlignPower ProngBoxes ProngTwoBoxes ProngExcluded ProngSeparation
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
