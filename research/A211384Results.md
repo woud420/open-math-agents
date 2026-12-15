@@ -813,6 +813,17 @@ In particular, in the notation of the odd prime test above, for
 \(CUG<K(C+h)\) forces descent when \(dp\) is bad, \(d\) is
 composite, \(C>0\) and \(K\mid CU\).
 
+### A large increment strictly before both indices
+
+Write \(P=(a(x)-a(t))(a(y)-a(z))>1\) with \(0<t<x\) and
+\(0<z<y\). Assume \(xy\le n\) and \(Pa(n)\le a(x)a(y)\).
+[ScaleRapid](A211384ScaleRapid.lean) produces an index \(i<\min(x,y)\)
+with \(G_i=a(i)-a(i-1)>2P\). When \(t=x-1\) and \(z=y-1\),
+it also gives \(a(i)\le(G_i-2P)(G_i-P)\) and bounds every prime
+power dividing \(a(i)\) by \(G_i-P\). This needs neither a unit
+step nor any divisibility of \(n\). The earlier index has a large
+increment. Establishing a smaller unit step would require more.
+
 ### Uniform growth of quotient differences
 
 Let 0<p≤q, d=k−l and a(lq)≤a(kp)+1. For any fixed A and r, and all
@@ -2628,6 +2639,7 @@ build_a211384 GlobalBounds GlobalTight GlobalDeficit
 build_a211384 GlobalCorners GlobalObstruction GlobalSmallProduct GlobalSplit
 build_a211384 GlobalUnbalanced
 build_a211384 ScaleLucas ScaleWitnesses ScaleScan ScaleAny ScaleEvery
+build_a211384 ScaleJoint ScaleJointDefect ScaleRapid
 build_a211384 EdgeGrid EdgeMarks EdgeFinite
 build_a211384 EdgePrime EdgeExchange EdgePairCheck EdgePairLarge EdgeDescent
 build_a211384 EdgeGlobal EdgeLinear
