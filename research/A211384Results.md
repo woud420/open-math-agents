@@ -1308,6 +1308,21 @@ also excludes nine, giving \(Q_2(m)\ge11\). The theorem
 \(d\le 2^{129}\). The bound on \(m\) is specific to the prime coverage.
 These tests leave larger quotients open.
 
+### A constraint at 193 or more interior primes
+
+Even without a size cutoff, in the case \(T=7\) the doubling quotient
+is nonincreasing in a final interval by [EdgeTail](A211384EdgeTail.lean).
+For \(U=(3t-1)/2\) with \(t\) an interior prime after the first two,
+at most five such primes can have \(Q_2(U-1)\ne Q_2(U)\).
+[EdgeTailPrime](A211384EdgeTailPrime.lean) and
+[EdgeTailCount](A211384EdgeTailCount.lean) give at least 193 distinct
+primes \(m<t,\ 3t\le4m-2\) satisfying one of the following.
+
+* \(U\) is composite, \(Q_2(U)=3\), and \(a(U)-a(U-1)=2\).
+  If \(U\) is even, \(a(t-1)\equiv6\bmod9\).
+* \(U\) is prime, \(t\equiv1\bmod4\), and either \(Q_2(U)=6\)
+  or both \(Q_2(U)=3\) and \(3t-2\) is prime.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2818,6 +2833,7 @@ build_a211384 EdgeFollow EdgeCongruence EdgeSemi EdgeTriple
 build_a211384 EdgeBertrand EdgeThreePrimes EdgeTripleBound EdgeSeven
 build_a211384 EdgeShortPrime EdgeStable EdgeAvoid EdgeRatio
 build_a211384 EdgeAP EdgeTriplesLow EdgeTriplesHigh EdgeNine
+build_a211384 EdgeTail EdgeTailPrime EdgeTailCount
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
