@@ -1018,6 +1018,23 @@ factor above 772. Thus when all factors of \(m\) are at most 772,
 [smooth_descent](A211384EdgeDescent.lean) proves there is a smaller
 bad index.
 
+### Growth constraints at every factorization
+
+Put \(P=\mathrm{lcm}_{s\mid m,\ s<m} a(2s)\) and suppose
+\(m\ge13\) and \(a(2m)=M(2m)=2a(2m-1)+1\).
+[EdgeGlobal](A211384EdgeGlobal.lean) proves that at least one of
+the following holds, with \(p\ge2\) in both clauses.
+
+* For every \(m=ps\), \(P=b\,a(2s)\) with \(b>Q_2(2s)\),
+  \(p^{186}<4^{186}b^{133}\), and \(3p<2b\) for \(p\ge121\).
+* For every \(2m-1=ps\), \(M(2m-1)=b\,a(s)\) with
+  \(p^{186}<4^{186}(2b)^{133}\), and \(3p<4b\) for \(p\ge121\).
+
+Under the additional conditions of the prime predecessor case above
+and \(m\ge14\), [EdgeLinear](A211384EdgeLinear.lean) gives a prime
+\(p>772\) with \(m=ps\), \(s\ge61\), \(P=b\,a(2s)\),
+\(\gcd(b,6)=1\) and \(b>(3\lfloor p/4\rfloor+2)Q_2(2s)\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2511,6 +2528,7 @@ build_a211384 GlobalBounds GlobalTight GlobalDeficit
 build_a211384 GlobalCorners GlobalObstruction GlobalSmallProduct GlobalSplit
 build_a211384 EdgeGrid EdgeMarks EdgeFinite
 build_a211384 EdgePrime EdgeExchange EdgePairCheck EdgePairLarge EdgeDescent
+build_a211384 EdgeGlobal EdgeLinear
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete

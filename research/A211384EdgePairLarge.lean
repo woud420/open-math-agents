@@ -13,24 +13,24 @@ set_option maxRecDepth 48000
 theorem passes_all {m s : ℕ} (hm : 13≤ m) (hp : (2*m-1).Prime)
     (ha : a (2*m)=2*a (2*m-1)+1) (hw : mult 2 (2*m-1)=3)
     (hv : mult 2 (2*m)=2) (hs : s∣m) (hl : s≤625000) :
-    passes s=true := by
+    factor_passes s=true := by
   have h₀ := Nat.pos_of_dvd_of_pos hs (show 0< m by omega)
   obtain ⟨h₁,_,h₂,_⟩ := prime_restriction hm hp ha hw hv hs
   have h₃ := term_dvd (Nat.mul_dvd_mul_left 4 hs)
   rw [show 4*m=2*(2*m) by omega,mult_eq 2 (2*m),hv] at h₃
   have h₄ : ¬4∣a (4*s) := fun h => (show ¬4∣2*a (2*m) by omega) (h.trans h₃)
-  rw [passes,table_eq _ (by omega) (by omega), table_eq _ (by omega) (by omega)]
+  rw [factor_passes,table_eq _ (by omega) (by omega), table_eq _ (by omega) (by omega)]
   simp only [Bool.and_eq_true,bne_iff_ne]
   omega
 
 theorem product_ok {p q : ℕ} (hp : p∈candidates) (hq : q∈candidates)
-    (hpq : passes (p*q)=true) :
+    (hpq : factor_passes (p*q)=true) :
     p*q=295679 ∨ p*q=324851 ∨ p*q=358151 := by
   have h₀ := List.all_eq_true.mp (List.all_eq_true.mp small_products p hp) q hq
   simpa [hpq,or_assoc] using h₀
 
 theorem product_set {p q : ℕ} (hp : p∈candidates) (hq : q∈candidates)
-    (hpq : passes (p*q)=true) :
+    (hpq : factor_passes (p*q)=true) :
     (p=457 ∧ q=647) ∨ (p=647 ∧ q=457) ∨ (p=563 ∧ q=577) ∨ (p=577 ∧ q=563) ∨ (p=557 ∧ q=643) ∨ (p=643 ∧ q=557) := by
   have h : (candidates.all fun p => candidates.all fun q =>
       (!(p*q==295679 || p*q==324851 || p*q==358151) || (p==457 && q==647) ||

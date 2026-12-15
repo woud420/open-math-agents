@@ -17,13 +17,13 @@ set_option maxRecDepth 48000
 
 def candidates : List ℕ := [61,181,271,317,373,457,557,563,577,641,643,647,673]
 
-def passes (s : ℕ) := table5 (2*s)%2!=0 && table5 (4*s)%4!=0 && table5 (4*s)%9!=0
+def factor_passes (s : ℕ) := table5 (2*s)%2!=0 && table5 (4*s)%4!=0 && table5 (4*s)%9!=0
 
-theorem small_primes : ∀ i : Fin 773, i.val.Prime → passes i.val=true → i.val∈candidates :=
+theorem small_primes : ∀ i : Fin 773, i.val.Prime → factor_passes i.val=true → i.val∈candidates :=
   by decide +kernel
 
 theorem small_products : (candidates.all fun p => candidates.all fun q =>
-    !passes (p*q) || p*q==295679 || p*q==324851 || p*q==358151)=true := by decide +kernel
+    !factor_passes (p*q) || p*q==295679 || p*q==324851 || p*q==358151)=true := by decide +kernel
 
 #print axioms small_primes
 #print axioms small_products
