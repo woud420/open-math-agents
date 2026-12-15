@@ -1093,6 +1093,24 @@ and \(m\ge14\), [EdgeLinear](A211384EdgeLinear.lean) gives a prime
 \(p>772\) with \(m=ps\), \(s\ge61\), \(P=b\,a(2s)\),
 \(\gcd(b,6)=1\) and \(b>(3\lfloor p/4\rfloor+2)Q_2(2s)\).
 
+### Restrictions on the adjacent terms
+
+Under the hypotheses of `double_edge` and a prime predecessor,
+[EdgeFollow](A211384EdgeFollow.lean) proves \(Q_2(d-2)=3\),
+\(2d-3\) prime, and \(2a(2d-3)+7=3a(d)\).
+For every \(p\mid m\) and \(q\mid m-1\), the two numbers \(a(4p)\)
+and \(a(4q)\) have gcd exactly six by
+[EdgeCongruence](A211384EdgeCongruence.lean).
+If \(m=pq\) with both factors prime, [EdgeSemi](A211384EdgeSemi.lean)
+makes the earlier cofactor bound explicit with
+\(b=a(2p)/\gcd(a(2p),a(2q))\).
+
+Even without a prime predecessor, if \(Q_2(m)=3\) then
+[EdgeTriple](A211384EdgeTriple.lean) forces \(2t-1\) prime
+for **every** prime \(t\) in \((m,2m)\), assuming
+\(a(2m)=2a(2m-1)+1\), \(Q_2(2m-1)=3\), \(m\ge13\)
+and no bad index through \(4m-2\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2591,6 +2609,7 @@ build_a211384 ScaleLucas ScaleWitnesses ScaleScan ScaleAny ScaleEvery
 build_a211384 EdgeGrid EdgeMarks EdgeFinite
 build_a211384 EdgePrime EdgeExchange EdgePairCheck EdgePairLarge EdgeDescent
 build_a211384 EdgeGlobal EdgeLinear
+build_a211384 EdgeFollow EdgeCongruence EdgeSemi EdgeTriple
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
