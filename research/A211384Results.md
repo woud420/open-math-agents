@@ -933,6 +933,20 @@ gives a prime above 97 in the odd index and a prime above 163 in
 the even one. When 15 or 45 divides the odd index, its bound rises
 to 151 or 349 respectively.
 
+### Excluding two 113-smooth neighbours
+
+[GlobalPair113](A211384GlobalPair113.lean) raises the unconditional bound
+to **113**. If both consecutive indices were 113-smooth, the even
+index would have an even term and the odd index would have a term
+coprime to six. The finite divisor checks and
+[GlobalOddReduce](A211384GlobalOddReduce.lean) leave powers of
+59, 73 and 109, or one of \(101\cdot59^k\), \(17\cdot73^k\),
+\(41\cdot73^k\) and \(113\cdot109^k\).
+[GlobalNeighbour113](A211384GlobalNeighbour113.lean) excludes the
+pure powers using restrictions on the exponent of a smooth neighbour.
+[GlobalMixed113](A211384GlobalMixed113.lean) handles the remaining
+families using the terms at divisors of the even index.
+
 ### Executable test beyond the certified range
 
 A separate Lean 4.33.1 `#eval A211384StreamTest.check` returned `true`.
@@ -2677,6 +2691,7 @@ build_a211384 ScaleLucas ScaleWitnesses ScaleScan ScaleAny ScaleEvery
 build_a211384 ScaleJoint ScaleJointDefect ScaleRapid
 build_a211384 ScaleLongWitnesses ScaleLongScan ScaleLongEvery ScaleFree
 build_a211384 GlobalTables GlobalOddSupport GlobalTotient GlobalFinite GlobalNeighbour GlobalPair GlobalDivisors GlobalSharper
+build_a211384 GlobalOdd113 GlobalEven113 GlobalFiltered GlobalOddReduce GlobalEvenBound GlobalSmallCycle GlobalOnly109 GlobalMixed113 GlobalFinite113 GlobalNeighbour113 GlobalPairCore GlobalPair113
 build_a211384 EdgeGrid EdgeMarks EdgeFinite
 build_a211384 EdgePrime EdgeExchange EdgePairCheck EdgePairLarge EdgeDescent
 build_a211384 EdgeGlobal EdgeLinear
