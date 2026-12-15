@@ -1403,6 +1403,27 @@ and \(a(n)>40a(m)\). In this range a drop to two cannot occur
 at **any semiprime**, including twice a prime. No counterexample
 or minimality hypothesis is required.
 
+### A semiprime immediately before an exceptional bad double
+
+[EdgeFourth](A211384EdgeFourth.lean) gives \(43a(n)\le a(4n)\) for
+\(200\le n\le2^{128}\) by combining the half-index bound with
+integrality. Iterating it shows that an exact reset \(a(pq)=M(pq)\)
+at \(5000000<pq\le2^{128}\), with \(p,q\) prime and \(p\ge4\),
+requires \(p\ge120\) by [EdgeSemiReset](A211384EdgeSemiReset.lean).
+
+Now suppose \(2d\) is bad, \(d\ge3,\ Q_2(d)=2\) and
+\(a(d)=2a(d-1)+1\). If \(2d-1=pq\) with \(p\le q\) prime,
+then **\(6269\le p<q\)** with **no upper bound on \(d\)**.
+In particular \(d\ge19653316\).
+By [EdgeSemiGcd](A211384EdgeSemiGcd.lean), \(g=\gcd(a(p),a(q))\)
+and \(Q_p(q)\) are both 5 modulo 6, and \(a(p)=gQ_p(q)\).
+Indeed the exact lcm is 2 modulo 3, while each prime term is 1
+modulo 3. [EdgeSemiTable](A211384EdgeSemiTable.lean) uses
+26 prime terms \(a(i)\) at indices \(i\le p\). A selected term
+bounds \(Q_p(q)\) below by \(a(i)+p-i\), forcing \(g<34\)
+for each remaining \(p<6269\). No such divisor works.
+[EdgeSemiClosed](A211384EdgeSemiClosed.lean) combines the exclusions.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2917,6 +2938,7 @@ build_a211384 EdgeTail EdgeTailPrime EdgeTailCount
 build_a211384 EdgeTailChain EdgeReset
 build_a211384 EdgeNineGap EdgeFiveJump EdgeSpan EdgeEightyThree EdgeRowsA EdgeRowsB EdgeRowsC EdgeEighty
 build_a211384 EdgeJumpSum EdgeMixedCost EdgeJumpRange EdgeJumpProduct EdgeCostExamples EdgeInitial EdgeHalfGrowth
+build_a211384 EdgeFourth EdgeSemiReset EdgeSemiGcd EdgeSemiTable EdgeSemiClosed
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
