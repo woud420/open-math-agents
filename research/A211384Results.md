@@ -1062,6 +1062,30 @@ If t = r^(k+1) with r prime, then j < 3(r^k+2).
 [ProngSimul](A211384ProngSimul.lean) also bounds the greedy multiplier
 at every such t by v for a common choice of n.
 
+### Counting crossings in the final block
+
+Continue with a bad square, final width X, Δ≤Y, and different
+doubling quotients at b and e. Inside any [2i(s−1),2is] contained
+in [p(p−1),p²) for a prime s>p, consider intervals of positive
+length [kt,(k+1)(t−1)] for primes t>p with k even. Count each t once.
+[ProngPack](A211384ProngPack.lean) bounds the number by H for
+disjoint intervals. [ProngOrderedPack](A211384ProngOrderedPack.lean)
+gives the same bound if the left endpoints strictly increase with t.
+
+For t≤2p, [ProngTotal](A211384ProngTotal.lean) bounds the total N
+by (⌊p/L⌋+1)H+7L² for every integer L≥1, even with overlaps.
+Equal differences of the two quotients at the ends of the
+intervals force nesting. The [slope bound](A211384ProngSlopes.lean)
+limits how many nested pairs can have a short gap between their primes.
+[ProngCubic](A211384ProngCubic.lean) gives **N³≤125p²H²**.
+
+[ProngFixed](A211384ProngFixed.lean) works directly with E=⌊p²/2⌋
+for p≥100. If a prime s in [5p/4,4p/3] satisfies
+p/40 ≤ E mod s ≤ p/20, the cubic bound applies to the count of all
+primes t in [21p/20,11p/10] with p/5 ≤ E mod t ≤ 7p/20.
+At an exact square this bounds N³ by 125p². Existence and counts
+of primes in these regions are separate questions.
+
 ### Where the factors of a large jump enter
 
 For x positive put m(i)=a(i)/gcd(a(i),x) and
@@ -2158,6 +2182,7 @@ build_a211384 ProngThree ProngSix ProngSixGap ProngFinal
 build_a211384 ProngSharp
 build_a211384 DropCarry DropScale DropSource DropSplit
 build_a211384 ProngCross ProngParity ProngQuarter ProngQuarterStep ProngAlign ProngSimul ProngAlignPower ProngBoxes ProngTwoBoxes ProngExcluded ProngSeparation
+build_a211384 ProngNested ProngPlateau ProngThreeBoxes ProngCenter ProngInject ProngLarge ProngPack ProngOrdered ProngOrderedPack ProngReverse ProngSlopes ProngCount ProngTotal ProngCubic ProngRect ProngFixed
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
