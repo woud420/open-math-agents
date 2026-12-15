@@ -1171,6 +1171,12 @@ by [ProngPairNormConclusion](A211384ProngPairNormConclusion.lean).
 The [norm estimate](A211384ProngPairNorm.lean) uses the positive
 integer gap in m²<mt+3t² in the branch K=L+3.
 
+[ProngPairFamily](A211384ProngPairFamily.lean) gives numerical solutions
+to a subset of the endpoint equations with arbitrarily large E, 3∤K,
+Y<Δ and Δ²≤3EY². This shows the limitation of that system of equations
+for improving the exponent of E. Realizing such data in the greedy
+sequence would require additional conditions.
+
 ### Where the factors of a large jump enter
 
 For x positive put m(i)=a(i)/gcd(a(i),x) and
@@ -2270,6 +2276,7 @@ build_a211384 ProngCross ProngParity ProngQuarter ProngQuarterStep ProngAlign Pr
 build_a211384 ProngNested ProngPlateau ProngThreeBoxes ProngCenter ProngInject ProngLarge ProngPack ProngOrdered ProngOrderedPack ProngReverse ProngSlopes ProngCount ProngTotal ProngCubic ProngRect ProngFixed
 build_a211384 ProngInitial ProngFirstBox ProngFirstStep ProngPairArith ProngPairGrid ProngPairClass ProngPairCases ProngPairRise ProngPairQuad ProngPairZero ProngPairRoots ProngPairConclusion
 build_a211384 ProngPairNorm ProngPairNormBound ProngPairNormConclusion
+build_a211384 ProngPairFamily
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
