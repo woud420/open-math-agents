@@ -645,6 +645,26 @@ gives a(ri)=a(r)a(i) throughout (p−1)y≤i≤py whenever rpy divides n,
 r<p and p is prime. If r is prime and there is a prime i strictly inside
 this interval with r−1 dividing i−1, then ri is a smaller bad index.
 
+### Uniform growth of quotient differences
+
+Let 0<p≤q, d=k−l and a(lq)≤a(kp)+1. For any fixed A and r, and all
+sufficiently large d, one has Qₖ(p)−Qₗ(q)>A dʳ uniformly in p,q,k,l.
+This applies to both orientations of the two divisors at a bad index.
+[ScaleGlobal](A211384ScaleGlobal.lean) gives growth across arbitrary
+intervals. [ScaleReciprocal](A211384ScaleReciprocal.lean) treats the
+case where the two products are close, and
+[ScaleGlobalGap](A211384ScaleGlobalGap.lean) combines these bounds.
+
+For L=⌊log₂d⌋, [ScaleDilate](A211384ScaleDilate.lean) and
+[ScaleQuantified](A211384ScaleQuantified.lean) strengthen this to
+L^L < (Qₖ(p)−Qₗ(q))^2359296 for all sufficiently large d.
+They use the coloring bound after repeated dilation.
+
+[ScaleTwin](A211384ScaleTwin.lean) gives a separate descent test.
+If x<y≤2x and Q₂(x)=Q₂(y)=2, let s<t be primes in (x,y), s≥3.
+Then Q₂(t−1)=Q₂(t)=3. If t≥14 and 2t−1 is composite, one of 2t−1
+and 2t is bad and strictly below 2y.
+
 ### Composite bases
 
 [GreedyWindowCheck](A211384GreedyWindowCheck.lean) tests pairs i,j

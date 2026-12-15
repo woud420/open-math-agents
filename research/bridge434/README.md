@@ -20,6 +20,11 @@ step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
 * [ScaleWeighted](../A211384ScaleWeighted.lean) proves constancy of the
   quotients under a single weighted bound at sufficiently large prime
   squares. The result is uniform in q,R when (2qR)^1601≤p.
+* [ScaleQuantified](../A211384ScaleQuantified.lean) gives a uniform
+  superpolynomial lower bound for quotient differences in either
+  orientation. [ScaleTwin](../A211384ScaleTwin.lean) finds a smaller
+  bad index given two primes between two occurrences of quotient two
+  and a composite predecessor of the doubled second prime.
 * [A211384Bridge](A211384Bridge.lean) proves X² < A and A < M¹⁰⁰, where
   M is the product of distinct primes outside XY of multiplicity 1 to 6
   in AB. It locates a large such prime in a rounding multiplier.

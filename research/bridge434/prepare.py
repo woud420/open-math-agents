@@ -81,7 +81,8 @@ private theorem fourier_sub (f g : 𝓢(ℝ, ℂ)) : 𝓕 (f - g) = 𝓕 f - �
 
 
 def growth(sources):
-    pending = ['A211384ShiftMargin', 'A211384BoxHalfBound', 'A211384BoxCubic', 'A211384ABCPairs',
+    pending = ['A211384BoxColorGrowth', 'A211384TightProduct',
+               'A211384ShiftMargin', 'A211384BoxHalfBound', 'A211384BoxCubic', 'A211384ABCPairs',
                'A211384BoxChain', 'A211384BoxPellBase', 'A211384ABCPellChain',
                'A211384ABCPellFive', 'A211384ABCPellConclusion', 'A211384BoxDepressed',
                'A211384ABCPellGapConclusion', 'A211384SixthRays', 'A211384SixthShiftResidue',
@@ -251,7 +252,8 @@ def main():
         prev = name
     for suffix in ('Gap', 'Tight', 'Rough', 'Count', 'Opposite', 'Fall', 'Origin',
                    'Packing', 'Cofactor', 'Prongs', 'ProngGrowth',
-                   'Short', 'ShortGap', 'Mass', 'Steps', 'Flat', 'Weighted'):
+                   'Short', 'ShortGap', 'Mass', 'Steps', 'Flat', 'Weighted',
+                   'Twin', 'Global', 'Reciprocal', 'GlobalGap', 'Dilate', 'Quantified'):
         name = 'A211384Scale' + suffix
         modules[name] = (args.sources / (name + '.lean')).read_text()
     for suffix in ('Square', 'Scaled', 'Cube', 'Split', 'Twist', 'Gap', 'Count', 'Interval',
