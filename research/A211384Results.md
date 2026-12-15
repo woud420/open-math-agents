@@ -1492,6 +1492,19 @@ See [EdgeResidueDescent](A211384EdgeResidueDescent.lean) and
 holds for the weaker congruences when the additional possibility is
 excluded. Neither test requires \(d-1\mid kd-1\) or a bound on \(W\).
 
+### The additional ratio at twice a prime
+
+For \(d=2m,\ m\ge14\) prime, suppose the extra possibility
+\(4a(d)=7a(d-1)+2,\ 3\nmid d-1,\ Q_2(d-1)=3,\ Q_2(d)=2\)
+holds with no bad index through \(4m-2\). Then
+[EdgeSevenFour](A211384EdgeSevenFour.lean) forces
+\[
+  Q_2(m)=6,\qquad Q_3(m)=8,\qquad Q_2(m-1)\le3,\qquad a(m)\equiv3\pmod7 .
+\]
+Here \(m\equiv1\pmod3\) forces \(8a(m)\le a(3m)\).
+The upper bound \(a(3m)<3a(2m-1)\) excludes \(Q_2(m)=3\).
+Since \(a(m)\) is odd, \(Q_3(m)\) must be a multiple of four.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3010,6 +3023,7 @@ build_a211384 EdgeFourth EdgeSemiReset EdgeSemiGcd EdgeSemiTable EdgeSemiClosed
 build_a211384 EdgeUniversalReset EdgeUnaligned
 build_a211384 GreedyDisjoint GreedyReduced GreedyBlockResidue
 build_a211384 EdgeReduced EdgeHalfResidue EdgeResiduePrime EdgeResidueDescent EdgeResidueFull
+build_a211384 EdgeSevenFour
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
