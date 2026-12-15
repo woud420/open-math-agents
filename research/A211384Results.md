@@ -735,6 +735,26 @@ If p>r(k−1), [ScaleSeparated](A211384ScaleSeparated.lean) excludes
 the first case. In particular an upper bound of 2a(k−1)+a(p−1)
 on the increase across the last k positions gives descent.
 
+### Descent with an odd prime and an unrelated composite
+
+Let \(p\ge3\) be prime and \(d\ge26\) composite. Put
+\(K=a(d)\), \(G=K-a(d-1)\), \(X=a(p)\), \(Z=a(p-1)\),
+\(U=Q_d(p)\), \(B=Q_d(p-1)\), \(L=K/\gcd(K,XZ)\).
+If \(dp\) is bad, then \(K\mid U\), \(U\ge LZ+d\), or
+\(a(dp)-a(d(p-1))\ge U+LZ\). In the first case \(UG<K(1+h)\)
+gives descent to \(d\) for any common divisor \(h\) of \(a(d-1)\),
+\(Z\) and \(a(dp-1)\). More generally, for \(C>0\) with \(K\mid CU\),
+one has \(UG\le K\) or \(CUG\ge K(C+h)\).
+
+When \(d<p\), \(UG\le K\) and \(2G^2\ge K\), the index \(d\)
+is bad even without assuming that \(dp\) is bad. If instead \(G\ge2\)
+and \(UG\le K\), consider the first \(i\le d\) with \(Q_i(p)<a(i)\).
+At this first failure, the two deficits from \(a(i)\) are positive,
+distinct, strictly smaller than the increment at \(i\), and their
+product is divisible by \(a(i)\). In particular
+\(a(i)\le(M(i)-2)(M(i)-1)\).
+See `cancel_jump`, `offset_split`, `balance_descent` and `defect_source`.
+
 ### Uniform growth of quotient differences
 
 Let 0<p≤q, d=k−l and a(lq)≤a(kp)+1. For any fixed A and r, and all
@@ -2485,6 +2505,7 @@ build_a211384 GlobalFifty ScaleStride
 build_a211384 GlobalReverse ScalePeriod
 build_a211384 ScaleAmplification ScaleFirst ScalePowerProduct ScalePowerOffset
 build_a211384 ScaleOffsetJump ScaleSeparated
+build_a211384 ScaleCancel ScaleUnaligned ScaleLow ScalePair ScaleThree ScaleDensity ScaleDefect ScaleBalance
 build_a211384 GlobalPrimes GlobalShort GlobalSix
 build_a211384 GlobalBounds GlobalTight GlobalDeficit
 build_a211384 GlobalCorners GlobalObstruction GlobalSmallProduct GlobalSplit
