@@ -1,4 +1,4 @@
-import A211384EdgeSpan
+import A211384EdgeEightyThree
 
 /-!
 # Forty primes congruent to 257 modulo 432 in each interval
@@ -55,8 +55,8 @@ private def rows0 : List (ℕ × List Witness) := [
     sample 4 3 1992643, sample 4 3 1994911, sample 4 3 1995883, sample 4 3 1995991])]
 
 theorem growth0 {m : ℕ} (hl : 2500000 ≤ m)
-    (hu : m < 30858449) : Wide m :=
-  rows_sound (L:=rows0) (by decide +kernel) hl hu (by omega)
+    (hu : m < 30858449) : StrongWide m :=
+  strong_rows (L:=rows0) (by decide +kernel) hl hu (by omega)
 
 private def rows4 : List (ℕ × List Witness) := [
   (60560177,[
@@ -105,8 +105,8 @@ private def rows4 : List (ℕ × List Witness) := [
     sample 7 3 3627857, sample 7 3 3629207, sample 7 3 3632879, sample 7 3 3635147])]
 
 theorem growth4 {m : ℕ} (hl : 30858449 ≤ m)
-    (hu : m < 455352449) : Wide m :=
-  rows_sound (L:=rows4) (by decide +kernel) hl hu (by omega)
+    (hu : m < 455352449) : StrongWide m :=
+  strong_rows (L:=rows4) (by decide +kernel) hl hu (by omega)
 
 private def rows8 : List (ℕ × List Witness) := [
   (889201409,[
@@ -155,8 +155,8 @@ private def rows8 : List (ℕ × List Witness) := [
     sample 11 3 3287699, sample 11 3 3291317, sample 11 3 3291749, sample 11 3 3292451])]
 
 theorem growth8 {m : ℕ} (hl : 455352449 ≤ m)
-    (hu : m < 6574508033) : Wide m :=
-  rows_sound (L:=rows8) (by decide +kernel) hl hu (by omega)
+    (hu : m < 6574508033) : StrongWide m :=
+  strong_rows (L:=rows8) (by decide +kernel) hl hu (by omega)
 
 private def rows12 : List (ℕ × List Witness) := [
   (12711866369,[
@@ -205,8 +205,8 @@ private def rows12 : List (ℕ × List Witness) := [
     sample 15 3 2907977, sample 15 3 2909867, sample 15 3 2910731, sample 15 3 2911757])]
 
 theorem growth12 {m : ℕ} (hl : 6574508033 ≤ m)
-    (hu : m < 92675080193) : Wide m :=
-  rows_sound (L:=rows12) (by decide +kernel) hl hu (by omega)
+    (hu : m < 92675080193) : StrongWide m :=
+  strong_rows (L:=rows12) (by decide +kernel) hl hu (by omega)
 
 private def rows16 : List (ℕ × List Witness) := [
   (178764316673,[
@@ -255,8 +255,8 @@ private def rows16 : List (ℕ × List Witness) := [
     sample 18 3 4953973, sample 18 3 4955323, sample 18 3 4956943, sample 18 3 4964503])]
 
 theorem growth16 {m : ℕ} (hl : 92675080193 ≤ m)
-    (hu : m < 1274164805633) : Wide m :=
-  rows_sound (L:=rows16) (by decide +kernel) hl hu (by omega)
+    (hu : m < 1274164805633) : StrongWide m :=
+  strong_rows (L:=rows16) (by decide +kernel) hl hu (by omega)
 
 private def rows20 : List (ℕ × List Witness) := [
   (2492941729793,[
@@ -305,8 +305,8 @@ private def rows20 : List (ℕ × List Witness) := [
     sample 22 3 4547437, sample 22 3 4550677, sample 22 3 4553917, sample 22 3 4554673])]
 
 theorem growth20 {m : ℕ} (hl : 1274164805633 ≤ m)
-    (hu : m < 18513443946497) : Wide m :=
-  rows_sound (L:=rows20) (by decide +kernel) hl hu (by omega)
+    (hu : m < 18513443946497) : StrongWide m :=
+  strong_rows (L:=rows20) (by decide +kernel) hl hu (by omega)
 
 private def rows24 : List (ℕ × List Witness) := [
   (36052903395329,[
@@ -355,8 +355,8 @@ private def rows24 : List (ℕ × List Witness) := [
     sample 26 3 4028077, sample 26 3 4035637, sample 26 3 4035907, sample 26 3 4050703])]
 
 theorem growth24 {m : ℕ} (hl : 18513443946497 ≤ m)
-    (hu : m < 261368691294209) : Wide m :=
-  rows_sound (L:=rows24) (by decide +kernel) hl hu (by omega)
+    (hu : m < 261368691294209) : StrongWide m :=
+  strong_rows (L:=rows24) (by decide +kernel) hl hu (by omega)
 
 private def rows28 : List (ℕ × List Witness) := [
   (505406115807233,[
@@ -405,8 +405,8 @@ private def rows28 : List (ℕ × List Witness) := [
     sample 30 3 3487639, sample 30 3 3491149, sample 30 3 3491743, sample 30 3 3492337])]
 
 theorem growth28 {m : ℕ} (hl : 261368691294209 ≤ m)
-    (hu : m < 3656111311814657) : Wide m :=
-  rows_sound (L:=rows28) (by decide +kernel) hl hu (by omega)
+    (hu : m < 3656111311814657) : StrongWide m :=
+  strong_rows (L:=rows28) (by decide +kernel) hl hu (by omega)
 
 private def rows32 : List (ℕ × List Witness) := [
   (7000081580425217,[
@@ -455,8 +455,8 @@ private def rows32 : List (ℕ × List Witness) := [
     sample 34 3 2961979, sample 34 3 2966893, sample 34 3 2976829, sample 34 3 2977963])]
 
 theorem growth32 {m : ℕ} (hl : 3656111311814657 ≤ m)
-    (hu : m < 48768443113013249) : Wide m :=
-  rows_sound (L:=rows32) (by decide +kernel) hl hu (by omega)
+    (hu : m < 48768443113013249) : StrongWide m :=
+  strong_rows (L:=rows32) (by decide +kernel) hl hu (by omega)
 
 private def rows36 : List (ℕ × List Witness) := [
   (92626536015855617,[
@@ -505,11 +505,11 @@ private def rows36 : List (ℕ × List Witness) := [
     sample 37 3 4625849, sample 37 3 4625903, sample 37 3 4627631, sample 37 3 4631141])]
 
 theorem growth36 {m : ℕ} (hl : 48768443113013249 ≤ m)
-    (hu : m < 607391251343343617) : Wide m :=
-  rows_sound (L:=rows36) (by decide +kernel) hl hu (by omega)
+    (hu : m < 607391251343343617) : StrongWide m :=
+  strong_rows (L:=rows36) (by decide +kernel) hl hu (by omega)
 
 theorem segmentA {m : ℕ} (hl : 2500000 ≤ m)
-    (hu : m < 607391251343343617) : Wide m := by
+    (hu : m < 607391251343343617) : StrongWide m := by
   by_cases h : m < 30858449
   · exact growth0 (by omega) h
   by_cases h : m < 455352449

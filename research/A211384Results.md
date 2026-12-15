@@ -1366,11 +1366,16 @@ of Lucas certificates. Thus
 \[
   a(4m-2)>120a(m)\quad\text{or}\quad a(4m-2)\ge a(2m)+40a(m).
 \]
-Substituting \(a(4m-2)=3a(2m-1)\) proves **\(T\ge81\) and
-\(Q_3(m)\ge84\)** through \(m=2^{128}\), with \(T\ge83\)
-when \(2m-1\) is prime. [EdgeEighty](A211384EdgeEighty.lean)
-gives the aligned descent test and the unaligned bad-double consequence.
-The use of 40 primes gives a finite range for these numerical bounds.
+Substituting \(a(4m-2)=3a(2m-1)\) gives \(T\ge81\).
+[EdgeEightyThree](A211384EdgeEightyThree.lean) excludes equality.
+At the second selected prime \(s\), the doubling quotient is a
+multiple of three. A value of at least 84 leaves insufficient room
+for the remaining 38 increases. A value of at most 81 forces
+\(81a(s)>83a(m)\), so those increases again exceed the available growth.
+Hence **\(T\ge83\) and \(Q_3(m)\ge84\)** through \(m=2^{128}\).
+[EdgeEighty](A211384EdgeEighty.lean) gives the aligned descent test
+and the unaligned bad-double consequence. The use of 40 primes gives
+a finite range for these numerical bounds.
 
 ### Arbitrary disjoint jumps and drops to two
 
@@ -2910,7 +2915,7 @@ build_a211384 EdgeShortPrime EdgeStable EdgeAvoid EdgeRatio
 build_a211384 EdgeAP EdgeTriplesLow EdgeTriplesHigh EdgeNine
 build_a211384 EdgeTail EdgeTailPrime EdgeTailCount
 build_a211384 EdgeTailChain EdgeReset
-build_a211384 EdgeNineGap EdgeFiveJump EdgeSpan EdgeRowsA EdgeRowsB EdgeRowsC EdgeEighty
+build_a211384 EdgeNineGap EdgeFiveJump EdgeSpan EdgeEightyThree EdgeRowsA EdgeRowsB EdgeRowsC EdgeEighty
 build_a211384 EdgeJumpSum EdgeMixedCost EdgeJumpRange EdgeJumpProduct EdgeCostExamples EdgeInitial EdgeHalfGrowth
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
