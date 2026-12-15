@@ -18,7 +18,7 @@ theorem exact_drop {p j : ℕ} (hp : p.Prime) (hj₀ : 2≤j)
     (hu : Bad (p^2)) (hj : p-1=2*j) (ha : a (p^2)=a p^2)
     (h : mult 2 (p*j)=mult 2 (p*j+j)) :
     let e := p*j+j
-    ∃ n, 8≤n ∧ n≤p*j ∧ (315000000≤e → 2*e<3*n) ∧
+    ∃ n, 8≤n ∧ n≤p*j ∧ 2 < mult 2 (n-1) ∧ (315000000≤e → 2*e<3*n) ∧
       3*a (n-1)<2*a n ∧ (a n=M n ∨ a n=2*M n) ∧
       (∀ r k, Nat.Prime r → n≠r^k) ∧
       (∀ r s, Nat.Prime r → Nat.Prime s → n=r*s → 2∣n) ∧
@@ -41,7 +41,7 @@ theorem exact_drop {p j : ℕ} (hp : p.Prime) (hj₀ : 2≤j)
     unfold e at hv₀
     omega
   obtain ⟨hg,hM,hr,hs⟩ := drop_two hn (hv₁ n le_rfl hn').1 hh
-  exact ⟨n,hn,hn₀,fun hl => start_bound hl (fun t l u => (hv₁ t l u).2.2),
+  exact ⟨n,hn,hn₀,hh,fun hl => start_bound hl (fun t l u => (hv₁ t l u).2.2),
     hg,hM,hr,hs,hv₁⟩
 
 #print axioms start_bound

@@ -884,6 +884,23 @@ the final interval of quotient two begins at an index n with at
 least three prime factors counted with multiplicity, at least two
 distinct. The proof gives no explicit cutoff or bound on n itself.
 
+### Direct descent at the start of the interval
+
+Suppose r≥14 is prime and a(4r)=2a(2r) while the previous doubling
+quotient exceeds two. If a(2r)=3a(r), [ProngThree](A211384ProngThree.lean)
+forces **a bad index at 2r−1, 4r−1 or 4r**. The quotient at r−1 is
+two, so the term at 2r−1 is exactly 2a(r−1)+1. The two increments
+ending at 4r sum to at most three. If 4r is not bad the first increment
+is one, and either 2r−1 or 4r−1 is divisible by three.
+
+If 4r is below the least bad index, this forces a(2r)=6a(r).
+If also a(2r−2)=4a(r−1), [ProngSixGap](A211384ProngSixGap.lean) gives
+r≡1 modulo 3. The increments at 2r−1, 4r−1 and 4r must be (1,5,4)
+with 2r−1 prime or (2,2,4). [ProngFinal](A211384ProngFinal.lean)
+applies the restrictions to the start n of the interval at an exact
+square with equal endpoint quotients and j≥14. Here p<n≤pj and
+n=2r implies 4r<p². Other starting indices remain possible.
+
 ### Where the factors of a large jump enter
 
 For x positive put m(i)=a(i)/gcd(a(i),x) and
@@ -1976,6 +1993,7 @@ build_a211384 GreedyStride GreedyRisePair GreedyRiseRoot GreedyRiseSquare Greedy
 build_a211384 JumpSource JumpNeighbors JumpDivisor JumpBudget JumpEndpoint JumpPrecursor JumpLeft JumpShort
 build_a211384 ProngQuotient ProngTail ProngDrop ProngHalf ProngShort ProngConstant ProngBracket ProngGap ProngException ProngQuartic ProngInterior ProngPreceding ProngCrowd ProngNear ProngMirror ProngThreeSteps ProngPair ProngMidpoint ProngSplit
 build_a211384 ProngClimb ProngEntry ProngFall ProngStart ProngTwice
+build_a211384 ProngThree ProngSix ProngSixGap ProngFinal
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
