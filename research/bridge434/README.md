@@ -14,6 +14,9 @@ step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
   late intervals of doubling quotient two begin at indices with at
   least three prime factors counting multiplicity. The bridge reuses
   the 4.33.1 proofs in ProngClimb, ProngEntry and ProngFall.
+* [ScalePacking](../A211384ScalePacking.lean) bounds the number of drops
+  to two. [ScaleProngGrowth](../A211384ScaleProngGrowth.lean) bounds the
+  lcm required of the earlier quotients for every prime divisor of a drop.
 * [A211384Bridge](A211384Bridge.lean) proves X² < A and A < M¹⁰⁰, where
   M is the product of distinct primes outside XY of multiplicity 1 to 6
   in AB. It locates a large such prime in a rounding multiplier.

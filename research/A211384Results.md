@@ -895,6 +895,25 @@ the final interval of quotient two begins at an index n with at
 least three prime factors counted with multiplicity, at least two
 distinct. The proof gives no explicit cutoff or bound on n itself.
 
+### Counting and factoring drops to two
+
+Call n a drop if Q₂(n)=2 and Q₂(n−1)>2, where Qₕ(d)=a(hd)/a(d).
+[ScalePacking](A211384ScalePacking.lean) gives at most two drops in
+[N,2N], and at most 2⌊log₂ N⌋ through N. At a sufficiently large drop,
+for every fixed B, [ScaleCofactor](A211384ScaleCofactor.lean) finds a
+prime q dividing n larger than the least prime factor p such that
+the reduced fraction a(n/q)/a(n/p) has both numerator and denominator
+above B. Its numerator has a prime power divisor above B.
+
+For every prime h dividing n, write n=hd. Let T be the lcm over primes
+q≠h dividing d of the reduced numerators of Qₕ(d/q)/Q_q(d/q).
+[ScaleProngs](A211384ScaleProngs.lean) gives M(n)=T a(d), and at a drop
+with n≥8, Qₕ(d) is T or 2T. For each fixed C,k and positive K,
+[ScaleProngGrowth](A211384ScaleProngGrowth.lean) proves that at all
+sufficiently large drops, simultaneously for every h and every u≥1
+with (K+1)u≤Kh, one has C⌊h/u⌋ᵏQᵤ(d)<T. These bounds allow arbitrarily
+many prime divisors of n.
+
 ### Direct descent at the start of the interval
 
 Suppose r≥14 is prime and a(4r)=2a(2r) while the previous doubling
