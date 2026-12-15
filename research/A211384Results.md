@@ -1571,6 +1571,19 @@ for \(6\le t\le n/2\), with a bound of twelve if \(3\nmid t\).
 The prime induction step uses \(4\mid a(3i)\) at two consecutive
 arguments with coprime terms. The three alternatives stay open.
 
+### Counting distinct small prime divisors
+
+If \(a(2m)\) is odd then at most five distinct prime factors
+of \(m\) are at most 1118. If \(a(m)\) is coprime to six, at most
+seven distinct prime factors of \(m\) are at most 966. These bounds
+allow arbitrary additional large primes. [UniversalGraph](A211384UniversalGraph.lean)
+checks sets of prime factors by rejecting incompatible pairs using the
+terms at their products. The certificates are in
+[UniversalEven](A211384UniversalEven.lean) and
+[UniversalOdd](A211384UniversalOdd.lean).
+At a bad index \(n\), one of \(n,n-1\) has at most seven distinct prime
+factors up to 966, by [UniversalPair](A211384UniversalPair.lean).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3094,6 +3107,7 @@ build_a211384 TriEight TriFour
 build_a211384 TriSeed TriDrop
 build_a211384 TriBudget TriPowers
 build_a211384 TriNine TriCross
+build_a211384 UniversalGraph UniversalEven UniversalOdd UniversalPair
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
