@@ -918,6 +918,21 @@ corresponding powers. The family 43·29^(k+4) always has 7∣n−1 and
 [GreedyOddShapes](A211384GreedyOddShapes.lean), `smooth53_shape`, also
 eliminate the isolated case n=51184739 using 799∣n and 11∣n−1.
 
+### A prime divisor above 71 at every bad step
+
+For every bad \(n\), [GlobalPair](A211384GlobalPair.lean) proves
+that \(n\) or \(n-1\) has a prime divisor greater than 71.
+An odd 71-smooth \(o\ge5000000\) with \(\gcd(a(o),6)=1\) must
+equal \(59^k\) with \(k\ge4\) by [GlobalOddSupport](A211384GlobalOddSupport.lean).
+Each of \(59^k-1\) and \(59^k+1\) has a prime divisor above 71 by
+[GlobalNeighbour](A211384GlobalNeighbour.lean). If the even index
+has an odd term, its earlier bound of 131 suffices.
+
+If \(n\equiv3,4\bmod6\), [GlobalSharper](A211384GlobalSharper.lean)
+gives a prime above 97 in the odd index and a prime above 163 in
+the even one. When 15 or 45 divides the odd index, its bound rises
+to 151 or 349 respectively.
+
 ### Executable test beyond the certified range
 
 A separate Lean 4.33.1 `#eval A211384StreamTest.check` returned `true`.
@@ -2661,6 +2676,7 @@ build_a211384 GlobalUnbalanced
 build_a211384 ScaleLucas ScaleWitnesses ScaleScan ScaleAny ScaleEvery
 build_a211384 ScaleJoint ScaleJointDefect ScaleRapid
 build_a211384 ScaleLongWitnesses ScaleLongScan ScaleLongEvery ScaleFree
+build_a211384 GlobalTables GlobalOddSupport GlobalTotient GlobalFinite GlobalNeighbour GlobalPair GlobalDivisors GlobalSharper
 build_a211384 EdgeGrid EdgeMarks EdgeFinite
 build_a211384 EdgePrime EdgeExchange EdgePairCheck EdgePairLarge EdgeDescent
 build_a211384 EdgeGlobal EdgeLinear
