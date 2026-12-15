@@ -1141,6 +1141,30 @@ primes t in [21p/20,11p/10] with p/5 ≤ E mod t ≤ 7p/20.
 At an exact square this bounds N³ by 125p². Existence and counts
 of primes in these regions are separate questions.
 
+### An effective separation at exact prime pairs
+
+Suppose p=2q−1 with p,q prime and q≥32, p² is bad and a(p²)=a(p)².
+Write j=q−1, X=a(p), Y=X−1, F=a(j), E=a(q), K=Q₂(j), L=Q₂(q),
+b=pj, e=b+j, u=Q₂(b), v=Q₂(e) and Δ=a(e)−a(b).
+[ProngPairConclusion](A211384ProngPairConclusion.lean) proves that
+one of the following holds, with no assumption on the factors of E.
+
+* K is even, 2Δ=Y and Q₂ is constantly two on [b,e].
+* u=v+1=F+3, K=L=E+2, a(b)=FX and a(e)=(F+1)Y.
+* u=v+1=3F+3, K=9E=L+6, a(b)=3FX and a(e)=(3F+1)Y.
+* Δ>Y and **E Y²≤73 Δ²**.
+
+[ProngPairGrid](A211384ProngPairGrid.lean) and
+[ProngPairClass](A211384ProngPairClass.lean) give the small-rise
+classification. For the last case [ProngPairQuad](A211384ProngPairQuad.lean)
+uses both endpoint divisibilities, and [ProngPairRoots](A211384ProngPairRoots.lean)
+gives an integer h≥2 with E≤41h² and (2h−1)Y≤2Δ.
+
+Even without primality of q, if j≥3, u≠v and Δ≤Y, a crossing
+2b<kt<(k+1)(t−1)≤2b+2i with 4 dividing k and t>p prime forces
+s=cp+1 composite whenever j=ci. [ProngFirstStep](A211384ProngFirstStep.lean)
+also gives a(cp)<u(a(s)−a(cp))≤u M(s).
+
 ### Where the factors of a large jump enter
 
 For x positive put m(i)=a(i)/gcd(a(i),x) and
@@ -2238,6 +2262,7 @@ build_a211384 ProngSharp
 build_a211384 DropCarry DropScale DropSource DropSplit
 build_a211384 ProngCross ProngParity ProngQuarter ProngQuarterStep ProngAlign ProngSimul ProngAlignPower ProngBoxes ProngTwoBoxes ProngExcluded ProngSeparation
 build_a211384 ProngNested ProngPlateau ProngThreeBoxes ProngCenter ProngInject ProngLarge ProngPack ProngOrdered ProngOrderedPack ProngReverse ProngSlopes ProngCount ProngTotal ProngCubic ProngRect ProngFixed
+build_a211384 ProngInitial ProngFirstBox ProngFirstStep ProngPairArith ProngPairGrid ProngPairClass ProngPairCases ProngPairRise ProngPairQuad ProngPairZero ProngPairRoots ProngPairConclusion
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
