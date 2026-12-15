@@ -663,6 +663,17 @@ If the largest multiple of R below U is at most Qₖ₋₁(p), the largest
 multiple of S below U is at most V and U+1 < 2V+a(⌊(k−l−1)/2⌋),
 then q is a smaller bad index.
 
+For n−1=kp, n=lq, p≥2, q>p, U=a(n−1)/a(p), V=a(n)/a(q),
+[GlobalReverse](A211384GlobalReverse.lean) gives the same two bounds
+when k≥2. Thus the cutoff 50 works in both orientations.
+
+In the forward orientation with 3≤p<q<n, p prime and q composite
+with q≥26, [ScalePeriod](A211384ScalePeriod.lean) gives an independent
+test. Take H>0 dividing both U a(p−1) and V a(q−1). If H divides U−V−1
+and M(q)≤H/gcd(H,V) then **q is bad**. Indeed H/gcd(H,V) divides the
+increment at q minus one. With 2≤l, l+2≤k≤p and both preceding
+stride tests, U≤2V+H suffices without the period condition.
+
 ### Uniform growth of quotient differences
 
 Let 0<p≤q, d=k−l and a(lq)≤a(kp)+1. For any fixed A and r, and all
@@ -2239,6 +2250,7 @@ build_a211384 GlobalTriple GlobalLink GlobalFull GlobalPlateau
 build_a211384 GlobalTransfer GlobalModulus
 build_a211384 GlobalTwenty GlobalAmplify
 build_a211384 GlobalFifty ScaleStride
+build_a211384 GlobalReverse ScalePeriod
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete

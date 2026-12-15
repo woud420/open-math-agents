@@ -82,7 +82,7 @@ theorem ordered_pack {p j i s : ℕ} (hp : p.Prime) (hp₀ : 3≤p)
       simp only [Nat.mul_sub,add_mul,one_mul,mul_one]
       omega
     exact ordered_difference_ne hp hp₀ hu hw ht' hpt hr'' htr hk hf
-      (hl.trans hL) hm hsep hsep' hm' 
+      (hl.trans hL) hm hsep hsep' hm'
       (hR.trans_lt hr) hd (by intro n hn hn';exact hall _ (by omega) (by omega))
   have h₂ : Set.InjOn g S := by
     intro t ht r hr' h
