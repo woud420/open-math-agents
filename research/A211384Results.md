@@ -1165,6 +1165,12 @@ Even without primality of q, if j≥3, u≠v and Δ≤Y, a crossing
 s=cp+1 composite whenever j=ci. [ProngFirstStep](A211384ProngFirstStep.lean)
 also gives a(cp)<u(a(s)−a(cp))≤u M(s).
 
+When 3 divides K and Δ>Y, the last alternative at these exact
+prime pairs satisfies the additional inequality **E² Y³≤31878 Δ³**
+by [ProngPairNormConclusion](A211384ProngPairNormConclusion.lean).
+The [norm estimate](A211384ProngPairNorm.lean) uses the positive
+integer gap in m²<mt+3t² in the branch K=L+3.
+
 ### Where the factors of a large jump enter
 
 For x positive put m(i)=a(i)/gcd(a(i),x) and
@@ -2263,6 +2269,7 @@ build_a211384 DropCarry DropScale DropSource DropSplit
 build_a211384 ProngCross ProngParity ProngQuarter ProngQuarterStep ProngAlign ProngSimul ProngAlignPower ProngBoxes ProngTwoBoxes ProngExcluded ProngSeparation
 build_a211384 ProngNested ProngPlateau ProngThreeBoxes ProngCenter ProngInject ProngLarge ProngPack ProngOrdered ProngOrderedPack ProngReverse ProngSlopes ProngCount ProngTotal ProngCubic ProngRect ProngFixed
 build_a211384 ProngInitial ProngFirstBox ProngFirstStep ProngPairArith ProngPairGrid ProngPairClass ProngPairCases ProngPairRise ProngPairQuad ProngPairZero ProngPairRoots ProngPairConclusion
+build_a211384 ProngPairNorm ProngPairNormBound ProngPairNormConclusion
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
