@@ -250,7 +250,8 @@ def main():
         modules[name] = 'import ' + prev + '\n' + text.split('\n', 1)[1]
         prev = name
     for suffix in ('Gap', 'Tight', 'Rough', 'Count', 'Opposite', 'Fall', 'Origin',
-                   'Packing', 'Cofactor', 'Prongs', 'ProngGrowth'):
+                   'Packing', 'Cofactor', 'Prongs', 'ProngGrowth',
+                   'Short', 'ShortGap', 'Mass', 'Steps', 'Flat', 'Weighted'):
         name = 'A211384Scale' + suffix
         modules[name] = (args.sources / (name + '.lean')).read_text()
     for suffix in ('Square', 'Scaled', 'Cube', 'Split', 'Twist', 'Gap', 'Count', 'Interval',

@@ -17,6 +17,9 @@ step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
 * [ScalePacking](../A211384ScalePacking.lean) bounds the number of drops
   to two. [ScaleProngGrowth](../A211384ScaleProngGrowth.lean) bounds the
   lcm required of the earlier quotients for every prime divisor of a drop.
+* [ScaleWeighted](../A211384ScaleWeighted.lean) proves constancy of the
+  quotients under a single weighted bound at sufficiently large prime
+  squares. The result is uniform in q,R when (2qR)^1601≤p.
 * [A211384Bridge](A211384Bridge.lean) proves X² < A and A < M¹⁰⁰, where
   M is the product of distinct primes outside XY of multiplicity 1 to 6
   in AB. It locates a large such prime in a rounding multiplier.

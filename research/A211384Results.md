@@ -869,6 +869,28 @@ puts every interior term within strictly less than K of an endpoint.
 
 The estimates leave the constant quotient case and large jumps open.
 
+### A bound for changing quotients without a separate rise bound
+
+Suppose p is a sufficiently large prime with a unit step at p²,
+a(p²)−a(p(p−1))=X=a(p), and a(p²−1)=a(p−1)(XH+1).
+Let p−1=qc and choose R≥1 with (2qR)^1601≤p. Write b=cp, e=c(p+1),
+F=a(c) and Δ=a(e)−a(b). If **HΔ≤RF²**, then a(qi)=v a(i) for one
+fixed v throughout [b,e], with v≥q, Fv dividing a(p−1) and vΔ=a(p−1).
+For q=2, v also divides H+1. In particular, for R=q=2, this removes
+the separate hypothesis Δ≤a(p−1) from the changing case for all
+sufficiently large p. There is no effective cutoff here.
+
+[ScaleShort](A211384ScaleShort.lean) and [ScaleShortGap](A211384ScaleShortGap.lean)
+give an initial test when Δ is bounded. To remove that bound,
+[ScaleMass](A211384ScaleMass.lean) proves that a decrease by d from b to e
+requires d a(b)a(e) < a(p²−1)Δ. Since a(b)≥FX, the weighted bound gives
+d<R and a(e)<RFX. [ScaleSteps](A211384ScaleSteps.lean) uses the growth
+estimate on R disjoint subintervals. Each must consume at least one unit
+of the quotient if the upper endpoint is this small.
+[ScaleFlat](A211384ScaleFlat.lean) and [ScaleWeighted](A211384ScaleWeighted.lean)
+combine the contradiction with divisibility at the endpoints.
+The argument allows every number of prime factors at the interior steps.
+
 ### Kernel check for the changing quotient
 
 Continue under C+X=a(p²), H(a(e)−a(d))≤2F² and a(e)−a(d)≤Y.
