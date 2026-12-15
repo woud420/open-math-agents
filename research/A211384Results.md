@@ -795,6 +795,24 @@ See [ScaleEarlier](A211384ScaleEarlier.lean),
 [ScalePowerFloor](A211384ScalePowerFloor.lean) and
 [ScalePartial](A211384ScalePartial.lean).
 
+### Lower bounds from prime powers at earlier indices
+
+Let \(0<t<x\), \(xy\le n\) and \(y\mid n\). For **any**
+\(0<i\le y\) and prime power \(P\mid a(i)\), [ScaleAny](A211384ScaleAny.lean)
+gives \(P\,a(x)\le(a(x)-a(t))a(n)\).
+A single such \(P\) with \(P(a(y)-a(y-1))>a(y)\) forces
+\(a(x)a(y)<(a(x)-a(t))(a(y)-a(z))a(n)\) for every \(z<y\).
+
+[ScaleLucas](A211384ScaleLucas.lean) and
+[ScaleWitnesses](A211384ScaleWitnesses.lean) certify 14 prime terms.
+[ScaleScan](A211384ScaleScan.lean) and [ScaleEvery](A211384ScaleEvery.lean)
+use them to prove the strict inequality for every composite
+\(26\le y\le30000\) with no bound on \(x\) or \(n\).
+In particular, in the notation of the odd prime test above, for
+\(26\le d\le30000\) and any prime \(p>d\), the strict inequality
+\(CUG<K(C+h)\) forces descent when \(dp\) is bad, \(d\) is
+composite, \(C>0\) and \(K\mid CU\).
+
 ### Uniform growth of quotient differences
 
 Let 0<p≤q, d=k−l and a(lq)≤a(kp)+1. For any fixed A and r, and all
@@ -2569,6 +2587,7 @@ build_a211384 GlobalPrimes GlobalShort GlobalSix
 build_a211384 GlobalBounds GlobalTight GlobalDeficit
 build_a211384 GlobalCorners GlobalObstruction GlobalSmallProduct GlobalSplit
 build_a211384 GlobalUnbalanced
+build_a211384 ScaleLucas ScaleWitnesses ScaleScan ScaleAny ScaleEvery
 build_a211384 EdgeGrid EdgeMarks EdgeFinite
 build_a211384 EdgePrime EdgeExchange EdgePairCheck EdgePairLarge EdgeDescent
 build_a211384 EdgeGlobal EdgeLinear
