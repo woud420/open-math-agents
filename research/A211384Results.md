@@ -908,6 +908,25 @@ The other possibility a(n)=2M(n) requires a preceding quotient of
 exactly three and M(n)≤a(n−1)<4M(n)/3. Indeed, greedy minimality
 gives the lower bound and a(2n−2)<a(2n)=4M(n) gives the upper bound.
 
+### Divisibility at a decrease of a quotient
+
+Write Qₖ(n)=a(kn)/a(n) and a(n)=r M(n). Let C be the lcm over proper
+divisors d of n of a(kd)/gcd(a(kd),M(n)). For n≥3 and k>0,
+[DropCarry](A211384DropCarry.lean) proves that C divides r Qₖ(n)
+and that every common divisor of the Qₖ(n/p) for primes p dividing n divides C.
+
+If Qₖ falls by at least h>0 to v at n, [DropScale](A211384DropScale.lean)
+gives h(r−1)<v, hence C≤v⌈v/h⌉. In particular, at a fall of Q₂ to 2,
+C divides 4. If C does not divide 2, then C=4, r=2 and Q₂(n−1)=3.
+
+For the same fall, [DropSource](A211384DropSource.lean) proves that
+for each odd prime ℓ there is a prime p dividing n with ℓ∤Q₂(n/p)
+and with the entire ℓ-part of a(2n) dividing a(n/p).
+[DropSplit](A211384DropSplit.lean) shows that if ℓˢ divides Q₂(d)
+for d dividing n and s>0, then n/p cannot divide d and ℓˢ still divides
+a(n/p) after cancellation of gcd(a(n/p),a(d)). The supplying cofactor
+can depend on ℓ.
+
 ### Where the factors of a large jump enter
 
 For x positive put m(i)=a(i)/gcd(a(i),x) and
@@ -2002,6 +2021,7 @@ build_a211384 ProngQuotient ProngTail ProngDrop ProngHalf ProngShort ProngConsta
 build_a211384 ProngClimb ProngEntry ProngFall ProngStart ProngTwice
 build_a211384 ProngThree ProngSix ProngSixGap ProngFinal
 build_a211384 ProngSharp
+build_a211384 DropCarry DropScale DropSource DropSplit
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
