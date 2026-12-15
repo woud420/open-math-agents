@@ -566,6 +566,43 @@ is one. [GreedyLocalDescent](A211384GreedyLocalDescent.lean) gives
 strict descent for d composite and d≥26 with the two differences
 replaced by their greedy upper bounds. This size condition can fail.
 
+### Consecutive term quotients force consecutive index quotients
+
+Let n be bad and 2≤p<q, with no primality assumption.
+
+* If n=kp, n−1=lq and a(n)/a(p)=a(n−1)/a(q)+1, then **k=l+1**.
+  In fact lcm(x,y)≥n for every p≤x<y≤q.
+  [AdjacentWidth](A211384AdjacentWidth.lean) and [AdjacentAlign](A211384AdjacentAlign.lean)
+  give the odd prime case. [AdjacentPack](A211384AdjacentPack.lean) and
+  [AdjacentGap](A211384AdjacentGap.lean) prove the more general inequality
+  a(n)/a(p)−a(n−1)/a(q)≥d+1 if the interval contains d+1 consecutive
+  positive multiples mu,…,(m+d)u with (m+d−1)(m+d)u<n.
+  [AdjacentAny](A211384AdjacentAny.lean) uses u=⌈(q−p)/2⌉ to force d≥1
+  whenever k≥l+2.
+* Moreover, if p≥3 and p gives a unit step then q gives a unit step.
+  Thus a composite q≥26 gives **strict descent to q**. This combines
+  [ScaleTransfer](A211384ScaleTransfer.lean) with the alignment in
+  [AdjacentBoth](A211384AdjacentBoth.lean), `transfer`.
+* Conversely, for n=kq, n−1=lp with k≥2, if a(n−1)/a(p)=a(n)/a(q)+1,
+  then **l=k+1**. [AdjacentReverse](A211384AdjacentReverse.lean) and
+  [AdjacentSquare](A211384AdjacentSquare.lean) handle a positive common
+  multiple below n−1. It forces q=p+1, n=q² and a(n)=a(q)².
+  [AdjacentBoth](A211384AdjacentBoth.lean) also treats both boundary indices.
+  [ScaleReverse](A211384ScaleReverse.lean) excludes two odd primes.
+  At a least bad index, p an odd prime and q≥26 force the increase in
+  the k+1 steps ending at n−1 to be at least a(p)+a(n)/a(q).
+  If p≥25 and q+1 is prime then q itself is bad.
+
+In the first orientation write V=a(n−1)/a(q).
+[AdjacentPlateau](A211384AdjacentPlateau.lean) shows that once a(li)=Va(i)
+in [p,q], equality persists to q. It holds throughout when V=a(l).
+At any prime j in (p,q], no term strictly between indices l(j−1) and
+lj is divisible by V in this case. [AdjacentAvoid](A211384AdjacentAvoid.lean)
+excludes j≡11 modulo 21 when l=2. [AdjacentTable](A211384AdjacentTable.lean)
+gives a forbidden coprime residue for every 2≤l≤1185 with a(l+1)=a(l)+1.
+These arguments leave larger quotient gaps and aligned pairs without a
+contradiction or smaller unit step.
+
 ### Composite bases
 
 [GreedyWindowCheck](A211384GreedyWindowCheck.lean) tests pairs i,j
@@ -1867,6 +1904,9 @@ for suffix in GreedyScan GreedyFive GreedyReader GreedyRows GreedyAllowed Greedy
 do
   build_a211384 "$suffix" || break
 done
+build_a211384 AdjacentWidth AdjacentAlign AdjacentPack AdjacentGap AdjacentAny \
+  AdjacentReverse AdjacentSquare ScaleTransfer ScaleReverse AdjacentBoth \
+  AdjacentPlateau AdjacentAvoid AdjacentTable
 ```
 
 To reproduce the extended table from this directory, run
