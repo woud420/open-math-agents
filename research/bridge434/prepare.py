@@ -212,6 +212,24 @@ set_option maxHeartbeats 2000000
     yield "end A211384Greedy\n"
 
 
+def fall_minimal(sources):
+    """Port just the recurrence facts needed for the end of a doubling interval."""
+    yield '''import A211384ScaleMinimal
+namespace A211384Greedy
+open OMA.S_oeis_a211384 OMA.R_oeis_a211384_R1_H1_R1 A211384ABC
+set_option maxHeartbeats 2000000
+'''
+    for suffix, start, end in [
+            ('Step', 'def M (', 'theorem earlier_even'),
+            ('Even', 'theorem mult_lower', 'theorem half_gap'),
+            ('Spacing', 'theorem modulus_dvd', 'theorem modulus_pos'),
+            ('Three', 'theorem three_not_prime_term', 'theorem three_test')]:
+        text = (sources / f'A211384Greedy{suffix}.lean').read_text()
+        first = text.index(start)
+        yield text[first:text.index(end, first)]
+    yield 'end A211384Greedy\n'
+
+
 def main():
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
@@ -224,7 +242,14 @@ def main():
     modules.update(growth(args.sources))
     modules.update(low(args.sources))
     modules['A211384ScaleMinimal'] = ''.join(scale_minimal(args.sources))
-    for suffix in ('Gap', 'Tight', 'Rough', 'Count', 'Opposite'):
+    modules['A211384ScaleRecurrence'] = ''.join(fall_minimal(args.sources))
+    prev = 'A211384ScaleRecurrence'
+    for suffix in ('Climb', 'Entry', 'Fall'):
+        name = 'A211384Prong' + suffix
+        text = (args.sources / (name + '.lean')).read_text()
+        modules[name] = 'import ' + prev + '\n' + text.split('\n', 1)[1]
+        prev = name
+    for suffix in ('Gap', 'Tight', 'Rough', 'Count', 'Opposite', 'Fall', 'Origin'):
         name = 'A211384Scale' + suffix
         modules[name] = (args.sources / (name + '.lean')).read_text()
     for suffix in ('Square', 'Scaled', 'Cube', 'Split', 'Twist', 'Gap', 'Count', 'Interval',

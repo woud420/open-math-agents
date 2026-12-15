@@ -857,6 +857,33 @@ Indeed u≠v forces H Y>F², hence H≥9 for 26≤j≤2500000 by
 verify K−1∤F+2 for every 35≤j≤1250000 using only a(j) and a(2j).
 The five-million certificate excludes the remaining small squares.
 
+### Where the doubling quotient can first fall to two
+
+[ProngClimb](A211384ProngClimb.lean) proves 2a(n)≤3a(n−1) at
+**every prime power n≥8**. At powers of two this follows by induction
+since a(2m−1)>a(2m−2)≥2a(m−1) and a(2m)≤2a(m) if the bound fails.
+
+Suppose p=2j+1 is prime, j≥2, p² bad, a(p²)=a(p)², and the
+doubling quotients at pj and e=pj+j agree. [ProngStart](A211384ProngStart.lean)
+gives 8≤n≤pj with 2e<3n for e≥315000000, and an interval [n,e] of
+composites with doubling quotient two. At its start 3a(n−1)<2a(n)
+and a(n) is M(n) or 2M(n). In particular n is no prime power.
+By [ProngEntry](A211384ProngEntry.lean), odd n requires a proper
+composite divisor whose term is divisible by three.
+[ProngFall](A211384ProngFall.lean) excludes odd semiprimes.
+At n=2r with r prime [ProngTwice](A211384ProngTwice.lean) gives
+a(2r)/a(r) in {3,6}, a(4r)≤12a(r) and a(2r−2)≤4a(r−1).
+
+[ScaleFall](A211384ScaleFall.lean) excludes n=2r for sufficiently
+large r. More generally, for each fixed B, a sufficiently large drop
+index n cannot be q^k r with q,r prime, k≥1 and q^k≤B. Indeed
+a(2n)≤4M(n)≤4a(q^k)a(n/q) contradicts growth on scale 2q≥4.
+[ScaleOrigin](A211384ScaleOrigin.lean) puts these restrictions together
+in Lean 4.34.1. For every sufficiently large e with a(2e)=2a(e),
+the final interval of quotient two begins at an index n with at
+least three prime factors counted with multiplicity, at least two
+distinct. The proof gives no explicit cutoff or bound on n itself.
+
 ### Where the factors of a large jump enter
 
 For x positive put m(i)=a(i)/gcd(a(i),x) and
@@ -1948,6 +1975,7 @@ build_a211384 GreedyStride GreedyRisePair GreedyRiseRoot GreedyRiseSquare Greedy
   GreedyRiseBound GreedyRiseNeighbor GreedyRiseWidth GreedyRisePrevious
 build_a211384 JumpSource JumpNeighbors JumpDivisor JumpBudget JumpEndpoint JumpPrecursor JumpLeft JumpShort
 build_a211384 ProngQuotient ProngTail ProngDrop ProngHalf ProngShort ProngConstant ProngBracket ProngGap ProngException ProngQuartic ProngInterior ProngPreceding ProngCrowd ProngNear ProngMirror ProngThreeSteps ProngPair ProngMidpoint ProngSplit
+build_a211384 ProngClimb ProngEntry ProngFall ProngStart ProngTwice
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
