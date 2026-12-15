@@ -1635,6 +1635,27 @@ up to a multiple of three. At the first failure every odd prime deletion
 leaves an index below eight. The greedy rule excludes the remaining
 possibilities of a power of two, twice a prime, or four times a prime.
 
+### Predecessors with three or more prime factors
+
+Let \(n\ge4\) be bad, \(6\mid a(n)\), and \(5a(n-2)<4a(n-1)\).
+Write \(n-1=pqz\) with primes \(p,q\) and \(z>0\) supported on
+those primes. Then
+\[
+  \gcd(Q_p(z),Q_q(z))\, Q_p(qz)=Q_p(z).
+\]
+In particular either the quotient decreases or it stays equal and
+the two earlier quotients are coprime. Both earlier quotients are
+coprime to six. [TriReset](A211384TriReset.lean) divides the lcm of the
+two maximal proper-divisor terms by \(a(z)\).
+[TriPrevious](A211384TriPrevious.lean) excludes \(n-1=25q\le2^{128}\)
+with \(q\) prime since \(Q_5(5)=31\) and \(Q_5(5q)>43\).
+
+For **any even** \(n\) under the same jump and divisibility hypotheses,
+if \(n-1\) is 126-smooth then \(n\equiv6\bmod12\).
+[UniversalPrevious](A211384UniversalPrevious.lean) thus gives
+\(4a(n)\le5a(n-2)+4\) for all other even classes with this
+smoothness condition, including multiples of four.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3162,6 +3183,7 @@ build_a211384 UniversalGraph UniversalEven UniversalOdd UniversalPair
 build_a211384 UniversalTree UniversalCert UniversalJump
 build_a211384 DilationExchange DilationSeparated DilationSharp
 build_a211384 TriOnly
+build_a211384 TriReset TriPrevious UniversalPrevious
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
