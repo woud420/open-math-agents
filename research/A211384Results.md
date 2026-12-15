@@ -949,6 +949,26 @@ d≥26 at a least bad kd with d−1 dividing kd−1, Q₂(d)=2 and w≤2,
 this bound requires **w=1**, a(d)=M(d)=2a(d−1)+1, Q₂(d−1)=3 and
 a(d−1)≡1 modulo 3. Whether such a configuration can occur remains open.
 
+### Large jumps through five million
+
+[EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
+cover 25<d≤5000000 by 904 intervals. On each nonsingleton interval
+(b,e], the inequality 2a(e)≤3a(b) controls every jump by monotonicity.
+For the other steps the kernel checks divisibility and, when the
+two terms are coprime, an explicit modular inverse using the verified
+[term reader](A211384GreedyReader.lean).
+
+For X=a(d), Y=a(d−1) in this range, **2X>3Y** implies 6∣X,
+and **X>2Y** implies 15120∣X. Moreover any w with Xw≡1 modulo Y
+satisfies Y<170w and Y≤w². [EdgeFinite](A211384EdgeFinite.lean)
+therefore excludes **X=2Y+1 for every 3≤d≤5000000**.
+For even d≥3, such an identity would require d>5000000,
+4∤d and a prime factor of d greater than 131.
+
+For bad kd with k≥2 and 26≤d≤5000000, 2X>3Y and Y dividing both
+a(kd−1) and a((k−1)d), the inverse bounds apply to w=R(k,d)
+even when kd is arbitrarily large. In particular w≤2 is impossible.
+
 ### Half-interval tests for unrestricted prime-square terms
 
 Suppose p=2j+1 is prime and p² is bad. Set X=a(p), Y=X−1, F=a(j),
@@ -2417,6 +2437,7 @@ build_a211384 ScaleAmplification ScaleFirst ScalePowerProduct ScalePowerOffset
 build_a211384 ScaleOffsetJump ScaleSeparated
 build_a211384 GlobalPrimes GlobalShort GlobalSix
 build_a211384 GlobalBounds GlobalTight GlobalDeficit
+build_a211384 EdgeGrid EdgeMarks EdgeFinite
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
