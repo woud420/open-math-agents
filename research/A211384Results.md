@@ -651,6 +651,18 @@ the forward inequality to d^186<6^186(U−V)^133 and gives **U−V>d
 for d≥180**. More generally any inequality C a(x)≤a(sx) valid for
 every positive x with s≥1 gives U−V>C for d≥3s.
 
+[GlobalFifty](A211384GlobalFifty.lean) sharpens the effective forward
+bounds to d^186<5^186(U−V)^133 and **U−V>d for d≥50** by choosing a
+denser set of multiples between p and q.
+
+[ScaleStride](A211384ScaleStride.lean) gives a descent criterion in
+either orientation of kp and lq at a bad index, with 2≤l<k≤p<q,
+p an odd prime, and q composite with q≥26. Put U=Qₖ(p), V=Qₗ(q)
+and write R=M(k(p−1))/a(p−1), S=M(l(q−1))/a(q−1).
+If the largest multiple of R below U is at most Qₖ₋₁(p), the largest
+multiple of S below U is at most V and U+1 < 2V+a(⌊(k−l−1)/2⌋),
+then q is a smaller bad index.
+
 ### Uniform growth of quotient differences
 
 Let 0<p≤q, d=k−l and a(lq)≤a(kp)+1. For any fixed A and r, and all
@@ -2201,6 +2213,7 @@ build_a211384 AdjacentRound AdjacentLarge AdjacentProduct
 build_a211384 GlobalTriple GlobalLink GlobalFull GlobalPlateau
 build_a211384 GlobalTransfer GlobalModulus
 build_a211384 GlobalTwenty GlobalAmplify
+build_a211384 GlobalFifty ScaleStride
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
