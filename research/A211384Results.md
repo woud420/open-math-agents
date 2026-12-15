@@ -729,6 +729,46 @@ Outside the same exception, `even_strong` allows z²+1≤37X instead.
 This argument uses the product of the m offsets above p² in place
 of the single increase w. The large-increase cases remain open.
 
+### Where the factors of a large jump enter
+
+For x positive put m(i)=a(i)/gcd(a(i),x) and
+s(i)=m(i)/(M(i)/gcd(M(i),x)). The quotient s(i) is integral and
+divides a(i)/M(i). [JumpSource](A211384JumpSource.lean) proves
+
+    lcm_{j|i, j<i} s(j)  |  M(i)/gcd(M(i),x)  |  ∏_{j|i, j<i} s(j).
+
+With i=kd and x=a(d) the middle term is exactly the stride M(kd)/a(d).
+[JumpBudget](A211384JumpBudget.lean) drops all j dividing d and all
+j with a(j)=M(j) from the product. It also bounds the increase across
+any block by summing x times the products. No uniform numerical bound
+on these products has been established.
+
+### Earlier divisors in the short half interval
+
+Use the hypotheses of the prime-power half interval above. Put j=q−1,
+b=pj, X=a(p), E=a(q), D=a(p+1)−X, Y=X−1, P=X+D and U=a(p−2).
+If there is no smaller counterexample and a(b+j)<a(b)+a(j)X,
+[JumpShort](A211384JumpShort.lean), `short_test`, gives the following
+conditions in addition to D=E+1 or D+1=3E.
+
+* Write B=a(kp)/X and V=a(k(p+1))/P for **each** k dividing j.
+  Then B and V divide D−2, a(k) divides B and 3V, and B≤V.
+  If W is the sum of the moduli from kp+1 through k(p+1), then
+  BD≤W. If B<V, also BV≤(V−B)(D−2) and Xa(k)≤3W.
+  See [JumpDivisor](A211384JumpDivisor.lean) and
+  [JumpBudget](A211384JumpBudget.lean).
+* For k=2, Z=a(2(p−1))/Y, t=(D−2)/B, [JumpNeighbors](A211384JumpNeighbors.lean)
+  gives Z<B and Z divides ((B−Z)t+2)((B−Z)t+1).
+* [JumpPrecursor](A211384JumpPrecursor.lean) uses
+  p(p−1)−2=(p+1)(p−2) to force U/gcd(U,P)+D≤X.
+* If D=E+1 then b−1=q(p−2) and the jump at b is 1 modulo E.
+  [JumpEndpoint](A211384JumpEndpoint.lean) and [JumpLeft](A211384JumpLeft.lean)
+  force U/gcd(U,E)+E+1≤Y, M(b)≥E+1 and a((p−1)j)≤(a(j)−1)Y.
+  In particular if gcd(U,E)=1 and M(p−1)≤E, the small endpoint
+  forces a smaller counterexample at b by `first_descent`.
+
+These tests still permit the large half interval and some short ones.
+
 ### Intermediate divisors at a unit step
 
 Suppose d > 2 divides n and d−1 divides n−1. Write Δ = a(d)−a(d−1).
@@ -1778,6 +1818,7 @@ build_a211384 GreedyMixedStep GreedyMixedChain GreedyMixedPerm GreedyMixedDescen
 build_a211384 GreedyStride GreedyRisePair GreedyRiseRoot GreedyRiseSquare GreedyRiseTail \
   GreedyRiseSmall GreedyRiseFilter GreedyRiseRigidity GreedyRiseException \
   GreedyRiseBound GreedyRiseNeighbor GreedyRiseWidth GreedyRisePrevious
+build_a211384 JumpSource JumpNeighbors JumpDivisor JumpBudget JumpEndpoint JumpPrecursor JumpLeft JumpShort
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
