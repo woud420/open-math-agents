@@ -883,6 +883,22 @@ these conditions fails for some factorization,
 under the same strict inequality. These tests do not require
 computing \(a(uv)\).
 
+### Reduction to two prime factors below the candidate
+
+With \(P=J(x)J(y)>1,\ x,y\ge2,\ xy\le n\),
+[ScalePrimeReduction](A211384ScalePrimeReduction.lean) proves that
+\(Pa(n)\le a(x)a(y)\) implies the existence of primes \(p,q\)
+and \(d\ge2\) with \(pqd<n\) and
+\[
+a(pqd)a(d)<a(pd)a(qd).
+\]
+When \(p=q=2\), the witness \(d\) must be a power of two.
+The lower bound on \(d\) is essential, since \(a(4)<a(2)^2\).
+The theorem `strong_drop_descent` in
+[ScaleStrongDrop](A211384ScaleStrongDrop.lean) gives descent under
+the earlier strict product test if all these triples are excluded.
+The general inequality for the triples is open here.
+
 ### Uniform growth of quotient differences
 
 Let 0<p≤q, d=k−l and a(lq)≤a(kp)+1. For any fixed A and r, and all
@@ -2756,6 +2772,7 @@ build_a211384 ScaleJoint ScaleJointDefect ScaleRapid
 build_a211384 ScaleLongWitnesses ScaleLongScan ScaleLongEvery ScaleFree
 build_a211384 ScaleSpan ScaleRecord ScaleSurge ScaleThreshold ScaleDilations ScaleMinima ScaleFork ScaleDilationDescent
 build_a211384 ScaleNoDrop ScaleTwoFactors ScaleHalf
+build_a211384 ScalePrimeDrop ScaleStrongDrop ScalePrimeReduction
 build_a211384 GlobalTables GlobalOddSupport GlobalTotient GlobalFinite GlobalNeighbour GlobalPair GlobalDivisors GlobalSharper
 build_a211384 GlobalOdd113 GlobalEven113 GlobalFiltered GlobalOddReduce GlobalEvenBound GlobalSmallCycle GlobalOnly109 GlobalMixed113 GlobalFinite113 GlobalNeighbour113 GlobalPairCore GlobalPair113
 build_a211384 GlobalSieve GlobalOrbit GlobalOrbitUse GlobalOdd131 GlobalShape137 GlobalData91 GlobalRows7x127 GlobalRows17x127 GlobalRows67x127 GlobalRows97x127 GlobalRows103x127 GlobalRows721x127 GlobalRows1751x127 GlobalTab35 GlobalRows17x73 GlobalRows41x73 GlobalRows113x109 GlobalTab1547 GlobalRows101x59 GlobalFamilies137 GlobalSieveFast GlobalSeal91 GlobalFinite137 GlobalNeighbour137 GlobalPure137 GlobalDown137 GlobalMixed137 GlobalPair137
