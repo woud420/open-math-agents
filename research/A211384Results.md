@@ -1656,6 +1656,29 @@ if \(n-1\) is 126-smooth then \(n\equiv6\bmod12\).
 \(4a(n)\le5a(n-2)+4\) for all other even classes with this
 smoothness condition, including multiples of four.
 
+### Two witnesses below half the smaller index
+
+Under the normalized product hypothesis with \(x\ge y\), let \(i<y\)
+be least with \(P Q_i(x)<a(i)\). For each \(z=x,x-1\) there is
+a proper divisor \(d\ge2\) of \(i\) with
+\[
+  P Q_d(z)\ge a(d)+M(d),\qquad
+  Q_{i/d}(dz)\big(a(d)+M(d)\big)<a(i).
+\]
+[DilationSurplus](A211384DilationSurplus.lean) uses a minimal failed
+divisibility to gain a full modulus. [DilationTwin](A211384DilationTwin.lean)
+produces distinct prime factors of the two greedy multipliers.
+For the two divisors \(d,e\), [DilationHalf](A211384DilationHalf.lean)
+gives \(2d,2e,\mathrm{lcm}(d,e)<y\) and
+\(\gcd(a(d),a(x))\nmid P,\ \gcd(a(e),a(x-1))\nmid P\).
+
+At a least bad \(yp\), for \(26\le y<p\), \(y\) composite,
+\(p,q\) prime, \(a(p)=q^j\), and \(Q_y(p)J(y)\le a(y)\) with
+\(J(y)=a(y)-a(y-1)\), [DilationSingle](A211384DilationSingle.lean)
+proves \(qJ(y)\mid a(d)\) and \(q\mid a(d)/M(d)\) for some
+\(2\le d<y/2\) dividing none of \(y,p-1,yp-1\).
+This gives a descent test using \(a(\lfloor(y-1)/2\rfloor)<qJ(y)\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3184,6 +3207,7 @@ build_a211384 UniversalTree UniversalCert UniversalJump
 build_a211384 DilationExchange DilationSeparated DilationSharp
 build_a211384 TriOnly
 build_a211384 TriReset TriPrevious UniversalPrevious
+build_a211384 DilationSurplus DilationTwin DilationHalf DilationSingle
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
