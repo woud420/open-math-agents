@@ -943,6 +943,12 @@ and Q₂(d−1)≥3. Without an earlier bad index, the rise from 2(d−1)
 to 2d is congruent to 2 or 1 modulo a(d−1). It is divisible by 3,
 so it must exceed a(d−1), forcing a(d)>2a(d−1).
 
+[GreedyRiseEdge](A211384GreedyRiseEdge.lean) extends the test to
+2a(d)≤5a(d−1) with one possible configuration left. For composite
+d≥26 at a least bad kd with d−1 dividing kd−1, Q₂(d)=2 and w≤2,
+this bound requires **w=1**, a(d)=M(d)=2a(d−1)+1, Q₂(d−1)=3 and
+a(d−1)≡1 modulo 3. Whether such a configuration can occur remains open.
+
 ### Half-interval tests for unrestricted prime-square terms
 
 Suppose p=2j+1 is prime and p² is bad. Set X=a(p), Y=X−1, F=a(j),
@@ -2344,6 +2350,7 @@ build_a211384 ProngThree ProngSix ProngSixGap ProngFinal
 build_a211384 ProngSharp
 build_a211384 DropCarry DropScale DropSource DropSplit
 build_a211384 GreedyRiseThreshold GreedyRiseBand GreedyRiseMargin GreedyRiseDouble
+build_a211384 GreedyRiseEdge
 build_a211384 ProngCross ProngParity ProngQuarter ProngQuarterStep ProngAlign ProngSimul ProngAlignPower ProngBoxes ProngTwoBoxes ProngExcluded ProngSeparation
 build_a211384 ProngNested ProngPlateau ProngThreeBoxes ProngCenter ProngInject ProngLarge ProngPack ProngOrdered ProngOrderedPack ProngReverse ProngSlopes ProngCount ProngTotal ProngCubic ProngRect ProngFixed
 build_a211384 ProngInitial ProngFirstBox ProngFirstStep ProngPairArith ProngPairGrid ProngPairClass ProngPairCases ProngPairRise ProngPairQuad ProngPairZero ProngPairRoots ProngPairConclusion
