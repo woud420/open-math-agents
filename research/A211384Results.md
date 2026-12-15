@@ -1342,6 +1342,36 @@ The term is coprime to six, forcing multiplier one.
 Also \(d>5000000\), and \(d-1,d\) have prime factors above 97 and
 163 respectively. These statements require no alignment or minimality.
 
+### Counting increases without a minimality assumption
+
+Assume \(m\ge13,\ a(2m)=2a(2m-1)+1\) and \(Q_2(2m-1)=3\).
+[EdgeNineGap](A211384EdgeNineGap.lean) and
+[EdgeFiveJump](A211384EdgeFiveJump.lean) show that among primes
+\(m<t,\ 3t\le4m-2\) congruent to 11 modulo 16, two suffice to
+exclude \(T=9\) and five suffice to exclude \(T\le13\).
+Neither test requires a size bound on \(m\) or minimality.
+
+A second method uses primes \(t\equiv257\bmod432\).
+Then \(32\mid2(t-1)\) and \(27\mid2t-1\), so the increase
+from \(a(2t-2)\) to \(a(2t-1)\) is at least 120, the gcd of
+\(a(32)=360\) and \(a(27)=240\). If \(Q_2(t)\le120\), then
+\(Q_2(t-1)<Q_2(t)\) since \(a(t)=a(t-1)+1\). Hence
+\(a(2t)>a(2t-2)+a(t)\). [EdgeSpan](A211384EdgeSpan.lean)
+sums the increases over disjoint intervals.
+
+[EdgeRowsA](A211384EdgeRowsA.lean), [EdgeRowsB](A211384EdgeRowsB.lean)
+and [EdgeRowsC](A211384EdgeRowsC.lean) certify 40 such primes in
+\((m,2m)\) for every \(2500000\le m\le2^{128}\) via 116 rows
+of Lucas certificates. Thus
+\[
+  a(4m-2)>120a(m)\quad\text{or}\quad a(4m-2)\ge a(2m)+40a(m).
+\]
+Substituting \(a(4m-2)=3a(2m-1)\) proves **\(T\ge81\) and
+\(Q_3(m)\ge84\)** through \(m=2^{128}\), with \(T\ge83\)
+when \(2m-1\) is prime. [EdgeEighty](A211384EdgeEighty.lean)
+gives the aligned descent test and the unaligned bad-double consequence.
+The use of 40 primes gives a finite range for these numerical bounds.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2854,6 +2884,7 @@ build_a211384 EdgeShortPrime EdgeStable EdgeAvoid EdgeRatio
 build_a211384 EdgeAP EdgeTriplesLow EdgeTriplesHigh EdgeNine
 build_a211384 EdgeTail EdgeTailPrime EdgeTailCount
 build_a211384 EdgeTailChain EdgeReset
+build_a211384 EdgeNineGap EdgeFiveJump EdgeSpan EdgeRowsA EdgeRowsB EdgeRowsC EdgeEighty
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
