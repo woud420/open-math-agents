@@ -1372,6 +1372,32 @@ when \(2m-1\) is prime. [EdgeEighty](A211384EdgeEighty.lean)
 gives the aligned descent test and the unaligned bad-double consequence.
 The use of 40 primes gives a finite range for these numerical bounds.
 
+### Arbitrary disjoint jumps and drops to two
+
+[EdgeJumpSum](A211384EdgeJumpSum.lean) and
+[EdgeMixedCost](A211384EdgeMixedCost.lean) allow different scales
+on disjoint intervals. More generally, take \(k\ge2,\ s<t\)
+and \(ks\le i<j\le kt\). If a common divisor of \(a(i),a(j)\)
+exceeds \(Q_k(t)(a(t)-a(s))\), then \(Q_k(t)>Q_k(s)\) and
+\(a(kt)>a(ks)+a(t)\). Equality in the divisor test suffices if
+one endpoint is interior. See [EdgeJumpRange](A211384EdgeJumpRange.lean).
+For increases at consecutive arguments with upper bounds \(B_i\)
+on the new quotients, [EdgeJumpProduct](A211384EdgeJumpProduct.lean)
+gives a factor of at least \(\prod B_i/(B_i-1)\).
+[EdgeCostExamples](A211384EdgeCostExamples.lean) includes common
+divisors 90720 and 65520 for specific double and triple progressions.
+
+[EdgeInitial](A211384EdgeInitial.lean) checks \(Q_2(n)>2\) for
+\(7\le n\le2500000\). For \(400\le n\le2^{129}\) and \(m=\lceil n/2\rceil\),
+[EdgeHalfGrowth](A211384EdgeHalfGrowth.lean) proves
+\[
+  a(2n)>120a(m) \quad\text{or}\quad a(2n)>a(n)+40a(m).
+\]
+Thus \(Q_2(n)=2\) with \(7\le n\le2^{129}\) forces \(n>2500000\)
+and \(a(n)>40a(m)\). In this range a drop to two cannot occur
+at **any semiprime**, including twice a prime. No counterexample
+or minimality hypothesis is required.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2885,6 +2911,7 @@ build_a211384 EdgeAP EdgeTriplesLow EdgeTriplesHigh EdgeNine
 build_a211384 EdgeTail EdgeTailPrime EdgeTailCount
 build_a211384 EdgeTailChain EdgeReset
 build_a211384 EdgeNineGap EdgeFiveJump EdgeSpan EdgeRowsA EdgeRowsB EdgeRowsC EdgeEighty
+build_a211384 EdgeJumpSum EdgeMixedCost EdgeJumpRange EdgeJumpProduct EdgeCostExamples EdgeInitial EdgeHalfGrowth
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
