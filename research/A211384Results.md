@@ -598,6 +598,11 @@ power. The prime power test also works with \(x>y\).
 These tests require no divisibility relations among the three indices
 \(x-1,y-1,n-1\). See `short_restrictions`, `small_product_split`, `near_descent` and `power_corner_descent`.
 
+[GlobalUnbalanced](A211384GlobalUnbalanced.lean) strengthens the
+prime power test. Under \(DEH<C+b\), any prime power \(p^m\mid Y\)
+satisfies \(p^mE\le Y\). Thus \(E\) is at most the cofactor of
+every prime power dividing \(Y\).
+
 ### Consecutive term quotients force consecutive index quotients
 
 Let n be bad and 2≤p<q, with no primality assumption.
@@ -754,6 +759,17 @@ distinct, strictly smaller than the increment at \(i\), and their
 product is divisible by \(a(i)\). In particular
 \(a(i)\le(M(i)-2)(M(i)-1)\).
 See `cancel_jump`, `offset_split`, `balance_descent` and `defect_source`.
+
+In fact for every prime power \(q^j\mid K\) and \(d<p\) we have
+\(q^j\le U\). If \(G\ge2\) and \(UG\le K\), the first failure
+described above occurs **strictly before** \(d\) and every prime
+power dividing \(a(i)\) is smaller than its increment.
+If \(dp\) is least bad, \(d<p\), \(UG\le K\), and \(X=q^j\)
+with \(q\) prime, then \(G=\gcd(K,X)\), \(UG=K\),
+\(qhG\mid a(d-1)\) and \(qh\mid U-1\).
+See [ScaleEarlier](A211384ScaleEarlier.lean),
+[ScalePowerFloor](A211384ScalePowerFloor.lean) and
+[ScalePartial](A211384ScalePartial.lean).
 
 ### Uniform growth of quotient differences
 
@@ -2523,9 +2539,11 @@ build_a211384 GlobalReverse ScalePeriod
 build_a211384 ScaleAmplification ScaleFirst ScalePowerProduct ScalePowerOffset
 build_a211384 ScaleOffsetJump ScaleSeparated
 build_a211384 ScaleCancel ScaleUnaligned ScaleLow ScalePair ScaleThree ScaleDensity ScaleDefect ScaleBalance
+build_a211384 ScaleEarlier ScalePowerFloor ScaleSinglePrime ScalePartial
 build_a211384 GlobalPrimes GlobalShort GlobalSix
 build_a211384 GlobalBounds GlobalTight GlobalDeficit
 build_a211384 GlobalCorners GlobalObstruction GlobalSmallProduct GlobalSplit
+build_a211384 GlobalUnbalanced
 build_a211384 EdgeGrid EdgeMarks EdgeFinite
 build_a211384 EdgePrime EdgeExchange EdgePairCheck EdgePairLarge EdgeDescent
 build_a211384 EdgeGlobal EdgeLinear
