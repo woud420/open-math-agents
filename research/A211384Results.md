@@ -1424,6 +1424,25 @@ bounds \(Q_p(q)\) below by \(a(i)+p-i\), forcing \(g<34\)
 for each remaining \(p<6269\). No such divisor works.
 [EdgeSemiClosed](A211384EdgeSemiClosed.lean) combines the exclusions.
 
+### A larger interval of excluded jumps without alignment
+
+Let \(n\ge4\) be even and bad, and assume \(6\mid a(n)\).
+If \(5a(n-2)<4a(n-1)\), then \(a(n-1)=M(n-1)\).
+Indeed the multiplier is below five and coprime to six. Thus \(n-1\)
+cannot be a prime power, and if \(n-1=pq\) with primes \(p\le q\)
+then \(6269\le p<q\), by [EdgeUniversalReset](A211384EdgeUniversalReset.lean).
+
+For either a prime power \(n-1\) or a semiprime \(n-1\) with
+smaller prime factor below 6269, [EdgeUnaligned](A211384EdgeUnaligned.lean)
+therefore gives \(4a(n)\le5a(n-2)+4\).
+For \(n=kd\), substitute the upper bound on \(a(n-2)\) starting
+at \(k(d-1)\) and using only the next \(k-2\) moduli.
+At \(k=2,\ Q_2(d)=2\) this gives
+\(8a(d)\le5Q_2(d-1)a(d-1)+4\).
+In particular **\(15a(d-1)+4<8a(d)\le16a(d-1)\) is impossible**,
+and if \(3\nmid a(d-1)\) the upper limit improves to \(24a(d-1)\).
+No alignment, exact jump identity, or minimality is assumed.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2939,6 +2958,7 @@ build_a211384 EdgeTailChain EdgeReset
 build_a211384 EdgeNineGap EdgeFiveJump EdgeSpan EdgeEightyThree EdgeRowsA EdgeRowsB EdgeRowsC EdgeEighty
 build_a211384 EdgeJumpSum EdgeMixedCost EdgeJumpRange EdgeJumpProduct EdgeCostExamples EdgeInitial EdgeHalfGrowth
 build_a211384 EdgeFourth EdgeSemiReset EdgeSemiGcd EdgeSemiTable EdgeSemiClosed
+build_a211384 EdgeUniversalReset EdgeUnaligned
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
