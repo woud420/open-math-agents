@@ -917,6 +917,32 @@ Outside the same exception, `even_strong` allows z²+1≤37X instead.
 This argument uses the product of the m offsets above p² in place
 of the single increase w. The large-increase cases remain open.
 
+### A threshold for every aligned composite factor
+
+Suppose kd is the least bad index, k≥2, d≥26 composite and d−1 divides
+kd−1. Write G=a(d)−a(d−1), a(d)=r M(d) and
+w=(a(kd)−a((k−1)d))/a(d). [GreedyRiseThreshold](A211384GreedyRiseThreshold.lean)
+gives **w≥r**. Indeed wG=1+z a(d−1) for an integer z≥1, while G≤M(d).
+Thus w M(d)<a(d) suffices for descent regardless of the factorization of d.
+
+When w≤2r−2, [GreedyRiseBand](A211384GreedyRiseBand.lean) forces z=1.
+Hence wG=a(d−1)+1, (w+1)G=a(d)+1 and w+1 divides (w−r+1)M(d)−1.
+[GreedyRiseMargin](A211384GreedyRiseMargin.lean) gives the extra bound
+
+    r+1 ≤ (w−r+1)(M(d)−1).
+
+If the doubling quotient falls to two at d, then d must be even.
+In the case a(d)=2M(d), w≥3 because 3 divides M(d) and w=2 would
+force 3 to divide a(d)+1.
+
+[GreedyRiseDouble](A211384GreedyRiseDouble.lean) gives a stronger
+test. At any bad kd with k≥2, d≥26 and d−1 dividing kd−1, assume
+a(2d)=2a(d), w≤2 and a(d)≤2a(d−1). Then **there is a smaller bad
+index**. Indeed 3 divides a(d) and cannot divide a(d−1), so d is even
+and Q₂(d−1)≥3. Without an earlier bad index, the rise from 2(d−1)
+to 2d is congruent to 2 or 1 modulo a(d−1). It is divisible by 3,
+so it must exceed a(d−1), forcing a(d)>2a(d−1).
+
 ### Half-interval tests for unrestricted prime-square terms
 
 Suppose p=2j+1 is prime and p² is bad. Set X=a(p), Y=X−1, F=a(j),
@@ -2317,6 +2343,7 @@ build_a211384 ProngClimb ProngEntry ProngFall ProngStart ProngTwice
 build_a211384 ProngThree ProngSix ProngSixGap ProngFinal
 build_a211384 ProngSharp
 build_a211384 DropCarry DropScale DropSource DropSplit
+build_a211384 GreedyRiseThreshold GreedyRiseBand GreedyRiseMargin GreedyRiseDouble
 build_a211384 ProngCross ProngParity ProngQuarter ProngQuarterStep ProngAlign ProngSimul ProngAlignPower ProngBoxes ProngTwoBoxes ProngExcluded ProngSeparation
 build_a211384 ProngNested ProngPlateau ProngThreeBoxes ProngCenter ProngInject ProngLarge ProngPack ProngOrdered ProngOrderedPack ProngReverse ProngSlopes ProngCount ProngTotal ProngCubic ProngRect ProngFixed
 build_a211384 ProngInitial ProngFirstBox ProngFirstStep ProngPairArith ProngPairGrid ProngPairClass ProngPairCases ProngPairRise ProngPairQuad ProngPairZero ProngPairRoots ProngPairConclusion
