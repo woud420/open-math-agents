@@ -947,6 +947,31 @@ pure powers using restrictions on the exponent of a smooth neighbour.
 [GlobalMixed113](A211384GlobalMixed113.lean) handles the remaining
 families using the terms at divisors of the even index.
 
+### A prime divisor above 137
+
+[GlobalPair137](A211384GlobalPair137.lean) proves that at any bad
+\(n\), **at least one of \(n,n-1\) has a prime factor above 137**.
+Suppose both indices are 137-smooth. Write \(o,e\) for the odd and
+even indices. If \(a(e)\) is odd, the earlier smoothness test for
+even indices rules it out. Otherwise \(a(o)\) is coprime to six.
+The finite divisor constraints exclude \(137\mid o\) and
+[GlobalShape137](A211384GlobalShape137.lean) leaves \(o=c\,p^k\),
+\(k\ge3\), with the following possible cofactors.
+
+| \(p\) | \(c\) |
+| --- | --- |
+| 59 | 1, 101 |
+| 73 | 1, 17, 41 |
+| 109 | 1, 113 |
+| 127 | 1, 7, 17, 67, 97, 103, 721, 1751 |
+
+For pure powers, smoothness of a neighbour constrains the exponent
+through Euler's theorem. For the mixed cases one of 35, 91 or 1547
+divides \(a(o)\). The surviving choices for the even index admit
+finite sets of residues, including when two of their prime exponents
+are unbounded. [GlobalFamilies137](A211384GlobalFamilies137.lean)
+uses the residue tables to exclude consecutive indices.
+
 ### Executable test beyond the certified range
 
 A separate Lean 4.33.1 `#eval A211384StreamTest.check` returned `true`.
@@ -2692,6 +2717,7 @@ build_a211384 ScaleJoint ScaleJointDefect ScaleRapid
 build_a211384 ScaleLongWitnesses ScaleLongScan ScaleLongEvery ScaleFree
 build_a211384 GlobalTables GlobalOddSupport GlobalTotient GlobalFinite GlobalNeighbour GlobalPair GlobalDivisors GlobalSharper
 build_a211384 GlobalOdd113 GlobalEven113 GlobalFiltered GlobalOddReduce GlobalEvenBound GlobalSmallCycle GlobalOnly109 GlobalMixed113 GlobalFinite113 GlobalNeighbour113 GlobalPairCore GlobalPair113
+build_a211384 GlobalSieve GlobalOrbit GlobalOrbitUse GlobalOdd131 GlobalShape137 GlobalData91 GlobalRows7x127 GlobalRows17x127 GlobalRows67x127 GlobalRows97x127 GlobalRows103x127 GlobalRows721x127 GlobalRows1751x127 GlobalTab35 GlobalRows17x73 GlobalRows41x73 GlobalRows113x109 GlobalTab1547 GlobalRows101x59 GlobalFamilies137 GlobalSieveFast GlobalSeal91 GlobalFinite137 GlobalNeighbour137 GlobalPure137 GlobalDown137 GlobalMixed137 GlobalPair137
 build_a211384 EdgeGrid EdgeMarks EdgeFinite
 build_a211384 EdgePrime EdgeExchange EdgePairCheck EdgePairLarge EdgeDescent
 build_a211384 EdgeGlobal EdgeLinear
