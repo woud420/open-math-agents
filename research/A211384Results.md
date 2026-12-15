@@ -984,6 +984,51 @@ of the quotient if the upper endpoint is this small.
 combine the contradiction with divisibility at the endpoints.
 The argument allows every number of prime factors at the interior steps.
 
+### Individual greedy jumps in general intervals
+
+Fix D≥0. For sufficiently large p, take Q,q≥1 with Q^1601≤p,
+2≤b≤e<p², p²≤Q(b+1), p≤2QW. Put T=p^D a(p), A=a(qe) and
+assume A−a(qb)≤min(T,a(b)). Neither p nor q needs to be prime.
+
+[ScaleLocal](A211384ScaleLocal.lean) proves Q_q is nonincreasing
+on [b,e]. At every strict drop by d at i, with G(i)=a(i)−a(i−1),
+
+    d a(b)² < A G(i) ≤ A M(i).
+
+[ScaleWindows](A211384ScaleWindows.lean) proves that at least one
+of the following holds.
+
+* The quotient is constant.
+* Some strict drop at i satisfies A G(i)>T⁴.
+* Every W consecutive steps in (b,e] contain a strict drop.
+
+[ScaleBlocks](A211384ScaleBlocks.lean) treats small a(e) using the
+interval growth estimate. [ScaleSpike](A211384ScaleSpike.lean)
+treats large a(e). If Q_q(b)<p Q_q(e) and some block has no drop,
+[ScalePointwise](A211384ScalePointwise.lean) gives a(b)>T² and
+d T⁴<A G(i) at **every** strict drop.
+
+In particular, A M(i)≤T⁴ throughout and A M(i)≤a(b)² on one W-step
+block force constancy. Under these two bounds, take q≥2 and a prime t
+with b<t<e and qt≥26. [ScaleDescent](A211384ScaleDescent.lean)
+gives a smaller bad index at qt if
+
+    Q_q(e) ≤ gcd(a(q(t−1)),a(qt−1))+1.
+
+Indeed the increase from q(t−1) to qt is Q_q(e), and by
+[ScaleWitness](A211384ScaleWitness.lean) all but the final step
+costs at least the displayed gcd. When q≥3 is prime and q−1 divides
+t−1, the weaker test Q_q(e)<2a(q) suffices.
+
+[ScalePrimeStep](A211384ScalePrimeStep.lean) also gives a local test
+without any asymptotic assumptions. For prime q≥3, t≥3 with q−1
+dividing t−1 and qt≥26, the rise a(qt)−a(q(t−1))<2a(q) forces Bad(qt).
+This rise is a positive multiple of a(q) and a(q−1)=a(q)−1 divides
+the rise up to qt−1. For t prime the rise bound follows from
+2≤b<t≤e, A−a(qb)≤a(b) and Q_q(b)<2a(q), with no caps on M(i).
+These tests allow arbitrary factorizations at the intervening indices.
+Proving sufficient upper bounds at those indices remains open.
+
 ### Kernel check for the changing quotient
 
 Continue under C+X=a(p²), H(a(e)−a(d))≤2F² and a(e)−a(d)≤Y.

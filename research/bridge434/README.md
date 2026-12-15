@@ -25,6 +25,7 @@ step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
   orientation. [ScaleTwin](../A211384ScaleTwin.lean) finds a smaller
   bad index given two primes between two occurrences of quotient two
   and a composite predecessor of the doubled second prime.
+* [ScaleDescent](../A211384ScaleDescent.lean) uses individual jump bounds in a general interval to force a smaller composite unit step at an interior multiple of a prime.
 * [A211384Bridge](A211384Bridge.lean) proves X² < A and A < M¹⁰⁰, where
   M is the product of distinct primes outside XY of multiplicity 1 to 6
   in AB. It locates a large such prime in a rounding multiplier.
