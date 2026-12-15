@@ -1443,6 +1443,29 @@ In particular **\(15a(d-1)+4<8a(d)\le16a(d-1)\) is impossible**,
 and if \(3\nmid a(d-1)\) the upper limit improves to \(24a(d-1)\).
 No alignment, exact jump identity, or minimality is assumed.
 
+### Descent using remainders on two intervals
+
+Suppose \(n\) is bad, \(i<n,\ 26\le j<n\) with \(j\) composite,
+and \(j\le t\). Write \(S=a(n)-a(i), R=a(t)-a(j-1)\).
+Take any \(X\) dividing \(S,R\) and \(Y\) dividing both
+\(a(n-1)-a(i)\) and \(a(t)-a(j)\).
+[GreedyDisjoint](A211384GreedyDisjoint.lean) proves that
+\(R<2S\) and \(M(j)S<XY+R\) force \(j\) bad.
+[GreedyReduced](A211384GreedyReduced.lean) also proves this if
+\[
+  v<2u,\qquad M(j)u<Y+v,\qquad
+  u=(S/X)\bmod Y,\quad v=(R/X)\bmod Y .
+\]
+Indeed \(v\equiv (a(j)-a(j-1))u\pmod Y\).
+
+For \(n=kd,\ i=(k-1)d,\ t=ld,\ j=(l-1)d+1\), with \(k,l,d\ge2\),
+take \(X=a(d)\). The two quotients are the rises at \(k\) and \(l\).
+[GreedyBlockResidue](A211384GreedyBlockResidue.lean) shows that
+equal rises modulo \(Y\) and \(M(j)\le Y\) suffice by themselves
+under the same index and divisibility conditions. This uses no bound
+on the actual increases and no alignment of the predecessor indices.
+The necessary common divisors need not exist at the required size.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2959,6 +2982,7 @@ build_a211384 EdgeNineGap EdgeFiveJump EdgeSpan EdgeEightyThree EdgeRowsA EdgeRo
 build_a211384 EdgeJumpSum EdgeMixedCost EdgeJumpRange EdgeJumpProduct EdgeCostExamples EdgeInitial EdgeHalfGrowth
 build_a211384 EdgeFourth EdgeSemiReset EdgeSemiGcd EdgeSemiTable EdgeSemiClosed
 build_a211384 EdgeUniversalReset EdgeUnaligned
+build_a211384 GreedyDisjoint GreedyReduced GreedyBlockResidue
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
