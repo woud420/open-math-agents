@@ -1111,6 +1111,28 @@ for **every** prime \(t\) in \((m,2m)\), assuming
 \(a(2m)=2a(2m-1)+1\), \(Q_2(2m-1)=3\), \(m\ge13\)
 and no bad index through \(4m-2\).
 
+### The half-index quotient is at least seven
+
+Suppose \(m\ge13\), \(a(2m)=2a(2m-1)+1\),
+\(Q_2(2m-1)=3\), and no index through \(4m-2\) is bad.
+Let \(T=Q_2(m)\) and \(V=Q_3(m)\).
+[EdgeSeven](A211384EdgeSeven.lean) gives
+**\(T\ge7\), \(V\ge8\), \(T<V<3T/2\), \(4\mid V\)**.
+In particular \(T=7\) forces \(V=8\). There is no multiple
+of four in the interval for \(T=5\), since \(a(m)\) is odd and
+\(4\mid a(3m)\).
+
+For \(T=3\), the certified exclusion through five million lets us
+use [EdgeBertrand](A211384EdgeBertrand.lean) to find a prime \(t\)
+with \(m\le t\) and \(3t<4m-2\). At any prime \(t\ge14\)
+with no bad index through \(3t\), the increments at \(3t-2\),
+\(3t-1\), \(3t\) sum to at least five. Since \(Q_3(t-1)\ge4\),
+this forces \(Q_3(t)\ge5\) by integrality, contradicting
+\(a(3t)<3a(2m-1)<9a(m)/2\).
+See [EdgeTripleBound](A211384EdgeTripleBound.lean).
+[EdgeThreePrimes](A211384EdgeThreePrimes.lean) also gives at least
+201 primes in \((m,4m/3)\) for \(m\ge2250000\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2610,6 +2632,7 @@ build_a211384 EdgeGrid EdgeMarks EdgeFinite
 build_a211384 EdgePrime EdgeExchange EdgePairCheck EdgePairLarge EdgeDescent
 build_a211384 EdgeGlobal EdgeLinear
 build_a211384 EdgeFollow EdgeCongruence EdgeSemi EdgeTriple
+build_a211384 EdgeBertrand EdgeThreePrimes EdgeTripleBound EdgeSeven
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
