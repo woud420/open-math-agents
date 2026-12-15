@@ -244,6 +244,30 @@ the divisors of n and n−1.
   T≥k+⌊(n−1)/2⌋−⌊j/2⌋. Indeed every intervening even index has
   increment at least two. These inequalities still allow large W or LG.
 
+### Larger jumps without alignment
+
+Write \(X=a(d), Y=a(d-1), K=Q_k(d), L=Q_k(d-1)\),
+\(T=a(kd)-a(k(d-1))\), and \(W=1+\mathrm{cost}(k(d-1),k-1)\).
+Let \(kd\) be bad with \(k\ge2,d\ge3\). Choose integers \(u>0\),
+\(c,g\ge0\) with \(uX=cY+g\), and any common divisor \(b\) of
+\(cK\) and \(uL\). The choice \(b=1\) always works.
+
+If \(Kg<bY+uk\) and \(uW<bY+Kg\), the quotient difference
+in \(uT=Kg+(cK-uL)Y\) must vanish. Hence \(cK=uL\),
+\(uT=Kg\) and \(u\,a(k)\mid Kg\).
+If also \(uW<2K\), then \(g=1\). In the case \(c=u\)
+this gives descent to composite \(d\ge26\).
+See [GreedyRatioWindow](A211384GreedyRatioWindow.lean)
+and [GreedyRatioDescent](A211384GreedyRatioDescent.lean).
+
+For \(X=cY+1\), even without the last bound, either \(K\ge Y+k\),
+\(W\ge Y+K\), or \(K=T=a(k)t\) and \(L=c\,a(k)t\)
+for some \(t>0\). There is no upper bound on \(c\).
+For \(k=2\), \(K=2\), \(X=2Y+1\), the last possibility is
+impossible and the recurrence forces \(M(2d-1)>Y\).
+Thus \(2d-1\) cannot be a prime power.
+See [GreedyDoubledStep](A211384GreedyDoubledStep.lean).
+
 ### Using both rounding constraints
 
 [GreedySpacing](A211384GreedySpacing.lean) uses the congruences
@@ -2474,6 +2498,7 @@ build_a211384 DropCarry DropScale DropSource DropSplit
 build_a211384 GreedyRiseThreshold GreedyRiseBand GreedyRiseMargin GreedyRiseDouble
 build_a211384 GreedyRiseEdge
 build_a211384 EdgeHalf EdgePower EdgeCarry EdgePowerStep
+build_a211384 GreedyDoubledStep GreedyRatioWindow GreedyRatioDescent
 build_a211384 ProngCross ProngParity ProngQuarter ProngQuarterStep ProngAlign ProngSimul ProngAlignPower ProngBoxes ProngTwoBoxes ProngExcluded ProngSeparation
 build_a211384 ProngNested ProngPlateau ProngThreeBoxes ProngCenter ProngInject ProngLarge ProngPack ProngOrdered ProngOrderedPack ProngReverse ProngSlopes ProngCount ProngTotal ProngCubic ProngRect ProngFixed
 build_a211384 ProngInitial ProngFirstBox ProngFirstStep ProngPairArith ProngPairGrid ProngPairClass ProngPairCases ProngPairRise ProngPairQuad ProngPairZero ProngPairRoots ProngPairConclusion
