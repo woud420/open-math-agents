@@ -824,6 +824,26 @@ power dividing \(a(i)\) by \(G_i-P\). This needs neither a unit
 step nor any divisibility of \(n\). The earlier index has a large
 increment. Establishing a smaller unit step would require more.
 
+### A product test without any index divisibility
+
+[ScaleLongEvery](A211384ScaleLongEvery.lean) and
+[ScaleFree](A211384ScaleFree.lean) extend the earlier witness test
+to **\(26\le y\le150000\)**, \(0<t<x,\ z<y,\ xy\le n\).
+If \(a(y)-a(z)>1\), then
+\[
+a(x)a(y)<(a(x)-a(t))(a(y)-a(z))a(n).
+\]
+Apply the certificate at \(xy\) and use monotonicity to pass to
+\(n\). No divisibility by either \(x\) or \(y\) is required.
+
+In particular, take \(y\) composite in this range and let \(n\) be bad.
+If \(a(n)=H\mathrm{lcm}(a(x),a(y))\) and \(b\) divides \(a(t),a(z)\)
+and \(a(n-1)\), then the strict inequality
+\((a(x)-a(t))(a(y)-a(z))H<\gcd(a(x),a(y))+b\)
+forces \(z=y-1\) and descent to \(y\).
+As the conjecture is certified in this range, this strict inequality
+is impossible.
+
 ### Uniform growth of quotient differences
 
 Let 0<p≤q, d=k−l and a(lq)≤a(kp)+1. For any fixed A and r, and all
@@ -2640,6 +2660,7 @@ build_a211384 GlobalCorners GlobalObstruction GlobalSmallProduct GlobalSplit
 build_a211384 GlobalUnbalanced
 build_a211384 ScaleLucas ScaleWitnesses ScaleScan ScaleAny ScaleEvery
 build_a211384 ScaleJoint ScaleJointDefect ScaleRapid
+build_a211384 ScaleLongWitnesses ScaleLongScan ScaleLongEvery ScaleFree
 build_a211384 EdgeGrid EdgeMarks EdgeFinite
 build_a211384 EdgePrime EdgeExchange EdgePairCheck EdgePairLarge EdgeDescent
 build_a211384 EdgeGlobal EdgeLinear
