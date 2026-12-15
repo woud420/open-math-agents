@@ -674,6 +674,24 @@ and M(q)≤H/gcd(H,V) then **q is bad**. Indeed H/gcd(H,V) divides the
 increment at q minus one. With 2≤l, l+2≤k≤p and both preceding
 stride tests, U≤2V+H suffices without the period condition.
 
+### Removing an odd prime factor by descent
+
+Suppose n=kp is bad, p an odd prime and k≥26 composite. Write
+U=a(n)/a(p), C=gcd(a(k),a(p)), G=a(k)−a(k−1). If k−1 divides p−1,
+[ScaleFirst](A211384ScaleFirst.lean) proves **Bad k whenever U≤2a(k−1)**.
+At a least bad index, [ScaleAmplification](A211384ScaleAmplification.lean)
+and [ScalePowerOffset](A211384ScalePowerOffset.lean) force
+
+    U=m a(k−1)+1,   m≥2,   a(k) | C(mG−1),   m C G ≥ a(k)+C.
+
+If k is a power of an odd prime r this implies m C>a(r), with no
+upper bound on the exponent.
+
+For any common divisor d of k−1 and p−1,
+[ScalePowerProduct](A211384ScalePowerProduct.lean) gives descent to k
+if a(k)≤U and U+M(k)≤a(k)+a(d). For k=r^(j+1) with r prime,
+d≥r^j and a(kp)=a(k)a(p) suffice.
+
 ### Uniform growth of quotient differences
 
 Let 0<p≤q, d=k−l and a(lq)≤a(kp)+1. For any fixed A and r, and all
@@ -2251,6 +2269,7 @@ build_a211384 GlobalTransfer GlobalModulus
 build_a211384 GlobalTwenty GlobalAmplify
 build_a211384 GlobalFifty ScaleStride
 build_a211384 GlobalReverse ScalePeriod
+build_a211384 ScaleAmplification ScaleFirst ScalePowerProduct ScalePowerOffset
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
