@@ -843,6 +843,20 @@ puts every interior term within strictly less than K of an endpoint.
 
 The estimates leave the constant quotient case and large jumps open.
 
+### Kernel check for the changing quotient
+
+Continue under C+X=a(p²), H(a(e)−a(d))≤2F² and a(e)−a(d)≤Y.
+For **p≤2500001**, [ProngConclusion](A211384ProngConclusion.lean)
+proves that the doubling quotient is constant on [d,e] and divides
+gcd(K,H+1). In particular a coprime pair forces at least one of the
+two rise bounds to fail. This is a test of one branch at p².
+
+Indeed u≠v forces H Y>F², hence H≥9 for 26≤j≤2500000 by
+[ProngNinth](A211384ProngNinth.lean). It also forces (K−1)H=F+2.
+[ProngScan](A211384ProngScan.lean) and the [generated checks](prong211384.py)
+verify K−1∤F+2 for every 35≤j≤1250000 using only a(j) and a(2j).
+The five-million certificate excludes the remaining small squares.
+
 ### Where the factors of a large jump enter
 
 For x positive put m(i)=a(i)/gcd(a(i),x) and
@@ -1986,6 +2000,10 @@ build_a211384 AdjacentWidth AdjacentAlign AdjacentPack AdjacentGap AdjacentAny \
   AdjacentReverse AdjacentSquare ScaleTransfer ScaleReverse AdjacentBoth \
   AdjacentPlateau AdjacentAvoid AdjacentTable
 build_a211384 AdjacentRound AdjacentLarge AdjacentProduct
+build_a211384 ProngNinth ProngScan
+python3 "$src/prong211384.py" "$cert"
+check_greedy_data ProngBatch{00..24} ProngComplete
+build_a211384 ProngConclusion
 ```
 
 To reproduce the extended table from this directory, run
