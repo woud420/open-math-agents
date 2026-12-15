@@ -867,6 +867,22 @@ The theorem `corner_drop` gives the same conclusion under the strict
 inequality of the preceding product test at any \(y\ge26\) composite.
 A smaller pair of indices need not supply a smaller bad index.
 
+To test the alternative with the two smaller composites, the terms
+through \(\lfloor uv/2\rfloor\) suffice for several exclusions.
+For every \(u=md\), \(v=ke\) with \(m,k\ge2\), one must have
+
+\[
+Q_m(d)>m,\qquad \gcd(Q_m(d),Q_v(d))>1,\qquad
+\mathrm{lcm}(Q_m(de),Q_k(de))<Q_m(d)Q_k(e).
+\]
+
+The first two also hold with the indices exchanged. If for each
+candidate \(u,v\) with both increments greater than \(P\) one of
+these conditions fails for some factorization,
+[half_descent](A211384ScaleHalf.lean) proves descent to \(y\)
+under the same strict inequality. These tests do not require
+computing \(a(uv)\).
+
 ### Uniform growth of quotient differences
 
 Let 0<p≤q, d=k−l and a(lq)≤a(kp)+1. For any fixed A and r, and all
@@ -2739,6 +2755,7 @@ build_a211384 ScaleLucas ScaleWitnesses ScaleScan ScaleAny ScaleEvery
 build_a211384 ScaleJoint ScaleJointDefect ScaleRapid
 build_a211384 ScaleLongWitnesses ScaleLongScan ScaleLongEvery ScaleFree
 build_a211384 ScaleSpan ScaleRecord ScaleSurge ScaleThreshold ScaleDilations ScaleMinima ScaleFork ScaleDilationDescent
+build_a211384 ScaleNoDrop ScaleTwoFactors ScaleHalf
 build_a211384 GlobalTables GlobalOddSupport GlobalTotient GlobalFinite GlobalNeighbour GlobalPair GlobalDivisors GlobalSharper
 build_a211384 GlobalOdd113 GlobalEven113 GlobalFiltered GlobalOddReduce GlobalEvenBound GlobalSmallCycle GlobalOnly109 GlobalMixed113 GlobalFinite113 GlobalNeighbour113 GlobalPairCore GlobalPair113
 build_a211384 GlobalSieve GlobalOrbit GlobalOrbitUse GlobalOdd131 GlobalShape137 GlobalData91 GlobalRows7x127 GlobalRows17x127 GlobalRows67x127 GlobalRows97x127 GlobalRows103x127 GlobalRows721x127 GlobalRows1751x127 GlobalTab35 GlobalRows17x73 GlobalRows41x73 GlobalRows113x109 GlobalTab1547 GlobalRows101x59 GlobalFamilies137 GlobalSieveFast GlobalSeal91 GlobalFinite137 GlobalNeighbour137 GlobalPure137 GlobalDown137 GlobalMixed137 GlobalPair137
