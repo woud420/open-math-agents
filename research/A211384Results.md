@@ -304,6 +304,21 @@ This uses [GreedySlope](A211384GreedySlope.lean) and
 by [GreedyResiduals](A211384GreedyResiduals.lean). The bounds do not
 cover all possible k, d and q.
 
+### Descent with unrelated index quotients
+
+Let n=kp be bad with n−1=lq, U=a(n)/a(p), V=a(n−1)/a(q),
+p≥3 prime and q≥26 composite. Either of the following forces **Bad q**.
+
+* If k>l≥2, assume W<a(p−1)+U, V M(q)<a(q−1)+l and U<2V+k−l,
+  with W the previous block bound for k,p.
+  [GlobalTransfer](A211384GlobalTransfer.lean) gives
+  U≥V(a(q)−a(q−1))+k−l, and also gives sharper tests using the
+  nearest possible changes in each quotient.
+* Assume U≤2V and V M(q)+1<gcd(a(p−1),a(q−1))+U.
+  [GlobalModulus](A211384GlobalModulus.lean) uses agreement of the
+  two weighted increases modulo the gcd. Its more general test
+  allows arbitrary earlier indices y≤p and z<q.
+
 ### Running the recurrence backwards
 
 For a bad n and a proposed value x of a(n), start at index n−1
@@ -2105,6 +2120,7 @@ build_a211384 AdjacentWidth AdjacentAlign AdjacentPack AdjacentGap AdjacentAny \
   AdjacentPlateau AdjacentAvoid AdjacentTable
 build_a211384 AdjacentRound AdjacentLarge AdjacentProduct
 build_a211384 GlobalTriple GlobalLink GlobalFull GlobalPlateau
+build_a211384 GlobalTransfer GlobalModulus
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
