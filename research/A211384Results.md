@@ -1584,6 +1584,22 @@ terms at their products. The certificates are in
 At a bad index \(n\), one of \(n,n-1\) has at most seven distinct prime
 factors up to 966, by [UniversalPair](A211384UniversalPair.lean).
 
+### Large jumps with a smooth half index
+
+Suppose \(m\ge4,\ 4m\) is bad, \(Q_2(2m)=2\), and \(a(2m)\) is odd.
+Then \(a(2s)\) is odd and \(4\nmid a(4s)\) for every \(s\mid m\).
+If \(5a(4m-2)<4a(4m-1)\), either a prime above 826 divides \(m\),
+or \(m\ge2^{32}\) and one of \(167^3,317^3,431^3\) divides \(m\).
+
+If \(3\nmid a(2m-1)\) and
+\(15a(2m-1)+4<8a(2m)\le24a(2m-1)\), the latter alternative requires
+\(m\ge2^{80}\) and one of \(167^4,317^4,431^4\) dividing \(m\).
+This applies in particular to \(a(2m)=2a(2m-1)+1\).
+[UniversalTree](A211384UniversalTree.lean) checks ordered prime
+factorizations with repetitions. [UniversalCert](A211384UniversalCert.lean)
+tests their predecessors, and [UniversalJump](A211384UniversalJump.lean)
+applies the unaligned jump bound.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3108,6 +3124,7 @@ build_a211384 TriSeed TriDrop
 build_a211384 TriBudget TriPowers
 build_a211384 TriNine TriCross
 build_a211384 UniversalGraph UniversalEven UniversalOdd UniversalPair
+build_a211384 UniversalTree UniversalCert UniversalJump
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
