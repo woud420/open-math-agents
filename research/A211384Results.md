@@ -949,6 +949,24 @@ d≥26 at a least bad kd with d−1 dividing kd−1, Q₂(d)=2 and w≤2,
 this bound requires **w=1**, a(d)=M(d)=2a(d−1)+1, Q₂(d−1)=3 and
 a(d−1)≡1 modulo 3. Whether such a configuration can occur remains open.
 
+### A necessary split at the half index
+
+Suppose \(d=2m\), \(m\ge13\), and \(a(d)=2a(d-1)+1\).
+Write \(T=Q_2(m)\), with \(Q_k(i)=a(ki)/a(i)\).
+Then \(m\) is coprime to six and \(T\) is odd. Comparing the
+last two steps with those at \(m\) gives two possibilities.
+
+* If \(T>2Q_2(m-1)\), then \(2M(2m-1)\ge a(m)\).
+* If \(T<2Q_2(m-1)\), then \(T M(m)>a(m-1)+1\).
+
+If also \(a(d)=M(d)\) and \(m\) is a prime power, only the first
+case is possible and \(T\ge5\). This excludes simultaneous prime
+powers \(m\) and \(2m-1\) for \(m\ge14\).
+With \(Q_2(d)=2\), writing \(C\) for the carry at scale two,
+\(R=a(m)/M(m)\), and \(g=\gcd(C,R)\), the quotient \(T\) equals
+\(C/g\). The carry at scale four is \(2JC\) for a divisor \(J\)
+of \(R/g\) coprime to \(T\). See `half_margin`, `power_pair`, `edge_carry` and `power_step`.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2371,6 +2389,7 @@ build_a211384 ProngSharp
 build_a211384 DropCarry DropScale DropSource DropSplit
 build_a211384 GreedyRiseThreshold GreedyRiseBand GreedyRiseMargin GreedyRiseDouble
 build_a211384 GreedyRiseEdge
+build_a211384 EdgeHalf EdgePower EdgeCarry EdgePowerStep
 build_a211384 ProngCross ProngParity ProngQuarter ProngQuarterStep ProngAlign ProngSimul ProngAlignPower ProngBoxes ProngTwoBoxes ProngExcluded ProngSeparation
 build_a211384 ProngNested ProngPlateau ProngThreeBoxes ProngCenter ProngInject ProngLarge ProngPack ProngOrdered ProngOrderedPack ProngReverse ProngSlopes ProngCount ProngTotal ProngCubic ProngRect ProngFixed
 build_a211384 ProngInitial ProngFirstBox ProngFirstStep ProngPairArith ProngPairGrid ProngPairClass ProngPairCases ProngPairRise ProngPairQuad ProngPairZero ProngPairRoots ProngPairConclusion
