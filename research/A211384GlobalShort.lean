@@ -91,7 +91,7 @@ private theorem fitting_large {p q l d s : ℕ} (hp : 0<p) (hpq : p<q)
   rw [Nat.succ_mul,mul_assoc] at h₉
   omega
 
-private theorem short_grid {p q k l n s : ℕ} (hp : 2≤p) (hpq : p<q)
+theorem short_grid {p q k l n s : ℕ} (hp : 2≤p) (hpq : p<q)
     (hu : Bad n) (hn : n-1≤k*p) (he : k*p≤l*q+1) (h : q<2*p)
     (hs : 0<s) (hs' : s≤20) (hd : 2*s<k-l) (hd' : k-l≤49) :
     ∃ m u, p≤ m*u ∧ (m+1)*u≤q ∧ s*m≤l := by

@@ -682,6 +682,17 @@ compares U−V with ±1 modulo gcd(a(p−1),a(q−1)). Combining this
 with the congruence on k−l proves **U−V≥k−l for every difference**
 if gcd(p−1,q−1)>4.
 
+The sharper bounds in [GlobalBounds](A211384GlobalBounds.lean)
+give **U−V>d whenever d≥31** in either orientation with 2≤p<q,
+using 35a(x)≤a(15x) and 40a(x)≤a(18x) for positive x.
+For odd primes p<q, [GlobalTight](A211384GlobalTight.lean)
+and [GlobalDeficit](A211384GlobalDeficit.lean) restrict any failure
+of U−V≥d to explicit lists of 20 forward and 24 reverse triples
+(G,d,U−V), where G=gcd(a(p−1),a(q−1)). In these lists d≤29,
+the deficit is at most five, and G belongs to {3,6,9,12,15,18,27}.
+These are necessary conditions on the parameters. They leave the
+prime indices themselves unbounded.
+
 ### Removing an odd prime factor by descent
 
 Suppose n=kp is bad, p an odd prime and k≥26 composite. Write
@@ -2287,6 +2298,7 @@ build_a211384 GlobalReverse ScalePeriod
 build_a211384 ScaleAmplification ScaleFirst ScalePowerProduct ScalePowerOffset
 build_a211384 ScaleOffsetJump ScaleSeparated
 build_a211384 GlobalPrimes GlobalShort GlobalSix
+build_a211384 GlobalBounds GlobalTight GlobalDeficit
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete

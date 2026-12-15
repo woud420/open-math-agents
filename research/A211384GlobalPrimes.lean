@@ -14,7 +14,7 @@ open OMA.S_oeis_a211384 OMA.R_oeis_a211384_R1_H1_R1
 open A211384ABC A211384Greedy A211384Adjacent
 set_option maxHeartbeats 2500000
 
-private theorem residue {p q n U V G : ℕ} (hp : 3≤p) (hq : 3≤q)
+theorem residue {p q n U V G : ℕ} (hp : 3≤p) (hq : 3≤q)
     (hp' : p.Prime) (hq' : q.Prime) (hu : Bad n)
     (ha : a n=a p*U) (hb : a (n-1)=a q*V)
     (hd : G∣a (p-1)) (he : G∣a (q-1)) :

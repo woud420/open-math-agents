@@ -13,7 +13,7 @@ open OMA.S_oeis_a211384 OMA.R_oeis_a211384_R1_H1_R1
 open A211384ABC A211384Greedy A211384Adjacent
 set_option maxHeartbeats 3500000
 
-private theorem rev_grid {p q n U V s C m u : ℕ} (hp : 2≤p) (hpq : p<q) (hu : Bad n)
+theorem rev_grid {p q n U V s C m u : ℕ} (hp : 2≤p) (hpq : p<q) (hu : Bad n)
     (ha : a (n-1)=a p*U) (hb : a n=a q*V) (hs : Scale s C)
     (hm : p≤ m*u) (hj : (m+1)*u≤q) (hl : s*(m*((m+1)*u))≤n) :
     V+C≤U ∧ (V+C=U → 1<C → a q=a p+1) := by
