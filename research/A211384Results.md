@@ -674,6 +674,14 @@ and M(q)≤H/gcd(H,V) then **q is bad**. Indeed H/gcd(H,V) divides the
 increment at q minus one. With 2≤l, l+2≤k≤p and both preceding
 stride tests, U≤2V+H suffices without the period condition.
 
+[GlobalShort](A211384GlobalShort.lean) and [GlobalSix](A211384GlobalSix.lean)
+lower the threshold in both orientations to **d≥41 for p≥2**. They use
+the certified initial range to fit a finer set of multiples in [p,q].
+For two odd primes p<q, [GlobalPrimes](A211384GlobalPrimes.lean)
+compares U−V with ±1 modulo gcd(a(p−1),a(q−1)). Combining this
+with the congruence on k−l proves **U−V≥k−l for every difference**
+if gcd(p−1,q−1)>4.
+
 ### Removing an odd prime factor by descent
 
 Suppose n=kp is bad, p an odd prime and k≥26 composite. Write
@@ -691,6 +699,13 @@ For any common divisor d of k−1 and p−1,
 [ScalePowerProduct](A211384ScalePowerProduct.lean) gives descent to k
 if a(k)≤U and U+M(k)≤a(k)+a(d). For k=r^(j+1) with r prime,
 d≥r^j and a(kp)=a(k)a(p) suffice.
+
+For k a power of an odd prime r, k−1 dividing p−1 and
+U≤a(r)a(k−1)+1, [ScaleOffsetJump](A211384ScaleOffsetJump.lean)
+forces U>a(p) or a(kp)−a(k(p−1))≥U+a(p−1) at a least bad index.
+If p>r(k−1), [ScaleSeparated](A211384ScaleSeparated.lean) excludes
+the first case. In particular an upper bound of 2a(k−1)+a(p−1)
+on the increase across the last k positions gives descent.
 
 ### Uniform growth of quotient differences
 
@@ -2270,6 +2285,8 @@ build_a211384 GlobalTwenty GlobalAmplify
 build_a211384 GlobalFifty ScaleStride
 build_a211384 GlobalReverse ScalePeriod
 build_a211384 ScaleAmplification ScaleFirst ScalePowerProduct ScalePowerOffset
+build_a211384 ScaleOffsetJump ScaleSeparated
+build_a211384 GlobalPrimes GlobalShort GlobalSix
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
