@@ -1620,6 +1620,21 @@ to test those two inequalities. [DilationSeparated](A211384DilationSeparated.lea
 also gives a prime scale \(p\) and \(b,c\) with \(pb\le c,\ pb^3\le c^2\)
 and \(Q_p(c)<Q_p(b)\).
 
+### A crossing on scale two alone
+
+[TriOnly](A211384TriOnly.lean) proves an unconditional alternative.
+If \(n\ge7\) and \(Q_2(n)=2\), some odd prime \(q\) and \(z\ge8\)
+with \(qz\le n\) satisfy
+\[
+  Q_2(qz)<c\le Q_2(z),\qquad
+  c=\begin{cases}4&z\text{ even},\\6&z\text{ odd}.\end{cases}
+\]
+Without such a crossing, induction gives those lower bounds at every
+index from 8 to \(n\). An odd prime inherits the even bound and rounds
+up to a multiple of three. At the first failure every odd prime deletion
+leaves an index below eight. The greedy rule excludes the remaining
+possibilities of a power of two, twice a prime, or four times a prime.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3146,6 +3161,7 @@ build_a211384 TriNine TriCross
 build_a211384 UniversalGraph UniversalEven UniversalOdd UniversalPair
 build_a211384 UniversalTree UniversalCert UniversalJump
 build_a211384 DilationExchange DilationSeparated DilationSharp
+build_a211384 TriOnly
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
