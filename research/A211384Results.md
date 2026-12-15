@@ -901,6 +901,13 @@ applies the restrictions to the start n of the interval at an exact
 square with equal endpoint quotients and j≥14. Here p<n≤pj and
 n=2r implies 4r<p². Other starting indices remain possible.
 
+For any n≥8 where the doubling quotient falls from a value above two
+to two, [ProngSharp](A211384ProngSharp.lean) shows that 3 divides M(n).
+If the preceding quotient is at least four, then a(n)=M(n).
+The other possibility a(n)=2M(n) requires a preceding quotient of
+exactly three and M(n)≤a(n−1)<4M(n)/3. Indeed, greedy minimality
+gives the lower bound and a(2n−2)<a(2n)=4M(n) gives the upper bound.
+
 ### Where the factors of a large jump enter
 
 For x positive put m(i)=a(i)/gcd(a(i),x) and
@@ -1994,6 +2001,7 @@ build_a211384 JumpSource JumpNeighbors JumpDivisor JumpBudget JumpEndpoint JumpP
 build_a211384 ProngQuotient ProngTail ProngDrop ProngHalf ProngShort ProngConstant ProngBracket ProngGap ProngException ProngQuartic ProngInterior ProngPreceding ProngCrowd ProngNear ProngMirror ProngThreeSteps ProngPair ProngMidpoint ProngSplit
 build_a211384 ProngClimb ProngEntry ProngFall ProngStart ProngTwice
 build_a211384 ProngThree ProngSix ProngSixGap ProngFinal
+build_a211384 ProngSharp
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
