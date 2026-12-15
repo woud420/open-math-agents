@@ -581,6 +581,23 @@ is one. [GreedyLocalDescent](A211384GreedyLocalDescent.lean) gives
 strict descent for d composite and d≥26 with the two differences
 replaced by their greedy upper bounds. This size condition can fail.
 
+### Descent from the product of two increments
+
+Let \(x,y\) divide a bad \(n\), with \(2\le x\le y\), \(xy\le n\)
+and \(y\ge26\) composite. Write \(X=a(x)\), \(Y=a(y)\), \(D,E\)
+for their increments, \(C=\gcd(X,Y)\) and \(H=a(n)/\mathrm{lcm}(X,Y)\).
+Take any common divisor \(b\) of the three predecessor terms at
+\(x-1,y-1,n-1\). One always has the choice \(b=1\).
+
+Under \(DEH<C+b\), either \(y\) is an earlier bad index or all four
+bounds \(EX\le Y\), \(CE<Y\), \(DE^2<Y\), \(bDE<X\) hold.
+For \(E\ge2\) the term \(Y\) also has coprime divisors \(u\ge E\)
+and \(v>E\). In particular, for \(x\ge3\), the sufficient condition
+\(M(x)M(y)H<C+b\) gives descent when \(Y<2X\) or \(Y\) is a prime
+power. The prime power test also works with \(x>y\).
+These tests require no divisibility relations among the three indices
+\(x-1,y-1,n-1\). See `short_restrictions`, `small_product_split`, `near_descent` and `power_corner_descent`.
+
 ### Consecutive term quotients force consecutive index quotients
 
 Let n be bad and 2≤p<q, with no primality assumption.
@@ -2456,6 +2473,7 @@ build_a211384 ScaleAmplification ScaleFirst ScalePowerProduct ScalePowerOffset
 build_a211384 ScaleOffsetJump ScaleSeparated
 build_a211384 GlobalPrimes GlobalShort GlobalSix
 build_a211384 GlobalBounds GlobalTight GlobalDeficit
+build_a211384 GlobalCorners GlobalObstruction GlobalSmallProduct GlobalSplit
 build_a211384 EdgeGrid EdgeMarks EdgeFinite
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
