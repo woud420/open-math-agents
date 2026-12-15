@@ -1323,6 +1323,25 @@ primes \(m<t,\ 3t\le4m-2\) satisfying one of the following.
 * \(U\) is prime, \(t\equiv1\bmod4\), and either \(Q_2(U)=6\)
   or both \(Q_2(U)=3\) and \(3t-2\) is prime.
 
+### A later prime test and a forced lcm before a bad double
+
+[EdgeTailChain](A211384EdgeTailChain.lean) gives a further test for
+\(T=7\). Once \(Q_2(U)=3\) at an interior point with \(U\)
+as above, each prime \(U<p<2m\) has \(2p-1\) prime
+and \(p\equiv1\bmod3\).
+
+Separately, suppose only that \(d\ge3\), \(2d\) is bad,
+\(Q_2(d)=2\) and \(a(d)=2a(d-1)+1\). Then
+[EdgeReset](A211384EdgeReset.lean) gives
+\[
+ d\equiv10\bmod12,\quad a(d-1)\equiv4\bmod12,\quad
+ a(2d-1)=M(2d-1)=4a(d-1)+1.
+\]
+Indeed \(M(2d-1)>a(d-1)\), so the multiplier is less than four.
+The term is coprime to six, forcing multiplier one.
+Also \(d>5000000\), and \(d-1,d\) have prime factors above 97 and
+163 respectively. These statements require no alignment or minimality.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2834,6 +2853,7 @@ build_a211384 EdgeBertrand EdgeThreePrimes EdgeTripleBound EdgeSeven
 build_a211384 EdgeShortPrime EdgeStable EdgeAvoid EdgeRatio
 build_a211384 EdgeAP EdgeTriplesLow EdgeTriplesHigh EdgeNine
 build_a211384 EdgeTail EdgeTailPrime EdgeTailCount
+build_a211384 EdgeTailChain EdgeReset
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
