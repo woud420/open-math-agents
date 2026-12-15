@@ -984,6 +984,20 @@ With \(Q_2(d)=2\), writing \(C\) for the carry at scale two,
 \(C/g\). The carry at scale four is \(2JC\) for a divisor \(J\)
 of \(R/g\) coprime to \(T\). See `half_margin`, `power_pair`, `edge_carry` and `power_step`.
 
+### When the predecessor is prime
+
+In the remaining doubled configuration \(d=2m\) with \(m\ge13\),
+suppose \(2m-1\) is prime, \(Q_2(2m-1)=3\) and \(Q_2(2m)=2\).
+Then \(m\equiv1\bmod 6\), \(9\mid a(2m-2)\), and
+\(a(2m)\equiv3\bmod18\). For each \(s\mid m\), \(a(2s)\)
+is odd and \(9\nmid a(4s)\).
+[EdgePairCheck](A211384EdgePairCheck.lean) checks the resulting
+restrictions on individual prime divisors and pairs. Under the hypotheses
+of `double_edge`, if \(d-1\) is prime, \(m\) must have a prime
+factor above 772. Thus when all factors of \(m\) are at most 772,
+[smooth_descent](A211384EdgeDescent.lean) proves there is a smaller
+bad index.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2475,6 +2489,7 @@ build_a211384 GlobalPrimes GlobalShort GlobalSix
 build_a211384 GlobalBounds GlobalTight GlobalDeficit
 build_a211384 GlobalCorners GlobalObstruction GlobalSmallProduct GlobalSplit
 build_a211384 EdgeGrid EdgeMarks EdgeFinite
+build_a211384 EdgePrime EdgeExchange EdgePairCheck EdgePairLarge EdgeDescent
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
