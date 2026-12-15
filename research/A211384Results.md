@@ -798,6 +798,51 @@ Outside the same exception, `even_strong` allows z²+1≤37X instead.
 This argument uses the product of the m offsets above p² in place
 of the single increase w. The large-increase cases remain open.
 
+### Half-interval tests for unrestricted prime-square terms
+
+Suppose p=2j+1 is prime and p² is bad. Set X=a(p), Y=X−1, F=a(j),
+K=Y/F, B=a(p²−1)=Y(XH+1) and C=a(p(p−1))=YXc. For d<e with
+p∣d∣p(p−1) and p−1∣e∣p²−1, let u=C/a(d), v=B/a(e).
+[ProngQuotient](A211384ProngQuotient.lean) gives v(a(e)−a(d))=Y+XL,
+where gcd(Y,v a(d)/X) divides L. If L=0 then u=v divides both Y and
+H+1 and C+X=a(p²).
+
+Take d=pj and e=d+j. Now u and v are the doubling quotients at d
+and e. [ProngHalf](A211384ProngHalf.lean) gives three possibilities.
+
+* u=v divides c gcd(K,H+1).
+* B−C>a(e).
+* At some d<i≤e the doubling quotient falls to v and stays there.
+  Then H(a(i)−a(i−1))>F², H M(i)>F² and a(i)≤v M(i).
+
+If H≢2 modulo 3 and B−C≤a(e), every r in [d,e] with 3∤a(r) forces a
+drop after r, followed by a prime-free interval ending at e. This
+applies in particular to prime r. See [ProngDrop](A211384ProngDrop.lean).
+
+Suppose **C+X=a(p²)**. Then [ProngShort](A211384ProngShort.lean)
+excludes the second possibility. If u=v, [ProngConstant](A211384ProngConstant.lean)
+gives v∣gcd(K,H+1), v(a(e)−a(d))=Y and a(2i)=v a(i) throughout [d,e].
+
+Suppose instead u≠v, j≥25, H(a(e)−a(d))≤2F² and a(e)−a(d)≤Y.
+[ProngBracket](A211384ProngBracket.lean) forces a(d)=FX, a(e)=Y(F+1)
+and **u=v+1=KH=F+H+2**. [ProngInterior](A211384ProngInterior.lean)
+puts every interior term within strictly less than K of an endpoint.
+
+* [ProngPreceding](A211384ProngPreceding.lean) uses the term at
+  e−4=(p+3)(j−1) to exclude prime j. [ProngCrowd](A211384ProngCrowd.lean)
+  gives a(r)<K whenever 0<r<j and either r∣j or 3r≤j.
+* For composite j+1, [ProngQuartic](A211384ProngQuartic.lean) gives
+  descent to j+1, or (H,a(j+1)−F)=(1,3) or (2,4), or a(j+1)≤M(j+1)⁴.
+  [ProngMirror](A211384ProngMirror.lean) uses both j−1 and j+2 at e−4.
+  Combining the estimates, [ProngThreeSteps](A211384ProngThreeSteps.lean)
+  proves **descent to j+1 or a(j−1)≤(a(j+2)−a(j−1))⁴**, including the
+  exceptional pairs. Thus a bound on M(j)+M(j+1)+M(j+2) suffices.
+* For prime j+1 let L=a(p+1)/a(j+1). [ProngMidpoint](A211384ProngMidpoint.lean)
+  studies d+j/2. [ProngSplit](A211384ProngSplit.lean) leaves L=K, or
+  L=K+1 with either K=H and a(j/2)∣K−2 or K=2H+1 and a(j/2)∣K−3.
+
+The estimates leave the constant quotient case and large jumps open.
+
 ### Where the factors of a large jump enter
 
 For x positive put m(i)=a(i)/gcd(a(i),x) and
@@ -1888,6 +1933,7 @@ build_a211384 GreedyStride GreedyRisePair GreedyRiseRoot GreedyRiseSquare Greedy
   GreedyRiseSmall GreedyRiseFilter GreedyRiseRigidity GreedyRiseException \
   GreedyRiseBound GreedyRiseNeighbor GreedyRiseWidth GreedyRisePrevious
 build_a211384 JumpSource JumpNeighbors JumpDivisor JumpBudget JumpEndpoint JumpPrecursor JumpLeft JumpShort
+build_a211384 ProngQuotient ProngTail ProngDrop ProngHalf ProngShort ProngConstant ProngBracket ProngGap ProngException ProngQuartic ProngInterior ProngPreceding ProngCrowd ProngNear ProngMirror ProngThreeSteps ProngPair ProngMidpoint ProngSplit
 build_a211384 GreedyStreamMod GreedyStreamRun GreedyStreamCheck
 ```
 
