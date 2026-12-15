@@ -844,6 +844,29 @@ forces \(z=y-1\) and descent to \(y\).
 As the conjecture is certified in this range, this strict inequality
 is impossible.
 
+### Two smaller composite indices without alignment
+
+Let \(J(i)=a(i)-a(i-1)\), \(P=J(x)J(y)\), \(x\ge2\),
+\(y\ge26\) composite and \(xy\le n\).
+If \(Pa(n)\le a(x)a(y)\), [drop_or_descent](A211384ScaleDilationDescent.lean)
+gives descent to \(y\) or a pair of smaller composite indices
+\(u<x,v<y\) with all of the following properties.
+
+* \(P>1\), \(Pa(uv)<a(u)a(v)\), and \(J(u),J(v)>P\).
+  The pair minimizes the sum of indices in its rectangle at this fixed
+  threshold.
+* \(Q_v(u)<Q_v(i)\) for every \(0<i<u\), and likewise with the
+  roles reversed.
+* For **every** \(u=md\) with \(m\ge2\), \(Q_m(dv)<Q_m(d)\)
+  and \(\gcd(Q_m(d),Q_v(d))>1\). The same holds for \(v\).
+* Both greedy multipliers \(a(u)/M(u)\), \(a(v)/M(v)\) are
+  smaller than \(C=\gcd(a(u),a(v))\), and \(a(u)\le(J(u)-P)C\)
+  with the symmetric bound for \(v\).
+
+The theorem `corner_drop` gives the same conclusion under the strict
+inequality of the preceding product test at any \(y\ge26\) composite.
+A smaller pair of indices need not supply a smaller bad index.
+
 ### Uniform growth of quotient differences
 
 Let 0<p≤q, d=k−l and a(lq)≤a(kp)+1. For any fixed A and r, and all
@@ -2715,6 +2738,7 @@ build_a211384 GlobalUnbalanced
 build_a211384 ScaleLucas ScaleWitnesses ScaleScan ScaleAny ScaleEvery
 build_a211384 ScaleJoint ScaleJointDefect ScaleRapid
 build_a211384 ScaleLongWitnesses ScaleLongScan ScaleLongEvery ScaleFree
+build_a211384 ScaleSpan ScaleRecord ScaleSurge ScaleThreshold ScaleDilations ScaleMinima ScaleFork ScaleDilationDescent
 build_a211384 GlobalTables GlobalOddSupport GlobalTotient GlobalFinite GlobalNeighbour GlobalPair GlobalDivisors GlobalSharper
 build_a211384 GlobalOdd113 GlobalEven113 GlobalFiltered GlobalOddReduce GlobalEvenBound GlobalSmallCycle GlobalOnly109 GlobalMixed113 GlobalFinite113 GlobalNeighbour113 GlobalPairCore GlobalPair113
 build_a211384 GlobalSieve GlobalOrbit GlobalOrbitUse GlobalOdd131 GlobalShape137 GlobalData91 GlobalRows7x127 GlobalRows17x127 GlobalRows67x127 GlobalRows97x127 GlobalRows103x127 GlobalRows721x127 GlobalRows1751x127 GlobalTab35 GlobalRows17x73 GlobalRows41x73 GlobalRows113x109 GlobalTab1547 GlobalRows101x59 GlobalFamilies137 GlobalSieveFast GlobalSeal91 GlobalFinite137 GlobalNeighbour137 GlobalPure137 GlobalDown137 GlobalMixed137 GlobalPair137
