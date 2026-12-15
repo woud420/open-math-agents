@@ -1600,6 +1600,26 @@ factorizations with repetitions. [UniversalCert](A211384UniversalCert.lean)
 tests their predecessors, and [UniversalJump](A211384UniversalJump.lean)
 applies the unaligned jump bound.
 
+### Reassigning factors at the least product
+
+Let \(P>1\) be the product of the jumps at \(x,y\ge2\), with
+\(xy\le n\) and \(P a(xy)\le a(x)a(y)\).
+There exist \(m,d,v\) with \(m\) an odd prime or four,
+\(d\ge2,\ md\le v,\ mdv<n\), and
+\[
+  Q_m(v)<Q_m(d),\qquad Q_d(v)<Q_d(m).
+\]
+[DilationExchange](A211384DilationExchange.lean) minimizes \(uv\)
+at the strict inequality \(P a(uv)<a(u)a(v)\), breaking ties by \(u\).
+Moving any factor \(m>1\) from \(u\) to \(v\) proves the first inequality
+for \(d=u/m\), and interchanging \(m,d\) proves the second.
+[DilationSharp](A211384DilationSharp.lean) chooses \(m\) and proves
+descent under the earlier product-of-increments test if no such
+simultaneous decrease occurs. Only terms before \(n/2\) are needed
+to test those two inequalities. [DilationSeparated](A211384DilationSeparated.lean)
+also gives a prime scale \(p\) and \(b,c\) with \(pb\le c,\ pb^3\le c^2\)
+and \(Q_p(c)<Q_p(b)\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3125,6 +3145,7 @@ build_a211384 TriBudget TriPowers
 build_a211384 TriNine TriCross
 build_a211384 UniversalGraph UniversalEven UniversalOdd UniversalPair
 build_a211384 UniversalTree UniversalCert UniversalJump
+build_a211384 DilationExchange DilationSeparated DilationSharp
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
