@@ -1290,6 +1290,24 @@ As \(3\mid a(3t-1)\), the latter identity forces
 At \(u=(3t-1)/2\), [EdgeRatio](A211384EdgeRatio.lean) gives
 \(3\le Q_2(u)\le7\), with only 3 and 6 possible for prime \(u\).
 
+### Excluding seven up to a 128-bit half index
+
+[EdgeAP](A211384EdgeAP.lean) checks triples of primes \(r<s<t\)
+with \(t\equiv11\bmod16\). A row starting at \(L\) certifies all
+\(L\le m<r\) at once, since \(3t+2\le4L\). The next row starts at \(r\).
+[EdgeTriplesLow](A211384EdgeTriplesLow.lean) and
+[EdgeTriplesHigh](A211384EdgeTriplesHigh.lean) certify all 259 rows
+with Lucas witnesses for the three primes in each row. The kernel checks
+coverage from 2250000 through \(2^{128}\).
+
+In the setting of the seven bound, [EdgeNine](A211384EdgeNine.lean)
+therefore proves \(Q_2(m)\ge9\) and \(Q_3(m)\ge12\) for
+\(m\le2^{128}\). If \(2m-1\) is prime, \(a(2m)\equiv3\bmod18\)
+also excludes nine, giving \(Q_2(m)\ge11\). The theorem
+`small_half_descent` applies these tests to an aligned small rise with
+\(d\le 2^{129}\). The bound on \(m\) is specific to the prime coverage.
+These tests leave larger quotients open.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2799,6 +2817,7 @@ build_a211384 EdgeGlobal EdgeLinear
 build_a211384 EdgeFollow EdgeCongruence EdgeSemi EdgeTriple
 build_a211384 EdgeBertrand EdgeThreePrimes EdgeTripleBound EdgeSeven
 build_a211384 EdgeShortPrime EdgeStable EdgeAvoid EdgeRatio
+build_a211384 EdgeAP EdgeTriplesLow EdgeTriplesHigh EdgeNine
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
