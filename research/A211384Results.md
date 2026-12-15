@@ -645,6 +645,12 @@ gives a(ri)=a(r)a(i) throughout (p−1)y≤i≤py whenever rpy divides n,
 r<p and p is prime. If r is prime and there is a prime i strictly inside
 this interval with r−1 dividing i−1, then ri is a smaller bad index.
 
+[GlobalTwenty](A211384GlobalTwenty.lean) proves 66a(x)≤a(20x) for
+every positive x. [GlobalAmplify](A211384GlobalAmplify.lean) improves
+the forward inequality to d^186<6^186(U−V)^133 and gives **U−V>d
+for d≥180**. More generally any inequality C a(x)≤a(sx) valid for
+every positive x with s≥1 gives U−V>C for d≥3s.
+
 ### Uniform growth of quotient differences
 
 Let 0<p≤q, d=k−l and a(lq)≤a(kp)+1. For any fixed A and r, and all
@@ -2194,6 +2200,7 @@ build_a211384 AdjacentWidth AdjacentAlign AdjacentPack AdjacentGap AdjacentAny \
 build_a211384 AdjacentRound AdjacentLarge AdjacentProduct
 build_a211384 GlobalTriple GlobalLink GlobalFull GlobalPlateau
 build_a211384 GlobalTransfer GlobalModulus
+build_a211384 GlobalTwenty GlobalAmplify
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
