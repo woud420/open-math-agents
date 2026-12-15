@@ -1556,6 +1556,21 @@ one must have \(q>2^{126},\ Q_2(4q)=6,\ Q_2(8q-1)=3\),
 \(M(8q)=3a(4q)\) and \(18\nmid a(4q)\).
 These bounds use neither alignment nor a residue of the rise.
 
+### The two primes can be required to differ
+
+[TriNine](A211384TriNine.lean) and [TriCross](A211384TriCross.lean)
+show that if \(n\ge7,\ Q_2(n)=2\) and there is no bad index below
+\(2n\), a prime \(q\) and an integer \(z\) must satisfy one of
+
+* \(q\ne2,\ z\ge7,\ qz\le n,\ Q_2(qz)=2<3\le Q_2(z)\),
+* \(q\ne3,\ z\ge6,\ 2qz\le n,\ Q_3(qz)<9\le Q_3(z)\),
+* \(q\ne3,\ z\ge7,\ 3\nmid z,\ 2qz\le n,\ Q_3(qz)<12\le Q_3(z)\).
+
+In the absence of the last two alternatives, \(Q_3(t)\ge9\)
+for \(6\le t\le n/2\), with a bound of twelve if \(3\nmid t\).
+The prime induction step uses \(4\mid a(3i)\) at two consecutive
+arguments with coprime terms. The three alternatives stay open.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3078,6 +3093,7 @@ build_a211384 EdgeSevenFour
 build_a211384 TriEight TriFour
 build_a211384 TriSeed TriDrop
 build_a211384 TriBudget TriPowers
+build_a211384 TriNine TriCross
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
