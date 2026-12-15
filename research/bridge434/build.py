@@ -34,6 +34,7 @@ def main():
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('targets', nargs='*', default=['A211384BridgeCubic',
                         'A211384BridgeSource', 'A211384SixthNorm',
+                        'A211384ScaleCount', 'A211384ScaleOpposite',
                         'A211384ABCPairs', 'A211384BoxHalfBound',
                         'A211384ABCPellChain', 'A211384ABCPellFive',
                         'A211384BridgeEarly', 'A211384ABCPellConclusion',

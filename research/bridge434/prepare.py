@@ -183,6 +183,35 @@ end A211384Research"""),
         yield m, s
 
 
+SCALE_BLOCKS = [
+    ("Step", "def Bad", "def Earlier"),
+    ("Even", "def mult", "theorem mult_lower"),
+    ("Missing", "def missing", "theorem missing_pos"),
+    ("CrossLift", "theorem cross_lift", "#print"),
+    ("MixedStep", "theorem quotient_floor", "#print"),
+    ("MixedChain", "def surplus", "#print"),
+    ("MixedPerm", "theorem lower_split", "#print"),
+    ("MixedDescent", "theorem short_product", "theorem mixed_descent"),
+    ("MixedPrimes", "def pack", "theorem primeLinks_pair"),
+    ("MixedSplit", "theorem primeLinks_split", "#print"),
+    ("MixedJump", "theorem Tight.prime", "theorem Tight.jump"),
+]
+
+
+def scale_minimal(sources):
+    """Share the existing greedy proofs with the analytic estimates."""
+    yield """import A211384ABCSequence
+namespace A211384Greedy
+open OMA.S_oeis_a211384 OMA.R_oeis_a211384_R1_H1_R1 A211384ABC
+set_option maxHeartbeats 2000000
+"""
+    for suffix, start, end in SCALE_BLOCKS:
+        source = (sources / f"A211384Greedy{suffix}.lean").read_text()
+        first = source.index(start)
+        yield source[first : source.index(end, first)]
+    yield "end A211384Greedy\n"
+
+
 def main():
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
@@ -194,6 +223,10 @@ def main():
     modules = dict(backport(args.mathlib))
     modules.update(growth(args.sources))
     modules.update(low(args.sources))
+    modules['A211384ScaleMinimal'] = ''.join(scale_minimal(args.sources))
+    for suffix in ('Gap', 'Tight', 'Rough', 'Count', 'Opposite'):
+        name = 'A211384Scale' + suffix
+        modules[name] = (args.sources / (name + '.lean')).read_text()
     for suffix in ('Square', 'Scaled', 'Cube', 'Split', 'Twist', 'Gap', 'Count', 'Interval',
                    'Error', 'Auxiliary', 'Depressed', 'Norm'):
         name = 'A211384Sixth' + suffix

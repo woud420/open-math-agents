@@ -713,6 +713,22 @@ factor exceeding 53 in every tight counterexample, without using the
 executable check. Otherwise the prime exceeding 47 must be 53, so
 52 divides n−1 and the stronger bound for 4 dividing n−1 applies.
 
+[ScaleGap](A211384ScaleGap.lean) proves a separation bound. For all
+sufficiently large r and all 0<s≤b, if a(rs)≤a(r)² and
+a(rs)−a(rs−b)≤a(r), then s^401<r^400. This applies to **every**
+prime p and integer b with pb dividing a sufficiently large tight n.
+Here r=max(p,b) and s=min(p,b), by [ScaleTight](A211384ScaleTight.lean)
+and [ScaleRough](A211384ScaleRough.lean). In particular n is squarefree,
+each p satisfies p^801<n^400, and the least prime factor tends to
+infinity along any unbounded family. [ScaleCount](A211384ScaleCount.lean)
+bounds the number of factors by 278(⌊log₂⌊log₂ n⌋⌋+1).
+
+[ScaleOpposite](A211384ScaleOpposite.lean) applies the same estimate to
+a unit step at n=kp, n−1=(k−1)q for primes p,q with k≥2.
+If a(n)/a(p)=a(n−1)/a(q)+1 and p is sufficiently large, then
+k^401<p^400 and p<(q−p)^401. These results use the Lean 4.34.1
+[bridge](bridge434/README.md).
+
 ### Descent to an aligned prime square
 
 For k,d≥2 put R(k,d)=(a(kd)−a((k−1)d))/a(d). At a bad kd, the

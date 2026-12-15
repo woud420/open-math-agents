@@ -4,6 +4,12 @@ The bridge uses one definition of the sequence for the analytic growth
 and effective abc proofs. At any sufficiently large prime p with a unit
 step at p², set A = a(p²), B = A−1, X = a(p), and Y = a(p−1).
 
+* [ScaleCount](../A211384ScaleCount.lean) bounds the number of prime factors
+  of a sufficiently large tight index by 278(⌊log₂⌊log₂ n⌋⌋+1).
+  [ScaleOpposite](../A211384ScaleOpposite.lean) gives k^401 < p^400
+  when n=kp, n−1=(k−1)q have consecutive term quotients at primes p,q,
+  for sufficiently large p and k≥2. The preparation script extracts
+  the needed greedy lemmas into A211384ScaleMinimal.
 * [A211384Bridge](A211384Bridge.lean) proves X² < A and A < M¹⁰⁰, where
   M is the product of distinct primes outside XY of multiplicity 1 to 6
   in AB. It locates a large such prime in a rounding multiplier.
