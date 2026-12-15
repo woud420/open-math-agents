@@ -1466,6 +1466,32 @@ under the same index and divisibility conditions. This uses no bound
 on the actual increases and no alignment of the predecessor indices.
 The necessary common divisors need not exist at the required size.
 
+### A single difference and an unbounded rise
+
+Suppose \(n=kd\) is bad with \(k\ge2,\ d\ge26,\ Q_2(d)=2\).
+Set \(X=a(d),\ Y=a(d-1),\ D=a(kd-1)-a((k-1)d)\),
+and \(W=(a(kd)-a((k-1)d))/X\). Take \(w\in\{0,1,2\}\).
+
+* Assume \(Y\mid D,\ W\equiv w\pmod Y\), and either \(2X\le5Y\)
+  or \(Y\) even and \(X\le3Y\). Then \(w=1,\ X=M(d)=2Y+1\),
+  \(Q_2(d-1)=3\), and \(d\) is even. [EdgeReduced](A211384EdgeReduced.lean)
+  uses \(XW=D+1\) and the strict inequality \(3Y<2X\).
+  If \(d-1\) is prime and \(Y\) is even,
+  [EdgeResiduePrime](A211384EdgeResiduePrime.lean) gives a smaller bad index.
+* We can weaken the congruences to \(Y\mid 2D,\ 2W\equiv2w\pmod Y\)
+  with \(2X\le5Y\). [EdgeHalfResidue](A211384EdgeHalfResidue.lean)
+  leaves only one additional possibility, \(w=2,\ 4X=7Y+2\),
+  \(Y\equiv10\pmod{12},\ Q_2(d-1)=3,\ 2\mid d,\ 3\nmid d-1\).
+
+For **every semiprime \(d\)** in the first case there is a smaller
+bad index. Indeed \(d=2m\) with \(m\) prime. The exceptional identity
+and \(Q_2(d-1)=3\) would force \(Q_2(m)\ge7\) by minimality,
+whereas [ProngTwice](A211384ProngTwice.lean) gives \(Q_2(m)\in\{3,6\}\).
+See [EdgeResidueDescent](A211384EdgeResidueDescent.lean) and
+[EdgeResidueFull](A211384EdgeResidueFull.lean). The same conclusion
+holds for the weaker congruences when the additional possibility is
+excluded. Neither test requires \(d-1\mid kd-1\) or a bound on \(W\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2983,6 +3009,7 @@ build_a211384 EdgeJumpSum EdgeMixedCost EdgeJumpRange EdgeJumpProduct EdgeCostEx
 build_a211384 EdgeFourth EdgeSemiReset EdgeSemiGcd EdgeSemiTable EdgeSemiClosed
 build_a211384 EdgeUniversalReset EdgeUnaligned
 build_a211384 GreedyDisjoint GreedyReduced GreedyBlockResidue
+build_a211384 EdgeReduced EdgeHalfResidue EdgeResiduePrime EdgeResidueDescent EdgeResidueFull
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
