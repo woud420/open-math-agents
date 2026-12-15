@@ -1273,6 +1273,23 @@ See [EdgeTripleBound](A211384EdgeTripleBound.lean).
 [EdgeThreePrimes](A211384EdgeThreePrimes.lean) also gives at least
 201 primes in \((m,4m/3)\) for \(m\ge2250000\).
 
+### Local consequences of a half-index quotient of seven
+
+Continue with \(T=7\). For each prime \(t\) satisfying \(m<t\)
+and \(3t\le4m-2\), [EdgeShortPrime](A211384EdgeShortPrime.lean)
+gives \(Q_2(t)=6\) and \(7a(m)<6a(t)<8a(m)\).
+If there are two earlier primes between \(m\) and \(t\), then
+[EdgeStable](A211384EdgeStable.lean) gives
+\[
+ Q_2(t-1)=Q_2(t)=6,\qquad Q_3(t-1)=Q_3(t)=8.
+\]
+As \(3\mid a(3t-1)\), the latter identity forces
+\(a(3t-1)-8a(t-1)\in\{3,6\}\). In particular \(4\nmid a(3t-1)\).
+[EdgeAvoid](A211384EdgeAvoid.lean) excludes \(t\) in the classes
+\(11\bmod16,\ 19\bmod28,\ 33\bmod49,\ 35\bmod52\).
+At \(u=(3t-1)/2\), [EdgeRatio](A211384EdgeRatio.lean) gives
+\(3\le Q_2(u)\le7\), with only 3 and 6 possible for prime \(u\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -2781,6 +2798,7 @@ build_a211384 EdgePrime EdgeExchange EdgePairCheck EdgePairLarge EdgeDescent
 build_a211384 EdgeGlobal EdgeLinear
 build_a211384 EdgeFollow EdgeCongruence EdgeSemi EdgeTriple
 build_a211384 EdgeBertrand EdgeThreePrimes EdgeTripleBound EdgeSeven
+build_a211384 EdgeShortPrime EdgeStable EdgeAvoid EdgeRatio
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
