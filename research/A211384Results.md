@@ -619,6 +619,17 @@ gives one unit of difference per step. [AdjacentLarge](A211384AdjacentLarge.lean
 proves that any of (k−1)³<3p+l³, k⁴≤3n or (k−l−1)(k−1)²<p suffices.
 These estimates leave part of the range pq>n open.
 
+[GlobalTriple](A211384GlobalTriple.lean) proves 4a(x)≤a(3x) for every
+positive x. Using [GlobalLink](A211384GlobalLink.lean) and
+[GlobalFull](A211384GlobalFull.lean), at **any** bad index in the forward
+orientation with d=k−l one gets d^82<9^82(U−V)^65. In particular
+U−V>4^r if d≥3^(r+1), and U−V>d if d≥729. No primality is required.
+
+At a tight n as defined below, [GlobalPlateau](A211384GlobalPlateau.lean)
+gives a(ri)=a(r)a(i) throughout (p−1)y≤i≤py whenever rpy divides n,
+r<p and p is prime. If r is prime and there is a prime i strictly inside
+this interval with r−1 dividing i−1, then ri is a smaller bad index.
+
 ### Composite bases
 
 [GreedyWindowCheck](A211384GreedyWindowCheck.lean) tests pairs i,j
@@ -2074,6 +2085,7 @@ build_a211384 AdjacentWidth AdjacentAlign AdjacentPack AdjacentGap AdjacentAny \
   AdjacentReverse AdjacentSquare ScaleTransfer ScaleReverse AdjacentBoth \
   AdjacentPlateau AdjacentAvoid AdjacentTable
 build_a211384 AdjacentRound AdjacentLarge AdjacentProduct
+build_a211384 GlobalTriple GlobalLink GlobalFull GlobalPlateau
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
