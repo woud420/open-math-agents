@@ -1521,6 +1521,24 @@ all divide \(2a(2q)\). Thus **a fall at \(4q\) implies a bad index
 strictly below \(8q\)** by [TriFour](A211384TriFour.lean).
 This requires neither a residue bound nor alignment.
 
+### A strict decrease at scale two or three
+
+For every \(n\ge7\) with \(Q_2(n)=2\), there are \(p\in\{2,3\}\),
+a prime \(q\) with \(p,q\) not both two, and \(z>1\) such that
+\[
+  pqz\le2n,\qquad Q_p(qz)<Q_p(z).
+\]
+This applies even inside an interval of quotient two. It requires no
+unit step and no restriction on the number of prime factors of \(n\).
+
+Under the negation of this conclusion, [TriSeed](A211384TriSeed.lean)
+propagates \(Q_3(i)\ge12\) by induction for \(7\le i,\ 3i\le2n\).
+[TriDrop](A211384TriDrop.lean) uses a least index with doubling
+quotient two. Removing an odd prime factor must leave at most six,
+and the only remaining case is twice a prime \(r\).
+Here \(Q_2(r)\le6\) gives \(a(3r)<a(4r)\le12a(r)\), a contradiction.
+A strict decrease of the displayed kind has not been excluded in general.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3041,6 +3059,7 @@ build_a211384 GreedyDisjoint GreedyReduced GreedyBlockResidue
 build_a211384 EdgeReduced EdgeHalfResidue EdgeResiduePrime EdgeResidueDescent EdgeResidueFull
 build_a211384 EdgeSevenFour
 build_a211384 TriEight TriFour
+build_a211384 TriSeed TriDrop
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
