@@ -2281,6 +2281,33 @@ suffices for descent below \(2n\) with no cutoffs on \(p,m\).
 These are conditional tests. The recovery identity alone supplies
 no upper bound for \(L_j\). See `ShortAnyJump`.
 
+### What simultaneous recovery can detect at three primes
+
+For \(n=pqr\) with primes \(p,q,r\), [TripleTest](A211384TripleTest.lean)
+gives an exact criterion for \(Q_2(n)=2\). It requires
+\[
+  a(2pq),a(2pr),a(2qr)\mid 2a(n),\qquad a(2n-1)<2a(n).
+\]
+The three divisibilities ensure that \(2a(n)\) is an allowed multiple
+at \(2n\). The strict inequality ensures that it is still available.
+An analogous equivalence holds using all prime deletions at every \(n\ge3\).
+
+[TripleLocal](A211384TripleLocal.lean) proves all the recovery identities
+for a proposed value \(V\) just from
+\(a(k(n/p))\mid VRM(n)\) for every prime \(p\mid n\). In particular
+recovery with \(V=2\) cannot by itself detect a failure of the inequality
+at \(2n-1\).
+
+At \(n=78=2\cdot3\cdot13\), we have \(a(n)=14400=2M(n)\),
+\(3a(77)<2a(78)\), and all three divisibilities hold. For **every**
+exponent \(j\), the recovered quotients \(2L_j\) at \(p=2,3,13\) are
+\(18,64,1200\) respectively. All three exceed \(2p^2\).
+Yet \(a(100)>2a(78)\) and \(Q_2(78)=34\).
+[TripleBarrier](A211384TripleBarrier.lean) checks this with the kernel.
+Thus a proof by these local tests needs an additional condition, such
+as control of the preceding quotient, or an argument excluding such
+configurations at large indices. This example is not a drop to two.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3836,6 +3863,7 @@ build_a211384 ShortBinary APPowerBest APPowerCut ShortSquareBase ShortSquareAll 
 build_a211384 ShortLowerTerms ShortExactCut
 build_a211384 ShortBinaryHigh ShortBinaryTwo UniversalSquareRise
 build_a211384 ShortAnyJump
+build_a211384 TripleTest TripleLocal TripleBarrier
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
