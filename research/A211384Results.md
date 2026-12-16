@@ -2664,6 +2664,41 @@ At \(6r\), [SuperTripleSixth](A211384SuperTripleSixth.lean)
 gives \(BQ_3(3r)<Q_3(r)\) or **both** \(BQ_2(5r)<Q_2(r)\)
 and \(BQ_5(5s)<Q_5(s)\) for every \(2r/5\le s<12r/25\).
 
+### An absolute bound of seven for the two prime scales
+
+Fix **any** primes \(p<q\) and \(B\ge1\). For all sufficiently large
+primes \(r\), a drop at \(n=pqr\) requires
+\[
+ x,y\ \text{prime},\quad x\le y,\quad 3\le y\le7,\quad
+ r\le3d,\quad xyd<2n,\quad B Q_x(yd)<Q_x(d),\quad B Q_y(xd)<Q_y(d).
+\]
+Thus there are only **nine unordered pairs** to consider.
+Except for \((p,q)=(2,5),(2,7)\) the base can be a multiple of \(r\).
+[SuperTripleSeven](A211384SuperTripleSeven.lean) also covers
+\(a(2n)\le G M(n)\) for any fixed \(G\). The lower cutoff for \(r\)
+may depend on \(p,q,B,G\). The bound on the scales alone does not
+exclude a drop.
+
+The finite part of the proof uses [SuperTriplePlan](A211384SuperTriplePlan.lean).
+Write \(W\) as in the earlier decrease theorem.
+Absent these nine decreases, \(W(xd)W(yd)\le W(xyd)W(d)\)
+whenever \(r\mid d,\ xyd<2n,\ x,y\) are 7-smooth and at least one is odd.
+Replace \(p\) on the upper side of the cost inequality by a 7-smooth
+\(A\ge p\). Comparing with two rows at \(ir,jr\) gives
+\[
+ W(xir)\le C W(Air),\qquad W(ujr)\le C W(Ajr).
+\]
+Choosing \(Aj\le xi,\ 2Ai<uj\) contradicts growth.
+For \(253\le p\), take \(i=5,\ j=7,\ x=u\). The constructions in
+[SuperTripleMesh](A211384SuperTripleMesh.lean) supply \(A,x\) with
+\(10A<7x,\ 5x\le9p\) and suitable factors above \(q/5,q/7\).
+
+For \(p<253\) the [finite certificates](A211384SuperTripleFinite.lean)
+cover all \(q\) by scaling the second prime's comparisons by three.
+Eleven exceptional pairs use [products of more rows](A211384SuperTripleChartMain.lean).
+The last two pairs use auxiliary bases in
+[SuperTripleTiny](A211384SuperTripleTiny.lean).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4027,6 +4062,7 @@ build_a211384 Super BoxWindows Windows
 build_a211384 SuperTripleCost SuperTripleWeight SuperTripleProduct SuperTripleIntervals SuperTripleOdd SuperTripleEven SuperTripleFive SuperTripleGrowth SuperTripleMain
 build_a211384 SuperTripleRows SuperTriplePrescribed SuperTripleMany SuperTriplePrimeBlocks SuperTripleSeveral
 build_a211384 SuperTripleFirst SuperTripleSpike SuperTripleBand SuperTripleLocal SuperTripleBands SuperTripleSixth
+build_a211384 SuperTripleChartCheck SuperTripleChartData SuperTripleChartRows SuperTripleChartMain SuperTripleTiny SuperTripleSmooth SuperTriplePlan SuperTripleScale SuperTripleCard SuperTripleBelow SuperTripleMiddle SuperTripleUpper SuperTripleFinite SuperTripleMesh SuperTripleWide SuperTripleSeven
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
