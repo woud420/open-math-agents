@@ -2726,6 +2726,40 @@ In each case there is one pair \(s,t\) of primes with \(s=2\) or \(3\),
 \(13r\le32z,\ 31z\le32z',\ stz<4qr,\ BQ_s(tz)<Q_s(z)\)
 and the symmetric and gcd bounds hold.
 
+### Uniform alternatives for all squarefree triples
+
+Set \(n=pqr,\ p<q<r\) prime and \(J=\lceil M(n)S/P\rceil\), with
+\(S=a(p)a(q)a(r),\ P=a(pq)a(pr)a(qr)\) as above. Fix **any**
+positive integers \(B,C\). For all sufficiently large \(r\), **uniformly
+in both smaller primes**, a drop at \(n\) forces at least one of the following.
+
+1. There are primes \(x,y\le7\), at least one odd, with \(r\le3d\),
+   \(xyd<2n\) and \(B Q_x(yd)<Q_x(d)\) for some \(d\).
+2. There are \(x,y,z>1\) with \(x,y\) odd, \(r\le2y,\ xyz<2n\) and
+   \(B T(x,y,z)<1\).
+3. \(p\) is odd, \(C<J\le\gcd(a(p),a(q),a(r))\) and
+   \(CB T(k,p,r)<J\) for \(k=2\) or \(3\).
+
+See [SuperTripleAllUniform](A211384SuperTripleAllUniform.lean),
+theorem `all_drop`. In particular the third case is unnecessary
+for any bounded smallest prime. These alternatives also follow from
+\(a(2n)\le G M(n)\) for any fixed \(G\), with a cutoff depending on
+\(G,B,C\). No bound on the size of earlier decreases is proved here.
+
+For odd \(p\), [SuperTripleUniform](A211384SuperTripleUniform.lean)
+uses two shifted triples. Unless one of the required estimates fails,
+\(a(3r)\le12(CB)^4G^2a(\lfloor36r/25\rfloor)\), contradicting
+growth at scale \(25/12\). The pair \((3,7)\) is handled separately
+by the earlier result with fixed small primes.
+
+For \(p=2\), [SuperTripleChainBound](A211384SuperTripleChainBound.lean)
+chooses an odd \(s\) with \(3r/4\le s,\ 2s+1<2r\) prime.
+For any odd \(t\in[q/3,3q/8]\) the estimates at \((2,t,r),(2,q,s)\)
+and \((2,q,2s+1)\) together with the scale pair \((3,3)\) at \(tr\)
+would force \(Q_2(t)\le54 B^4G^2\). Two choices of \(t\) contradict
+growth above two for large \(q\). The remaining finite set of middle
+primes uses [SuperTripleSeven](A211384SuperTripleSeven.lean).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4090,6 +4124,7 @@ build_a211384 SuperTripleCost SuperTripleWeight SuperTripleProduct SuperTripleIn
 build_a211384 SuperTripleRows SuperTriplePrescribed SuperTripleMany SuperTriplePrimeBlocks SuperTripleSeveral
 build_a211384 SuperTripleFirst SuperTripleSpike SuperTripleBand SuperTripleLocal SuperTripleBands SuperTripleSixth
 build_a211384 SuperTripleChartCheck SuperTripleChartData SuperTripleChartRows SuperTripleChartMain SuperTripleTiny SuperTripleSmooth SuperTriplePlan SuperTripleScale SuperTripleCard SuperTripleBelow SuperTripleMiddle SuperTripleUpper SuperTripleFinite SuperTripleMesh SuperTripleWide SuperTripleSeven
+build_a211384 SuperTripleTotal SuperTripleShift SuperTripleProportion SuperTripleUniform SuperTripleBinary SuperTripleChainBound SuperTripleSampling SuperTripleEvenUniform SuperTripleAllUniform
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
