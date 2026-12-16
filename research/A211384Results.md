@@ -2699,6 +2699,33 @@ Eleven exceptional pairs use [products of more rows](A211384SuperTripleChartMain
 The last two pairs use auxiliary bases in
 [SuperTripleTiny](A211384SuperTripleTiny.lean).
 
+### Two simultaneous binary decreases or a dense set of bases
+
+For odd primes \(q<r\) with \(Q_2(2qr)=2\),
+[GrowthTripleBoth](A211384GrowthTripleBoth.lean) gives an earlier
+prime-scale decrease other than \((2,2)\), or \(T(3,x,y)<1\) for
+odd \(x,y>1,\ 3xy<4qr\), or all four inequalities
+\[
+ 2qr>3125000000000,\quad q>1250000,\quad
+ 72 Q_2(2q)<Q_2(q),\quad 72 Q_2(2r)<Q_2(r).
+\]
+
+The following two results instead assume a drop at \(2qr\),
+\(5\le q<r,\ 992\le r,\ B\ge1\). Set \(F=a(2q)/M(2q)\)
+and \(h=\lfloor\log_3(2q)\rfloor\).
+
+* For \(q\ge43\), [OddTripleBinaryDensity](A211384OddTripleBinaryDensity.lean)
+  uses \((4F)^5 B^{5h+7}a(2r)<a(\lfloor65r/16\rfloor)\). Set \(L=5h+6\).
+* For \(5\le q<43\), [OddTripleSmallDensity](A211384OddTripleSmallDensity.lean)
+  uses \((4F)^6 B^{15}a(i)<a(j)\) whenever \(r\le3i,\ 2849i\le1424j\).
+  Set \(L=15\).
+
+In each case there is one pair \(s,t\) of primes with \(s=2\) or \(3\),
+\(t\) odd and \(t\le2q+1\), and a set of bases \(Z\) with
+\(\lfloor r/992\rfloor\le L|Z|\). For every \(z,z'\in Z\),
+\(13r\le32z,\ 31z\le32z',\ stz<4qr,\ BQ_s(tz)<Q_s(z)\)
+and the symmetric and gcd bounds hold.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4267,6 +4294,7 @@ build_a211384 TripleRatio TripleBalance TripleTight TripleCoprime TripleCancel T
 build_a211384 OddTripleOverlap OddTripleThree OddTripleSmall OddTripleAdditive OddTriplePairs OddTripleMain OddTripleRepeat OddTripleTen OddTripleAll OddTripleWeight OddTripleCharge OddTripleLines OddTripleBand OddTripleLog OddTripleShort OddTripleLow OddTripleMany OddTripleFew OddTripleQuantitative OddTripleGcd OddTripleUniform OddTripleGrid OddTripleBands OddTripleBulk
 build_a211384 GrowthTripleWindow GrowthTripleGeometry GrowthTripleDichotomy GrowthTriplePair GrowthTripleDropBound GrowthTripleWeighted GrowthTripleCross GrowthTripleCrossBand EvenTripleThree EvenTripleTwice EvenTripleCarry EvenTripleBefore
 build_a211384 OddTripleShift OddTripleVary OddTripleRatio OddTripleList OddTripleSet OddTripleFixed OddTripleCount OddTripleDensity OddTripleBinary OddTripleEither OddTripleThird GrowthTripleBinary GrowthTripleSevere GrowthTripleBinarySeed
+build_a211384 GrowthTripleSmaller GrowthTripleBoth OddTripleFactor OddTripleSlots OddTripleFiveSlots OddTripleCrossings OddTripleBlocked OddTripleBinaryDensity OddTripleCertificate OddTripleCharts OddTripleChartLoss OddTripleChartGrowth OddTripleSmallDensity
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
