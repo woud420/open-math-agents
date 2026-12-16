@@ -2086,6 +2086,22 @@ in the progression. The earlier prime interval bound leaves over
 selects one that is steady on all nine rows, a contradiction.
 Smaller \(m\) are handled by the effective growth bound.
 
+### Prime samples in two residue classes
+
+For \(m\ge2^{127}\) the interval \(m<t<6m/5\) contains at least
+100001 primes \(t\equiv 2\pmod3\) and at least 100001 primes
+\(t\equiv 3\pmod4\), counted separately. The proofs use finite sums
+of the two real characters and checked logarithmic estimates. If
+\(6dm\le5n\), \(a(n)\le H a(m)\) and \(1\le d\), \(dH\le100000\),
+either class can therefore supply a prime with all \(d\) quotients
+constant across the step from \(t-1\) to \(t\).
+
+In class \(3\pmod4\), a constant third quotient is at least eight.
+This gives \(8a(m)<a(n)\) for \(18m\le5n,\ m\ge2^{127}\).
+In particular \(Q_4(m)\ge9\) for **every** \(m\ge200\), using the
+finite-range inequality below the threshold. This last statement
+needs no hypothesis about earlier bad indices.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3632,6 +3648,7 @@ build_a211384 TenthTerms TenthWeigh TenthData TenthBatch0 TenthBatch1000 TenthBa
 build_a211384 ShortGrowth ShortNinth ShortTen
 build_a211384 TenthRestriction TenthCompare TenthCross TenthLow TenthJump
 build_a211384 ShortCrossNine ShortCrossTwin ShortCrossSplit ShortCrossExact ShortCrossHigh ShortInterior ShortHighFour ShortHighThree ShortHighDouble ShortLowFour ShortResidue ShortResidueNine ShortAnchor ShortAmplify ShortBlocks ShortModulus ShortAPFactorial ShortAPProduct ShortAPLog ShortAPUpper ShortAPMargin ShortAPCount ShortAPSample ShortDescent
+build_a211384 APCharacter APLists APUpper APLower APBudget APCount APMany APThreeChar APThreeData APThreeBatch0 APThreeBatch500 APThreeBatch1000 APThreeBatch1500 APThreeCheck APThreeSample APFourData APFourGrid APFourSample APFourGrowth
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
