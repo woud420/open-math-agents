@@ -3401,6 +3401,38 @@ Then \(2^{17}Q_s(2x-2)<Q_s(x)\). Indeed, if \(x<y\le2x-2\)
 and \(Q_2(y-1)\ge K^2\), then \(a(2i-2)<K a(i)\) cannot hold
 at both \(i=x,y\). See [Jump17Most](A211384Jump17Most.lean).
 
+### An effective exponent of 83/37 at every factor
+
+If \(1\le m\le n\) and there is no Bad below \(n\), then
+\[
+ n^{83}a(m)^{37}\le(2m)^{83}a(n)^{37}
+\]
+provided \(m\ge600\) or \(n\ge1664100\).
+[MidAPSample](A211384MidAPSample.lean) certifies a steady prime
+\(t\equiv2\bmod3\) in the shorter interval obtained with
+\(10dm\le9n,\ a(n)\le H a(m),\ dH\le100000,\ m\ge2^{127}\).
+The certificate checks both denominator grids with kernel reduction.
+[MidRatio](A211384MidRatio.lean) then gives a factor exceeding six
+at scale \(20/9\) before the first Bad, and
+[MidPower](A211384MidPower.lean) iterates the estimate.
+In particular \(36a(m)<a(5m-1)\) for \(m\ge200\) and
+\(216a(m)<a(11m-1)\) for \(m\ge600\), with no Bad below the endpoint.
+This excludes \(M(25q)\ge a(25q-1)\) for primes \(q\ge40\) in that range.
+If the first Bad is at \(25q+1\) and its value is divisible by six,
+then \(4a(25q)<5a(25q-1)\).
+
+For a drop at \(n=pm\), \(p\) prime, with no Bad below \(2n\),
+[MidRows](A211384MidRows.lean) and [MidLift](A211384MidLift.lean) give
+\[
+ p^{83}\le (4L_p)^{37},\qquad
+ p^{83}Q_2(m)^{37}\le2^{83}(4L_p)^{37}.
+\]
+For \(p=5,11\) one also has \(9Q_2(m)<L_5\) and \(54Q_2(m)<L_{11}\)
+respectively. At \(n=pqr\) the first bound gives descent whenever
+\((4C_{pq}C_{pr}F_p)^{37}<p^{83}\). This improves on the quadratic
+test for \(p\ge299\), with an explicit threshold and no size cutoff
+on the other two primes.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4993,6 +5025,7 @@ build_a211384 MidPeak Jump17 Jump17Ratio
 build_a211384 Jump17Band Jump17Absolute Jump17First Jump17Greedy
 build_a211384 MidGrid MidDiff MidBoxes MidLoss
 build_a211384 Jump17Semi Jump17Sparse Jump17Most Jump17Short Jump17Wide Jump17Small Jump17Two Jump17Three
+build_a211384 MidAPData MidAPBatch0 MidAPBatch800 MidAPBatch1600 MidAPBatch2400 MidAPBatch3200 MidAPBatch4000 MidAPBatch4800 MidAPBatch5600 MidAPBatch6400 MidAPBatch7200 MidAPCheck MidAPSample MidRatio MidPower MidRows MidLift
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
