@@ -3978,6 +3978,40 @@ or \(B Q_y(xld)<Q_y(ld)\) for all integers \(1.5p\le x\le1.875p\).
 [DualFixed](A211384SuperTripleDualFixed.lean) give variants near the
 double and on fixed short lists of multipliers.
 
+### Following a drop back to a proper divisor
+
+For a first doubling quotient below four that is two, assume no
+earlier Bad and no pair gain \(G\ge7\). For \(t=5,3,2\) take the least
+proper divisor \(u\) attaining the full \(t\)-adic valuation of \(a(d)\).
+[Dual18Groups](A211384Dual18Groups.lean) proves that the three \(u\)'s
+are composite and have pairwise lcm \(d\). Every deletion containing
+the respective \(u\) has quotient \(4,5,6\), respectively.
+
+For \(t=5\), [Dual18Run](A211384Dual18Run.lean) forces either
+\(Q_2(u-1)=Q_2(u)=4\) with \(5\mid a(u)/M(u)\), or an earlier
+\(u\mid z\) and a prime \(p\) with \(pz\mid d,\ pz<d\) and
+\(Q_2(pz)=4<6\le Q_2(z)\). For \(t=3\), either
+\(3\mid a(u)/M(u),\ Q_2(u-1)\le7,\ Q_2(u)\in\{4,5\}\) or
+a similar decrease from at least seven to four or five occurs.
+The two primes in these decreases, if both needed, are distinct.
+
+[Dual18Test](A211384Dual18Test.lean) gives a separate sufficient test
+for an actual earlier Bad. Suppose \(d=pqr\) for primes,
+\(a(d)=M(d)\) and \(Q_2(d)=2\). Put
+\[
+ C=\gcd(a(p),a(q),a(r)),\quad g=\gcd(a(2p),a(2q),a(2r))/C,\quad
+ A=Q_2(p)Q_2(q)Q_2(r),\quad B=Q_2(pq)Q_2(pr)Q_2(qr).
+\]
+Then \(\mathrm{Earlier}(2d)\) follows if
+\[
+ a(pq)a(pr)C\le 2p^2a(p)a(q)a(r)\frac{A}{\gcd(A,Bg)}.
+\]
+This charges all three singleton quotients to the same missing factor
+in the product of pairs. In the odd three-prime configuration with
+pair quotients \(4,5,6\) and gains \(5,4,3\) in the order above,
+[Dual18Both](A211384Dual18Both.lean) allows the final fraction to be
+replaced by \(\mathrm{lcm}(9,A/\gcd(A,60g))\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5600,6 +5634,7 @@ build_a211384 Dual18Bound Dual18Small Dual18Class Dual18Pass Dual18Six Dual18Tri
 build_a211384 Dual18Result Dual18Ladder Dual18Sharp
 build_a211384 Low18Powers Low18Nine Edge18Joint Edge18Cross Dual18Weights Dual18Previous
 build_a211384 Dual18Triple
+build_a211384 Dual18Sieve Dual18Anchor Dual18Groups Dual18Run Dual18Doubled Dual18Test Dual18Both
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
