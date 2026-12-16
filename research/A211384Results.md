@@ -2940,6 +2940,70 @@ integral exponents. [GridIncompatible](A211384SuperTripleGridIncompatible.lean)
 excludes the required equality of positive powers of 3 and 5.
 The argument leaves open whether negative differences can occur.
 
+### Restrictions on the possible jumps near a sixfold prime
+
+For any fixed \(B\ge1,C\ge8\) and sufficiently large prime \(r\), at
+a drop at \(6r\), [SixBoundary](A211384SuperTripleSixBoundary.lean)
+strengthens the two alternatives at \(r\).
+
+* If the first alternative is used, \(B Q_3(3r)<Q_3(r)\), and either
+  the same inequality holds at \(r-1\) or there is a reset
+  \(a(i)=M(i)>C a(i-1)\) at \(3r-1\) or \(3r-2\).
+* In the other alternative, \(B Q_2(5r)<Q_2(r)\) with the full
+  interval of losses at scale 5. Either the comparison of doubling
+  quotients holds also at \(r-1\) or there is a reset at \(2r-1\)
+  or one of \(5r-1,\ldots,5r-4\).
+
+[Boundary](A211384SuperTripleBoundary.lean) bounds the endpoint
+step at \(xr\) for prime \(x\) by a factor \(1+a(x)\).
+[ResetFactors](A211384SuperTripleResetFactors.lean) excludes every
+prime power at a reset. If \(a(K)\le C\), a reset has at least three
+prime factors counted with multiplicity or is a product of two
+distinct primes both greater than \(K\).
+
+### Every pair of prime divisors at a large drop
+
+Fix **any** integers \(B,C\ge1\). For all sufficiently large \(n\)
+with \(Q_2(n-1)>2=Q_2(n)\), either there are primes \(x,y\), at least
+one odd, and \(z>1\) with
+\[
+    xyz<2n,\qquad B Q_x(yz)<Q_x(z),
+\]
+or **all** of the following hold simultaneously.
+Here \(L_p=M(n)/a(n/p)\) is the recovered quotient.
+
+* A semiprime is impossible. Any two distinct prime divisors of \(n\)
+  are accompanied by a third distinct prime divisor.
+* In every decomposition \(n=pqd\) with \(p,q\) distinct primes,
+  \[
+   C\,\gcd(Q_p(d),Q_q(d))<\gcd(L_p,L_q),\qquad
+   C Q_p(d)<Q_p(qd).
+  \]
+  There is no primality or coprimality assumption on \(d\).
+* Every \(L_p\) is outside the prime powers. For **every** prime
+  \(t\mid L_p\), if \(L_p\mid t^i b\) and \(b>0\), then \(b>C\).
+  The base \(t\), exponent and cofactor can vary with \(n\).
+* For \(n=pqr\) squarefree, \(\gcd(L_p,L_q)\) and \(\gcd(L_p,L_r)\)
+  are coprime and their product divides \(L_p\), in every order.
+
+These are [PairAll](A211384SuperTriplePairAll.lean), theorems
+`simultaneous` and `triple`. The key growth statement in
+[PairBase](A211384SuperTriplePairBase.lean) requires no drop.
+if \(n=pqd,\ d>1\), in the absence of the indicated decrease,
+\[
+ C\,a(pd)a(qd)<a(2n)a(d).
+\]
+For large \(q\), [PairScales](A211384SuperTriplePairScales.lean)
+chooses primes \(u,v\) near \(0.145q,0.21q\).
+For \(1.5p\le x\le1.8p\) prime or bounded, two comparisons
+would give a bounded ratio from \(pur\) to \(xvr\) with
+\(10xv\ge21pu\), writing \(r=d\). This contradicts growth above
+two. [PairFixed](A211384SuperTriplePairFixed.lean) handles any
+remaining fixed pair. [PairRows](A211384SuperTriplePairRows.lean)
+shows that the only common divisor of all \(L_p\) is one.
+A proof excluding the large earlier decreases or the simultaneous
+large pairwise gcds is still missing.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4309,6 +4373,8 @@ build_a211384 SuperTripleLink SuperTripleGap SuperTripleCells SuperTripleContinu
 build_a211384 SuperTripleGridPrice SuperTripleGridDifference SuperTripleGridLift SuperTripleGridChoice SuperTripleGridMain SuperTripleGridTelescope SuperTripleGridProfile SuperTripleGridFour SuperTripleGridRestrict SuperTripleGridSlopes SuperTripleGridRatios SuperTripleGridAdapt SuperTripleGridPower SuperTripleGridReflect SuperTripleGridNear SuperTripleGridInterval
 build_a211384 SuperTripleProgression SuperTripleRough SuperTripleReduced SuperTripleRelative SuperTripleDenominator SuperTriplePowerRows
 build_a211384 SuperTripleGridFourth SuperTripleGridStrict SuperTripleGridRigid SuperTripleGridFive SuperTripleGridTail SuperTripleGridModel SuperTripleGridExact SuperTripleGridFinite SuperTripleGridIncompatible SuperTripleGridFifth SuperTripleGridUnconditional SuperTripleGridDense SuperTripleGridPartner SuperTripleGridSquared SuperTripleGridPrime
+build_a211384 SuperTripleBoundary SuperTripleResetFactors SuperTripleSixBoundary
+build_a211384 SuperTriplePairWindow SuperTriplePairScales SuperTriplePairUniform SuperTriplePairGcd SuperTriplePairFixed SuperTriplePairBase SuperTriplePairRows SuperTriplePairDeletions SuperTriplePairSupport SuperTriplePairSemi SuperTriplePairRemainder SuperTriplePairAll
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
