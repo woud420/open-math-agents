@@ -2178,6 +2178,38 @@ quotient strictly between 36 and 54 and divisible by 18. This is
 impossible. The final contradiction applies to arbitrary multiples
 \(m\) of seven under the same coprimality and quotient assumptions.
 
+### A quadratic obstruction at every prime divisor
+
+[ShortEveryCut](A211384ShortEveryCut.lean) works for any \(n\ge8\)
+with \(Q_2(n-1)>2=Q_2(n)\). If there is no bad index below \(2n\),
+**simultaneously for every prime \(p\mid n\)**,
+
+\[
+ Q_p(n/p)>2p^2,\qquad M(n)>p^2 a(n/p).
+\]
+
+In particular, a single proof of \(\mathrm{Cut}(p,2,n/p,2,2,b)\)
+with \(1\le b\le p^2\) gives descent. There are no lower cutoffs on
+\(p\) or \(n/p\). The first inequality only requires \(Q_2(n)=2\),
+even when \(Q_2(n-1)=2\). The theorem for a general run identifies the
+entry where both inequalities must hold. For even \(n=2m\), the
+quotient \(Q_2(m)\) is at least nine. In particular a drop at any of
+\(2q,4q,8q,16q\) for prime \(q\) with \(n\ge8\) gives descent, by
+[ShortBinary](A211384ShortBinary.lean).
+
+The growth estimate in [APPowerBest](A211384APPowerBest.lean) gives
+\((10z)^{11}a(m)^5\le(20m)^{11}a(z)^5\) before the first bad index
+for \(600\le m\le z\). [ShortSquareAll](A211384ShortSquareAll.lean)
+uses shorter intervals and induction to give \(a(hm)>h^2 a(m)\)
+already for \(h\ge20,\ m\ge600\). At smaller complementary factors,
+the verified table up to 600 and the lower bound \(n>2500000\)
+complete the proof. At smaller prime divisors, use the fourth, sixth,
+tenth, fourteenth and sixteenth estimates separately.
+
+The proof still requires control of the simultaneous cofactors to
+obtain the indicated Cut bound. It does not supply that bound at
+every drop.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3729,6 +3761,7 @@ build_a211384 UniversalNumerator UniversalLattice UniversalProper UniversalLatti
 build_a211384 APThreeGrowth APSplitUpper APSplitBudget APNinthData APNinthBatch0 APNinthBatch700 APNinthBatch1400 APNinthBatch2100 APNinthBatch2800 APNinthBatch3500 APNinthBatch4200 APNinthBatch4900 APNinthCheck APNinthSample ShortTwelve ShortNinthGrowth APSeventhData APSeventhBatch0 APSeventhBatch700 APSeventhBatch1400 APSeventhBatch2100 APSeventhCheck APSeventhSample APQuarter
 build_a211384 APQuarterStrong ShortFreeNine ShortFreeResidue ShortFreeAnchor ShortFreeTen
 build_a211384 ShortSevenGrowth ShortSevenNine ShortSevenThirtySix ShortSevenModulus ShortSevenFloor ShortSevenCost ShortSevenTwelve ShortSevenFirst ShortSevenMiddle ShortSevenSecond ShortSevenDescent
+build_a211384 ShortBinary APPowerBest APPowerCut ShortSquareBase ShortSquareAll ShortSquareSmall ShortSquareDivisor ShortEveryCut
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
