@@ -2456,6 +2456,49 @@ three. See [TripleTight](A211384TripleTight.lean),
 [TripleCoprime](A211384TripleCoprime.lean) and
 [TripleUnique](A211384TripleUnique.lean).
 
+### Large earlier decreases at odd prime scales
+
+Fix odd primes \(p<q\), an odd prime \(r\), an integer \(B\ge1\),
+and a drop at \(n=pqr\). Put \(F=a(pq)/M(pq)\) and
+\[
+ h=\max(7,2(\lfloor\log_3(2q)\rfloor+25\,\mathbf 1_{q<560})).
+\]
+If \((4F)^4 B^h a(x)<a(y)\) for every \(x\ge r\) with
+\((10q+1)x\le5qy\), [OddTripleQuantitative](A211384OddTripleQuantitative.lean)
+forces
+\[
+   BQ_s(tz)< Q_s(z),\qquad stz<2n,
+\]
+for odd primes \(s,t\) at an odd base \(z\ge r\).
+They are distinct and \(r\mid z\) except possibly when
+\((p,q)=(3,q)\) with \(q\in\{5,7,11,17,19,23,29\}\)
+or \((p,q)=(5,q)\) with \(q\in\{11,13,17\}\).
+In those cases the alternative permits \(s=t\in\{3,5,7\}\)
+and still requires \(r\mid z\), except at \((3,7)\) where it also
+allows \(7r\le5z,\ 17z\le24r\).
+[OddTripleAll](A211384OddTripleAll.lean) gives the unweighted version
+at the ratio \(2+1/(q+1)\) in the growth test with \(B=1\).
+[OddTripleGcd](A211384OddTripleGcd.lean) obtains the same decrease in
+the other direction, with
+\[
+ B\,\frac{a(stz)}{M(stz)}
+ \le B\,\frac{a(stz)}{\mathrm{lcm}(a(sz),a(tz))}
+ <\gcd(Q_s(z),Q_t(z)).
+\]
+
+A separate result supplies many simultaneous inequalities. Assume
+\(p\ge2^{127},\ q\ge7\cdot2^{127}\). If
+\(Q_p(r)\le BQ_p(\ell r)\) for both \(\ell=5,7\), and
+\[
+ (4C)^2 B^4 a(5pr)<S(r)^2a((\lfloor45p/4\rfloor+1)r),
+\]
+then for one such \(\ell\) there are two sets of 100001 primes such
+that **every ordered pair** \((s,t)\) from their product gives the
+two decreases at \(z=\ell r\) and the gcd bound against the greedy
+multiplier. This is [OddTripleGrid](A211384OddTripleGrid.lean).
+[OddTripleBulk](A211384OddTripleBulk.lean) gives a variant with
+100000 different prime choices of \(\ell\) under stronger hypotheses.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4017,6 +4060,7 @@ build_a211384 EvenTripleRows EvenTripleOverlap EvenTripleBand OddTripleEarlier
 build_a211384 GrowthTripleSeeds GrowthTripleFloor GrowthTripleMonotone GrowthTripleCost GrowthTripleIntervals GrowthTripleOdd GrowthTripleEven GrowthTripleFive GrowthTripleMain
 build_a211384 OddTripleBase OddTripleFar OddTripleWindow OddTripleWide GrowthTripleProducts GrowthTripleSmooth
 build_a211384 TripleRatio TripleBalance TripleTight TripleCoprime TripleCancel TripleStrip TripleCharge TripleUnique
+build_a211384 OddTripleOverlap OddTripleThree OddTripleSmall OddTripleAdditive OddTriplePairs OddTripleMain OddTripleRepeat OddTripleTen OddTripleAll OddTripleWeight OddTripleCharge OddTripleLines OddTripleBand OddTripleLog OddTripleShort OddTripleLow OddTripleMany OddTripleFew OddTripleQuantitative OddTripleGcd OddTripleUniform OddTripleGrid OddTripleBands OddTripleBulk
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
