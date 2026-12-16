@@ -2308,6 +2308,27 @@ Thus a proof by these local tests needs an additional condition, such
 as control of the preceding quotient, or an argument excluding such
 configurations at large indices. This example is not a drop to two.
 
+### Two simultaneous quotients at a product of three primes
+
+Let \(n=pqr\) and suppose \(Q_2(n-1)>2=Q_2(n)\).
+The primes need not be odd or distinct. Put
+\(U=Q_2(pr),\ V=Q_2(qr),\ t=Q_2(r),\ F=a(pq)/M(pq)\) and
+\[
+ C=\frac{a(pq)}{\gcd(a(pq),\mathrm{lcm}(a(pr),a(qr)))},\quad
+ S(x)=\gcd(Q_p(x),Q_q(x)),\quad
+ H=\gcd(t,\mathrm{lcm}(Q_p(r),Q_q(r))).
+\]
+[OddTripleJoint](A211384OddTripleJoint.lean) gives
+\(\gcd(U,V)\mid4C\mid4F\). The stronger coupled constraints in
+[OddTripleCoupled](A211384OddTripleCoupled.lean) and
+[OddTripleGrowth](A211384OddTripleGrowth.lean) are
+\[
+ t\mid4CH,\qquad UV S(r)\mid4C t S(2r)\mid(4C)^2 H S(2r).
+\]
+When \(q\le2p\) this gives \(bS(r)<H S(2r)\) for every integer
+\(b\ge0\) with \((4F)^2 b\,a(pr)<a(2qr)\), by monotonicity
+between \(qr\) and \(2pr\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3864,6 +3885,7 @@ build_a211384 ShortLowerTerms ShortExactCut
 build_a211384 ShortBinaryHigh ShortBinaryTwo UniversalSquareRise
 build_a211384 ShortAnyJump
 build_a211384 TripleTest TripleLocal TripleBarrier
+build_a211384 OddTripleJoint OddTripleCoupled OddTripleGrowth
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
