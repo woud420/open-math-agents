@@ -2760,6 +2760,44 @@ would force \(Q_2(t)\le54 B^4G^2\). Two choices of \(t\) contradict
 growth above two for large \(q\). The remaining finite set of middle
 primes uses [SuperTripleSeven](A211384SuperTripleSeven.lean).
 
+### Intervals and power bounds for even triples
+
+At a drop at \(2qr\), for sufficiently large prime \(q\) and then
+sufficiently large prime \(r\) (depending on \(q,B\)), the following hold.
+
+* [SuperTripleContinuous](A211384SuperTripleContinuous.lean) gives
+  primes \(x\le5,\ y\ge3\) and an interval of length \(r/100\)
+  starting at or above \(67r/100\) throughout which every integer \(d\)
+  satisfies \(xyd<4qr,\ BQ_x(yd)<Q_x(d)\).
+* For \(B\ge1\), [SuperTripleNarrow](A211384SuperTripleNarrow.lean)
+  gives a prime \(x\le5\) and an interval with the same size constraints.
+  For **every** subset \(S\) of its integer points there are
+  \(y\in\{3,5\},\ z=3^i5^j,\ yz\le3q\) and \(U\subseteq S\)
+  with \(|S|\le\lfloor\log_3(3q)\rfloor |U|\) such that
+  \(xyzd<4qr,\ BQ_x(yzd)<Q_x(zd)\) for all \(d\in U\).
+
+The following test has **no lower threshold for \(r\)**.
+For each fixed integer \(K>0\) and sufficiently large prime \(q\),
+[SuperTripleRatio](A211384SuperTripleRatio.lean) gives
+\[
+ Q_2(r)^2\le64 B^7 Q_2(q)^3
+\]
+or one of two families. Either for one \(y\in\{3,5\}\) there are \(K\)
+distinct prime bases \(d\ge qr/5\) with \(3yd<4qr,\ BQ_3(yd)<Q_3(d)\),
+or there are \(K\) distinct primes \(u>3,\ q/5\le u<2q\) with
+\(BQ_2(ur)<Q_2(r)\). The cutoff is independent of \(B\).
+
+### The even case with explicit constants
+
+Suppose \(q<r\) are odd primes with \(Q_2(2qr)=2\).
+[GrowthTripleTwinLoss](A211384GrowthTripleTwinLoss.lean) gives an
+earlier prime-scale decrease other than \((2,2)\) or
+\(3T(2,x,y)<1\) for odd \(x,y>1,\ 2xy<4qr\). In the absence
+of the earlier decrease one can take \((x,y)\) from
+\((t,q),(r,s),(r,2s+1)\) with \(r/3\le t\le7r/20\),
+\(7q/10\le s,\ 2s+1<2q\). This explicit alternative needs
+neither a growth hypothesis nor an assumption on \(Q_2(2qr-1)\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4125,6 +4163,7 @@ build_a211384 SuperTripleRows SuperTriplePrescribed SuperTripleMany SuperTripleP
 build_a211384 SuperTripleFirst SuperTripleSpike SuperTripleBand SuperTripleLocal SuperTripleBands SuperTripleSixth
 build_a211384 SuperTripleChartCheck SuperTripleChartData SuperTripleChartRows SuperTripleChartMain SuperTripleTiny SuperTripleSmooth SuperTriplePlan SuperTripleScale SuperTripleCard SuperTripleBelow SuperTripleMiddle SuperTripleUpper SuperTripleFinite SuperTripleMesh SuperTripleWide SuperTripleSeven
 build_a211384 SuperTripleTotal SuperTripleShift SuperTripleProportion SuperTripleUniform SuperTripleBinary SuperTripleChainBound SuperTripleSampling SuperTripleEvenUniform SuperTripleAllUniform
+build_a211384 SuperTripleLink SuperTripleGap SuperTripleCells SuperTripleContinuous SuperTriplePowers SuperTripleChain SuperTripleNarrow SuperTripleTwoSides SuperTripleRatio
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
@@ -4330,6 +4369,7 @@ build_a211384 OddTripleOverlap OddTripleThree OddTripleSmall OddTripleAdditive O
 build_a211384 GrowthTripleWindow GrowthTripleGeometry GrowthTripleDichotomy GrowthTriplePair GrowthTripleDropBound GrowthTripleWeighted GrowthTripleCross GrowthTripleCrossBand EvenTripleThree EvenTripleTwice EvenTripleCarry EvenTripleBefore
 build_a211384 OddTripleShift OddTripleVary OddTripleRatio OddTripleList OddTripleSet OddTripleFixed OddTripleCount OddTripleDensity OddTripleBinary OddTripleEither OddTripleThird GrowthTripleBinary GrowthTripleSevere GrowthTripleBinarySeed
 build_a211384 GrowthTripleSmaller GrowthTripleBoth OddTripleFactor OddTripleSlots OddTripleFiveSlots OddTripleCrossings OddTripleBlocked OddTripleBinaryDensity OddTripleCertificate OddTripleCharts OddTripleChartLoss OddTripleChartGrowth OddTripleSmallDensity
+build_a211384 GrowthTripleTwinPrime GrowthTripleTwinChain GrowthTripleTwinLoss
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
