@@ -1854,6 +1854,37 @@ prime \(q\), using \(h=3,\ b=Q_3(3)=5\).
 [TriCost](A211384TriCost.lean) assumes no alignment or congruence test.
 It does require the stated bounds.
 
+### Stronger effective bounds using the cost of each quotient increase
+
+[UniversalDynamic](A211384UniversalDynamic.lean) accounts for a forced
+rise to a quotient at most \(u\) by a growth factor \(u/(u-1)\).
+At a larger quotient it increases the comparison level by three.
+[UniversalRange](A211384UniversalRange.lean) and the subsequent
+certificate files verify 150 suitable primes per interval.
+[UniversalGrowth](A211384UniversalGrowth.lean) proves
+\(2928a(m)<10a(z)\) when \(600\le m\le 2^{128}\) and \(10m\le3z+6\).
+A smaller set of ten primes per interval also gives \(20a(m)<a(3m)\).
+
+* [UniversalProduct](A211384UniversalProduct.lean) gives
+  \(a(x)a(y)<2a(xy)\) for \(1\le x\le1763,\ y\ge1,\ xy\le2^{128}\).
+  In this product range [UniversalDescent](A211384UniversalDescent.lean)
+  eliminates the light pair alternative in the corner test if either
+  coordinate is at most 1764. Its offset test permits the outside prime
+  on either side of the composite divisor in size.
+  [UniversalJoint](A211384UniversalJoint.lean) gives \(p>1139\) when
+  \(a(pq)=M(pq),\ p,q\) prime, \(p\ge4,\ 5000000<pq\le2^{128}\).
+* At a fall \(Q_2(n)=2<Q_2(n-1)\) with \(8\le n\le2^{128}\),
+  [UniversalProngs](A211384UniversalProngs.lean) gives
+  \(108a(m)<M(n)\) and \(n^4 a(m)<12m^4 M(n)\) for \(0<m,\ 5m\le3n\).
+  [UniversalRaised](A211384UniversalRaised.lean) excludes **every**
+  \(n=p^2q\) with primes \(p\le23\) and \(q\), and also excludes
+  \(2^j q,\ 3^j q,\ 5^j q\) for \(1\le j\le8,4,3\) respectively.
+* For \(26\le d\le2^{129}\) with \(2d\) bad,
+  \(a(d)=2a(d-1)+1,\ Q_2(d)=2\),
+  [UniversalEdge](A211384UniversalEdge.lean) raises the two lower
+  bounds to **\(Q_2(d/2)\ge371,\ Q_3(d/2)\ge372\)**.
+  These numerical bounds rely on the finite prime coverage.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3391,6 +3422,7 @@ build_a211384 TriCofactors
 build_a211384 TriSixth TriSixthPrime TriSixthFour
 build_a211384 DilationRectangle DilationConsecutive DilationPrimeBand DilationPrimeTail DilationTwinPower DilationPrimeReset DilationPrimeCover DilationPowerGcd DilationPowerExclude DilationPowerOffset DilationNearPower DilationNearCorner
 build_a211384 TriSelect TriDiscard TriCut TriCost
+build_a211384 UniversalBudget UniversalProth UniversalRange UniversalDynamic UniversalRange0 UniversalRange15 UniversalRange30 UniversalRange45 UniversalRange60 UniversalRange75 UniversalRange90 UniversalRange105 UniversalRange120 UniversalRange135 UniversalRange150 UniversalCovered UniversalGrowth UniversalQuartic UniversalProngs UniversalTwo UniversalLadder UniversalRaised UniversalClimb UniversalTen UniversalProduct UniversalDescent UniversalEdge UniversalRows UniversalJoint
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
