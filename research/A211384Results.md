@@ -2140,6 +2140,30 @@ and \(a(3)=4\).
   and \(63m\le16n\) if there is no bad index below \(n\). In particular,
   \(Q_4(m)\ge13\) for every \(m\ge200\) with no bad index below \(4m\).
 
+### Descent without a jump or factorization hypothesis
+
+[ShortFreeTen](A211384ShortFreeTen.lean) strengthens the earlier drop
+argument. **If \(m\ge600\) and no bad index lies below \(10m\),
+then \(160a(m)<a(10m)\).** Consequently, for **any** \(n\ge7\)
+with \(Q_2(n)=2\) and \(a(n)\le80a(\lfloor n/5\rfloor)\) there is a
+bad index strictly below \(2n\). There is no assumption on \(n-1\),
+on the number of factors of \(n\), or on residues of those factors.
+
+The proof starts with [APQuarterStrong](A211384APQuarterStrong.lean).
+Before the first bad index \(Q_4(m)\ge17\) for \(m\ge200\), and 17
+is excluded since this quotient factors into two integers at least two.
+On the nine steady rows at \(t\), \(6Q_4(t)<Q_9(t)\) and
+\(18Q_2(t)<Q_9(t)\). Below 160, divisibility now leaves just
+\(Q_9(t)=120,\ Q_4(t)=18,\ Q_3(t)=12,\ Q_2(t)\in\{3,6\}\).
+The interior terms force \(t\equiv1\bmod36\), then
+\(131040\mid a(t-1)\). This suffices for the tests modulo 5 and 7.
+Now \(210\mid t-1\) supplies \(655200\mid a(t-1)\), which gives the
+remaining test modulo 13. The prime interval estimate supplies a
+steady prime outside the forced residue class.
+
+This leaves faster growth as a possibility. A lower growth bound
+alone does not imply descent for all bad indices.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3689,6 +3713,7 @@ build_a211384 ShortCrossNine ShortCrossTwin ShortCrossSplit ShortCrossExact Shor
 build_a211384 APCharacter APLists APUpper APLower APBudget APCount APMany APThreeChar APThreeData APThreeBatch0 APThreeBatch500 APThreeBatch1000 APThreeBatch1500 APThreeCheck APThreeSample APFourData APFourGrid APFourSample APFourGrowth
 build_a211384 UniversalNumerator UniversalLattice UniversalProper UniversalLatticeGap UniversalLatticeSquare UniversalLatticePower UniversalLatticeCount
 build_a211384 APThreeGrowth APSplitUpper APSplitBudget APNinthData APNinthBatch0 APNinthBatch700 APNinthBatch1400 APNinthBatch2100 APNinthBatch2800 APNinthBatch3500 APNinthBatch4200 APNinthBatch4900 APNinthCheck APNinthSample ShortTwelve ShortNinthGrowth APSeventhData APSeventhBatch0 APSeventhBatch700 APSeventhBatch1400 APSeventhBatch2100 APSeventhCheck APSeventhSample APQuarter
+build_a211384 APQuarterStrong ShortFreeNine ShortFreeResidue ShortFreeAnchor ShortFreeTen
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
