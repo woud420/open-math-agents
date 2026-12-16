@@ -1973,6 +1973,40 @@ Also \(M(i)\) contains distinct prime factors from \(a(p)\) and
 first change in the multipliers at a divisor of \(k\) to strengthen
 the offset descent test using a common factor of \(Q_k(p),Q_k(p-1)\).
 
+### Excluding the entire exact case with predecessor 25q
+
+If \(2d\) is bad, \(Q_2(d)=2\) and \(2d-1=25q\) for prime \(q\),
+then **\(a(d)\ne2a(d-1)+1\)** by
+[UniversalFive](A211384UniversalFive.lean), with no upper cutoff
+or minimality hypothesis.
+
+Suppose equality holds. Put \(d=2m,\ s=5q,\ S=a(s)\).
+The earlier bounds force \(a(3s)=16S,\ a(4s)=18S,\ 2a(2m)=31S+1\).
+Choose a prime \(559s/500<t<m\) across which the first four
+quotients stay constant. The third and fourth quotients must be
+16 and 18 since they are multiples of 4 and 6 and their ratio
+is restricted by the growth available. Hence \(4a(4t)<81S\).
+A second prime \(u\) with \(4s<3u<4t,\ 2m<2u<3s\) keeps the
+first three quotients constant. Now \(W=Q_2(u),V=Q_3(u)\) satisfy
+\(3\mid W,\ 4\mid V,\ W<16,\ 9/8<V/W<4/3\), impossible.
+
+[ShortSample](A211384ShortSample.lean) supplies the primes using
+**100001 primes in \((m,19m/17)\) for every \(m\ge2^{127}\)**.
+The proof uses an integer linear combination of Chebyshev weights.
+With \(w(t)=t-\lfloor t/2\rfloor-\lfloor t/3\rfloor-\lfloor t/5\rfloor+
+\lfloor t/30\rfloor\), [ShortData](A211384ShortData.lean) lists
+170 signed coefficients for \(w(\lfloor n/d\rfloor)\).
+[ShortBound](A211384ShortBound.lean) checks the sum is at most
+10000 on \(17\le n<19\) and nonpositive elsewhere below 68000.
+The check only needs multiples of 17 and 19. Above the cutoff
+the positive coefficients sum to 464419. Summing with von Mangoldt
+weights at \(n=\lfloor z/i\rfloor\), [ShortSupply](A211384ShortSupply.lean)
+uses the factorial estimate to prove
+\(z\le10000(\psi(z/17)-\psi(z/19))\) for \(z\ge10^{37}\) divisible
+by \(68736996641738086633110563424000\).
+[ShortMass](A211384ShortMass.lean) removes the rounding and prime power
+errors. No numerical optimization result is assumed by the proof.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3514,6 +3548,7 @@ build_a211384 UniversalBudget UniversalProth UniversalRange UniversalDynamic Uni
 build_a211384 DilationSixthCheb DilationSixthUpper DilationSixthPrimes DilationSixthMiddle DilationSixthStable DilationSixthGlobal TriNineFull
 build_a211384 DilationMany47 DilationSteady47 DilationGrid47 DilationGridBounds DilationGridFifteen DilationGridHigh DilationGridScale DilationGridPower DilationGridCut DilationGridDescent DilationGridStrong
 build_a211384 TriPrimeCost TriPrimeBelow TriFiveBelow TriTopReset TriTopCross UniversalFiber UniversalLoss
+build_a211384 ShortTerms ShortData ShortWeigh ShortMain ShortBatch0 ShortBatch1000 ShortBatch2000 ShortBatch3000 ShortBound ShortEdge ShortSupply ShortMass ShortSample UniversalFive
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
