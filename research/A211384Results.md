@@ -1913,6 +1913,32 @@ This excludes a fall with no upper cutoff, residue, alignment,
 or assumption on prior bad indices. It allows a continuation of a
 previous stretch of doubling quotient two.
 
+### Simultaneous increases at several scales
+
+For \(m\ge2^{128}\) and \(47dm\le40n\), if \(a(n)\le Ha(m)\)
+and \(dH\le100000\), [DilationSteady47](A211384DilationSteady47.lean)
+finds a prime \(t>m\) with \(dt<n\) at which all the quotients
+\(Q_k(t-1)=Q_k(t)\) for \(1\le k\le d\).
+At this prime \(a(k)\mid Q_k(t)\), the quotients increase strictly
+with \(k\), and divisibility of indices gives divisibility of quotients.
+[DilationGrid47](A211384DilationGrid47.lean) turns lower bounds on the
+last quotient into lower bounds on \(a(n)\).
+Together with the earlier fourfold estimate this yields, for every \(m\ge200\),
+\[
+  a(10m)>36a(m),\quad a(19m)\ge217a(m),\quad a(31m)\ge451a(m).
+\]
+
+If \(Q_2(hm)=2,\ hm\ge8\), then \(Q_h(m)>3h\) whenever \(h\ge3\),
+and **\(Q_h(m)>10h\)** whenever \(h\ge10\).
+There is no upper cutoff or minimality condition.
+[DilationGridCut](A211384DilationGridCut.lean) also proves
+\(2Q_h(m)\ge217^j\lfloor2h/19^j\rfloor\) when
+\(m\lfloor2h/19^j\rfloor\ge200\).
+Thus when \(a(hm)\) is the first or second multiple of its modulus,
+every prime divisor \(h\ge11\) requires \(b>5h\) in the positive
+cofactor test above. See [DilationGridDescent](A211384DilationGridDescent.lean)
+and [DilationGridStrong](A211384DilationGridStrong.lean).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3452,6 +3478,7 @@ build_a211384 DilationRectangle DilationConsecutive DilationPrimeBand DilationPr
 build_a211384 TriSelect TriDiscard TriCut TriCost
 build_a211384 UniversalBudget UniversalProth UniversalRange UniversalDynamic UniversalRange0 UniversalRange15 UniversalRange30 UniversalRange45 UniversalRange60 UniversalRange75 UniversalRange90 UniversalRange105 UniversalRange120 UniversalRange135 UniversalRange150 UniversalCovered UniversalGrowth UniversalQuartic UniversalProngs UniversalTwo UniversalLadder UniversalRaised UniversalClimb UniversalTen UniversalProduct UniversalDescent UniversalEdge UniversalRows UniversalJoint
 build_a211384 DilationSixthCheb DilationSixthUpper DilationSixthPrimes DilationSixthMiddle DilationSixthStable DilationSixthGlobal TriNineFull
+build_a211384 DilationMany47 DilationSteady47 DilationGrid47 DilationGridBounds DilationGridFifteen DilationGridHigh DilationGridScale DilationGridPower DilationGridCut DilationGridDescent DilationGridStrong
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
