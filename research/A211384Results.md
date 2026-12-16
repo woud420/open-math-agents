@@ -1802,6 +1802,30 @@ The alternative \(Q_3(r)=13\) forces an odd quotient 27 at both
 fourth multiples. Since \(a(r)=a(r-1)+1\), both fourth multiples
 cannot have even terms in that case.
 
+### Restrictions from a prime one or two places before the smaller index
+
+Take \(26\le y\le x\), \(xy\le n\), \(P=J(x)J(y)\), \(J(y)>1\) and
+\(P a(n)\le a(x)a(y)\). For \(z=x,x-1\) and each \(0<i<y\), put
+\(g=\gcd(a(z),a(i))\). [DilationPrimeBand](A211384DilationPrimeBand.lean) gives
+\[
+ P a(i)+P(y-i+1)g\le a(y)g.
+\]
+If \(a(z)=q^j c\) for a prime \(q\), and \(y-1\) is prime, then
+**\(c\ge P\)** by [DilationNearPower](A211384DilationNearPower.lean).
+Indeed either \(a(y-1)\) or \(a(y-2)\) is coprime to \(q\), so its
+gcd with \(a(z)\) divides \(c\). A smaller cofactor gives descent under
+the corner test in [DilationNearCorner](A211384DilationNearCorner.lean).
+Even without a prime at \(y-1\), neither predecessor term can be a
+prime power by [DilationTwinPower](A211384DilationTwinPower.lean).
+
+If \(a(x)=q^j\), every prime \(3\le i<y\) gives
+\(P(a(i)+y-i+1)\le a(y)\). A prime at \(y-2\) thus forces
+\(a(y-1)=M(y-1)\ge P(a(y-2)+2)\). For \(y\ge50\),
+\(y-1\) can be neither a prime power nor any of \(2r,4r,8r,16r\)
+for prime \(r\). See [DilationPrimeReset](A211384DilationPrimeReset.lean),
+[DilationPowerExclude](A211384DilationPowerExclude.lean) and the
+unaligned descent test [DilationPowerOffset](A211384DilationPowerOffset.lean).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3337,6 +3361,7 @@ build_a211384 UniversalOrbit UniversalData59 UniversalData73 UniversalData109 Un
 build_a211384 TriFiveGap
 build_a211384 TriCofactors
 build_a211384 TriSixth TriSixthPrime TriSixthFour
+build_a211384 DilationRectangle DilationConsecutive DilationPrimeBand DilationPrimeTail DilationTwinPower DilationPrimeReset DilationPrimeCover DilationPowerGcd DilationPowerExclude DilationPowerOffset DilationNearPower DilationNearCorner
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
