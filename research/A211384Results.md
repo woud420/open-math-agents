@@ -3734,6 +3734,27 @@ losing a full extra \(t\). [MidOddRows](A211384MidOddRows.lean)
 certifies the last three multipliers by lcms of terms through five
 million, including \(Q_{117}(4620000)>2^{11351}\).
 
+### A single cutoff for all squarefree triples
+
+[Odd17All](A211384Odd17All.lean) removes the lower bound of 101
+on the first prime. For **all** primes \(p<q\le r\), if \(Q_2(pqr)=2\)
+and any of
+\[
+ pq\le1\,904\,000,\quad q\le1379,\quad pqr\le2\,627\,520\,000
+\]
+holds, there is a quotient decrease at prime scales below \(2pqr\).
+The decrease compares \(Q_s(td)<Q_s(d)\) for primes \(s,t\), at least
+one odd, with \(d>1,\ std<2pqr\). It need not give an earlier Bad.
+
+For \(5\le p\le100\), choose an odd \(x\) with
+\(9p/5\le x\le39p/20\) and restrict the denominator to \(40d\le q\).
+This gives a right endpoint at least \(9n/10\) in the chain.
+Each bound on \(pq\) now gives a larger lower bound on \(q\) by
+\(pq\le100q\), enough to run all five comparisons with adjusted
+denominators. In particular \(2^{1260}G<C\) holds throughout
+\(5\le p<q\le r\) if short doubling occurs without such a decrease.
+For 2 and 3 the individual bounds above suffice.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5337,6 +5358,7 @@ build_a211384 Jump17Fifth Jump17Top Jump17Rows
 build_a211384 Jump17Before Jump17After Jump17Reset Jump17Cross Jump17Local Jump17Specific MidCeiling MidLadder MidLadderRows
 build_a211384 MidOddWindows MidLongRows MidTwoRows MidCompactFour MidCompactCutoff MidBeyondThree MidTripleChain MidTripleNine MidTripleCutoff Odd17Slots Odd17Span Odd17Round Odd17Cost Odd17Range
 build_a211384 MidLongSpan MidLongLinks MidLongFinish MidOddTransfer MidOddRows MidOddCosts Odd17Link Odd17Prices Odd17Big
+build_a211384 Odd17Small Odd17SmallChain Odd17Short Odd17ShortPrices Odd17All
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
