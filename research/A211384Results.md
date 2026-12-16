@@ -2527,6 +2527,57 @@ The overlapping intervals force \(W(jr)\le C^2W(ir)\) for
 \(W(r)\le C^4 W(t)\). Both contradict growth above the doubling scale
 for large \(r\). The proof needs no prior bound on smaller bad indices.
 
+### Comparing the triple with two earlier triples
+
+Define the positive rational number
+\[
+  T(x,y,z)=\frac{a(xyz)a(x)a(y)a(z)}{a(xy)a(xz)a(yz)}.
+\]
+Take primes \(p<q<r\), a drop at \(n=pqr\), \(H=a(n)/M(n)\in\{1,2\}\)
+and \(L\) from the simultaneous cancellation test.
+For odd \(p\), [GrowthTripleGeometry](A211384GrowthTripleGeometry.lean)
+constructs \(x,y,z>1\) with \(x,y\) odd,
+\(x\le2p,\ 2y\le3r,\ z\le q\) and
+\(xy\ge2pr,\ xz\ge pq,\ yz\ge qr,\ xyz<2n\). Then
+\[
+ L\,T(2,p,r)T(x,y,z)<6H g.
+\]
+Except when \((p,q)=(3,7)\) we also have a second triple with
+\(x\le3p,\ y\le2r,\ z\le q,\ xy\ge3pr\), the same other constraints
+and \(L\,T(3,p,r)T(x,y,z)<8H g\).
+This follows from [GrowthTripleWeighted](A211384GrowthTripleWeighted.lean).
+If both shifted triples have \(T\ge1\) and
+\(2T(2,p,r),T(3,p,r)\ge\gcd(a(p),a(r))\), then
+\(Q_2(\lfloor3r/2\rfloor)\le384\) outside the exceptional pair.
+See [GrowthTripleDichotomy](A211384GrowthTripleDichotomy.lean).
+
+For \(p=2\), [GrowthTripleCrossBand](A211384GrowthTripleCrossBand.lean)
+requires
+\[
+ 3L\,T(3,q,r)Q_3(q)Q_3(r)<8H Q_2(q)Q_2(r).
+\]
+For **every** \(3q/2\le x\le9q/5,\ 2r/3\le y<11r/15\) it also requires
+\(3L T(3,x,y) Q_3(x)a(r)<8H Q_2(q)a(y)\).
+These are necessary inequalities. The proofs do not give general
+lower bounds for \(T\).
+
+### First entry into doubling quotients at most three
+
+If \(t\ge155,\ Q_2(t)\le3,\ Q_2(t-1)\ge4\), then \(t>2500000\)
+and \(a(t)\le3M(t)\). Before any bad index below \(2t\), whenever
+\(t=pm\) with \(p\) prime and \(m\ge600\),
+[EvenTripleThree](A211384EvenTripleThree.lean) gives
+\((2p)^2<3Q_p(m)\) and \((2p)^2a(m)<9M(t)\).
+At the first such entry, if \(t=2q\) with \(q\) prime, then
+\(q>2^{128}\), \(q\equiv11\bmod12\), \(Q_2(q)=9\),
+\(Q_2(2q-1)=4\) and \(a(4q)=27a(q)\) by
+[EvenTripleTwice](A211384EvenTripleTwice.lean).
+
+At a drop at \(2pq\) with \(p,q\) prime, assume no bad index below
+\(4pq\). If \(3\le p\le37\), then \(Q_2(2q)\ge4\) or the first entry
+is strictly before \(2q\). This uses [EvenTripleCarry](A211384EvenTripleCarry.lean)
+and [EvenTripleBefore](A211384EvenTripleBefore.lean).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4090,6 +4141,7 @@ build_a211384 GrowthTripleSeeds GrowthTripleFloor GrowthTripleMonotone GrowthTri
 build_a211384 OddTripleBase OddTripleFar OddTripleWindow OddTripleWide GrowthTripleProducts GrowthTripleSmooth
 build_a211384 TripleRatio TripleBalance TripleTight TripleCoprime TripleCancel TripleStrip TripleCharge TripleUnique
 build_a211384 OddTripleOverlap OddTripleThree OddTripleSmall OddTripleAdditive OddTriplePairs OddTripleMain OddTripleRepeat OddTripleTen OddTripleAll OddTripleWeight OddTripleCharge OddTripleLines OddTripleBand OddTripleLog OddTripleShort OddTripleLow OddTripleMany OddTripleFew OddTripleQuantitative OddTripleGcd OddTripleUniform OddTripleGrid OddTripleBands OddTripleBulk
+build_a211384 GrowthTripleWindow GrowthTripleGeometry GrowthTripleDichotomy GrowthTriplePair GrowthTripleDropBound GrowthTripleWeighted GrowthTripleCross GrowthTripleCrossBand EvenTripleThree EvenTripleTwice EvenTripleCarry EvenTripleBefore
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
