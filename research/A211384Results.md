@@ -2357,6 +2357,33 @@ from the preceding section. If \((4F)^2 a(pr)\le S(r)^2 a((2q-3)r)\),
 prime different from \(h\), \(z\) an odd multiple of \(r\), and \(htz<2pqr\).
 A decrease of this type need not itself be a unit step.
 
+### Earlier decreases from small contributions at any triple
+
+Write \(n=pqr\) for primes \(p<q\) and \(r\ge500\), and take
+\(C,S(r)\) as in the simultaneous quotient test. Assume \(Q_2(n)=2\)
+and that there are no primes \(x,y\), at least one odd, and \(z>1\)
+with \(xyz<2n\) and \(Q_x(yz)<Q_x(z)\). Then
+\[
+   a(n)=M(n)>256a(n-1),\qquad C^2>128 S(r)^2.
+\]
+There is no assumption on \(Q_2(n-1)\).
+In particular, an earlier decrease is necessary whenever
+\(a(pq)/\mathrm{lcm}(a(p),a(q))\le11\).
+The examples \(p\in\{2,3\},\ p<q\le23\) and \((p,q)=(5,7)\)
+hold for every prime \(r\), by the small-index check.
+
+[GrowthTripleSeeds](A211384GrowthTripleSeeds.lean) and
+[GrowthTripleFloor](A211384GrowthTripleFloor.lean) propagate
+\(Q_2(t)\ge512\) for \(t\ge500,\ 2t<2n\) under the same assumption
+about earlier decreases. In particular, apply this at \(t=n-1\).
+[GrowthTripleIntervals](A211384GrowthTripleIntervals.lean) uses
+\(a(uvz)a(z)\ge a(uz)a(vz)\) for \(uvz<2n,\ z>1\) with at least one
+of \(u,v\) odd. Two overlapping intervals bring the lower bound of
+512 into the comparison. [GrowthTripleMain](A211384GrowthTripleMain.lean)
+combines the cases, including a separate argument at \(p=2,q=5\).
+This reduces the problem to a different kind of earlier decrease.
+It does not prove the existence of an earlier bad index.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3915,6 +3942,7 @@ build_a211384 ShortAnyJump
 build_a211384 TripleTest TripleLocal TripleBarrier
 build_a211384 OddTripleJoint OddTripleCoupled OddTripleGrowth
 build_a211384 EvenTripleRows EvenTripleOverlap EvenTripleBand OddTripleEarlier
+build_a211384 GrowthTripleSeeds GrowthTripleFloor GrowthTripleMonotone GrowthTripleCost GrowthTripleIntervals GrowthTripleOdd GrowthTripleEven GrowthTripleFive GrowthTripleMain
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
