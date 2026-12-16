@@ -97,7 +97,29 @@ theorem ratio_drop (hK : 0<K) :
   rw [show 2*(2*q*r)=4*(q*r) by ring] at ha
   exact h r B 4 hq hr ha
 
+theorem fifth (hK : 0<K) :
+    ∀ᶠ q : ℕ in atTop, ∀ r B : ℕ, 0<r →
+      Q 2 r^5 ≤ B^7*Q 4 (q*r)^3 ∨ PrimeLoss q r B K := by
+  filter_upwards [prime_witness hK,eventually_gt_atTop 0] with q h hq r B hr
+  by_cases hb : Q 2 r^5 ≤ B^7*Q 4 (q*r)^3
+  · exact .inl hb
+  exact .inr (h r B hr (thin_of_fifth hq hr (lt_of_not_ge hb)))
+
+theorem fifth_at_two (hK : 0<K) :
+    ∀ᶠ q : ℕ in atTop, ∀ r B : ℕ, 0<r → Q 2 (2*q*r)=2 →
+      Q 2 r^5 ≤ B^7*(2*Q 2 (q*r))^3 ∨ PrimeLoss q r B K := by
+  filter_upwards [fifth hK,eventually_gt_atTop 0] with q h hq r B hr hv
+  have h₀ : Q 4 (q*r) = 2*Q 2 (q*r) := by
+    apply Nat.eq_of_mul_eq_mul_right (apos (Nat.mul_pos hq hr))
+    rw [mul_Q,mul_assoc,mul_Q,←mul_assoc 2 q r]
+    have h₂ := mul_Q 2 (2*q*r)
+    rw [hv,show 2*(2*q*r)=4*(q*r) by ring] at h₂
+    exact h₂.symm
+  exact h₀ ▸ h r B hr
+
 end Uniform
-#print axioms SuperGrowth.Triple.Uniform.ratio_drop
 end SuperGrowth.Triple
+#print axioms SuperGrowth.Triple.Uniform.fifth
+#print axioms SuperGrowth.Triple.Uniform.fifth_at_two
+#print axioms SuperGrowth.Triple.Uniform.ratio_drop
 #print axioms SuperGrowth.Triple.Uniform.ratio

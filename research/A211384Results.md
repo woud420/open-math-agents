@@ -2798,6 +2798,80 @@ of the earlier decrease one can take \((x,y)\) from
 \(7q/10\le s,\ 2s+1<2q\). This explicit alternative needs
 neither a growth hypothesis nor an assumption on \(Q_2(2qr-1)\).
 
+### Four earlier comparisons on the powers of three and five
+
+For \(u,v,w\in\{3,5\}\) and \(d=3^i5^j\), test
+\[
+  a(uvd)a(uwd)a(vwd)a(d)
+    \le a(uvwd)a(ud)a(vd)a(wd).
+\]
+Up to permutation there are four tests. Fix any \(D,C\ge1\).
+For all sufficiently large primes \(p\), and primes \(p\le q\le r\),
+at a drop at \(n=pqr\) either some test fails with \(d\ge D,\ uvwd<2n\)
+or **both** of the following hold.
+
+* \(C<\lceil M(n)S/P\rceil\le\gcd(a(p),a(q),a(r))\).
+* With an absolute \(T\), for every \(A\ge1,H\ge T\) satisfying
+  \((3A+1)(4H+10)+H\le\lfloor\log_3 p\rfloor\), set
+  \(k=\lfloor\log_3 q\rfloor-H\). Then
+  \[
+   Q_3(3^{2k})^A\le Q_3(3^k)^{3A+1}.
+  \]
+
+[GridFour](A211384SuperTripleGridFour.lean) sums third differences of
+\(\log a\) in the two prime directions. Finitely many initial failures
+contribute only a constant. [GridInterval](A211384SuperTripleGridInterval.lean)
+uses the resulting convexity of the tripling quotients in logarithms.
+The second conclusion constrains just the middle prime once \(A,H\)
+are fixed. Neither the four tests nor the opposite growth inequality
+has been proved eventually.
+
+### A comparison at distinct odd primes above an odd base
+
+Suppose \(3\le q<r\) are primes and \(Q_2(2qr)=2\).
+[GrowthTripleAnchorDescent](A211384GrowthTripleAnchorDescent.lean)
+shows there is an earlier prime-scale decrease other than \((2,2)\),
+or \(q\ge46\) and distinct odd primes \(x,y\), \(y\ge q\), with
+some odd \(d>1\) satisfying
+\[
+ 2xyd<4qr,\qquad Q_2(xyd)Q_2(d)<Q_2(xd)Q_2(yd).
+\]
+The comparison involves four doubling quotients. Its failure
+does not itself give a bad index.
+
+### The exact binary factor and the denominators of earlier ratios
+
+Write \(U(x,y)=\gcd(Q_2(x),Q_y(x)),\ V(x,y)=Q_2(x)/U(x,y)\).
+Set
+\[
+ J(x,y)=\operatorname{lcm}(V(x,y),V(y,x)),\quad
+ D(x,y)=U(x,y)U(y,x)\gcd(V(x,y),V(y,x)).
+\]
+Here \(J\) has two arguments and denotes the recovered factor at 2.
+Thus \(JD=Q_2(x)Q_2(y)\). At primes \(x,y\),
+[SuperTripleReduced](A211384SuperTripleReduced.lean) gives
+\(M(2xy)=J(x,y)a(xy)\).
+At a drop at \(2qr\), the power test improves to
+\(Q_2(r)^5\le B^7(4J(q,r))^3\) with the same alternatives as before.
+
+Fix \(K,L,N\ge1\) and set \(B=\max(N,(L!)^3)\lfloor\sqrt{D(q,r)}\rfloor\).
+For all sufficiently large primes \(q\), all primes \(r\ge q\) and
+a drop at \(2qr\), one family below has at least \(K\) distinct members.
+
+* Primes \(t\in[q/3,3q/8]\) with \(B Q_3(3tr)<Q_3(tr)\).
+* Primes \(t\in[q/3,3q/8]\) with \(B T(2,t,r)<1\).
+* Odd \(s\in[3r/4,r)\) with no divisor in \([2,L]\),
+  \(2s+1\) prime and \(B T(2,q,s)<1\).
+* Primes \(u\in[3r/2,2r)\) with \(B T(2,q,u)<1\).
+
+In the first case the reduced denominator of \(Q_3(3tr)/Q_3(tr)\)
+has a prime power divisor above \(L\). In the other cases
+\(3B\,a(2xy)/M(2xy)<D(x,y)\), and one common choice of factor
+in the displayed three-factor product for \(D(x,y)\) shares a prime
+power above \(L\) with the reduced denominator of \(T(2,x,y)\) at
+each witness. The prime powers may vary. See
+[SuperTriplePowerRows](A211384SuperTriplePowerRows.lean).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4164,6 +4238,8 @@ build_a211384 SuperTripleFirst SuperTripleSpike SuperTripleBand SuperTripleLocal
 build_a211384 SuperTripleChartCheck SuperTripleChartData SuperTripleChartRows SuperTripleChartMain SuperTripleTiny SuperTripleSmooth SuperTriplePlan SuperTripleScale SuperTripleCard SuperTripleBelow SuperTripleMiddle SuperTripleUpper SuperTripleFinite SuperTripleMesh SuperTripleWide SuperTripleSeven
 build_a211384 SuperTripleTotal SuperTripleShift SuperTripleProportion SuperTripleUniform SuperTripleBinary SuperTripleChainBound SuperTripleSampling SuperTripleEvenUniform SuperTripleAllUniform
 build_a211384 SuperTripleLink SuperTripleGap SuperTripleCells SuperTripleContinuous SuperTriplePowers SuperTripleChain SuperTripleNarrow SuperTripleTwoSides SuperTripleRatio
+build_a211384 SuperTripleGridPrice SuperTripleGridDifference SuperTripleGridLift SuperTripleGridChoice SuperTripleGridMain SuperTripleGridTelescope SuperTripleGridProfile SuperTripleGridFour SuperTripleGridRestrict SuperTripleGridSlopes SuperTripleGridRatios SuperTripleGridAdapt SuperTripleGridPower SuperTripleGridReflect SuperTripleGridNear SuperTripleGridInterval
+build_a211384 SuperTripleProgression SuperTripleRough SuperTripleReduced SuperTripleRelative SuperTripleDenominator SuperTriplePowerRows
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
@@ -4370,6 +4446,7 @@ build_a211384 GrowthTripleWindow GrowthTripleGeometry GrowthTripleDichotomy Grow
 build_a211384 OddTripleShift OddTripleVary OddTripleRatio OddTripleList OddTripleSet OddTripleFixed OddTripleCount OddTripleDensity OddTripleBinary OddTripleEither OddTripleThird GrowthTripleBinary GrowthTripleSevere GrowthTripleBinarySeed
 build_a211384 GrowthTripleSmaller GrowthTripleBoth OddTripleFactor OddTripleSlots OddTripleFiveSlots OddTripleCrossings OddTripleBlocked OddTripleBinaryDensity OddTripleCertificate OddTripleCharts OddTripleChartLoss OddTripleChartGrowth OddTripleSmallDensity
 build_a211384 GrowthTripleTwinPrime GrowthTripleTwinChain GrowthTripleTwinLoss
+build_a211384 GrowthTripleAnchor GrowthTripleAnchorFour GrowthTripleAnchorShifts GrowthTripleAnchorChain GrowthTripleAnchorDescent
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
