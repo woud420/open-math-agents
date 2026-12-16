@@ -3946,6 +3946,38 @@ The three greedy multipliers \(a(i)/M(i)\) are divisible respectively
 by \(15,9,6\). This forces \(Q_2(x-1)=4,\ Q_2(y-1)\le5,\ Q_2(z-1)\le7\).
 The run at four already satisfies \(Q_2((x-1)/2)\ge6\).
 
+### Prime counts and separation at two small doubling quotients
+
+For \(0<x\le y\le2x\), write \(P=Q_2(x)Q_2(y)\).
+[DualGap](A211384SuperTripleDualGap.lean) bounds any set \(S\) of primes
+\(t\ge3\) in \((x,y]\) with \(\gcd(a(2t-2),a(2t-1))\ge P\) by
+\[
+  1947\bigl(|S|+\lfloor Q_2(x)/3\rfloor\bigr)<1000P.
+\]
+Each prime forces a strict rise of its quotient. [DualRecord](A211384SuperTripleDualRecord.lean)
+tracks the successive record quotients, which are multiples of three.
+[DualTangent](A211384SuperTripleDualTangent.lean) charges all other
+rises using the current record and a tangent bound for the exponential.
+
+Suppose \(p\le q,\ x=pd,\ y=qd\) and both quotients are at most six.
+For any positive \(K,B\) and all sufficiently large \(pqd\), either
+\(q>2p,\ B a(2pd)<a(qd)\), or \(q\le2p,\ K(q-p)<p\) and there
+are at most **sixteen** primes in \((pd,qd]\) in the union of the
+classes \(17\bmod264,\ 257\bmod432\). The prime count itself has no
+size cutoff when \(q\le2p\).
+
+[DualBands](A211384SuperTripleDualBands.lean) treats drops at \(pqd\)
+supported on the two primes \(p,q\), for sufficiently large \(q\)
+depending on \(B\). One of the bands
+\[
+  (y,I)=(3,[0.354q,0.355q]),\qquad (2,[0.510q,0.511q])
+\]
+works for every integer \(l\in I\). Either \(B Q_p(ld)<Q_p(d)\)
+or \(B Q_y(xld)<Q_y(ld)\) for all integers \(1.5p\le x\le1.875p\).
+[DualDirect](A211384SuperTripleDualDirect.lean) and
+[DualFixed](A211384SuperTripleDualFixed.lean) give variants near the
+double and on fixed short lists of multipliers.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5328,6 +5360,9 @@ build_a211384 SuperTripleInteriorPrimePower SuperTripleInteriorSum SuperTripleIn
 build_a211384 SuperTriplePlateauSpread SuperTriplePlateauInside SuperTriplePlateauConstant SuperTriplePlateauDilation SuperTriplePlateauExponent SuperTriplePlateauBlock
 build_a211384 SuperTriplePlateauWindow SuperTriplePlateauAmplify SuperTriplePlateauGeometric SuperTriplePlateauDense SuperTriplePlateauClose SuperTriplePlateauNarrow SuperTriplePlateauRise SuperTriplePlateauSupport SuperTriplePlateauExceptional
 build_a211384 SuperTripleInteriorAligned SuperTripleInteriorProgression
+build_a211384 SuperTripleDualBands SuperTripleDualDirect SuperTripleDualFixed
+build_a211384 SuperTripleDualCluster SuperTripleDualRecord SuperTripleDualTangent
+build_a211384 SuperTripleDualGap
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
