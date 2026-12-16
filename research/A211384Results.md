@@ -3004,6 +3004,64 @@ shows that the only common divisor of all \(L_p\) is one.
 A proof excluding the large earlier decreases or the simultaneous
 large pairwise gcds is still missing.
 
+### Distinct prime bases in the common factors
+
+In the same setting, fix any \(L\ge1\). At every sufficiently large
+drop without the earlier decrease, \(n\) has at least three distinct
+prime divisors. For **any two** primes \(x,y\), some pair of distinct
+prime divisors \(p,q\) has
+\[
+   \gcd(L_p,L_q)>C,\qquad
+   \gcd(xy,\gcd(L_p,L_q))=1.
+\]
+Indeed take a row missing each prime. If these coincide, take any
+other row as the second. [PairSize](A211384SuperTriplePairSize.lean)
+excludes the single-row case using growth above two.
+[PairAvoid](A211384SuperTriplePairAvoid.lean) and
+[PairPowers](A211384SuperTriplePairPowers.lean) give two consequences.
+
+* If \(M(n)\mid x^i y^j b\) with \(b>0\), then \(b>C\).
+* There are three distinct primes, each with a power greater than
+  \(L\) dividing a pairwise gcd. The prime bases themselves need
+  not exceed \(L\).
+
+### Grids of earlier overlaps at twice a product of primes
+
+Fix \(K,L,C,E\ge1\) and set \(B=\max(C,(L!)^3)D(q,r)\), where
+\(D(q,r)\) is the binary factor defined by \(JD=Q_2(q)Q_2(r)\).
+At a drop at \(2qr\) for sufficiently large primes \(q\le r\),
+[ThirdDrop](A211384SuperTripleThirdDrop.lean) gives two possibilities.
+
+* For both \(p=q,r\) and **every** \(2p\le d\le2.13p\),
+  \(E Q_2(d)<Q_2(p)\).
+* After possibly swapping \(q,r\), take all prime pairs \(x,y\)
+  from one of the following two rectangles.
+
+| \(k\) | \(x/q\) | \(y/r\) |
+| --- | --- | --- |
+| 1 | 0.90–0.91 | 1.42–1.43 |
+| 2 | 0.67–0.68 | 0.96–0.97 |
+
+In the second possibility put
+\[
+ m=3kxy,\quad A=M(m)/a(kxy),\quad U=Q_3(x)Q_3(y),\quad
+ W=U/\gcd(U,A).
+\]
+Every pair satisfies \(B\,a(m)/M(m)<W\). All inputs to \(W\)
+occur strictly before \(2qr\). There are disjoint sets of \(K\)
+primes on each side giving \(K^2\) distinct indices \(m\).
+Put \(H(x,y)=\gcd(Q_3(x),Q_{ky}(x))\) and \(V(x,y)=Q_3(x)/H(x,y)\).
+One choice among \(H(x,y),H(y,x),\gcd(V(x,y),V(y,x))\) has gcd
+with \(W\) whose cube is at least \(W\) and which has a prime
+power divisor above \(L\) throughout the grid. The powers may vary.
+See [ThirdPrimes](A211384SuperTripleThirdPrimes.lean).
+
+[SixLower](A211384SuperTripleSixLower.lean) gives a grid without
+the first alternative using \(k=2,\ x/q\in[0.72,0.73]\),
+\(y/r\in[0.75,0.76]\), replacing \(Q_3\) by \(Q_6\) in \(U,H,V\)
+and \(B\) by \(C D(q,r)\) in the bound. In this version
+\(Q_2(x)\mid H(x,y)\) is automatic.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4375,6 +4433,7 @@ build_a211384 SuperTripleProgression SuperTripleRough SuperTripleReduced SuperTr
 build_a211384 SuperTripleGridFourth SuperTripleGridStrict SuperTripleGridRigid SuperTripleGridFive SuperTripleGridTail SuperTripleGridModel SuperTripleGridExact SuperTripleGridFinite SuperTripleGridIncompatible SuperTripleGridFifth SuperTripleGridUnconditional SuperTripleGridDense SuperTripleGridPartner SuperTripleGridSquared SuperTripleGridPrime
 build_a211384 SuperTripleBoundary SuperTripleResetFactors SuperTripleSixBoundary
 build_a211384 SuperTriplePairWindow SuperTriplePairScales SuperTriplePairUniform SuperTriplePairGcd SuperTriplePairFixed SuperTriplePairBase SuperTriplePairRows SuperTriplePairDeletions SuperTriplePairSupport SuperTriplePairSemi SuperTriplePairRemainder SuperTriplePairAll
+build_a211384 SuperTriplePairSize SuperTriplePairAvoid SuperTriplePairPowers SuperTripleGrid SuperTripleSixGrid SuperTripleSixLower SuperTripleThirdGcd SuperTripleThirdRect SuperTripleThirdPrimes SuperTripleThirdDrop
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
