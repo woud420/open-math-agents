@@ -1748,6 +1748,15 @@ neighbouring indices are 810-smooth with coprime terms,
 and \(p^{12}\mid e\) for a prime among 47, 167, 277, 283, 317, 419,
 431, 463, 569, 673, 787.
 
+### Removing seven in the 25q case
+
+With the preceding hypotheses, \(7=a(5)\) divides \(S\), whereas
+\(2Q_2(m)a(m)=31S+1\). This excludes seven without a size cutoff.
+[TriFiveGap](A211384TriFiveGap.lean) leaves eleven or fifteen.
+In the latter case \(30a(m)=31S+1\), and **\(Q_3(i)=16\) throughout
+\(s\le i\le m\)**. The endpoints have this quotient, and
+\(16a(m)<17a(s)\) leaves no room for an intermediate change.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3280,6 +3289,7 @@ build_a211384 DilationSurplus DilationTwin DilationHalf DilationSingle
 build_a211384 TriFiveGrid TriFiveHalf
 build_a211384 DilationReduced DilationBudget DilationOrdered DilationDescent DilationSweep DilationSweepCorner DilationCheckSweep
 build_a211384 UniversalOrbit UniversalData59 UniversalData73 UniversalData109 UniversalMixed UniversalShape UniversalEvenShape UniversalPure UniversalNeighbour UniversalRows127A UniversalRows127B UniversalRows127C UniversalRows73 UniversalRows59A UniversalRows59B UniversalRows167A UniversalRows167B UniversalRows167C UniversalRows167D UniversalRows167E UniversalPair190 UniversalEvenOdd UniversalOddEven UniversalPair262
+build_a211384 TriFiveGap
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
