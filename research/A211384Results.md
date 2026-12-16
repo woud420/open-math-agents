@@ -3267,6 +3267,55 @@ with \(kpr<pqr,\ xyz<2pqr\) and
 Thus if \(T(x,y,z)\ge1\), the ratio already fell below
 \(T(p,q,r)/C\) at the smaller product \(kpr\).
 
+### Simultaneous quotient falls inside a short interval
+
+Suppose \(n\ge7\) and \(Q_2(n)=2\). Write \((p,L,H;b,c)\) for the
+following assertion for **every** integer \(t\) with \(Ln\le1000t\le Hn\).
+\[
+ n\le pbt<pct<2n,\qquad Q_p(ct)<Q_p(bt).
+\]
+Then at least one of \((11,23,24;4,7),(7,36,39;4,7),(5,55,57;4,7)\)
+holds. In the absence of an earlier Bad, one can instead take \(b=2,c=3\)
+and one of \((p,L,H)=(13,40,44),(11,58,60),(7,82,84),(5,120,122)\).
+In the absence of Decrease below \(2n\), one of the last three bands
+even gives \(2^{41}Q_p(3t)<Q_p(2t)\). These follow by chaining the
+bounds on \(a(ct)/a(bt)\) that a failed band would give.
+
+There is also a common starting index. Take the least \(m\ge8\) with
+\(a(2m-2)<2a(m)\). Then \(2500000<m\le n\),
+\(3a(m-1)<2a(m)\), and either \(a(m)=M(m)\) or both \(a(m)=2M(m)\)
+and \(Q_2(m-1)=3\). For **every** integer \(p\ge2\) with \(7p<m\),
+put \(x=\lceil m/p\rceil\). Minimality gives \(Q_p(2x-2)<Q_p(x)\).
+At some \(x<d\le2x-2\) with \(m<pd\le2m-2\), we therefore have
+\[
+ Q_p(d)<Q_p(d-1),\qquad
+ a(d-1)<Q_p(d)(a(d)-a(d-1))\le Q_p(d)M(d).
+\]
+The base indices in these comparisons need not divide one another.
+The conclusions alone do not produce an earlier Bad or Decrease.
+
+### Third differences supported on small odd primes
+
+Set \(T(x,y,z)=a(xyz)a(x)a(y)a(z)/(a(xy)a(xz)a(yz))\).
+For primes \(18238\le p<q<r\) with \(Q_2(pqr)=2\), at least one holds.
+
+* There is a Decrease below \(2pqr\).
+* Some distinct odd primes \(x,y,z\le127\) and positive \(d\), with
+  all prime factors of \(d\) odd and at most 127, satisfy \(xyzd<2pqr\) and
+  \[
+  a(xyzd)a(xd)a(yd)a(zd)<a(xyd)a(xzd)a(yzd)a(d).
+  \]
+* Either \(T(2,p,r)<1\) or \(T(3,p,r)<1\).
+* \(37837<T(p,q,r)\le\gcd(a(p),a(q),a(r))\).
+
+The three lists of allowed primes for \(x,y,z\) are disjoint, given by
+the factors of the three supports in MidGrid. Summing the mixed
+differences over products of these primes compares two interior boxes
+with the original triple. In fact, with no such negative third difference,
+whenever \(48C^2\le Q_2(\lfloor3r/2\rfloor)\), at least one of
+\(C T(2,p,r),C T(3,p,r)\) is strictly below \(T(p,q,r)\).
+This relative comparison does not assume absence of Decrease.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4854,6 +4903,8 @@ build_a211384 TripleHighWide
 build_a211384 GrowthTripleHighWideSize GrowthTripleHighMiddle
 build_a211384 MidShare MidChain
 build_a211384 MidPeak Jump17 Jump17Ratio
+build_a211384 Jump17Band Jump17Absolute Jump17First Jump17Greedy
+build_a211384 MidGrid MidDiff MidBoxes MidLoss
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
