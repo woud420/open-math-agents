@@ -3825,6 +3825,37 @@ on just eleven intervals. For \(5\le p\le100\), the earlier lower
 bound on \(pq\) already gives \(q\ge19040\). In this case eleven
 intervals ending at denominator 445 suffice.
 
+### A larger pair bound for large triples and two first-crossing tests
+
+For \(101\le p<q\le r\) prime, \(pqr\ge57\,100\,000\,000\),
+\(Q_2(pqr)=2\) and no prime-scale decrease before \(2pqr\),
+[Odd17High](A211384Odd17High.lean) gives
+\[
+  2^{2061}G<C,\qquad pq>5\,000\,000.
+\]
+The previous cutoff supplies \(q\ge2143\). Twelve intervals ending
+at denominator 1004 allow the shift to an odd multiple of 4849845.
+[Odd17HighRow](A211384Odd17HighRow.lean) compares the lcm of
+87 terms at divisors of 2909907000 with the term at 4849845 to
+give \(Q_{600}(4849845)>2^{24754}\).
+
+Two separate restrictions allow earlier prime-scale decreases.
+
+* If the first \(d\ge155\) with \(Q_2(d)<4\) is \(4q\) with \(q\)
+  prime and no Bad below \(8q\), [Jump17Cap](A211384Jump17Cap.lean)
+  gives \(2^{128}<2q\), \(Q_2(q)\in\{9,15,21,27\}\),
+  \(Q_2(q-1)<Q_2(q)\), \(Q_2(2q-1)\in\{4,5,6\}\) and
+  \(20a(2q-1)<18a(2q)\).
+* For \(n\ge7,\ Q_2(n)=2\), [Jump17Precise](A211384Jump17Precise.lean)
+  refines the earlier alternative with \(128a(n-1)<a(n)=M(n)\).
+  If this large jump and the simultaneous doubling crossing below
+  \(2^8\) both fail, the first tripling crossing below \(2^{23}\)
+  on bases at least 1000 occurs at \(d>1664100,\ 2d<n\), with
+  \(Q_2(z)\ge256\) for every \(500\le z<2d\).
+  Two deletions at \(d\) leave cofactors at least 1000 unless
+  \(d=2^e,\ s^e P\) or \(343P\), where \(P\) is prime, \(e>0\),
+  \(s\in\{2,3,5\}\) and \(s^e<1000\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5432,6 +5463,7 @@ build_a211384 Odd17Small Odd17SmallChain Odd17Short Odd17ShortPrices Odd17All
 build_a211384 Jump17Third Jump17Count Jump17Both Jump17Isolated Jump17Box Jump17Narrow Jump17Reduction Jump17Four Jump17Joint
 build_a211384 Jump17Odd Jump17Double
 build_a211384 MidOddMore MidLargeRow MidOddNext MidOddLast Odd17Extend Odd17Row Odd17Bound
+build_a211384 Jump17Cap Jump17Refine Jump17Precise Odd17HighRow Odd17High
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
