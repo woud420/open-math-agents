@@ -2102,6 +2102,26 @@ In particular \(Q_4(m)\ge9\) for **every** \(m\ge200\), using the
 finite-range inequality below the threshold. This last statement
 needs no hypothesis about earlier bad indices.
 
+### Common index factors in product descent
+
+Write \(H=a(xy)/\mathrm{lcm}(a(x),a(y))\). For positive indices,
+\(H\ge\gcd(x,y)\), so equality \(a(xy)=\mathrm{lcm}(a(x),a(y))\)
+forces coprimality. For \(\mathrm{lcm}(x,y)\ge200\), the stronger
+\(H\ge r81^j\) holds whenever \(r10^j\le\gcd(x,y)\).
+At a first threshold failure, \(x=md,\ y=ke,\ mk>1\) imply
+\((H+1)Q_{mk}(de)\le H Q_m(d)Q_k(e)\).
+
+Write \(P=J(x)J(y)\) for the product of the two increments.
+If \(26\le y\le x,\ y\) composite, \(xy\le n\) and \(P a(n)\le a(x)a(y)\),
+then \(y\) is bad and strictly earlier as soon as
+\(\gcd(a(x-1),a(y-1))\le P\gcd(x-1,y-1)\).
+The stronger decade estimate applies to this gcd test too.
+The modules also give simultaneous restrictions on four adjacent terms
+and on small cofactors of prime powers. For instance, in the remaining
+light-pair case with odd \(x\), even \(y\), \(J(y)>1\) and
+\(a(y)=q^j c,\ c\le J(y)\) for prime \(q\), one must have \(q=3\),
+\(\gcd(x-1,y)=2\) and \(a(p)\mid a(x)\) at every odd prime \(p\mid y\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3649,6 +3669,7 @@ build_a211384 ShortGrowth ShortNinth ShortTen
 build_a211384 TenthRestriction TenthCompare TenthCross TenthLow TenthJump
 build_a211384 ShortCrossNine ShortCrossTwin ShortCrossSplit ShortCrossExact ShortCrossHigh ShortInterior ShortHighFour ShortHighThree ShortHighDouble ShortLowFour ShortResidue ShortResidueNine ShortAnchor ShortAmplify ShortBlocks ShortModulus ShortAPFactorial ShortAPProduct ShortAPLog ShortAPUpper ShortAPMargin ShortAPCount ShortAPSample ShortDescent
 build_a211384 APCharacter APLists APUpper APLower APBudget APCount APMany APThreeChar APThreeData APThreeBatch0 APThreeBatch500 APThreeBatch1000 APThreeBatch1500 APThreeCheck APThreeSample APFourData APFourGrid APFourSample APFourGrowth
+build_a211384 UniversalNumerator UniversalLattice UniversalProper UniversalLatticeGap UniversalLatticeSquare UniversalLatticePower UniversalLatticeCount
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
