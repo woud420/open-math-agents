@@ -1776,6 +1776,32 @@ three, then \(3F\mid\operatorname{lcm}(Q_2(p),Q_2(q))\) and both
 \(Q_q(p),Q_p(q)\) are multiples of three. A crossing alone does
 not imply a bad step.
 
+### A second set of quotients when the predecessor is 25q
+
+Continue in the least bad \(4m\) case with \(4m-1=25q\),
+\(a(2m)=2a(2m-1)+1,\ Q_2(2m)=2,\ m\ge13\).
+Set \(r=(2m-1)/3,\ u=2r,\ T=Q_2(m)\). These are integers.
+[TriSixth](A211384TriSixth.lean) gives
+
+| \(T\) | Possible pairs \((Q_2(u),Q_3(u))\) |
+| --- | --- |
+| 11 | \((7,10),(9,13)\) |
+| 15 | \((9,13),(12,17)\) |
+
+Indeed \(a(3u)=3a(2m-1)\) and \(3s<2u<3m\) give two narrow
+ratio bounds. Neither 7 nor, at \(T=15\), 5 can divide \(Q_3(u)\).
+
+If \(T=15\) and \(r\) is prime, [TriSixthPrime](A211384TriSixthPrime.lean)
+forces the pair \((9,13)\) by bounding \(M(3r)\) and the multiplier.
+[TriSixthFour](A211384TriSixthFour.lean) then gives
+\[
+ Q_2(r)=12,\quad Q_3(r)=52,\quad Q_4(r-1)=Q_4(r)=108,\quad
+ Q_2(r-1)\in\{9,12\}.
+\]
+The alternative \(Q_3(r)=13\) forces an odd quotient 27 at both
+fourth multiples. Since \(a(r)=a(r-1)+1\), both fourth multiples
+cannot have even terms in that case.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3310,6 +3336,7 @@ build_a211384 DilationReduced DilationBudget DilationOrdered DilationDescent Dil
 build_a211384 UniversalOrbit UniversalData59 UniversalData73 UniversalData109 UniversalMixed UniversalShape UniversalEvenShape UniversalPure UniversalNeighbour UniversalRows127A UniversalRows127B UniversalRows127C UniversalRows73 UniversalRows59A UniversalRows59B UniversalRows167A UniversalRows167B UniversalRows167C UniversalRows167D UniversalRows167E UniversalPair190 UniversalEvenOdd UniversalOddEven UniversalPair262
 build_a211384 TriFiveGap
 build_a211384 TriCofactors
+build_a211384 TriSixth TriSixthPrime TriSixthFour
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
