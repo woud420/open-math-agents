@@ -2910,6 +2910,36 @@ quotient therefore has two coprime divisors at least 12 and cannot be
 a prime power. See [TripleSplitPrime](A211384TripleSplitPrime.lean).
 An earlier decrease has yet to be converted into a bad index.
 
+### A uniform sign test with repeated prime three or five
+
+Let \(f_b(j)=\log a(b^j)\) and let \(\Delta\) be forward difference.
+For every fixed \(D\ge1\) and all sufficiently large primes \(p\le q\le r\),
+a drop at \(n=pqr\) forces at least one of these earlier inequalities.
+
+* For \(x=3\) or \(5\), a prime \(y\), and \(d\ge D\) with \(x^2yd<2n\),
+  \[
+   Q_x(xyd)\,Q_x(d)<Q_x(yd)\,Q_x(xd).
+  \]
+* For \(b=3\) or \(5\) and \(j\) with \(D\le b^j,\ b^{j+4}<2n\),
+  \(\Delta^4 f_b(j)<0\).
+
+[SuperTripleGridPrime](A211384SuperTripleGridPrime.lean) proves
+this for the more general \(a(2n)\le G M(n)\), for any fixed \(G>0\).
+No gcd assumption is required. The cutoff is on the **smallest** prime.
+
+The four tests on the powers of 3 and 5 suffice with the extra fourth
+difference at 3 unless the \(Q_3(3^j)\) eventually form an exact
+geometric progression. See [GridFive](A211384SuperTripleGridFive.lean).
+Under that exception and the absence of both types of failure above,
+[GridSquared](A211384SuperTripleGridSquared.lean) propagates constant
+logarithmic second differences to multiples of a fixed base.
+[GridPartner](A211384SuperTripleGridPartner.lean) compares powers of
+the two distinct primes. [GridFinite](A211384SuperTripleGridFinite.lean)
+uses finite differences to prove that the resulting power laws have
+integral exponents. [GridIncompatible](A211384SuperTripleGridIncompatible.lean)
+excludes the required equality of positive powers of 3 and 5.
+The argument leaves open whether negative differences can occur.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4278,6 +4308,7 @@ build_a211384 SuperTripleTotal SuperTripleShift SuperTripleProportion SuperTripl
 build_a211384 SuperTripleLink SuperTripleGap SuperTripleCells SuperTripleContinuous SuperTriplePowers SuperTripleChain SuperTripleNarrow SuperTripleTwoSides SuperTripleRatio
 build_a211384 SuperTripleGridPrice SuperTripleGridDifference SuperTripleGridLift SuperTripleGridChoice SuperTripleGridMain SuperTripleGridTelescope SuperTripleGridProfile SuperTripleGridFour SuperTripleGridRestrict SuperTripleGridSlopes SuperTripleGridRatios SuperTripleGridAdapt SuperTripleGridPower SuperTripleGridReflect SuperTripleGridNear SuperTripleGridInterval
 build_a211384 SuperTripleProgression SuperTripleRough SuperTripleReduced SuperTripleRelative SuperTripleDenominator SuperTriplePowerRows
+build_a211384 SuperTripleGridFourth SuperTripleGridStrict SuperTripleGridRigid SuperTripleGridFive SuperTripleGridTail SuperTripleGridModel SuperTripleGridExact SuperTripleGridFinite SuperTripleGridIncompatible SuperTripleGridFifth SuperTripleGridUnconditional SuperTripleGridDense SuperTripleGridPartner SuperTripleGridSquared SuperTripleGridPrime
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
