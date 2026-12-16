@@ -1757,6 +1757,25 @@ In the latter case \(30a(m)=31S+1\), and **\(Q_3(i)=16\) throughout
 \(s\le i\le m\)**. The endpoints have this quotient, and
 \(16a(m)<17a(s)\) leaves no room for an intermediate change.
 
+### What a first crossing would require of all cofactors
+
+For \(d\ge7\) with \(Q_2(d)=2\), [TriCofactors](A211384TriCofactors.lean)
+gives a crossing along an odd prime strictly before \(d\) if
+\(a(d)\le2a(d-1)\), or if \(d\) is even and \(a(d)\le3a(d-1)\).
+Without a prior crossing, \(a(d)=M(d)\). Every factorization \(d=pz\)
+with \(8\le z<d\) then satisfies \(2Q_p(2z)\le Q_p(z)\),
+strengthened to \(3Q_p(2z)\le Q_p(z)\) for odd \(z\).
+
+For \(d=2pq\) with odd primes, allowing \(p=q\), let
+\(R(p,q)=Q_2(p)/\gcd(Q_2(p),Q_q(p))\) and
+\(F=\operatorname{lcm}(R(p,q),R(q,p))\).
+The absence of a prior crossing implies \(Q_2(pq)=F\ge6\) and
+\(Q_2(2p)Q_2(p)\mid 2FQ_q(p)\), with the same divisibility on
+interchanging \(p,q\). If both \(Q_2(2p),Q_2(2q)\) are multiples of
+three, then \(3F\mid\operatorname{lcm}(Q_2(p),Q_2(q))\) and both
+\(Q_q(p),Q_p(q)\) are multiples of three. A crossing alone does
+not imply a bad step.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3290,6 +3309,7 @@ build_a211384 TriFiveGrid TriFiveHalf
 build_a211384 DilationReduced DilationBudget DilationOrdered DilationDescent DilationSweep DilationSweepCorner DilationCheckSweep
 build_a211384 UniversalOrbit UniversalData59 UniversalData73 UniversalData109 UniversalMixed UniversalShape UniversalEvenShape UniversalPure UniversalNeighbour UniversalRows127A UniversalRows127B UniversalRows127C UniversalRows73 UniversalRows59A UniversalRows59B UniversalRows167A UniversalRows167B UniversalRows167C UniversalRows167D UniversalRows167E UniversalPair190 UniversalEvenOdd UniversalOddEven UniversalPair262
 build_a211384 TriFiveGap
+build_a211384 TriCofactors
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
