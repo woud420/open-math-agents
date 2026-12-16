@@ -2634,6 +2634,36 @@ decrease at prime scales other than \((2,2)\), \(T(3,q,r)<1\),
 or \(72Q_2(2r)<Q_2(r)\). The last inequality is excluded for
 \(1000\le r\le1250000\) by [GrowthTripleBinarySeed](A211384GrowthTripleBinarySeed.lean).
 
+### A nearby reset or a consecutive block of decreases
+
+Fix primes \(p<q\), integers \(B\ge1,C\ge2,k\ge0\) and a sufficiently
+large prime \(r\). At a drop at \(pqr\), choose \(x,y,d\) as in the
+earlier decrease theorem, with \(k<d\). By
+[SuperTripleLocal](A211384SuperTripleLocal.lean) we can require either
+
+* \(BQ_x(yt)<Q_x(t)\) at every \(d-k\le t\le d\), or
+* \(a(i)=M(i)>C a(i-1)\) for some \(x(d-k)<i\le xd\) or \(y(d-k)<i\le yd\).
+
+Indeed use a larger threshold \(BC^{2k\max(x,y)}\) for the first
+comparison. If the decrease fails at a smaller base \(t\) then
+\(a(xd)>C^{k\max(x,y)}a(xt)\) or the corresponding inequality for
+\(y\), forcing a large individual greedy step. See
+[SuperTripleSpike](A211384SuperTripleSpike.lean) and
+[SuperTripleBand](A211384SuperTripleBand.lean).
+
+For \(2pr\), [SuperTripleBands](A211384SuperTripleBands.lean)
+forces one of the following on a whole interval of length \(pr/14\).
+\[
+\begin{aligned}
+ BQ_2(t)&<Q_2(r)&& (27pr/14\le t<2pr),\\
+ BQ_2(s)&<Q_2(r)&& (17pr/42\le s\le20pr/42),\\
+ BQ_3(3u)&<Q_3(u)&& (pr/3\le u\le17pr/42).
+\end{aligned}
+\]
+At \(6r\), [SuperTripleSixth](A211384SuperTripleSixth.lean)
+gives \(BQ_3(3r)<Q_3(r)\) or **both** \(BQ_2(5r)<Q_2(r)\)
+and \(BQ_5(5s)<Q_5(s)\) for every \(2r/5\le s<12r/25\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3996,6 +4026,7 @@ build_a211384 Sieve LogCount Strong Single Uniform AllPowers Many \
 build_a211384 Super BoxWindows Windows
 build_a211384 SuperTripleCost SuperTripleWeight SuperTripleProduct SuperTripleIntervals SuperTripleOdd SuperTripleEven SuperTripleFive SuperTripleGrowth SuperTripleMain
 build_a211384 SuperTripleRows SuperTriplePrescribed SuperTripleMany SuperTriplePrimeBlocks SuperTripleSeveral
+build_a211384 SuperTripleFirst SuperTripleSpike SuperTripleBand SuperTripleLocal SuperTripleBands SuperTripleSixth
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
