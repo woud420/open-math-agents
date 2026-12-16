@@ -3888,6 +3888,34 @@ finite-range bound covers \(m\le2^{128}\).
   cofactor sizes at the first quotient two to 64, and to 81 if
   quotient three has not occurred since index 8.
 
+### Common divisors at the two earlier indices
+
+Write \(G(x,y)=\gcd(a(2x),a(2y))/\gcd(a(x),a(y))\).
+At the first \(d\ge7\) with \(Q_2(d)=2\), suppose there is no Bad
+below \(2d\). Take pairs of deletions \(x=d/p,\ y=d/q\) with
+\(p,q\) distinct prime divisors and \(x,y\ge8\).
+
+* [Dual18Pass](A211384Dual18Pass.lean) proves that either some
+  \(G(x,y)\ge5\), or \(d\) is odd, \(a(d)=2M(d)\), \(Q_2(d-1)=3\),
+  every cofactor \(d/p\) exceeds 2500000 and has doubling quotient
+  three or four, and at least one has quotient four.
+* Suppose this is also the first \(Q_2<4\) since index 8. Then some
+  \(G(x,y)\ge5\) unconditionally under these assumptions. If no pair
+  has \(G(x,y)\ge7\), [Dual18Sharp](A211384Dual18Sharp.lean)
+  forces \(d\) odd, every cofactor above 2500000 and all quotients
+  in \(\{4,5,6\}\). Three distinct deletions \(x,y,z\) have
+  quotients \(4,5,6\) respectively and
+  \(G(x,y)=5,\ G(x,z)=4,\ G(y,z)=3\).
+
+For the second claim, choose a minimal nonempty set of deletions
+whose doubled terms divide twice the lcm of the original terms.
+Each deletion supplies another with a prime power needed for this
+divisibility. [Dual18Cycle](A211384Dual18Cycle.lean) gets a cycle with
+distinct prime labels. [Dual18Cut](A211384Dual18Cut.lean) bounds
+the lcm of pair gains across every nontrivial partition from below by
+three halves of the larger of the two lcm ratios. Neither argument
+alone excludes large pair gains.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5502,6 +5530,9 @@ build_a211384 Band18Part10 Band18Part11 Band18Part12 Band18Part13 Band18Part14 B
 build_a211384 Band18Part16 Band18Part17 Band18Part18 Band18Part19 Band18Scanned Band18Digits
 build_a211384 Band18Sum Band18Bounds Band18Charge Band18Cost Band18Grid Band18Tail Band18Count
 build_a211384 Low18Binary Edge18Prime Edge18Supply Edge18Both
+build_a211384 Dual18Base Dual18Cover Dual18Cycle Dual18Rows Dual18First Dual18Growth Dual18Cut
+build_a211384 Dual18Bound Dual18Small Dual18Class Dual18Pass Dual18Six Dual18Triad Dual18Seven
+build_a211384 Dual18Result Dual18Ladder Dual18Sharp
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
