@@ -2048,6 +2048,44 @@ Comparing \(a(2u)\) with \(a(3t)\) contradicts the allowed ratios.
 The earlier two-interval argument with the new threshold \(24S\)
 then gives the strict lower bound.
 
+### Descent at every drop with \(a(n)\le70a(\lfloor n/5\rfloor)\)
+
+[ShortDescent](A211384ShortDescent.lean) proves the following statements
+without a residue condition, a size cutoff or a bound on the number of
+prime factors.
+
+* If \(n\ge7,\ Q_2(n)=2,\ 4a(n-1)\le3a(n)\) and there is no bad index
+  below \(2n\), then \(70a(\lfloor n/5\rfloor)<a(n)\).
+* If \(n\ge8,\ Q_2(n-1)>2=Q_2(n)\) and
+  \(a(n)\le70a(\lfloor n/5\rfloor)\), there is a bad index below \(2n\).
+* **A drop at \(25q\) for any prime \(q\) forces a bad index below
+  \(50q\)**. Indeed the earlier fivefold calculation gives
+  \(a(25q)=62a(5q)\). The result still allows \(Q_2(25q)=2\) when
+  \(Q_2(25q-1)=2\).
+
+Here is the key obstruction. A steady prime \(t\) with
+\(n<5t,\ 9t<2n\) must have \(Q_9(t)\in\{80,100,120\}\) under the
+negation of the first conclusion. A second steady prime between
+\(2t\) and \(9t/4\) rules out 100, using the large jump at \(n\).
+Divisibility at interior indices such as \(3t-1\) and \(9t-3\)
+forces \(t\equiv1\bmod 12\). The seventh and eighth rows then force
+\(t\equiv1\bmod36\).
+
+[ShortAmplify](A211384ShortAmplify.lean) uses the terms at 72, 108,
+144 and 216 to prove \(655200\mid a(t-1)\). In row \(i\) the two
+endpoint values differ by \(Q_i(t)\). If a divisor of an interior index
+has term divisible by \(b\mid655200\), then \(b<Q_i(t)\).
+[ShortModulus](A211384ShortModulus.lean) uses these tests to force
+\(t\equiv1\bmod5,7,13\), hence \(t\equiv1\bmod16380\).
+
+Finally, for \(m=\lfloor n/5\rfloor\ge2^{128}\), primes in that class
+in \((m,10m/9]\) contribute at most \(m/6000\) to the sum of their
+logarithms. This follows by extracting a factorial from a product
+in the progression. The earlier prime interval bound leaves over
+100001 primes outside this class. [ShortAPSample](A211384ShortAPSample.lean)
+selects one that is steady on all nine rows, a contradiction.
+Smaller \(m\) are handled by the effective growth bound.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3593,6 +3631,7 @@ build_a211384 ShortTerms ShortData ShortWeigh ShortMain ShortBatch0 ShortBatch10
 build_a211384 TenthTerms TenthWeigh TenthData TenthBatch0 TenthBatch1000 TenthBatch2000 TenthBatch3000 TenthBound TenthMain TenthEdge TenthSupply TenthMass TenthSample
 build_a211384 ShortGrowth ShortNinth ShortTen
 build_a211384 TenthRestriction TenthCompare TenthCross TenthLow TenthJump
+build_a211384 ShortCrossNine ShortCrossTwin ShortCrossSplit ShortCrossExact ShortCrossHigh ShortInterior ShortHighFour ShortHighThree ShortHighDouble ShortLowFour ShortResidue ShortResidueNine ShortAnchor ShortAmplify ShortBlocks ShortModulus ShortAPFactorial ShortAPProduct ShortAPLog ShortAPUpper ShortAPMargin ShortAPCount ShortAPSample ShortDescent
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
