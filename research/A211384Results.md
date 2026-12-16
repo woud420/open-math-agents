@@ -3708,6 +3708,32 @@ This uses the greedy recurrence and short doubling alone. These are
 comparisons at adjacent bases. A decrease along a prime multiplication
 requires a separate argument.
 
+### Five successive increases for triples with a large first prime
+
+Under the same short doubling and no-decrease assumptions,
+[Odd17Big](A211384Odd17Big.lean) proves \(pq>1\,904\,000\) and
+\(2^{1260}G<C\) for \(101\le p<q\le r\). Each row supplies the size
+hypotheses of the next using \(q^2>pq\) and \(r\ge q\).
+
+| Number of intervals | Multiplier | Base | Exponent \(e\) in \(2^eG<C\) | Strict lower bound on \(pq\) |
+| ---: | ---: | ---: | ---: | ---: |
+| 3 | 3 | 4934930 | 468 | 260000 |
+| 5 | 9 | 4934930 | 731 | 720000 |
+| 7 | 33 | 4914000 | 964 | 1140000 |
+| 9 | 91 | 4554000 | 1198 | 1875000 |
+| 9 | 117 | 4620000 | 1260 | 1904000 |
+
+[MidLongLinks](A211384MidLongLinks.lean) starts at denominator 2
+and extends a chain by overlapping the previous left endpoint with
+the next right endpoint. At denominator \(d\), the left endpoint is
+\(p\lceil q/d\rceil r\). The initial right endpoint is at least
+\(197n/200\). For odd \(b\) a base \(t\) can be shifted to any
+multiple \(zt\) in the resulting interval with \(bzt\) below its right
+endpoint. The first row separates starts below \(2t\) to avoid
+losing a full extra \(t\). [MidOddRows](A211384MidOddRows.lean)
+certifies the last three multipliers by lcms of terms through five
+million, including \(Q_{117}(4620000)>2^{11351}\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5310,6 +5336,7 @@ build_a211384 MidAPData MidAPBatch0 MidAPBatch800 MidAPBatch1600 MidAPBatch2400 
 build_a211384 Jump17Fifth Jump17Top Jump17Rows
 build_a211384 Jump17Before Jump17After Jump17Reset Jump17Cross Jump17Local Jump17Specific MidCeiling MidLadder MidLadderRows
 build_a211384 MidOddWindows MidLongRows MidTwoRows MidCompactFour MidCompactCutoff MidBeyondThree MidTripleChain MidTripleNine MidTripleCutoff Odd17Slots Odd17Span Odd17Round Odd17Cost Odd17Range
+build_a211384 MidLongSpan MidLongLinks MidLongFinish MidOddTransfer MidOddRows MidOddCosts Odd17Link Odd17Prices Odd17Big
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
