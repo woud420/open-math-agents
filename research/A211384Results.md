@@ -3139,6 +3139,16 @@ from \(2^{82}\) to \(2^{126}\) times the same factors.
 See [TripleHighWide](A211384TripleHighWide.lean), theorems
 `pair_floor` and `wide_row`.
 
+### Sharper bound on the middle prime
+
+Under the same no-decrease assumption at \(Q_2(pqr)=2\),
+[HighMiddle](A211384GrowthTripleHighMiddle.lean) proves
+\(pq\ge7849\) and \(q\ge97\) whenever \(p<q\).
+For \(p\ge5\), [HighWideSize](A211384GrowthTripleHighWideSize.lean)
+uses the stronger \(2^{63}\) estimate, a finite certificate through
+\(q=389\), and the comparison \(a(7848)\le2^{63}a(390)\) above it.
+For \(p=2,3\) use the excluded ranges above.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4721,6 +4731,7 @@ build_a211384 GrowthTripleAnchor GrowthTripleAnchorFour GrowthTripleAnchorShifts
 build_a211384 TripleSplit TripleSplitGrowth TripleSplitLarge TripleSplitGcd TripleSplitWindows TripleSplitUniform TripleSplitPrime
 build_a211384 GrowthTripleHigh GrowthTripleHighDoubleCap GrowthTripleHighRank GrowthTripleHighTri GrowthTripleHighFloors GrowthTripleHighWindows GrowthTripleHighThree GrowthTripleHighCost GrowthTripleHighOdd GrowthTripleHighOddScale GrowthTripleHighCert GrowthTripleHighSmall GrowthTripleHighUniform TripleExactProduct TripleExactCoprime TripleHighBand TripleHighDescent GrowthTripleHighSize GrowthTripleHighRatio GrowthTripleHighWide GrowthTripleHighBoost
 build_a211384 TripleHighWide
+build_a211384 GrowthTripleHighWideSize GrowthTripleHighMiddle
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
