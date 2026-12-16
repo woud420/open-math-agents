@@ -3567,6 +3567,56 @@ These statements require an upper bound on \(a(N)\) in terms of two
 factors. A general drop at three primes supplies a bound using three
 pair terms.
 
+### Testing every power of a recovered quotient in the upper interval
+
+At a drop write \(p\mid n\) prime, \(x=n/p\) and
+\(L_p=M(n)/a(x)\). Fix any \(B,C,K\ge1\). For all sufficiently large
+\(n,p\), [Dense](A211384SuperTriplePlateauDense.lean) proves **one**
+of the following.
+
+* For every integer \(j\ge1\), even one varying with \(n\),
+  \[
+  C^j a(\min(x,21p^j))<L_p^j,\qquad
+  n\le21p^{j+1}\ \Longrightarrow\ C^j a(2n)<L_p^{j+1}.
+  \]
+* There is a \(K\times K\) array of primes \(s,t\), with
+  \(1.7p<s\le1.8p\), and a single \(20\le D\le x\) such that
+  for **every** pair and every integer \(D\le d\le1.05D\),
+  \[
+  1.7n<std<1.91n,\quad Q_s(td)\le4L_p,\quad BQ_s(td)<Q_s(d).
+  \]
+
+In particular for \(p<q<r,\ n=pqr\) one can use \(j=2\) at \(r\)
+and at each other sufficiently large factor whose cube is at least
+\(n/21\). [Window](A211384SuperTriplePlateauWindow.lean) bounds
+the upper quotients using \(a(2n)\le4M(n)\).
+[Amplify](A211384SuperTriplePlateauAmplify.lean) compares successive
+arguments at ratio \(\lfloor8p/5\rfloor\).
+[Geometric](A211384SuperTriplePlateauGeometric.lean) groups the
+steps in threes to pay for \(C^j\) using growth above doubling.
+
+There are further bounds that allow either alternative.
+
+* For every fixed \(k\), all large \(p,x\) and **all** \(s\ge p,\ u\ge x\)
+  with \(103su\le200n\), [Rise](A211384SuperTriplePlateauRise.lean) gives
+  \[
+  \min(x,p)^k a(u)^2 a(s)<(4L_p a(x))^2.
+  \]
+  This includes \(u=\max(x,td)\) for the array. [Close](A211384SuperTriplePlateauClose.lean)
+  and [Narrow](A211384SuperTriplePlateauNarrow.lean) reduce the scale
+  needed in the shifted prime estimate to \(1.03\).
+* For all large \(x\) and every \(0<s\le1.8p\), every prime power
+  dividing \(a(s)\) is at most \(4L_p\). For any fixed \(v>0\)
+  the same bound holds for every divisor of \(a(s)\) dividing any
+  power of \(a(v)\), once \(x\) is sufficiently large in terms of \(v\).
+  [Support](A211384SuperTriplePlateauSupport.lean) uses a prime
+  \(x<t\le1.1x\) with \(v\mid t-1\). The terms at \(t-1,t\) are coprime.
+* [Exceptional](A211384SuperTriplePlateauExceptional.lean) bounds
+  \(\sum 1/v\) over **all primes** \(v\le x\) violating this last
+  bound for some \(s\) and some exponent, by an absolute constant.
+  Indeed every prime in \((x,1.1x]\) avoids \(1\bmod v\) for all these \(v\),
+  so the uniform sieve applies.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4947,6 +4997,7 @@ build_a211384 SuperTripleInteriorFalls SuperTripleInteriorBlocks SuperTripleInte
 build_a211384 SuperTriplePlateauLift
 build_a211384 SuperTripleInteriorPrimePower SuperTripleInteriorSum SuperTripleInteriorAvoid SuperTripleInteriorOutside SuperTripleInteriorMulti
 build_a211384 SuperTriplePlateauSpread SuperTriplePlateauInside SuperTriplePlateauConstant SuperTriplePlateauDilation SuperTriplePlateauExponent SuperTriplePlateauBlock
+build_a211384 SuperTriplePlateauWindow SuperTriplePlateauAmplify SuperTriplePlateauGeometric SuperTriplePlateauDense SuperTriplePlateauClose SuperTriplePlateauNarrow SuperTriplePlateauRise SuperTriplePlateauSupport SuperTriplePlateauExceptional
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
