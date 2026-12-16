@@ -3375,6 +3375,32 @@ The shifted prime sieve yields three stronger estimates.
   whenever \(n\le p^3\) and \(n\) is sufficiently large. This covers
   the largest prime of every large triple.
 
+### What happens two steps short of the double
+
+Take the least \(m\ge8\) with \(a(2m-2)<2a(m)\) as above. In the
+absence of a Bad below \(2m\), every \(m=pq\) with \(p\)
+prime and \(q\ge601\) satisfies \((2p)^2 a(q-1)<2a(m)\). For primes
+\(p\le q\) this forces \(p\ge59\), or \(p\ge79\) if \(a(m)=M(m)\).
+
+In the absence of Decrease below \(2m\),
+[Jump17Three](A211384Jump17Three.lean) gives **at least three
+distinct prime factors** of \(m\), and \(a(m)=M(m)>2^{35}a(m-1)\).
+In fact for any \(m=pqd>2500000\) with \(p<q\) prime and \(d>1\),
+the absence of Decrease below \(2m\) gives
+\[
+ 511a(pd)a(qd)<a(2m-2)a(d).
+\]
+Outside \((p,q)=(2,5)\) the factor can be raised to 262143.
+This bound uses neither minimality nor an assumption on \(Q_2(m)\).
+Every intermediate multiple of \(d\) below \(2m\) is at most \(2m-2\).
+
+For \(Q_2(n)=2\) with no Decrease below \(2n\), fix a block
+\(5\le p\le q,\ 2q\le3p,\ q^2\le n,\ 12000q<n\).
+For all but at most one integer \(s\in[p,q]\), set \(x=\lceil n/s\rceil\).
+Then \(2^{17}Q_s(2x-2)<Q_s(x)\). Indeed, if \(x<y\le2x-2\)
+and \(Q_2(y-1)\ge K^2\), then \(a(2i-2)<K a(i)\) cannot hold
+at both \(i=x,y\). See [Jump17Most](A211384Jump17Most.lean).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4966,6 +4992,7 @@ build_a211384 MidShare MidChain
 build_a211384 MidPeak Jump17 Jump17Ratio
 build_a211384 Jump17Band Jump17Absolute Jump17First Jump17Greedy
 build_a211384 MidGrid MidDiff MidBoxes MidLoss
+build_a211384 Jump17Semi Jump17Sparse Jump17Most Jump17Short Jump17Wide Jump17Small Jump17Two Jump17Three
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
