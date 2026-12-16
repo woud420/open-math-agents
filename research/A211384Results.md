@@ -3336,12 +3336,44 @@ Take a prime \(t\) just above \(\sqrt m\), round \(t\) up to a multiple
 \(z\) of \(d\), and put \(u=(p-1)z/d,\ y=\min(2n,2m^2)\).
 Then \(pz,t^2(t+1)\le y\). The terms \(a(p),a(p-1)\) are coprime,
 so their two gcds with \(a(z)\) have product at most \(a(z)\).
-[MoreMeet](A211384SuperTriplePlateauMoreMeet.lean) gives
+[MoreBasic](A211384SuperTriplePlateauMoreBasic.lean) gives
 \(a(m)^2a(z)\le a(y)a(u)\). The prime square estimate gives
 \(a(m)^3<a(z)a(y)^2\), hence \(a(m)^5<a(y)^3a(u)\).
 [MorePower](A211384SuperTriplePlateauMorePower.lean) ensures
 \(u^{3D+1}\le y^{3D}\), so the power scale theorem absorbs the last
 factor with a strict saving in the exponent.
+
+### The quadratic test at large drops
+
+For each fixed \(k\), at every sufficiently large drop \(n\),
+**all** prime divisors \(p\mid n\) satisfy \(p^k<L_p\).
+This applies without constraints on the factorization or on earlier
+decreases. In particular the sufficient test \(L_p\le p^2\) fails
+at any large drop. Proving it for a first counterexample would require
+an additional argument specific to counterexamples.
+
+[MoreBasic](A211384SuperTriplePlateauMoreBasic.lean) uses a prime
+\(x<t\le2x\) and the coprime pair \(a(t),a(t-1)\).
+Comparison at \(ty,(t-1)y\) gives
+\(a(x)^2a(y)<a(2xy)^2\) for every sufficiently large \(x\)
+and every positive \(y\). Thus for fixed \(C,k\), eventually in \(y\)
+and **uniformly** for all positive \(x\), \(Cy^k a(x)<a(2xy)\).
+Take \(x=n/p,\ y=p,\ C=4\), and use growth above a factor of
+two for each of the finitely many small primes separately.
+
+The shifted prime sieve yields three stronger estimates.
+
+* [MoreAny](A211384SuperTriplePlateauMoreAny.lean) gives an absolute
+  \(D>0\) such that for large \(p\) with \(p^2\le n\),
+  \(p\,a(p)^D\le(4L_p)^{2D}\).
+* [MoreReserve](A211384SuperTriplePlateauMoreReserve.lean) gives for
+  every fixed \(R>0\) some \(J>0\) such that
+  \(a(2n)a(p)^J<L_p^{2J}\) if \(n\le\min(p,n/p)^{R+1}\)
+  and \(n\) is sufficiently large.
+* [MoreRows](A211384SuperTriplePlateauMoreRows.lean) gives fixed
+  positive \(J,K\) with \(K<5J\) and \(a(2n)^J<L_p^K\)
+  whenever \(n\le p^3\) and \(n\) is sufficiently large. This covers
+  the largest prime of every large triple.
 
 ### Large jumps through five million
 
@@ -4717,7 +4749,8 @@ build_a211384 SuperTriplePairWindow SuperTriplePairScales SuperTriplePairUniform
 build_a211384 SuperTriplePairSize SuperTriplePairAvoid SuperTriplePairPowers SuperTripleGrid SuperTripleSixGrid SuperTripleSixLower SuperTripleThirdGcd SuperTripleThirdRect SuperTripleThirdPrimes SuperTripleThirdDrop
 build_a211384 SuperTriplePlateauSize SuperTriplePlateauBridge SuperTriplePlateauCube SuperTriplePlateauRegion SuperTriplePlateauRows
 build_a211384 SuperTriplePlateauLayer SuperTriplePlateauGrid SuperTriplePlateauLarge SuperTripleWalk SuperTripleWalkFactors SuperTripleWalkCyclotomic SuperTripleWalkTransfer SuperTripleWalkTotient SuperTripleWalkGrowth
-build_a211384 SuperTriplePlateauMoreSieve SuperTriplePlateauMoreFraction SuperTriplePlateauMoreHarmonic SuperTriplePlateauMoreShift SuperTriplePlateauMoreMeet SuperTriplePlateauMorePower SuperTriplePlateauMoreGrowth
+build_a211384 SuperTriplePlateauMoreSieve SuperTriplePlateauMoreFraction SuperTriplePlateauMoreHarmonic SuperTriplePlateauMoreShift SuperTriplePlateauMoreBasic SuperTriplePlateauMoreMeet SuperTriplePlateauMorePower SuperTriplePlateauMoreGrowth
+build_a211384 SuperTriplePlateauMoreRows SuperTriplePlateauMoreAny SuperTriplePlateauMoreProduct SuperTriplePlateauMoreReserve
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
