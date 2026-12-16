@@ -3433,6 +3433,52 @@ respectively. At \(n=pqr\) the first bound gives descent whenever
 test for \(p\ge299\), with an explicit threshold and no size cutoff
 on the other two primes.
 
+### One greedy step shared by almost all prescribed multipliers
+
+Assume only \(Q_2(n)=2\). Fix any integer \(K>0\).
+[InteriorAlmost](A211384SuperTripleInteriorAlmost.lean) proves the
+following for **every** sufficiently large \(x\) with \(100x\le n\).
+Put \(y=\lfloor n/x\rfloor+1\). Choose one of the intervals
+\[
+ [1.05y,1.0505y],\qquad [0.64y,0.6405y].
+\]
+In at least one interval, for **every nonempty finite set** \(S\) of
+integer multipliers in the interval, there is a single composite
+\(x<d\le3x\) with
+\[
+ d^2<\Delta a(d),\qquad K a(d)<d\Delta a(d),\qquad
+ \left\lfloor a(d-1)/M(d)\right\rfloor+1\le\lfloor d/K\rfloor.
+\]
+Outside a subset of \(S\) of cardinality strictly less than \(|S|/K\),
+**all** its members \(p\) satisfy
+\[
+ n<p(d-1)<pd<2n,\qquad Q_p(d)<Q_p(d-1),\qquad
+ Q_p(d)^2 a(d)<Q_p(d-1)^2a(d-1).
+\]
+In particular a set of at most \(K\) multipliers has no exceptions.
+The threshold on \(x\) depends only on \(K\). The assertion needs no
+primality, factorization, or hypothesis about earlier decreases.
+
+For the proof write \(f(d)=\log a(d)\). The log gain from
+\(\lfloor1.1x\rfloor\) to \(\lfloor2.9x\rfloor\) is arbitrarily large,
+so one of the two pieces split at \(\lfloor1.7x\rfloor\) has large
+gain. Each exceptional multiplier pays at least half of
+\(f(d)-f(d-1)\) in its own log gain. Its total cost throughout the
+piece cannot exceed \(\log 2\). Summing over \(S\) leaves a step with
+both few exceptions and a large relative increment. The greedy
+recurrence bounds that increment by \(M(d)\).
+
+[InteriorMass](A211384SuperTripleInteriorMass.lean) also gives a
+lower bound on the **sum** of the increments where the quotients
+for every member of \(S\) fall. If \(n<pb,\ pc<2n\) throughout \(S\)
+and \(2^{|S|+1}a(b)<a(c)\), that sum in \((b,c]\) exceeds
+\(a(c)/2^{|S|+1}\). [InteriorStep](A211384SuperTripleInteriorStep.lean)
+chooses arbitrarily many distinct prime multipliers for one composite
+step if \(x,n/x\) are both sufficiently large.
+[InteriorBlocks](A211384SuperTripleInteriorBlocks.lean) gives arbitrary
+fixed factors of decrease across two full bands of base indices.
+The common fall at adjacent bases does not imply a fall along divisibility.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4809,6 +4855,7 @@ build_a211384 SuperTriplePlateauSize SuperTriplePlateauBridge SuperTriplePlateau
 build_a211384 SuperTriplePlateauLayer SuperTriplePlateauGrid SuperTriplePlateauLarge SuperTripleWalk SuperTripleWalkFactors SuperTripleWalkCyclotomic SuperTripleWalkTransfer SuperTripleWalkTotient SuperTripleWalkGrowth
 build_a211384 SuperTriplePlateauMoreSieve SuperTriplePlateauMoreFraction SuperTriplePlateauMoreHarmonic SuperTriplePlateauMoreShift SuperTriplePlateauMoreBasic SuperTriplePlateauMoreMeet SuperTriplePlateauMorePower SuperTriplePlateauMoreGrowth
 build_a211384 SuperTriplePlateauMoreRows SuperTriplePlateauMoreAny SuperTriplePlateauMoreProduct SuperTriplePlateauMoreReserve
+build_a211384 SuperTripleInteriorFalls SuperTripleInteriorBlocks SuperTripleInteriorShared SuperTripleInteriorMass SuperTripleInteriorPrimes SuperTripleInteriorFamily SuperTripleInteriorStep SuperTripleInteriorCounting SuperTripleInteriorAverage SuperTripleInteriorTotal SuperTripleInteriorDense SuperTripleInteriorAlmost
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
