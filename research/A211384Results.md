@@ -2164,6 +2164,20 @@ steady prime outside the forced residue class.
 This leaves faster growth as a possibility. A lower growth bound
 alone does not imply descent for all bad indices.
 
+### Every drop at \(49q\)
+
+[ShortSevenDescent](A211384ShortSevenDescent.lean) proves
+\(Q_2(49q-1)>2=Q_2(49q)\Rightarrow\mathrm{Earlier}(98q)\) for
+every prime \(q\). First, twelve steady rows give
+\(200a(m)<a(n)\) for \(m\ge600,\ 40m\le3n\) before any bad index.
+For \(m=7q\) this eliminates the first multiple of the modulus.
+The second would force \(a(7m)=200a(m)\), \(a(14m)=400a(m)\) and
+\(\gcd(a(m),100)=1\). Divisibility fixes \(Q_{12}(m)=320\).
+Overlapping samples above \(4m\) and \(5m/2\) then force a fourth
+quotient strictly between 36 and 54 and divisible by 18. This is
+impossible. The final contradiction applies to arbitrary multiples
+\(m\) of seven under the same coprimality and quotient assumptions.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3714,6 +3728,7 @@ build_a211384 APCharacter APLists APUpper APLower APBudget APCount APMany APThre
 build_a211384 UniversalNumerator UniversalLattice UniversalProper UniversalLatticeGap UniversalLatticeSquare UniversalLatticePower UniversalLatticeCount
 build_a211384 APThreeGrowth APSplitUpper APSplitBudget APNinthData APNinthBatch0 APNinthBatch700 APNinthBatch1400 APNinthBatch2100 APNinthBatch2800 APNinthBatch3500 APNinthBatch4200 APNinthBatch4900 APNinthCheck APNinthSample ShortTwelve ShortNinthGrowth APSeventhData APSeventhBatch0 APSeventhBatch700 APSeventhBatch1400 APSeventhBatch2100 APSeventhCheck APSeventhSample APQuarter
 build_a211384 APQuarterStrong ShortFreeNine ShortFreeResidue ShortFreeAnchor ShortFreeTen
+build_a211384 ShortSevenGrowth ShortSevenNine ShortSevenThirtySix ShortSevenModulus ShortSevenFloor ShortSevenCost ShortSevenTwelve ShortSevenFirst ShortSevenMiddle ShortSevenSecond ShortSevenDescent
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
