@@ -2007,6 +2007,28 @@ by \(68736996641738086633110563424000\).
 [ShortMass](A211384ShortMass.lean) removes the rounding and prime power
 errors. No numerical optimization result is assumed by the proof.
 
+### Sampling on an interval of ratio \(10/9\)
+
+The stronger bound in `A211384Tenth.sample` replaces \(19d m\le17n\)
+with \(10d m\le9n\) while retaining the same size threshold \(m\ge2^{127}\)
+and budget \(dH\le100000\). There are also at least 100001 primes in
+\((m,10m/9)\). The proof reuses the earlier Chebyshev weights with 183 new
+integer coefficients. Lean checks their combined value at the multiples
+of 9 and 10 below 31500, interpolates between these points, and bounds
+the full tail. The floating-point search for coefficients is external
+to the proof.
+
+### A lower bound at ten times any index
+
+For every \(m\ge200\) we have \(80a(m)<a(10m)\). On a steady grid the
+ninth multiplier is divisible by 20 and is at least 60. The value 60
+would force a constant tripling multiplier of 5 at the intervening
+indices, contradicting divisibility. The \(10/9\) interval now fits
+the entire grid below \(10m\). Consequently \(Q_2(5m)=2\), \(5m\ge8\)
+requires \(Q_5(m)\ge41\). At \(25q\) for a prime \(q\) this rules out
+\(Q_2(25q)=2\) together with \(a(25q)=M(25q)\). A drop to two from a
+larger value forces \(a(25q)=62a(5q)\) and \(Q_2(25q-1)=3\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3549,6 +3571,8 @@ build_a211384 DilationSixthCheb DilationSixthUpper DilationSixthPrimes DilationS
 build_a211384 DilationMany47 DilationSteady47 DilationGrid47 DilationGridBounds DilationGridFifteen DilationGridHigh DilationGridScale DilationGridPower DilationGridCut DilationGridDescent DilationGridStrong
 build_a211384 TriPrimeCost TriPrimeBelow TriFiveBelow TriTopReset TriTopCross UniversalFiber UniversalLoss
 build_a211384 ShortTerms ShortData ShortWeigh ShortMain ShortBatch0 ShortBatch1000 ShortBatch2000 ShortBatch3000 ShortBound ShortEdge ShortSupply ShortMass ShortSample UniversalFive
+build_a211384 TenthTerms TenthWeigh TenthData TenthBatch0 TenthBatch1000 TenthBatch2000 TenthBatch3000 TenthBound TenthMain TenthEdge TenthSupply TenthMass TenthSample
+build_a211384 ShortGrowth ShortNinth ShortTen
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
