@@ -1720,6 +1720,34 @@ At the first failed row \(i\) with \(P>1\), put \(A=a(i),\ c=\gcd(A,P)\),
 quotients to the required multiples. [DilationDescent](A211384DilationDescent.lean)
 combines these tests with the two witnesses above.
 
+### A prime factor of at least 191 at every bad step
+
+[UniversalPair190](A211384UniversalPair190.lean) proves that one of
+\(n,n-1\) has a prime divisor **at least 191** for every bad \(n\).
+If both were 190-smooth, an even term at the even index would restrict
+the odd index to \(c p^k\) with \(p\in\{59,73,109,127\}\) and \(k\ge3\).
+Otherwise the even index has the form \(2c\cdot167^k\) with sixteen
+possible cofactors. [UniversalPure](A211384UniversalPure.lean) treats
+pure powers. For mixed powers the certificates separate the two indices
+by sets of residues closed under multiplication by the allowed primes.
+There is no exponent cutoff.
+
+For an even bad \(n\) with \(6\mid a(n)\) and \(5a(n-2)<4a(n-1)\),
+
+* If \(n-1\) is 126-smooth, then \(n\equiv6\bmod12\) and a prime above
+  750 divides \(n\), by [UniversalMixed](A211384UniversalMixed.lean).
+* If both indices are 262-smooth, then \(n-1\ge2^{100}\) and
+  \(p^5\mid n-1\) for some \(p\) among 47, 59, 73, 109, 127, 193,
+  197, 211, 229, 233, by [UniversalPair262](A211384UniversalPair262.lean).
+  For \(n=2d,\ Q_2(d)=2\) the jump condition is equivalent to
+  \(8a(d)>5Q_2(d-1)a(d-1)+4\).
+
+When instead the even index \(e\ge5000000\) has odd term and the two
+neighbouring indices are 810-smooth with coprime terms,
+[UniversalEvenOdd](A211384UniversalEvenOdd.lean) gives \(e\ge2^{128}\)
+and \(p^{12}\mid e\) for a prime among 47, 167, 277, 283, 317, 419,
+431, 463, 569, 673, 787.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3251,6 +3279,7 @@ build_a211384 TriReset TriPrevious UniversalPrevious
 build_a211384 DilationSurplus DilationTwin DilationHalf DilationSingle
 build_a211384 TriFiveGrid TriFiveHalf
 build_a211384 DilationReduced DilationBudget DilationOrdered DilationDescent DilationSweep DilationSweepCorner DilationCheckSweep
+build_a211384 UniversalOrbit UniversalData59 UniversalData73 UniversalData109 UniversalMixed UniversalShape UniversalEvenShape UniversalPure UniversalNeighbour UniversalRows127A UniversalRows127B UniversalRows127C UniversalRows73 UniversalRows59A UniversalRows59B UniversalRows167A UniversalRows167B UniversalRows167C UniversalRows167D UniversalRows167E UniversalPair190 UniversalEvenOdd UniversalOddEven UniversalPair262
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
