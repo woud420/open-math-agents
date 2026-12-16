@@ -3856,6 +3856,38 @@ Two separate restrictions allow earlier prime-scale decreases.
   \(d=2^e,\ s^e P\) or \(343P\), where \(P\) is prime, \(e>0\),
   \(s\in\{2,3,5\}\) and \(s^e<1000\).
 
+### An explicit prime progression and a uniform bound at four
+
+[Edge18Supply](A211384Edge18Supply.lean) proves that for every
+\(m\ge2^{127}\) there are at least 100001 primes \(t\) with
+\(m<t<4m/3,\ t\equiv11\bmod16\). The [integer weights](A211384Band18Data.lean)
+combine a Chebyshev sum with periodic functions of mean zero. The
+[twisted sums](A211384Band18Charge.lean) cost only a logarithmic error.
+[Band18Scanned](A211384Band18Scanned.lean) and [Band18Grid](A211384Band18Grid.lean)
+certify the pointwise inequality by kernel reduction on 30000 grid
+points, interpolation between them and a uniform bound beyond the grid.
+[Band18Tail](A211384Band18Tail.lean) sums the errors, and
+[Band18Count](A211384Band18Count.lean) removes prime powers and handles
+both strict endpoints.
+
+For **all** \(m\ge200\), \(a(4m)>20a(m)\). Indeed, at any such prime
+\(t\) where \(Q_3(t-1)=Q_3(t)<20\), the quotient must be 16 since
+\(12\mid a(3t-3)\) and \(72\mid a(3t-1)\). The gap of twelve would
+then be divisible by eight. [Edge18Prime](A211384Edge18Prime.lean)
+charges each change of quotient to growth in the interval. The previous
+finite-range bound covers \(m\le2^{128}\).
+
+* A first \(d\ge8\) with \(Q_2(d)<4\) at \(2q\) or \(4q\), \(q\)
+  prime, forces \(\mathrm{Earlier}(2d)\). The key extra comparison
+  in [Low18Binary](A211384Low18Binary.lean) is between \(Q_2(r-1)\)
+  and \(Q_2(r)\) for \(r=(3t-1)/2\).
+* For \(Q_2(d-1)>2=Q_2(d)\), \(d=32q\) forces
+  \(\mathrm{Earlier}(2d)\). At \(d=64q\) this also holds if
+  \(d\) is the first quotient below four starting at 8.
+  [Edge18Both](A211384Edge18Both.lean) raises the two guaranteed
+  cofactor sizes at the first quotient two to 64, and to 81 if
+  quotient three has not occurred since index 8.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5464,6 +5496,12 @@ build_a211384 Jump17Third Jump17Count Jump17Both Jump17Isolated Jump17Box Jump17
 build_a211384 Jump17Odd Jump17Double
 build_a211384 MidOddMore MidLargeRow MidOddNext MidOddLast Odd17Extend Odd17Row Odd17Bound
 build_a211384 Jump17Cap Jump17Refine Jump17Precise Odd17HighRow Odd17High
+build_a211384 Band18Table Band18Data Band18Sweep Band18Part0 Band18Part1 Band18Part2 Band18Part3
+build_a211384 Band18Part4 Band18Part5 Band18Part6 Band18Part7 Band18Part8 Band18Part9
+build_a211384 Band18Part10 Band18Part11 Band18Part12 Band18Part13 Band18Part14 Band18Part15
+build_a211384 Band18Part16 Band18Part17 Band18Part18 Band18Part19 Band18Scanned Band18Digits
+build_a211384 Band18Sum Band18Bounds Band18Charge Band18Cost Band18Grid Band18Tail Band18Count
+build_a211384 Low18Binary Edge18Prime Edge18Supply Edge18Both
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
