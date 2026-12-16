@@ -2384,6 +2384,30 @@ combines the cases, including a separate argument at \(p=2,q=5\).
 This reduces the problem to a different kind of earlier decrease.
 It does not prove the existence of an earlier bad index.
 
+### Odd prime scales and the last step of a semiprime
+
+For \(13\le p<q\) and \(r\) odd, all three primes, assume a drop
+\(Q_2(pqr-1)>2=Q_2(pqr)\). A sufficient condition for an earlier
+decrease **at distinct odd prime scales** is
+\[
+  (4C)^2 a(kr)\le S(r)^2 a((2k+1)r),\qquad
+  k=\begin{cases}p& q+2<2p,\\q&2p\le q+1.\end{cases}
+\]
+Here \(C,S\) are as in the simultaneous quotient test.
+Precisely, there are distinct odd primes \(s,t\) and an odd multiple
+\(z\) of \(r\) with \(stz<2pqr\) and \(Q_s(tz)<Q_s(z)\).
+[OddTripleWide](A211384OddTripleWide.lean) combines the close case
+with a second interval constructed in [OddTripleWindow](A211384OddTripleWindow.lean).
+
+Independently, assume no earlier decrease at prime scales with at
+least one odd prime and product below \(N\).
+[GrowthTripleProducts](A211384GrowthTripleProducts.lean) gives
+\(a(xy)\ge a(x)a(y)\) for \(1<x,y,\ xy<N\), with at least one odd.
+For primes \(p,q\) with \(pq<N\), [GrowthTripleSmooth](A211384GrowthTripleSmooth.lean)
+gives \(Q_2(q) M(pq)\le4a(pq)\). Thus if \(q\ge500\), then
+\(127a(pq)\le128a(pq-1)\). This controls the final step at a pair
+index. The preceding steps can still include large jumps.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3943,6 +3967,7 @@ build_a211384 TripleTest TripleLocal TripleBarrier
 build_a211384 OddTripleJoint OddTripleCoupled OddTripleGrowth
 build_a211384 EvenTripleRows EvenTripleOverlap EvenTripleBand OddTripleEarlier
 build_a211384 GrowthTripleSeeds GrowthTripleFloor GrowthTripleMonotone GrowthTripleCost GrowthTripleIntervals GrowthTripleOdd GrowthTripleEven GrowthTripleFive GrowthTripleMain
+build_a211384 OddTripleBase OddTripleFar OddTripleWindow OddTripleWide GrowthTripleProducts GrowthTripleSmooth
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
