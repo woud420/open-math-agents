@@ -2872,6 +2872,44 @@ power above \(L\) with the reduced denominator of \(T(2,x,y)\) at
 each witness. The prime powers may vary. See
 [SuperTriplePowerRows](A211384SuperTriplePowerRows.lean).
 
+### Coprime divisors in every recovered quotient
+
+Write \(D(x,y)=x/\gcd(x,y)\). Suppose \(n=pm\ge3\), \(p\) prime,
+\(a(n)=R M(n)\) and \(Q_k(n)=V\), \(k>0\).
+For the general recovery formula \(L=M(n)/a(m)\), at **every**
+exponent used to recover \(L\), [TripleSplit](A211384TripleSplit.lean)
+gives an integer \(b\) such that
+\[
+ L=D(Q_k(m),VR)b,\qquad Q_p(km)=D(VR,Q_k(m))b.
+\]
+Suppose now \(Q_2(n)=2\) and there is no earlier prime-scale decrease
+other than \((2,2)\) strictly below \(2n\), at bases greater than one.
+For \(p>2,\ m\ge500\) we have \(R=1\), and at \(k=2\),
+\[
+  D(Q_2(m),2)\ge256,\qquad p^2<b,\qquad (p+1)^9<39366b .
+\]
+See [TripleSplitLarge](A211384TripleSplitLarge.lean). The exponent
+comes from iterating the doubling floor of \(512\) strictly below \(2n\).
+
+For \(n=pqr\), let \(L_p=M(n)/a(qr)\) and similarly for \(q,r\).
+[TripleSplitGcd](A211384TripleSplitGcd.lean) proves at any drop that
+\[
+ \gcd(L_p,L_q)=C_{pq}
+ =D(a(pq),\mathrm{lcm}(a(pr),a(qr))).
+\]
+The three \(C\)'s are pairwise coprime. Under the same absence of
+earlier decreases, for **every ordering** with \(p<q\),
+\[
+ 128\,\gcd(Q_p(r),Q_q(r))^2<C_{pq}^2,\qquad C_{pq}\ge12.
+\]
+[TripleSplitWindows](A211384TripleSplitWindows.lean) uses overlapping
+intervals at \(5k\) and \(7k\) for a suitably chosen odd \(k\).
+[TripleSplitUniform](A211384TripleSplitUniform.lean) removes the
+previous cutoff \(r\ge500\). For distinct primes, each recovered
+quotient therefore has two coprime divisors at least 12 and cannot be
+a prime power. See [TripleSplitPrime](A211384TripleSplitPrime.lean).
+An earlier decrease has yet to be converted into a bad index.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4447,6 +4485,7 @@ build_a211384 OddTripleShift OddTripleVary OddTripleRatio OddTripleList OddTripl
 build_a211384 GrowthTripleSmaller GrowthTripleBoth OddTripleFactor OddTripleSlots OddTripleFiveSlots OddTripleCrossings OddTripleBlocked OddTripleBinaryDensity OddTripleCertificate OddTripleCharts OddTripleChartLoss OddTripleChartGrowth OddTripleSmallDensity
 build_a211384 GrowthTripleTwinPrime GrowthTripleTwinChain GrowthTripleTwinLoss
 build_a211384 GrowthTripleAnchor GrowthTripleAnchorFour GrowthTripleAnchorShifts GrowthTripleAnchorChain GrowthTripleAnchorDescent
+build_a211384 TripleSplit TripleSplitGrowth TripleSplitLarge TripleSplitGcd TripleSplitWindows TripleSplitUniform TripleSplitPrime
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
