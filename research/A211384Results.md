@@ -3149,6 +3149,29 @@ uses the stronger \(2^{63}\) estimate, a finite certificate through
 \(q=389\), and the comparison \(a(7848)\le2^{63}a(390)\) above it.
 For \(p=2,3\) use the excluded ranges above.
 
+### Six comparisons strictly between a triple and its double
+
+For primes \(p<q<r<2p\) put \(n=pqr\). Assume \(Q_2(n)=2\).
+Take \((u,v,w)\) successively equal to \((p,q,r),(p,r,q),(q,r,p)\).
+At each of \((x,y,z)=(v,v,w),(u,2u,w)\), test
+\[
+ \gcd(a(x),a(y),a(z))\,a(xy)a(xz)a(yz)
+ \le 32a(xyz)a(x)a(y)a(z).
+\]
+[MidChain](A211384MidChain.lean) proves that if these six inequalities
+hold, there are primes \(i,j\), at least one odd, and \(d>1\)
+with \(ijd<2n\) and \(Q_i(jd)<Q_i(d)\).
+
+Indeed \(n<v^2w,2u^2w<2n\), and both shifted gcds contain the
+original gcd. Without the earlier decrease, \(a(n)=M(n)\) and
+\(Q_w(2u)\ge Q_w(u)\). [MidShare](A211384MidShare.lean) then gives
+\(a(v^2)a(2u^2)<64^2a(uv)^2\). Both left factors exceed \(a(uv)\).
+Combining the estimates along
+\(q^2\ge pq,\ 2p^2\ge pr,\ r^2\ge qr\) gives
+\(Q_2(q^2)<64^6=2^{36}\), contradicting the earlier doubling bound.
+This leaves the case of a failed test and the problem of converting
+an earlier decrease to a unit step.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4732,6 +4755,7 @@ build_a211384 TripleSplit TripleSplitGrowth TripleSplitLarge TripleSplitGcd Trip
 build_a211384 GrowthTripleHigh GrowthTripleHighDoubleCap GrowthTripleHighRank GrowthTripleHighTri GrowthTripleHighFloors GrowthTripleHighWindows GrowthTripleHighThree GrowthTripleHighCost GrowthTripleHighOdd GrowthTripleHighOddScale GrowthTripleHighCert GrowthTripleHighSmall GrowthTripleHighUniform TripleExactProduct TripleExactCoprime TripleHighBand TripleHighDescent GrowthTripleHighSize GrowthTripleHighRatio GrowthTripleHighWide GrowthTripleHighBoost
 build_a211384 TripleHighWide
 build_a211384 GrowthTripleHighWideSize GrowthTripleHighMiddle
+build_a211384 MidShare MidChain
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
