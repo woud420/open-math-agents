@@ -3242,6 +3242,31 @@ such as \([n,2n]\).
   [PlateauLarge](A211384SuperTriplePlateauLarge.lean) applies it to the
   prime divisors at a drop.
 
+### A comparison at each pair and a relative bound for odd triples
+
+Suppose \(Q_2(pqr)=2\), with \(p<q\) and arbitrary prime \(r\).
+Assume no earlier decrease at prime scales with at least one odd
+and base greater than one below \(2pqr\).
+For \(x=pq-1,2pq-2,2pq-1\), [MidPeak](A211384MidPeak.lean) proves
+\[
+ 7\cdot2^{28} Q_r(x)< Q_r(pq).
+\]
+Indeed \(q\ge97,\ pq\ge7849\), so \(7a(pq)\le8a(pq-1)\) by
+greedy rounding. The earlier doubling bounds at \(pq-1\) and \(pqr-1\)
+then give the three comparisons.
+
+For \(3\le p<q<r\) under the same assumptions, put
+\(C=37837\) if \(r\ge8000\), \(C=3\) if \(334\le r<8000\), and \(C=1\)
+otherwise. [Jump17Ratio](A211384Jump17Ratio.lean) gives a choice of
+\(k=2,3\) and a shifted triple \(x,y,z\) in the window described above
+with \(kpr<pqr,\ xyz<2pqr\) and
+\[
+ C\,T(k,p,r)\,T(x,y,z)<T(p,q,r).
+\]
+[Jump17](A211384Jump17.lean) keeps the original ratio in this inequality.
+Thus if \(T(x,y,z)\ge1\), the ratio already fell below
+\(T(p,q,r)/C\) at the smaller product \(kpr\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4828,6 +4853,7 @@ build_a211384 GrowthTripleHigh GrowthTripleHighDoubleCap GrowthTripleHighRank Gr
 build_a211384 TripleHighWide
 build_a211384 GrowthTripleHighWideSize GrowthTripleHighMiddle
 build_a211384 MidShare MidChain
+build_a211384 MidPeak Jump17 Jump17Ratio
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
