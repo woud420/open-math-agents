@@ -1939,6 +1939,40 @@ every prime divisor \(h\ge11\) requires \(b>5h\) in the positive
 cofactor test above. See [DilationGridDescent](A211384DilationGridDescent.lean)
 and [DilationGridStrong](A211384DilationGridStrong.lean).
 
+### Earlier falls from a prime quotient of the modulus
+
+Write \(n=pqz\), \(p,q\) prime, \(p\ge5\), and suppose \(z>0\)
+is supported on those primes. If \(U=M(n)/a(qz)\) is prime,
+\(Q_2(n)=2\) and \(a(n)=rM(n)\) with \(r\le2\), then
+**\(Q_2(qz)\mid2r\)** by [TriPrimeCost](A211384TriPrimeCost.lean).
+In fact \(4a(2qz)<a(2n)=2rUa(qz)\) excludes the factor \(U\).
+If \(qz\ge8\), at a first fall at \(n\) one must have
+\(r=2,\ Q_2(n-1)=3,\ Q_2(qz)=4\) by
+[TriTopReset](A211384TriTopReset.lean).
+
+At a fall at \(25q\) for any prime \(q\), \(M(25q)=31a(5q)\).
+Either a fall strictly below \(5q\) starts a stretch of quotient two
+through \(5q\), or
+\(a(25q)=62a(5q),\ Q_2(25q-1)=3,\ Q_2(5q)=4,\ Q_2(5q-1)\le5\).
+[TriFiveBelow](A211384TriFiveBelow.lean) gives a smaller fall in the
+first alternative. This alone does not give a smaller bad index.
+
+### Product bounds from the greedy multipliers
+
+Put \(F(j)=a(j)/M(j)\). For any \(p>0\), if \(a(p)\) is coprime to
+\(F(j)\) for \(2\le j\le\max(2,\lfloor k/2\rfloor)\), then
+\(a(k)a(p)\le a(kp)\). For odd prime \(p>k\), one can omit the
+checks at \(j\mid p-1\). See [UniversalLoss](A211384UniversalLoss.lean).
+
+At \(2\le k<p\) with \(p\) an odd prime,
+\(G=a(k)-a(k-1)\ge2\) and \(Q_k(p)G\le a(k)\), some \(6\le i<k\)
+has a proper divisor \(j\ge3\) with \(j\nmid p-1\),
+\(\gcd(F(j),a(p))>1\) and \((i/j)(a(j)+M(j))<a(i)\).
+Also \(M(i)\) contains distinct prime factors from \(a(p)\) and
+\(a(p-1)\). [UniversalFiber](A211384UniversalFiber.lean) uses the
+first change in the multipliers at a divisor of \(k\) to strengthen
+the offset descent test using a common factor of \(Q_k(p),Q_k(p-1)\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3479,6 +3513,7 @@ build_a211384 TriSelect TriDiscard TriCut TriCost
 build_a211384 UniversalBudget UniversalProth UniversalRange UniversalDynamic UniversalRange0 UniversalRange15 UniversalRange30 UniversalRange45 UniversalRange60 UniversalRange75 UniversalRange90 UniversalRange105 UniversalRange120 UniversalRange135 UniversalRange150 UniversalCovered UniversalGrowth UniversalQuartic UniversalProngs UniversalTwo UniversalLadder UniversalRaised UniversalClimb UniversalTen UniversalProduct UniversalDescent UniversalEdge UniversalRows UniversalJoint
 build_a211384 DilationSixthCheb DilationSixthUpper DilationSixthPrimes DilationSixthMiddle DilationSixthStable DilationSixthGlobal TriNineFull
 build_a211384 DilationMany47 DilationSteady47 DilationGrid47 DilationGridBounds DilationGridFifteen DilationGridHigh DilationGridScale DilationGridPower DilationGridCut DilationGridDescent DilationGridStrong
+build_a211384 TriPrimeCost TriPrimeBelow TriFiveBelow TriTopReset TriTopCross UniversalFiber UniversalLoss
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
