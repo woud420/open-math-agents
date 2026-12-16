@@ -3062,6 +3062,83 @@ the first alternative using \(k=2,\ x/q\in[0.72,0.73]\),
 and \(B\) by \(C D(q,r)\) in the bound. In this version
 \(Q_2(x)\mid H(x,y)\) is automatic.
 
+### Exact product and a uniform lower bound at three primes
+
+Let \(p,q,r\) be primes, \(n=pqr\), and put
+\[
+ C_{pq}=\frac{a(pq)}{\gcd(a(pq),\operatorname{lcm}(a(pr),a(qr)))},
+ \qquad F_p=\frac{\gcd(a(pq),a(pr))}{\gcd(a(pq),a(pr),a(qr))}.
+\]
+At a drop, for every recovery exponent, the following is an **identity**.
+\[
+ L_p=C_{pq}C_{pr}F_p.
+\]
+Thus \(C_{pq}C_{pr}F_p\le p^2\) suffices for an earlier bad index,
+and the same holds in any order. [ExactProduct](A211384TripleExactProduct.lean)
+uses the lcm of the two opposite rows. [ExactCoprime](A211384TripleExactCoprime.lean)
+gives \(\gcd(C_{pq},L_r)=1\), so for every \(i\ge0\)
+\[
+ C_{pq}\mid D(E_{pq},D(Q_2(pq),4)^i),\qquad
+ E_{pq}=a(pq)/\operatorname{lcm}(a(p),a(q)),\quad D(x,y)=x/\gcd(x,y).
+\]
+Neither identity requires equality in the earlier product bound.
+
+Suppose \(Q_2(n)=2\) and there are **no** primes \(x,y\), at least
+one odd, and \(d>1\) with \(xyd<2n,\ Q_x(yd)<Q_x(d)\).
+Then for **every** \(p<q\) with arbitrary prime \(r\),
+[HighUniform](A211384GrowthTripleHighUniform.lean) proves
+\[
+ 2^{41}\gcd(Q_p(r),Q_q(r)) < C_{pq}.
+\]
+The same estimate holds for the gcd of the corresponding recovered
+quotients. The proof uses the bounds \(Q_2(d)\ge2^{36}\) for
+\(d\ge12000,\ 2d<2n\) and \(Q_3(d)\ge2^{128}\) for
+\(d\ge48000,\ 3d<2n\). See [HighTri](A211384GrowthTripleHighTri.lean),
+[HighFloors](A211384GrowthTripleHighFloors.lean) and the finite
+certificates for the remaining intervals in [HighCert](A211384GrowthTripleHighCert.lean).
+For \(p<q<r\), [HighDescent](A211384TripleHighDescent.lean) therefore
+gives
+\[
+ L_p>2^{82}\gcd(Q_p(r),Q_q(r))\gcd(Q_p(q),Q_r(q))F_p.
+\]
+This is a lower bound. It shows why a proof by direct quadratic
+comparison must also control earlier decreases or rule out drops
+in the branch with no such decrease.
+
+[HighBand](A211384TripleHighBand.lean) excludes the following
+ranges by upper bounds on \(E_{pq}\) from the certified table.
+The third prime can be any size.
+
+| \(p\) | Excluded \(q\) up to |
+| --- | ---: |
+| 2 | 8644 |
+| 3 | 4073 |
+| 5 | 1204 |
+| 7 | 779 |
+| 11 | 267 |
+| 13 | 226 |
+| 17 | 159 |
+| 19 | 128 |
+| 23 | 105 |
+| 29 | 80 |
+| 31 | 73 |
+| 37 | 53 |
+| 41 | 46 |
+
+[HighSize](A211384GrowthTripleHighSize.lean) gives \(pq\ge2839\).
+When \(5\le p<q\), [HighBoost](A211384GrowthTripleHighBoost.lean)
+replaces \(2^{41}\) by \(2^{63}\) in the pairwise inequality
+using two intervals at \(4k,7k\) to cover a tripling.
+
+### A size bound for every pair
+
+Under the same hypotheses as the preceding section, for every
+\(p<q\) we have \(pq\ge5322\), regardless of the third prime.
+For \(5\le p<q<r\), the lower bound on \(L_p\) strengthens
+from \(2^{82}\) to \(2^{126}\) times the same factors.
+See [TripleHighWide](A211384TripleHighWide.lean), theorems
+`pair_floor` and `wide_row`.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4642,6 +4719,8 @@ build_a211384 GrowthTripleSmaller GrowthTripleBoth OddTripleFactor OddTripleSlot
 build_a211384 GrowthTripleTwinPrime GrowthTripleTwinChain GrowthTripleTwinLoss
 build_a211384 GrowthTripleAnchor GrowthTripleAnchorFour GrowthTripleAnchorShifts GrowthTripleAnchorChain GrowthTripleAnchorDescent
 build_a211384 TripleSplit TripleSplitGrowth TripleSplitLarge TripleSplitGcd TripleSplitWindows TripleSplitUniform TripleSplitPrime
+build_a211384 GrowthTripleHigh GrowthTripleHighDoubleCap GrowthTripleHighRank GrowthTripleHighTri GrowthTripleHighFloors GrowthTripleHighWindows GrowthTripleHighThree GrowthTripleHighCost GrowthTripleHighOdd GrowthTripleHighOddScale GrowthTripleHighCert GrowthTripleHighSmall GrowthTripleHighUniform TripleExactProduct TripleExactCoprime TripleHighBand TripleHighDescent GrowthTripleHighSize GrowthTripleHighRatio GrowthTripleHighWide GrowthTripleHighBoost
+build_a211384 TripleHighWide
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
