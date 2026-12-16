@@ -2499,6 +2499,34 @@ multiplier. This is [OddTripleGrid](A211384OddTripleGrid.lean).
 [OddTripleBulk](A211384OddTripleBulk.lean) gives a variant with
 100000 different prime choices of \(\ell\) under stronger hypotheses.
 
+### Arbitrarily large earlier decreases for every fixed prime pair
+
+[SuperTripleMain](A211384SuperTripleMain.lean) works directly in the
+Lean 4.36.0 development with the growth theorem
+[Super](A211384Super.lean). Fix any primes \(p<q\), allowing \(p=2\),
+and \(B\ge1\). **For all sufficiently large primes \(r\)** a drop at
+\(n=pqr\) forces primes \(u,v\), at least one odd, and \(d\) with
+\[
+  r\le3d,\qquad uvd<2n,\qquad BQ_u(vd)<Q_u(d).
+\]
+The same conclusion holds if the drop is replaced by
+\(a(2n)\le G M(n)\) for any fixed \(G\). The threshold may depend on
+\(p,q,B,G\). This does not bound earlier decreases or force a unit step.
+
+Write \(t=\lceil r/3\rceil\) and \(W(i)=a(i)B^{\lfloor i/t\rfloor}\).
+Without the indicated decrease, for primes \(u,v\) as above we have
+\(W(ud)W(vd)\le W(uvd)W(d)\). The exponent correction works because
+\(uv\ge u+v+1\). [SuperTripleProduct](A211384SuperTripleProduct.lean)
+extends the inequality to arbitrary positive multipliers with at
+least one odd. At the top of the interval the modulus bound yields
+\[
+ W(2n)W(r)\le C W(pr)W(qr),\qquad C=G a(pq) B^{8pq+4}.
+\]
+The overlapping intervals force \(W(jr)\le C^2W(ir)\) for
+\(1\le i,\ 2i<j<2pq\), except for \(p=2,q=5\), where they give
+\(W(r)\le C^4 W(t)\). Both contradict growth above the doubling scale
+for large \(r\). The proof needs no prior bound on smaller bad indices.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3859,6 +3887,7 @@ separately, as each root defines its own copy of the sequence.
 build_a211384 Sieve LogCount Strong Single Uniform AllPowers Many \
   SquareSieve Before Collisions Conflict
 build_a211384 Super BoxWindows Windows
+build_a211384 SuperTripleCost SuperTripleWeight SuperTripleProduct SuperTripleIntervals SuperTripleOdd SuperTripleEven SuperTripleFive SuperTripleGrowth SuperTripleMain
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
