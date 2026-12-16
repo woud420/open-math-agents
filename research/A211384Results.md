@@ -2210,6 +2210,28 @@ The proof still requires control of the simultaneous cofactors to
 obtain the indicated Cut bound. It does not supply that bound at
 every drop.
 
+### Recovering the modulus from earlier quotients
+
+For \(n=pm\ge8\) with \(p\) prime, write \(D(u,v)=u/\gcd(u,v)\). For each
+prime \(q\mid m\) different from \(p\), set \(x=m/q\) and form
+\[
+ L_j=\mathop{\rm lcm}_{q\mid m,\ q\ne p}
+ D\left(D(Q_p(x),Q_q(x)),D(Q_2(px),4)^j\right).
+\]
+All indices used are at most \(n\). The lcm of an empty family is one.
+In general \(a(m)L_j\mid M(n)\). At a drop \(Q_2(n-1)>2=Q_2(n)\),
+the reverse divisibility also holds for **every** \(j\ge0\). The proof
+applies the simultaneous divisor bound to this explicit lcm. Thus any
+loss \(L_j\ne L_0\) rules out the drop, and \(L_j\le p^2\) gives an
+earlier bad index below \(2n\). The test allows arbitrarily many prime
+divisors and imposes no congruence restriction on them.
+
+For \(a(n)=2a(n-1)+1\) and \(Q_2(n)=2\), oddness forces \(a(n)=M(n)\).
+Even without a condition on \(Q_2(n-1)\), we get \(L_j=Q_p(m)\) for
+every \(j\). Here the descent threshold improves to \(L_j\le2p^2\).
+The missing step is to force loss or a small lcm for some prime divisor.
+See `ShortLowerTerms` and `ShortExactCut`.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3762,6 +3784,7 @@ build_a211384 APThreeGrowth APSplitUpper APSplitBudget APNinthData APNinthBatch0
 build_a211384 APQuarterStrong ShortFreeNine ShortFreeResidue ShortFreeAnchor ShortFreeTen
 build_a211384 ShortSevenGrowth ShortSevenNine ShortSevenThirtySix ShortSevenModulus ShortSevenFloor ShortSevenCost ShortSevenTwelve ShortSevenFirst ShortSevenMiddle ShortSevenSecond ShortSevenDescent
 build_a211384 ShortBinary APPowerBest APPowerCut ShortSquareBase ShortSquareAll ShortSquareSmall ShortSquareDivisor ShortEveryCut
+build_a211384 ShortLowerTerms ShortExactCut
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
