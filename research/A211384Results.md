@@ -4036,6 +4036,65 @@ result for **all** odd primes \(p<q\le2p\) with the above fall,
 nine primes there in the union of the classes \(17\bmod264\)
 and \(257\bmod432\).
 
+### Two prime deletions with cofactors at least 121
+
+[Edge18Verified](A211384Edge18Verified.lean) supplies the checked
+certificate to all the results in this section.
+Let \(d\) be the first index from 155 onward with \(Q_2(d)<4\).
+This is also the first such index from 8 onward. For every prime \(q\),
+\[
+ d\in\{9q,25q,27q\}\quad\Longrightarrow\quad\mathrm{Earlier}(2d).
+\]
+These implications give **actual bad steps** below the double.
+For example, at \(25q\), [Edge18Odd](A211384Edge18Odd.lean) forces
+\(4\le Q_2(5q)<8\) and \(Q_2(5q)\mid279\), an impossibility.
+
+If there is no Bad below \(2d\), two distinct prime divisors of \(d\)
+leave cofactors at least 16. Both cofactors can be taken at least 121
+unless \(d=cq\) with \(c\in\{16,32,49,64,81\}\) and \(q\) prime.
+Each cofactor has doubling quotient at least four.
+In particular the larger bound holds for every odd squarefree triple.
+[Low18Semi](A211384Low18Semi.lean) proves that if \(d=pq\)
+with both primes odd then each exceeds 127.
+[Edge18Front](A211384Edge18Front.lean) links these results to the first
+quotient two, including when it occurs later.
+
+* At \(49q\), with \(m=7q\), [Edge18Seven](A211384Edge18Seven.lean)
+  forces \(M(d)=100a(m),\ a(d)=300a(m),\ a(2d)=900a(m)\),
+  \(Q_2(d-1)=4\) and \(\gcd(a(m),100)=1\). This follows from
+  \(784a(m)<a(13m)\) by applying the shorter growth estimate twice.
+* At \(16q\), [Low18Sixteen](A211384Low18Sixteen.lean) forces at least
+  98670 distinct primes \(8q<t<48q/5,\ t\equiv11\bmod16\) with
+  \(Q_3(t-1)=Q_3(t)\in\{28,32\}\). At \(r=(3t-1)/2\) their
+  \(Q_2(r-1)=Q_2(r)\) must be six or twelve with increments four or
+  two respectively. [Low18Blocked](A211384Low18Blocked.lean) gives
+  at most seven primes with \(48q+4<5t,\ 3t<32q\) in the union of
+  ten classes, including \(43\bmod64,\ 43\bmod96,\ 43\bmod112\).
+  The supply result below alone does not guarantee eight such primes.
+
+[Six18Scanned](A211384Six18Scanned.lean) verifies 60 batches of
+2500 packed inequalities by kernel reduction.
+[Six18Grid](A211384Six18Grid.lean) interpolates the ten possible
+changes in each interval of length 90.
+[Six18Tail](A211384Six18Tail.lean) charges six tail contributions.
+[Low18Rotate](A211384Low18Rotate.lean) and
+[Low18Seven](A211384Low18Seven.lean) give at least 100001 primes in
+each odd residue class modulo 16 between \(m\) and \(6m/5\)
+for \(m\ge2^{127}\). The two applications use residues 11 and 7.
+
+Before the first Bad, \(28a(m)<a(4m)\) for \(m\ge200\), and
+\(220a(m)<a(10m)\) for \(m\ge600\). Consequently for every
+\(n\ge7\) with \(Q_2(n)=2\),
+\[
+ a(n)\le110a(\lfloor n/5\rfloor)\quad\Longrightarrow\quad
+ \mathrm{Earlier}(2n).
+\]
+For \(m\ge600\) there are two more estimates.
+When \(18m\le5z,\ z\le2d\), \(28a(m)<a(z)\) even without the
+no-Bad hypothesis. When \(3m\le d\) and no Bad lies below \(6m\),
+\(49a(m)<a(6m)\). These estimates leave the other cases of a
+simultaneous loss open.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5661,6 +5720,19 @@ build_a211384 Dual18Result Dual18Ladder Dual18Sharp
 build_a211384 Low18Powers Low18Nine Edge18Joint Edge18Cross Dual18Weights Dual18Previous
 build_a211384 Dual18Triple
 build_a211384 Dual18Sieve Dual18Anchor Dual18Groups Dual18Run Dual18Doubled Dual18Test Dual18Both
+build_a211384 Six18Table Six18Data Six18Sweep Six18Part0 Six18Part1 Six18Part2 Six18Part3
+build_a211384 Six18Part4 Six18Part5 Six18Part6 Six18Part7 Six18Part8 Six18Part9 Six18Part10
+build_a211384 Six18Part11 Six18Part12 Six18Part13 Six18Part14 Six18Part15 Six18Part16 Six18Part17
+build_a211384 Six18Part18 Six18Part19 Six18Part20 Six18Part21 Six18Part22 Six18Part23 Six18Part24
+build_a211384 Six18Part25 Six18Part26 Six18Part27 Six18Part28 Six18Part29 Six18Part30 Six18Part31
+build_a211384 Six18Part32 Six18Part33 Six18Part34 Six18Part35 Six18Part36 Six18Part37 Six18Part38
+build_a211384 Six18Part39 Six18Part40 Six18Part41 Six18Part42 Six18Part43 Six18Part44 Six18Part45
+build_a211384 Six18Part46 Six18Part47 Six18Part48 Six18Part49 Six18Part50 Six18Part51 Six18Part52
+build_a211384 Six18Part53 Six18Part54 Six18Part55 Six18Part56 Six18Part57 Six18Part58 Six18Part59
+build_a211384 Six18Scanned Six18Bounds Six18Grid Six18Tail Six18Count Edge18Interior Edge18Ratio
+build_a211384 Edge18Ten Low18Rotate Low18Seven Low18Gap Low18Sixth Edge18Odd Edge18Semi
+build_a211384 Low18Short Low18Semi Low18Pattern Low18Sixteen Edge18Larger Edge18Seven Edge18Front
+build_a211384 Low18Blocked Edge18Verified
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
