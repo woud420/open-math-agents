@@ -3479,6 +3479,37 @@ step if \(x,n/x\) are both sufficiently large.
 fixed factors of decrease across two full bands of base indices.
 The common fall at adjacent bases does not imply a fall along divisibility.
 
+### Explicit gcd bounds without a restriction on the factorization
+
+[Jump17Fifth](A211384Jump17Fifth.lean) removes the exception at
+\(p=2,q=5\) in the estimate two steps short of the double. For \(d>250000\)
+and no Decrease below \(20d\), put \(t=\lceil d/6\rceil\).
+Then
+\[
+ Q_3(t)(a(2d)a(5d))^6\le(a(20d-2)a(d))^6,\qquad Q_3(t)>2^{120}.
+\]
+Consequently \(262143a(pd)a(qd)<a(2n-2)a(d)\) for all \(n=pqd>2500000\),
+distinct primes \(p,q\), and \(d>1\) if there is no Decrease below \(2n\).
+If also \(a(2n-2)<2a(n)\), [Jump17Rows](A211384Jump17Rows.lean) gives
+\[
+ 262143\gcd(Q_p(d),Q_q(d))<2\gcd(Q_p(qd),Q_q(pd)),\qquad
+ 262143 Q_p(d)<2Q_p(qd).
+\]
+In particular, for **every** two distinct prime divisors of that \(n\),
+the gcd of \(Q_p(n/p)\) and \(Q_q(n/q)\) is at least 131072.
+
+### Product growth when one argument dominates
+
+For every fixed \(k\), all large \(y\), and **every** \(x\ge y\),
+[PlateauLift](A211384SuperTriplePlateauLift.lean) gives
+\[
+ y^k a(x)^2a(y)<a(2xy)^2.
+\]
+The shifted prime argument allows a second application of the elementary
+product estimate at the smaller common multiple. In fact for an absolute
+\(D>0\) and every \(0<t^D\le y\), it gives
+\(a(t)a(x)^4a(y)^2<a(2xy)^4\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4856,6 +4887,7 @@ build_a211384 SuperTriplePlateauLayer SuperTriplePlateauGrid SuperTriplePlateauL
 build_a211384 SuperTriplePlateauMoreSieve SuperTriplePlateauMoreFraction SuperTriplePlateauMoreHarmonic SuperTriplePlateauMoreShift SuperTriplePlateauMoreBasic SuperTriplePlateauMoreMeet SuperTriplePlateauMorePower SuperTriplePlateauMoreGrowth
 build_a211384 SuperTriplePlateauMoreRows SuperTriplePlateauMoreAny SuperTriplePlateauMoreProduct SuperTriplePlateauMoreReserve
 build_a211384 SuperTripleInteriorFalls SuperTripleInteriorBlocks SuperTripleInteriorShared SuperTripleInteriorMass SuperTripleInteriorPrimes SuperTripleInteriorFamily SuperTripleInteriorStep SuperTripleInteriorCounting SuperTripleInteriorAverage SuperTripleInteriorTotal SuperTripleInteriorDense SuperTripleInteriorAlmost
+build_a211384 SuperTriplePlateauLift
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
@@ -5073,6 +5105,7 @@ build_a211384 Jump17Band Jump17Absolute Jump17First Jump17Greedy
 build_a211384 MidGrid MidDiff MidBoxes MidLoss
 build_a211384 Jump17Semi Jump17Sparse Jump17Most Jump17Short Jump17Wide Jump17Small Jump17Two Jump17Three
 build_a211384 MidAPData MidAPBatch0 MidAPBatch800 MidAPBatch1600 MidAPBatch2400 MidAPBatch3200 MidAPBatch4000 MidAPBatch4800 MidAPBatch5600 MidAPBatch6400 MidAPBatch7200 MidAPCheck MidAPSample MidRatio MidPower MidRows MidLift
+build_a211384 Jump17Fifth Jump17Top Jump17Rows
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
