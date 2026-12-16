@@ -3201,6 +3201,47 @@ either \(a(2n)^E\le a(qr)^{E+1}\) or every block
 contains a step \(d=h^i x,\ i<2E(E+1)\), with
 \(a(hd)^E\le a(d)^{E+1}\).
 
+### Uniform growth on every fixed power scale
+
+[WalkGrowth](A211384SuperTripleWalkGrowth.lean) proves that for every
+integer \(D>0\) there is an integer \(E>0\) such that for all sufficiently
+large \(y\) and **all** \(x\),
+\[
+ x^{D+1}\le y^D \ \Longrightarrow\ a(x)^{E+1}<a(y)^E.
+\]
+In particular, at a drop at \(n\), every prime \(t\mid n\) with
+\(n\le t^{D+1}\) satisfies \(a(2n)<(4L_t)^{E+1}\) and \(n^b<L_t\)
+for each fixed \(b\), once \(n\) is sufficiently large in terms of \(D,b\).
+For \(p\le q\le r\) and \(n=pqr\le p^{D+1}\) this covers all three rows.
+The estimate does not give the same growth on a fixed ratio interval
+such as \([n,2n]\).
+
+* [Walk](A211384SuperTripleWalk.lean) links \(u\) to \(v\) when both
+  divide a common positive index at most \(H\). For every \(A\),
+  \(\gcd(a(u),A)a(v)\le\gcd(a(v),A)a(H)\).
+  A chain of \(m\) links from \(z\) to \(z-1\) staying above or at \(z-1\)
+  gives \(a(z)a(z-1)^m\le (a(z)-a(z-1))a(H)^m\).
+* Put \(z=t^k\) with \(t\) prime and \(k\ge2\) fixed.
+  [WalkCyclotomic](A211384SuperTripleWalkCyclotomic.lean) factors \(z-1\)
+  into the values \(\Phi_d(t)\) for \(d\mid k\), each at most
+  \(t^{\varphi(k)+1}\) for large \(t\). [WalkFactors](A211384SuperTripleWalkFactors.lean)
+  inserts one factor at a time, retaining just enough powers of \(t\)
+  to stay in \([z,tz)\), then removes the remaining powers.
+  Thus \(m\le k+1\) and \(H=t^{k+\varphi(k)+2}\) suffice.
+* Greedy rounding gives \(a(z)-a(z-1)\le a(t^{k-1})\) and
+  \(a(z)\le2a(z-1)\). Since \(2a(H)\le a(tH)\),
+  [WalkTransfer](A211384SuperTripleWalkTransfer.lean) yields
+  \(a(t^k)^{k+3}\le a(t^{k-1})a(t^{k+\varphi(k)+3})^{k+2}\).
+* [WalkTotient](A211384SuperTripleWalkTotient.lean) uses the divergent
+  sum of reciprocal primes to choose \(k\) with \(5D(\varphi(k)+3)<k\).
+  [PlateauLayer](A211384SuperTriplePlateauLayer.lean) and
+  [PlateauGrid](A211384SuperTriplePlateauGrid.lean) start with the
+  square-to-cube estimate and iterate the preceding inequality at
+  primes between \(m^j\) and \(2m^j\) for \(2k<j\le3k\).
+  The resulting estimate interpolates to every sufficiently large \(y\).
+  [PlateauLarge](A211384SuperTriplePlateauLarge.lean) applies it to the
+  prime divisors at a drop.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4574,6 +4615,7 @@ build_a211384 SuperTripleBoundary SuperTripleResetFactors SuperTripleSixBoundary
 build_a211384 SuperTriplePairWindow SuperTriplePairScales SuperTriplePairUniform SuperTriplePairGcd SuperTriplePairFixed SuperTriplePairBase SuperTriplePairRows SuperTriplePairDeletions SuperTriplePairSupport SuperTriplePairSemi SuperTriplePairRemainder SuperTriplePairAll
 build_a211384 SuperTriplePairSize SuperTriplePairAvoid SuperTriplePairPowers SuperTripleGrid SuperTripleSixGrid SuperTripleSixLower SuperTripleThirdGcd SuperTripleThirdRect SuperTripleThirdPrimes SuperTripleThirdDrop
 build_a211384 SuperTriplePlateauSize SuperTriplePlateauBridge SuperTriplePlateauCube SuperTriplePlateauRegion SuperTriplePlateauRows
+build_a211384 SuperTriplePlateauLayer SuperTriplePlateauGrid SuperTriplePlateauLarge SuperTripleWalk SuperTripleWalkFactors SuperTripleWalkCyclotomic SuperTripleWalkTransfer SuperTripleWalkTotient SuperTripleWalkGrowth
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
