@@ -3755,6 +3755,35 @@ denominators. In particular \(2^{1260}G<C\) holds throughout
 \(5\le p<q\le r\) if short doubling occurs without such a decrease.
 For 2 and 3 the individual bounds above suffice.
 
+### Simultaneous losses when the doubling quotient is small
+
+Call two deletions at \(d\) large at level \(H\) if two distinct
+prime divisors \(s,t\) have \(d/s,d/t\ge H\). At a first crossing
+below a fixed threshold among bases at least \(H\), both cofactors
+then have quotients at or above the threshold.
+
+* If \(12000\le m<N,\ Q_2(m)<2^{36}\), the first such crossing
+  occurs at \(2500000<d<N\) with two large deletions at level 12000,
+  or the first \(Q_3(d)<2^{148}\) on bases at least 60000 satisfies
+  \(1664100<d,\ 2d<N\) and has a deletion leaving at least 60000.
+  See [Jump17Both](A211384Jump17Both.lean).
+* For \(n\ge7,\ Q_2(n)=2\), [Jump17Reduction](A211384Jump17Reduction.lean)
+  gives \(a(n)=M(n)>128a(n-1)\) unless there is an earlier first
+  crossing of \(2^8\) for doubling on bases at least 500, or \(2^{23}\)
+  for tripling on bases at least 1000 with \(2d<n\). Each has two
+  large deletions at the stated level, except possibly for tripling
+  at \(d=s^e\) or \(s^e P\), with \(s\in\{2,3,5,7\}\) and \(e>0\).
+  If present, \(P\ne s\) is prime and \(s^e<1000\).
+
+Assume now there is no Bad below \(2d\). At the first \(d\ge155\)
+with \(Q_2(d)<4\), [Jump17Four](A211384Jump17Four.lean) forces
+two large deletions at level 8 or \(Q_2(d-1)=4,\ Q_2(d)=3\).
+In the latter alternative either \(d=2q,\ Q_2(q)=9,\ q\equiv11\bmod12\),
+or \(d=4q,\ Q_2(2q)=6,\ a(2q)\) is odd, for a prime \(q\).
+At **every** \(d\ge8\) with \(Q_2(d-1)>2=Q_2(d)\),
+[Jump17Joint](A211384Jump17Joint.lean) gives two large deletions
+at level 32, and at level 81 unless \(d=32q\) or \(64q\) for a prime \(q\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5359,6 +5388,7 @@ build_a211384 Jump17Before Jump17After Jump17Reset Jump17Cross Jump17Local Jump1
 build_a211384 MidOddWindows MidLongRows MidTwoRows MidCompactFour MidCompactCutoff MidBeyondThree MidTripleChain MidTripleNine MidTripleCutoff Odd17Slots Odd17Span Odd17Round Odd17Cost Odd17Range
 build_a211384 MidLongSpan MidLongLinks MidLongFinish MidOddTransfer MidOddRows MidOddCosts Odd17Link Odd17Prices Odd17Big
 build_a211384 Odd17Small Odd17SmallChain Odd17Short Odd17ShortPrices Odd17All
+build_a211384 Jump17Third Jump17Count Jump17Both Jump17Isolated Jump17Box Jump17Narrow Jump17Reduction Jump17Four Jump17Joint
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
