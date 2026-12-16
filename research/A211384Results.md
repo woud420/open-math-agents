@@ -3688,6 +3688,26 @@ satisfies \(G^{2k+1}\prod Q_i(t)<(2C)^{2k+1}\).
 The version with the recovered quotient in place of the cost works
 for arbitrary \(p\ge2,\ r>1\) without primality.
 
+### Consecutive multiples of a prescribed factor
+
+For every \(K>0\) there is a threshold \(T(K)\) independent of \(p\).
+Suppose \(n=pm,\ p>0,\ m\ge T(K)\) and \(Q_2(n)=2\). Put
+\(x=\lfloor m/(2000K)\rfloor+1\). There is a single \(x<d\le3x\)
+with at least two distinct prime factors and
+\[
+  d^2<\Delta a(d),\qquad K a(d)<d\Delta a(d),\qquad
+  \lfloor a(d-1)/M(d)\rfloor+1\le\lfloor d/K\rfloor.
+\]
+For one \(i\in\{1280,2100\}\), **all** \(K\) multipliers
+\(s=(iK+j)p,\ 0\le j<K\), satisfy
+\[
+ n<s(d-1)<sd<2n,\quad Q_s(d)<Q_s(d-1),\quad
+ Q_s(d)^2a(d)<Q_s(d-1)^2a(d-1).
+\]
+This uses the greedy recurrence and short doubling alone. These are
+comparisons at adjacent bases. A decrease along a prime multiplication
+requires a separate argument.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5069,6 +5089,7 @@ build_a211384 SuperTriplePlateauLift
 build_a211384 SuperTripleInteriorPrimePower SuperTripleInteriorSum SuperTripleInteriorAvoid SuperTripleInteriorOutside SuperTripleInteriorMulti
 build_a211384 SuperTriplePlateauSpread SuperTriplePlateauInside SuperTriplePlateauConstant SuperTriplePlateauDilation SuperTriplePlateauExponent SuperTriplePlateauBlock
 build_a211384 SuperTriplePlateauWindow SuperTriplePlateauAmplify SuperTriplePlateauGeometric SuperTriplePlateauDense SuperTriplePlateauClose SuperTriplePlateauNarrow SuperTriplePlateauRise SuperTriplePlateauSupport SuperTriplePlateauExceptional
+build_a211384 SuperTripleInteriorAligned SuperTripleInteriorProgression
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
