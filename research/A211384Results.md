@@ -1697,6 +1697,29 @@ If \(4m\) is the least bad index, [TriFiveHalf](A211384TriFiveHalf.lean)
 then gives \(Q_2(m)\in\{7,11,15\}\) and \(Q_3(m)=Q_2(m)+1\).
 This uses \(16S<a(3m)<18S\) and \(2a(2m)=31S+1\).
 
+### Descent from the gcd of two predecessor terms
+
+For \(26\le y\le x\), \(y\) composite and \(xy\le n\), put
+\(P=J(x)J(y)\), where \(J(i)=a(i)-a(i-1)\).
+[DilationCheckSweep](A211384DilationCheckSweep.lean) proves
+\[
+ P a(n)\le a(x)a(y),\qquad \gcd(a(x-1),a(y-1))\le P
+ \quad\Longrightarrow\quad \mathrm{Bad}(y)\ \wedge\ \mathrm{Earlier}(n).
+\]
+There is no restriction on the number of prime factors of either index.
+[DilationSweep](A211384DilationSweep.lean) propagates lower bounds for
+\(P Q_i(x)\) across successive rows. [DilationSweepCorner](A211384DilationSweepCorner.lean)
+applies this to the earlier corner test.
+
+At the first failed row \(i\) with \(P>1\), put \(A=a(i),\ c=\gcd(A,P)\),
+\(g=\gcd(a(x),a(x-1)),\ D=(A/c)/\gcd(A/c,(a(x)/g)(a(x-1)/g))\).
+[DilationReduced](A211384DilationReduced.lean) and
+[DilationBudget](A211384DilationBudget.lean) give
+\(P+DP<J(i)\) and \(AcD\le(J(i)-P-DP)(J(i)-P)\).
+[DilationOrdered](A211384DilationOrdered.lean) rounds the three successive
+quotients to the required multiples. [DilationDescent](A211384DilationDescent.lean)
+combines these tests with the two witnesses above.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3227,6 +3250,7 @@ build_a211384 TriOnly
 build_a211384 TriReset TriPrevious UniversalPrevious
 build_a211384 DilationSurplus DilationTwin DilationHalf DilationSingle
 build_a211384 TriFiveGrid TriFiveHalf
+build_a211384 DilationReduced DilationBudget DilationOrdered DilationDescent DilationSweep DilationSweepCorner DilationCheckSweep
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
