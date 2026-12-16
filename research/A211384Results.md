@@ -1679,6 +1679,24 @@ proves \(qJ(y)\mid a(d)\) and \(q\mid a(d)/M(d)\) for some
 \(2\le d<y/2\) dividing none of \(y,p-1,yp-1\).
 This gives a descent test using \(a(\lfloor(y-1)/2\rfloor)<qJ(y)\).
 
+### A predecessor of the form 25q beyond the effective range
+
+Suppose \(4m\) is bad, \(m\ge13,\ Q_2(2m)=2\),
+\(a(2m)=2a(2m-1)+1\), and \(4m-1=25q\) with \(q\) prime.
+Put \(s=5q\) and \(S=a(s)\). With no size cutoff,
+[TriFiveGrid](A211384TriFiveGrid.lean) proves
+\[
+   S\equiv47\bmod48,\quad a(5s)=31S=4a(2m-1)+1,\quad
+   Q_2(s)\in\{3,6\},\quad Q_3(s)=16,\quad Q_4(s)=18 .
+\]
+Indeed \(Q_5(s)\) divides the prime \(Q_5(5)=31\).
+The multiples \(2s,3s,4s\) lie on opposite sides of the jump at
+\(2m\). Their terms are multiples of \(3S,4S,6S\) respectively.
+
+If \(4m\) is the least bad index, [TriFiveHalf](A211384TriFiveHalf.lean)
+then gives \(Q_2(m)\in\{7,11,15\}\) and \(Q_3(m)=Q_2(m)+1\).
+This uses \(16S<a(3m)<18S\) and \(2a(2m)=31S+1\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3208,6 +3226,7 @@ build_a211384 DilationExchange DilationSeparated DilationSharp
 build_a211384 TriOnly
 build_a211384 TriReset TriPrevious UniversalPrevious
 build_a211384 DilationSurplus DilationTwin DilationHalf DilationSingle
+build_a211384 TriFiveGrid TriFiveHalf
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
