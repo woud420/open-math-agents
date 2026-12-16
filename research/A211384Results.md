@@ -4012,6 +4012,30 @@ pair quotients \(4,5,6\) and gains \(5,4,3\) in the order above,
 [Dual18Both](A211384Dual18Both.lean) allows the final fraction to be
 replaced by \(\mathrm{lcm}(9,A/\gcd(A,60g))\).
 
+### Comparable factors and a prime count beyond the square
+
+[DualComparable](A211384SuperTripleDualComparable.lean) proves for
+each \(K\) and all sufficiently large \(p\) that
+\[
+ p\le q\le Kp\quad\Longrightarrow\quad
+ a(\lfloor7p/6\rfloor)a(\lfloor7q/6\rfloor)<a(2pq).
+\]
+This holds for arbitrary integers. The construction takes
+\(k=\lfloor7q/(5p)\rfloor\), then a prime \(t=ks+1\) so that the
+coprime terms at \(s\) and \(t\) supply a product at \(st<2pq\).
+For primes \(p,q\) with \(Q_2(pq)<Q_2(pq-1)\) and \(Q_2(pq)\le C\),
+[DualSemi](A211384SuperTripleDualSemi.lean) therefore forces
+\(\gcd(a(p),a(q))<C^2\) in this range. If \(q\le2p\), for each
+positive \(D\) one also gets \(D(q-p)<p\) for sufficiently large \(p\).
+
+[DualSquare](A211384SuperTripleDualSquare.lean) gives an effective
+result for **all** odd primes \(p<q\le2p\) with the above fall,
+\(C=3\) and \(4\le Q_2(p^2)\). For \(G=\gcd(a(p),a(q))\),
+\(G^2Q_2(p^2)<81\) and \(G\le4\). There are at most forty primes
+\(257\bmod432\) in \((p^2,pq]\). For \(G\ge2\) there are at most
+nine primes there in the union of the classes \(17\bmod264\)
+and \(257\bmod432\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5397,6 +5421,8 @@ build_a211384 SuperTripleInteriorAligned SuperTripleInteriorProgression
 build_a211384 SuperTripleDualBands SuperTripleDualDirect SuperTripleDualFixed
 build_a211384 SuperTripleDualCluster SuperTripleDualRecord SuperTripleDualTangent
 build_a211384 SuperTripleDualGap
+build_a211384 SuperTripleDualHalf SuperTripleDualComparable SuperTripleDualSemi
+build_a211384 SuperTripleDualSquare
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
