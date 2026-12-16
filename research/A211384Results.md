@@ -2258,6 +2258,29 @@ If also \(p\ge5\) and \(j+1\) is prime, this sharpens to
 \(H\Delta=F(F+2)\) and \(\Delta+F=Y\).
 See `ShortBinaryTwo`, `ShortBinaryHigh` and `UniversalSquareRise`.
 
+### Arbitrary jump size and dilation
+
+The same calculation works for any \(n=pm\ge3\) with \(p\) prime.
+Let \(k\ge1,\ V=Q_k(n)\) and take the actual greedy multiplier
+\(R=1+\lfloor a(n-1)/M(n)\rfloor\). Replace \(D(Q_2(px),4)\)
+in the formula for \(L_j\) above by \(D(Q_k(px),VR)\). Then
+\[
+ M(n)=a(m)L_j,\qquad Q_p(m)=R L_j
+\]
+for all \(j\), without an alignment condition, a prescribed jump size
+or a bound on the number of prime factors. For a proposed value \(V\),
+the calculation uses indices strictly below \(kn\) when \(k\ge2\).
+
+If \(p\ge20,\ m\ge600,\ k\ge2\), the test \(R L_j\le p^2\)
+implies an earlier bad index below \(kn\). In particular, before a
+first failure, for every positive \(b\) with \(Rb\le p^2\) and
+every \(j\), at least one prime \(q\mid m,\ q\ne p\) has a residual
+that does not divide \(b\). The witness may vary with \(b\) and \(j\).
+For \(Q_2(n)=2\) and \(n\ge7\), the stronger \(R L_j\le2p^2\)
+suffices for descent below \(2n\) with no cutoffs on \(p,m\).
+These are conditional tests. The recovery identity alone supplies
+no upper bound for \(L_j\). See `ShortAnyJump`.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3812,6 +3835,7 @@ build_a211384 ShortSevenGrowth ShortSevenNine ShortSevenThirtySix ShortSevenModu
 build_a211384 ShortBinary APPowerBest APPowerCut ShortSquareBase ShortSquareAll ShortSquareSmall ShortSquareDivisor ShortEveryCut
 build_a211384 ShortLowerTerms ShortExactCut
 build_a211384 ShortBinaryHigh ShortBinaryTwo UniversalSquareRise
+build_a211384 ShortAnyJump
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
