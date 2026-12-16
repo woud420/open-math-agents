@@ -3805,6 +3805,26 @@ quotient four or five, whereas all proper divisors of \(u\) at
 least 8 have doubling quotient at least six. There is a prime
 deletion at \(u\) with this property.
 
+### An eleven-interval bound for every first prime at least five
+
+[Odd17Bound](A211384Odd17Bound.lean) now gives, for \(p<q\le r\),
+\(Q_2(pqr)=2\) and no prime-scale decrease before \(2pqr\),
+\[
+ pq>4\,594\,500,\qquad q\ge2143,\qquad pqr>9\,840\,000\,000.
+\]
+For \(p\ge5\), \(2^{1945}G<C\) holds throughout. The key comparison
+is \(Q_{357}(4890600)>2^{21410}\). [MidLargeRow](A211384MidLargeRow.lean)
+breaks the divisors of \(1745944200\) into groups, computes each group's
+lcm by kernel reduction and checks the lcm of the resulting integers.
+
+For \(p\ge101\), multipliers \(231,189,357\) on chains of length
+\(11,10,12\) give successive exponents \(1369,1443,1783\).
+The last estimate gives \(pq>3840000\), hence \(q\ge1950\)
+and \(pqr\ge7488000000\). These thresholds allow multiplier \(357\)
+on just eleven intervals. For \(5\le p\le100\), the earlier lower
+bound on \(pq\) already gives \(q\ge19040\). In this case eleven
+intervals ending at denominator 445 suffice.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5411,6 +5431,7 @@ build_a211384 MidLongSpan MidLongLinks MidLongFinish MidOddTransfer MidOddRows M
 build_a211384 Odd17Small Odd17SmallChain Odd17Short Odd17ShortPrices Odd17All
 build_a211384 Jump17Third Jump17Count Jump17Both Jump17Isolated Jump17Box Jump17Narrow Jump17Reduction Jump17Four Jump17Joint
 build_a211384 Jump17Odd Jump17Double
+build_a211384 MidOddMore MidLargeRow MidOddNext MidOddLast Odd17Extend Odd17Row Odd17Bound
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
