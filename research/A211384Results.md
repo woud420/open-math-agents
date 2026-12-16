@@ -3784,6 +3784,27 @@ At **every** \(d\ge8\) with \(Q_2(d-1)>2=Q_2(d)\),
 [Jump17Joint](A211384Jump17Joint.lean) gives two large deletions
 at level 32, and at level 81 unless \(d=32q\) or \(64q\) for a prime \(q\).
 
+### Two prime deletions at the first quotient two
+
+Suppose \(n\ge7,\ Q_2(n)=2\) and there is no Bad below \(2n\).
+[Jump17Double](A211384Jump17Double.lean) finds the first \(d\ge7\)
+with \(Q_2(d)=2\), with \(2500000<d\le n\). Two distinct primes
+dividing \(d\) leave cofactors at least 32 with doubling quotient
+at least three. At least one prime is odd. Moreover either
+
+* both cofactors can be chosen with doubling quotient at least four
+  and \(a(d)=M(d)>2a(d-1)\), or
+* the first \(m\ge8\) with \(Q_2(m)<4\) satisfies
+  \(2500000<m<d,\ Q_2(m)=3\). Two prime deletions from \(m\)
+  leave cofactors at least 8 with doubling quotients at least four,
+  or the isolated \(2q,4q\) cases above occur.
+
+In the isolated cases, [Jump17Odd](A211384Jump17Odd.lean) gives
+a composite odd divisor \(u>2500000\) of \(m-1\) with doubling
+quotient four or five, whereas all proper divisors of \(u\) at
+least 8 have doubling quotient at least six. There is a prime
+deletion at \(u\) with this property.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5389,6 +5410,7 @@ build_a211384 MidOddWindows MidLongRows MidTwoRows MidCompactFour MidCompactCuto
 build_a211384 MidLongSpan MidLongLinks MidLongFinish MidOddTransfer MidOddRows MidOddCosts Odd17Link Odd17Prices Odd17Big
 build_a211384 Odd17Small Odd17SmallChain Odd17Short Odd17ShortPrices Odd17All
 build_a211384 Jump17Third Jump17Count Jump17Both Jump17Isolated Jump17Box Jump17Narrow Jump17Reduction Jump17Four Jump17Joint
+build_a211384 Jump17Odd Jump17Double
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
