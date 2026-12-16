@@ -1826,6 +1826,34 @@ for prime \(r\). See [DilationPrimeReset](A211384DilationPrimeReset.lean),
 [DilationPowerExclude](A211384DilationPowerExclude.lean) and the
 unaligned descent test [DilationPowerOffset](A211384DilationPowerOffset.lean).
 
+### Discarding prime factors at any number of maximal proper divisors
+
+Write \(Q_k(d)=a(kd)/a(d)\), \(d=hm\) with \(h\) prime,
+\(a(d)=R M(d)\), and \(V=Q_k(d)\). At each prime \(\ell\) choose a
+maximal proper divisor \(e=d/q\) attaining the full exponent in \(M(d)\).
+Then \(v_\ell(Q_k(e))\le v_\ell(VR)\), since
+\(Q_k(e)a(e)\mid VR M(d)\). See [TriSelect](A211384TriSelect.lean).
+
+For each such \(e\ne m\), put \(U_e=Q_k(e)/\gcd(Q_k(e),VR)\).
+The condition `Cut` asks for \(a(e)\mid a(m)b U_e^{j_e}\) for some
+exponent \(j_e\) at each deletion. The selected divisor for \(\ell\)
+has \(\ell\nmid U_e\), so these tests imply \(M(d)\mid a(m)b\) and
+\(Q_h(m)\mid Rb\). One can use any multiple of \(VR\) in the test.
+See [TriDiscard](A211384TriDiscard.lean) and [TriCut](A211384TriCut.lean).
+
+For a bad \(kd\), \(k,m\ge2,\ d\ge26\), this gives descent when the
+window is below \(2Q_k(d-1)\) and \(bQ_k(d-1)\le Q_h(m)\).
+For a fall \(Q_2(d-1)>Q_2(d)=2,\ d\ge8\), use \(VR=4\) in the
+test as a common multiple. Before a first counterexample through
+\(2d\) the bound at scale four and strict growth between multiples
+force \(h+2\lfloor h/2\rfloor<Q_h(m)\). Thus for positive \(b\)
+descent follows if \(2b\le h+2\lfloor h/2\rfloor\). It also follows
+if \(b\le h+2\lfloor h/2\rfloor\) and either \(Q_2(d-1)>3\) or
+\(a(d)>2a(d-1)\). This second test covers \(d=9q\) for every
+prime \(q\), using \(h=3,\ b=Q_3(3)=5\).
+[TriCost](A211384TriCost.lean) assumes no alignment or congruence test.
+It does require the stated bounds.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3362,6 +3390,7 @@ build_a211384 TriFiveGap
 build_a211384 TriCofactors
 build_a211384 TriSixth TriSixthPrime TriSixthFour
 build_a211384 DilationRectangle DilationConsecutive DilationPrimeBand DilationPrimeTail DilationTwinPower DilationPrimeReset DilationPrimeCover DilationPowerGcd DilationPowerExclude DilationPowerOffset DilationNearPower DilationNearCorner
+build_a211384 TriSelect TriDiscard TriCut TriCost
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
