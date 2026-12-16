@@ -3527,6 +3527,46 @@ Thus the total log gain on prime powers there is at most
 The argument does not bound the same sum for indices with two distinct
 prime factors.
 
+### Quotient decreases from an upper bound on a product
+
+Write \(Q_p(d)=a(pd)/a(d)\). Fix \(K>0\) and suppose \(x\ge y\),
+with \(y\) sufficiently large. If \(4N\ge7xy\) and \(a(N)\le a(x)a(y)\),
+then \(3x>5y\), and for every prime \(y<p\le1.01y\) there are a prime
+\(q\) and \(v>0\) such that
+\[
+ p^2qv<N,\qquad Q_p(qpv)<Q_p(pv).
+\]
+There are at least \(K\) choices of \(p\). [Spread](A211384SuperTriplePlateauSpread.lean)
+uses \(a(p)^2\le a(p^2)\) and rounds \(x\) up to a multiple of \(p\).
+For \(x/y\) sufficiently large, even \(20N\ge21xy\) suffices to
+give a \(K\times K\) array of primes \(p>y,\ q>x/y\) with
+\(xy<p^2q<1.05xy\) and \(Q_p(qp)<a(p)\le Q_p(p)\).
+See [Inside](A211384SuperTriplePlateauInside.lean).
+
+For fixed \(B,C,U\) and \(20N\ge21xy,\ a(N)\le C a(x)a(y)\),
+[Constant](A211384SuperTriplePlateauConstant.lean) gives for every
+\(3\le d\le U\) an array of the same size with \(xy<pqd<1.05xy\)
+and \(B Q_p(qd)<Q_p(d)\). This uses growth from \(y\) to \(dy\).
+
+[Block](A211384SuperTriplePlateauBlock.lean) gives **one array across
+a whole interval**. For every sufficiently large \(D\) and **all**
+\(k\ge1,\ x\ge y\ge(3D)^{4k},\ 20N\ge21xy\), suppose
+\[
+ a(N)^k a(y)\le(a(x)a(y))^k.
+\]
+Then at all \(K^2\) prime pairs and every \(D\le d\le1.01D\),
+\(xy<pqd<1.05xy\) and
+\[
+ a(y)Q_p(qd)^{2k}<Q_p(d)^{2k},\qquad
+ a(y)\gcd(Q_p(qd),Q_q(pd))^{2k}<\gcd(Q_p(d),Q_q(d))^{2k}.
+\]
+The input from [Dilation](A211384SuperTriplePlateauDilation.lean)
+is \(a(d)^j<a(y)\) for large \(d\) and all \(j\ge1\)
+with \((2d)^{2j}\le y\), by iterating the prime square estimate.
+These statements require an upper bound on \(a(N)\) in terms of two
+factors. A general drop at three primes supplies a bound using three
+pair terms.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4906,6 +4946,7 @@ build_a211384 SuperTriplePlateauMoreRows SuperTriplePlateauMoreAny SuperTriplePl
 build_a211384 SuperTripleInteriorFalls SuperTripleInteriorBlocks SuperTripleInteriorShared SuperTripleInteriorMass SuperTripleInteriorPrimes SuperTripleInteriorFamily SuperTripleInteriorStep SuperTripleInteriorCounting SuperTripleInteriorAverage SuperTripleInteriorTotal SuperTripleInteriorDense SuperTripleInteriorAlmost
 build_a211384 SuperTriplePlateauLift
 build_a211384 SuperTripleInteriorPrimePower SuperTripleInteriorSum SuperTripleInteriorAvoid SuperTripleInteriorOutside SuperTripleInteriorMulti
+build_a211384 SuperTriplePlateauSpread SuperTriplePlateauInside SuperTriplePlateauConstant SuperTriplePlateauDilation SuperTriplePlateauExponent SuperTriplePlateauBlock
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
