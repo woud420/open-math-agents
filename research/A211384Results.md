@@ -3658,6 +3658,36 @@ bounds the rise from some \(u<n/(2H)\) to some \(v>3n/5\).
 [MidLadder](A211384MidLadder.lean) fits the list into this interval
 by lifting each base to an odd multiple.
 
+### Short quotients at triples with a small first prime
+
+Write \(n=pqr\) with primes \(p<q\le r\), \(G=\gcd(Q_p(r),Q_q(r))\)
+and \(C=C_{pq}\). Assume \(Q_2(n)=2\) and no quotient decrease before
+\(2n\). The following cutoffs hold even when \(q=r\).
+
+* For \(p=2\), we have \(q>2\,500\,000\). Three overlapping intervals
+  give \(G^3 Q_2(x)Q_2(y)<(2C)^3\) when \(q\ge164\), \(x,y>1\)
+  and \(110x+55y\le qr\). After a preliminary bound \(q>33000\),
+  use \(x=4\,849\,845,\ y=2x\). Seven divisors of \(4x\) certify
+  \(Q_4(x)>2^{1911}\) by an lcm calculation. Thus \(2^{636}G<C\).
+  Eight intervals suffice to exclude the remaining values of \(q\)
+  through the cutoff by bounding \(a(2q)/a(q)\).
+* For \(p=3\), we have \(q>1\,666\,666\). Four intervals give
+  \(G^4 Q_9(x)<(2C)^4\) for \(q\ge4074,\ x>1,\ 300x\le qr\).
+  At \(x=4\,934\,930\), ten divisors of \(9x\) give
+  \(Q_9(x)>2^{3663}\), forcing \(2^{914}G<C\) after the initial cuts.
+* For \(p\ge5\), we have \(pq>105000\). Two intervals cover
+  \([u,v]\) with \(n\le5u,\ 301u\le100v,\ v<2n\) and
+  \(G^2a(v)\le (2C)^2 a(u)\). For \(b=400000\) and then \(800000\),
+  rounding to a multiple of a base in \([b,2b]\) transfers certified
+  tripling bounds into this interval. The resulting savings are
+  \(2^{209}G<C\) and \(2^{283}G<C\), respectively.
+
+More generally, for \(q\ge140\cdot2^k\), any list of pairs
+\((i,t)\) with \(i,t\ge2,\ \prod i\le2^k,\ 80\cdot2^k t\le n\)
+satisfies \(G^{2k+1}\prod Q_i(t)<(2C)^{2k+1}\).
+The version with the recovered quotient in place of the cost works
+for arbitrary \(p\ge2,\ r>1\) without primality.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5258,6 +5288,7 @@ build_a211384 Jump17Semi Jump17Sparse Jump17Most Jump17Short Jump17Wide Jump17Sm
 build_a211384 MidAPData MidAPBatch0 MidAPBatch800 MidAPBatch1600 MidAPBatch2400 MidAPBatch3200 MidAPBatch4000 MidAPBatch4800 MidAPBatch5600 MidAPBatch6400 MidAPBatch7200 MidAPCheck MidAPSample MidRatio MidPower MidRows MidLift
 build_a211384 Jump17Fifth Jump17Top Jump17Rows
 build_a211384 Jump17Before Jump17After Jump17Reset Jump17Cross Jump17Local Jump17Specific MidCeiling MidLadder MidLadderRows
+build_a211384 MidOddWindows MidLongRows MidTwoRows MidCompactFour MidCompactCutoff MidBeyondThree MidTripleChain MidTripleNine MidTripleCutoff Odd17Slots Odd17Span Odd17Round Odd17Cost Odd17Range
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
