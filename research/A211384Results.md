@@ -2029,6 +2029,25 @@ requires \(Q_5(m)\ge41\). At \(25q\) for a prime \(q\) this rules out
 \(Q_2(25q)=2\) together with \(a(25q)=M(25q)\). A drop to two from a
 larger value forces \(a(25q)=62a(5q)\) and \(Q_2(25q-1)=3\).
 
+### An unaligned bound for all jumps before a bad double after \(25q\)
+
+Suppose \(2d\) is bad, \(Q_2(d)=2\), and \(2d-1=25q\) with \(q\) prime.
+[The jump bound](A211384TenthJump.lean) gives
+\(24a(2d-1)<31a(2d-2)\) and
+\(48a(d)<31Q_2(d-1)a(d-1)+24\).
+In particular \(Q_2(d-1)\le3\) forces **\(a(d)<2a(d-1)\)**.
+There is no minimality or residue hypothesis.
+
+Write \(s=5q\) and \(S=a(s)\). If \(5a(2d-2)<4a(2d-1)\), then
+\(s>2^{128}\), \(a(2d-1)=31S\), and
+\(24S<a(2d-2)<124S/5\). The remaining pair of multipliers
+\((Q_3(s),Q_4(s))\) is \((16,18)\). The pair \((16,24)\)
+fails at a steady prime in \((4s/3,3s/2)\). For \((20,24)\) use
+two such primes \(9s/8<t<5s/4\) and \(3s/2<u<5s/3\).
+Comparing \(a(2u)\) with \(a(3t)\) contradicts the allowed ratios.
+The earlier two-interval argument with the new threshold \(24S\)
+then gives the strict lower bound.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3573,6 +3592,7 @@ build_a211384 TriPrimeCost TriPrimeBelow TriFiveBelow TriTopReset TriTopCross Un
 build_a211384 ShortTerms ShortData ShortWeigh ShortMain ShortBatch0 ShortBatch1000 ShortBatch2000 ShortBatch3000 ShortBound ShortEdge ShortSupply ShortMass ShortSample UniversalFive
 build_a211384 TenthTerms TenthWeigh TenthData TenthBatch0 TenthBatch1000 TenthBatch2000 TenthBatch3000 TenthBound TenthMain TenthEdge TenthSupply TenthMass TenthSample
 build_a211384 ShortGrowth ShortNinth ShortTen
+build_a211384 TenthRestriction TenthCompare TenthCross TenthLow TenthJump
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
