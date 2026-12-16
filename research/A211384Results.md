@@ -2329,6 +2329,34 @@ When \(q\le2p\) this gives \(bS(r)<H S(2r)\) for every integer
 \(b\ge0\) with \((4F)^2 b\,a(pr)<a(2qr)\), by monotonicity
 between \(qr\) and \(2pr\).
 
+### Intervening multiples after recovery
+
+For \(n=hm\), each \(Q_i(m)\) must be a multiple of
+\(\mathrm{lcm}_{q\mid m,\ q\ \mathrm{prime}} D(a(i(m/q)),a(m))\)
+where \(D(u,v)=u/\gcd(u,v)\). Starting at the recovered value \(T=Q_h(m)\),
+round strictly up to such a multiple at each successive row.
+[EvenTripleRows](A211384EvenTripleRows.lean) proves that, for \(Q_2(n)=2\),
+the result after \(j<h\) rows plus \(h-j\) is at most \(2T\).
+Only terms up to \(n\) enter these row divisors.
+
+For \(n=2pq,\ a(n)=R M(n),\ Q_2(n)=2\), put
+\(C=D(a(2p),\mathrm{lcm}(a(2q),a(pq)))\).
+[EvenTripleOverlap](A211384EvenTripleOverlap.lean) and
+[EvenTripleBand](A211384EvenTripleBand.lean) show that \(ur\ge pq,\ vr\ge2q,\ uvr<4pq\)
+force
+\[
+ \gcd(a(pq),a(2q))< 2RC\gcd(a(ur),a(vr)).
+\]
+At a drop at \(6q\), \(C=1\) and \(R\le2\). In particular this test
+works at every \(2q/3\le r<4q/5\) with \(u=5,v=3\).
+
+For odd primes \(p,q,r\) with \(p+2\le q,\ q+2<2p\), use \(F,S\)
+from the preceding section. If \((4F)^2 a(pr)\le S(r)^2 a((2q-3)r)\),
+[OddTripleEarlier](A211384OddTripleEarlier.lean) shows that a drop at
+\(pqr\) forces \(Q_h(tz)<Q_h(z)\) with \(h\in\{p,q\}\), \(t\) an odd
+prime different from \(h\), \(z\) an odd multiple of \(r\), and \(htz<2pqr\).
+A decrease of this type need not itself be a unit step.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3886,6 +3914,7 @@ build_a211384 ShortBinaryHigh ShortBinaryTwo UniversalSquareRise
 build_a211384 ShortAnyJump
 build_a211384 TripleTest TripleLocal TripleBarrier
 build_a211384 OddTripleJoint OddTripleCoupled OddTripleGrowth
+build_a211384 EvenTripleRows EvenTripleOverlap EvenTripleBand OddTripleEarlier
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
