@@ -2408,6 +2408,54 @@ gives \(Q_2(q) M(pq)\le4a(pq)\). Thus if \(q\ge500\), then
 \(127a(pq)\le128a(pq-1)\). This controls the final step at a pair
 index. The preceding steps can still include large jumps.
 
+### Cancelling all three pairs in the quadratic test
+
+For \(n=pqr\) write
+\[
+ S=a(p)a(q)a(r),\quad P=a(pq)a(pr)a(qr),\quad
+ g=\gcd(a(p),a(q),a(r)).
+\]
+[TripleRatio](A211384TripleRatio.lean) proves \(M(n)S\mid Pg\) for
+all primes, including repetitions. Now assume \(Q_2(n-1)>2=Q_2(n)\).
+For each pair, define
+\[
+ E_{pq}=\frac{a(pq)}{\mathrm{lcm}(a(p),a(q))},\qquad
+ d_{pq}(i)=\gcd\left(E_{pq},D(Q_2(pq),4)^i\right),
+ \qquad D(x,y)=x/\gcd(x,y).
+\]
+Choose \(i,j,k\ge0\) independently and put
+\(L=d_{pq}(i)d_{pr}(j)d_{qr}(k)\).
+[TripleStrip](A211384TripleStrip.lean) recovers \(M(n)\) as the lcm of
+the three terms \(a(pq)/d_{pq}(i)\), \(a(pr)/d_{pr}(j)\) and
+\(a(qr)/d_{qr}(k)\). The individual singleton factors still divide the
+corresponding terms. Cancelling them gives
+\[
+ M(n)S L\mid P g,\qquad
+ L_b(p,qr) S L\mid a(pq)a(pr)g\quad\text{for every }b\ge0.
+\]
+Here \(L_b(p,qr)=M(n)/a(qr)\) is the earlier recovery formula.
+In particular, [TripleCharge](A211384TripleCharge.lean) proves
+\[
+   a(pq)a(pr)g\le p^2 S L\quad\Longrightarrow\quad
+   L_b(p,qr)\le p^2\ \text{for all }b,\quad\mathrm{Earlier}(2n).
+\]
+This works in any order. A proof that the numerical premise must
+hold in at least one order is still missing.
+
+[TripleBalance](A211384TripleBalance.lean) also proves
+\(3a(n-1)S<4Pg\) and \(a(2n-1)S<4Pg\).
+If \(3a(n-1)S\ge2Pg\), necessarily \(Q_2(n-1)=3\),
+\(a(n)=2M(n)\) and \(M(n)S=Pg\).
+At equality the three \(E\)'s are pairwise coprime,
+each \(E_{pq}\) is coprime to \(D(Q_2(pq),4)\), and
+\[
+ \gcd(a(pr),a(qr))=\mathrm{lcm}(\gcd(a(p),a(q)),a(r)).
+\]
+For odd \(p,q,r\) exactly one of the three pair terms is divisible by
+three. See [TripleTight](A211384TripleTight.lean),
+[TripleCoprime](A211384TripleCoprime.lean) and
+[TripleUnique](A211384TripleUnique.lean).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3968,6 +4016,7 @@ build_a211384 OddTripleJoint OddTripleCoupled OddTripleGrowth
 build_a211384 EvenTripleRows EvenTripleOverlap EvenTripleBand OddTripleEarlier
 build_a211384 GrowthTripleSeeds GrowthTripleFloor GrowthTripleMonotone GrowthTripleCost GrowthTripleIntervals GrowthTripleOdd GrowthTripleEven GrowthTripleFive GrowthTripleMain
 build_a211384 OddTripleBase OddTripleFar OddTripleWindow OddTripleWide GrowthTripleProducts GrowthTripleSmooth
+build_a211384 TripleRatio TripleBalance TripleTight TripleCoprime TripleCancel TripleStrip TripleCharge TripleUnique
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
