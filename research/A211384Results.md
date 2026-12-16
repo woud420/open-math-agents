@@ -2122,6 +2122,24 @@ light-pair case with odd \(x\), even \(y\), \(J(y)>1\) and
 \(a(y)=q^j c,\ c\le J(y)\) for prime \(q\), one must have \(q=3\),
 \(\gcd(x-1,y)=2\) and \(a(p)\mid a(x)\) at every odd prime \(p\mid y\).
 
+### Growth on shorter intervals
+
+The character estimates now give 100001 primes in the second class modulo
+three between \(m\) and \(9m/8\), and in the third class modulo four
+between \(m\) and \(7m/6\), for \(m\ge2^{127}\). In the first class
+a steady fourth quotient cannot be twelve. That would force
+\(a(2t-1)=6a(t-1)+3\), which is odd even though \(3\mid 2t-1\)
+and \(a(3)=4\).
+
+* [ShortNinthGrowth](A211384ShortNinthGrowth.lean) proves
+  \(18a(m)<a(n)\) unconditionally if \(m\ge2^{128},\ 9m\le2n\).
+  Before the first bad index it also gives \(6a(m)<a(n)\) when
+  \(m\ge2^{127},\ 9m\le4n\).
+* [APQuarter](A211384APQuarter.lean) uses simultaneous sampling at
+  \(t\) and \((3t-1)/2\). It proves \(12a(m)<a(n)\) for \(m\ge2^{127}\)
+  and \(63m\le16n\) if there is no bad index below \(n\). In particular,
+  \(Q_4(m)\ge13\) for every \(m\ge200\) with no bad index below \(4m\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3670,6 +3688,7 @@ build_a211384 TenthRestriction TenthCompare TenthCross TenthLow TenthJump
 build_a211384 ShortCrossNine ShortCrossTwin ShortCrossSplit ShortCrossExact ShortCrossHigh ShortInterior ShortHighFour ShortHighThree ShortHighDouble ShortLowFour ShortResidue ShortResidueNine ShortAnchor ShortAmplify ShortBlocks ShortModulus ShortAPFactorial ShortAPProduct ShortAPLog ShortAPUpper ShortAPMargin ShortAPCount ShortAPSample ShortDescent
 build_a211384 APCharacter APLists APUpper APLower APBudget APCount APMany APThreeChar APThreeData APThreeBatch0 APThreeBatch500 APThreeBatch1000 APThreeBatch1500 APThreeCheck APThreeSample APFourData APFourGrid APFourSample APFourGrowth
 build_a211384 UniversalNumerator UniversalLattice UniversalProper UniversalLatticeGap UniversalLatticeSquare UniversalLatticePower UniversalLatticeCount
+build_a211384 APThreeGrowth APSplitUpper APSplitBudget APNinthData APNinthBatch0 APNinthBatch700 APNinthBatch1400 APNinthBatch2100 APNinthBatch2800 APNinthBatch3500 APNinthBatch4200 APNinthBatch4900 APNinthCheck APNinthSample ShortTwelve ShortNinthGrowth APSeventhData APSeventhBatch0 APSeventhBatch700 APSeventhBatch1400 APSeventhBatch2100 APSeventhCheck APSeventhSample APQuarter
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
