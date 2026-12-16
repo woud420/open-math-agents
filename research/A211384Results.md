@@ -1885,6 +1885,34 @@ A smaller set of ten primes per interval also gives \(20a(m)<a(3m)\).
   bounds to **\(Q_2(d/2)\ge371,\ Q_3(d/2)\ge372\)**.
   These numerical bounds rely on the finite prime coverage.
 
+### No fall at nine or twenty-seven times a prime
+
+For **every** \(m\ge200\), [DilationSixthGlobal](A211384DilationSixthGlobal.lean)
+proves \(21a(m)<a(6m)\). Above \(2^{128}\), a sharpened Chebyshev estimate
+gives 201 primes \(m<t<6m/5\) by
+[DilationSixthPrimes](A211384DilationSixthPrimes.lean).
+If \(a(6m)\le21a(m)\), each prime forces an increase of at least \(a(m)\)
+in the sum of the terms at scales 2, 4 and 5. Otherwise all three
+quotients would stay constant across this prime, contrary to
+[DilationSixthStable](A211384DilationSixthStable.lean). Even 64 such
+increases exceed the available sum. Below the threshold the earlier
+fourfold bound suffices.
+
+Take \(n=9q\) or \(27q\) with \(q\) prime. If \(Q_2(n)=2\), then
+\(Q_3(n/3)\ge11\). Suppose \(a(n)=R M(n)\) with \(R\in\{1,2\}\).
+The cofactor test at \(h=3\) gives \(Q_3(n/3)\mid Rb\).
+For \(9q\), take \(b=Q_3(3)=5\). For \(27q\), the raw contribution
+is \(Q_3(9)=12\), but \(Q_2(27)=8\), so the test allows removing
+both factors of two and taking \(b=3\). Both bounds are too small.
+Thus [TriNineFull](A211384TriNineFull.lean) proves
+\[
+ Q_2(n)=2 \implies Q_2(n-1)=2,\quad 2M(n)<a(n),\quad
+ 2a(n)\le3a(n-1).
+\]
+This excludes a fall with no upper cutoff, residue, alignment,
+or assumption on prior bad indices. It allows a continuation of a
+previous stretch of doubling quotient two.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3423,6 +3451,7 @@ build_a211384 TriSixth TriSixthPrime TriSixthFour
 build_a211384 DilationRectangle DilationConsecutive DilationPrimeBand DilationPrimeTail DilationTwinPower DilationPrimeReset DilationPrimeCover DilationPowerGcd DilationPowerExclude DilationPowerOffset DilationNearPower DilationNearCorner
 build_a211384 TriSelect TriDiscard TriCut TriCost
 build_a211384 UniversalBudget UniversalProth UniversalRange UniversalDynamic UniversalRange0 UniversalRange15 UniversalRange30 UniversalRange45 UniversalRange60 UniversalRange75 UniversalRange90 UniversalRange105 UniversalRange120 UniversalRange135 UniversalRange150 UniversalCovered UniversalGrowth UniversalQuartic UniversalProngs UniversalTwo UniversalLadder UniversalRaised UniversalClimb UniversalTen UniversalProduct UniversalDescent UniversalEdge UniversalRows UniversalJoint
+build_a211384 DilationSixthCheb DilationSixthUpper DilationSixthPrimes DilationSixthMiddle DilationSixthStable DilationSixthGlobal TriNineFull
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
