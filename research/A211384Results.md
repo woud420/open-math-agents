@@ -3172,6 +3172,35 @@ Combining the estimates along
 This leaves the case of a failed test and the problem of converting
 an earlier decrease to a unit step.
 
+### A lower bound for the largest recovered quotient
+
+For each fixed \(k\), at every sufficiently large drop
+\(Q_2(n-1)>2=Q_2(n)\), **every** prime \(s\mid n\) with
+\(2n\le 7s^3\) satisfies
+\[
+ n^k < L_s,\qquad a(2n)<(4L_s)^5,\qquad L_s=M(n)/a(n/s).
+\]
+This applies to the largest prime \(r\) of every \(n=pqr,\ p\le q\le r\).
+When \(2qr\le7p^2\) it applies to all three. See
+[PlateauRows](A211384SuperTriplePlateauRows.lean). No earlier
+quotient inequalities are assumed.
+
+For an odd prime \(t\), put \(A=a(t^2), U=A-a(t^2-1)\) and
+\(D=a(t^2(t+1))\). Two common multiples \(t^2(t+1),t(t^2-1)\)
+of \(t(t+1)\) give \(A^3<UD^2\). Since \(U\le a(t)\) by greedy
+rounding and \(a(t)^2\le A\), this gives \(A^5<D^4\).
+See [PlateauBridge](A211384SuperTriplePlateauBridge.lean) and
+[PlateauCube](A211384SuperTriplePlateauCube.lean).
+[PlateauRegion](A211384SuperTriplePlateauRegion.lean) then chooses \(t\)
+to give \(a(x)^5<a(2n)^4\) for \(2x^3\le7n^2\) and large \(n\).
+
+[PlateauSize](A211384SuperTriplePlateauSize.lean) gives another
+restriction. For \(E>0,\ q\le r,\ a(2n)\le G M(n),\ G\le a(r)\),
+either \(a(2n)^E\le a(qr)^{E+1}\) or every block
+\([x,h^{2E(E+1)}x]\subseteq[pr,2n]\), with integral \(h\ge1\),
+contains a step \(d=h^i x,\ i<2E(E+1)\), with
+\(a(hd)^E\le a(d)^{E+1}\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4544,6 +4573,7 @@ build_a211384 SuperTripleGridFourth SuperTripleGridStrict SuperTripleGridRigid S
 build_a211384 SuperTripleBoundary SuperTripleResetFactors SuperTripleSixBoundary
 build_a211384 SuperTriplePairWindow SuperTriplePairScales SuperTriplePairUniform SuperTriplePairGcd SuperTriplePairFixed SuperTriplePairBase SuperTriplePairRows SuperTriplePairDeletions SuperTriplePairSupport SuperTriplePairSemi SuperTriplePairRemainder SuperTriplePairAll
 build_a211384 SuperTriplePairSize SuperTriplePairAvoid SuperTriplePairPowers SuperTripleGrid SuperTripleSixGrid SuperTripleSixLower SuperTripleThirdGcd SuperTripleThirdRect SuperTripleThirdPrimes SuperTripleThirdDrop
+build_a211384 SuperTriplePlateauSize SuperTriplePlateauBridge SuperTriplePlateauCube SuperTriplePlateauRegion SuperTriplePlateauRows
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
