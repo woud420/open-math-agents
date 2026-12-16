@@ -2232,6 +2232,32 @@ every \(j\). Here the descent threshold improves to \(L_j\le2p^2\).
 The missing step is to force loss or a small lcm for some prime divisor.
 See `ShortLowerTerms` and `ShortExactCut`.
 
+### Further restrictions at binary multiples and prime squares
+
+Suppose \(n=cq\), where \(q\) is prime, \(Q_2(n-1)>2=Q_2(n)\),
+and there is no bad index below \(2n\). The next three binary cases
+have the following necessary conditions.
+
+| \(c\) | \(Q_2(n/2)\) | Additional conditions |
+| --- | --- | --- |
+| 32 | 10 | \(Q_2(n-1)=3,\ 7\mid Q_q(16),\ 5\nmid Q_q(16)\) |
+| 64 | 14 or 28 | \(9\mid Q_q(32),\ 7\nmid Q_q(32)\) |
+| 128 | 18 | \(M(n)=9a(n/2),\ Q_2(n-1)=3,\ Q_3(n/2)=27,\ 8\mid Q_q(64)\) |
+
+For a bad odd prime square \(p^2\), put \(j=(p-1)/2,\ b=pj,\ e=b+j\),
+\(F=a(j),\ Y=a(p-1),\ H=\mathrm{scale}(p),\ \Delta=a(e)-a(b)\).
+Either \(a(p^2)=a(p(p-1))+a(p)\) and \(Q_2\) is constant on
+\([b,e]\), or both inequalities hold
+\[
+ F(F+2)\le H\Delta,\qquad
+ (Y+2)F^2+2\Delta F\le H\Delta(\Delta+F).
+\]
+If the first identity fails or the endpoint quotients differ, then
+\(H\Delta\le2F^2\) forces \(Q_k(dp)\mid Q_k(d)\) for every \(kd=j\).
+If also \(p\ge5\) and \(j+1\) is prime, this sharpens to
+\(H\Delta=F(F+2)\) and \(\Delta+F=Y\).
+See `ShortBinaryTwo`, `ShortBinaryHigh` and `UniversalSquareRise`.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3785,6 +3811,7 @@ build_a211384 APQuarterStrong ShortFreeNine ShortFreeResidue ShortFreeAnchor Sho
 build_a211384 ShortSevenGrowth ShortSevenNine ShortSevenThirtySix ShortSevenModulus ShortSevenFloor ShortSevenCost ShortSevenTwelve ShortSevenFirst ShortSevenMiddle ShortSevenSecond ShortSevenDescent
 build_a211384 ShortBinary APPowerBest APPowerCut ShortSquareBase ShortSquareAll ShortSquareSmall ShortSquareDivisor ShortEveryCut
 build_a211384 ShortLowerTerms ShortExactCut
+build_a211384 ShortBinaryHigh ShortBinaryTwo UniversalSquareRise
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
