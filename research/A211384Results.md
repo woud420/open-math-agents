@@ -2578,6 +2578,62 @@ At a drop at \(2pq\) with \(p,q\) prime, assume no bad index below
 is strictly before \(2q\). This uses [EvenTripleCarry](A211384EvenTripleCarry.lean)
 and [EvenTripleBefore](A211384EvenTripleBefore.lean).
 
+### Prescribed decreases at even triples
+
+For an odd prime \(p\), put \(\ell=\lceil p/3\rceil,\ t=2p-1\).
+Fix \(B\ge1\). For all sufficiently large primes \(r\), a drop at
+\(2pr\) requires
+\[
+ BQ_2(tr)<Q_2(r),\quad BQ_2(\ell r)<Q_2(r)
+ \quad\text{or}\quad BQ_3(3\ell r)<Q_3(\ell r).
+\]
+In particular at \(6r\) only the comparisons at \(5r\) and \(3r\)
+are needed. [SuperTriplePrescribed](A211384SuperTriplePrescribed.lean)
+allows any \(\ell,t\) with \(p\le3\ell,\ 9\ell<4p,\ 4\ell<t<2p\).
+
+[SuperTripleMany](A211384SuperTripleMany.lean) forces decreases at
+at least \(\lfloor p/9\rfloor\) distinct earlier indices \(2kr\)
+or \(9kr\). Fix any \(K\ge1\). For all sufficiently large \(p\),
+then all sufficiently large \(r\), [SuperTripleSeveral](A211384SuperTripleSeveral.lean)
+gives \(K\) distinct primes \(s>3\) satisfying the same alternative,
+either \(s<2p,\ BQ_2(sr)<Q_2(r)\) for all of them or
+\(9s<4p,\ BQ_3(3sr)<Q_3(sr)\) for all of them.
+
+### Earlier decreases on a positive fraction of the interval
+
+Write \(F=a(pq)/M(pq)\) and \(h=\lfloor\log_3(2q)\rfloor\).
+Suppose \(p<q<r\) are primes, \(p\ge2000\), \(B\ge1\), and there
+is a drop at \(pqr\). Suppose also that
+\[
+  (4F)^2 B^{4h} a(u)<a(v)
+  \qquad (u\ge r,\ 1009u\le500v).
+\]
+[OddTripleDensity](A211384OddTripleDensity.lean) finds a single pair
+of distinct odd primes \(s,t\), \(st\le2pq\), and a set \(Z\)
+of odd bases with \(\lfloor r/404\rfloor\le4h|Z|\).
+For all \(z,z'\in Z\) we have \(100r\le101z,\ 200z\le201z'\),
+\(stz<2pqr,\ BQ_s(tz)<Q_s(z)\), and the symmetric and gcd bounds.
+For fixed \(p,q,B\) the growth assumption holds eventually by
+the above-two estimate in the separate Lean 4.36 development.
+
+When \(p=2\), \(q\ge59\) or \(q\in\{29,31,43,47\}\),
+\(r\ge40,\ b=\lfloor\log_3 q\rfloor\), use the alternative test
+\((4F)^2B^{2(1+b)} a(10r)<a(\lfloor411r/20\rfloor)\).
+[OddTripleThird](A211384OddTripleThird.lean) gives either
+\(BQ_2(ir)<Q_2(r)\) at \(i=5\) or \(7\), or a single odd prime
+\(t\ne3,\ t\le q\) and an odd set of bases with
+\(\lfloor3r/40\rfloor\le b|Z|\),
+\(97r\le20z,\ 97z\le100z',\ 3tz<4qr,\ BQ_3(tz)<Q_3(z)\).
+
+### Comparing with an earlier binary decrease
+
+For odd primes \(q<r\) assume just \(Q_2(2qr)=2\).
+[GrowthTripleSevere](A211384GrowthTripleSevere.lean) yields an earlier
+decrease at prime scales other than \((2,2)\), \(T(3,q,r)<1\),
+\(T(3,x,y)<1\) for some odd \(4r/3\le x\le3r/2,\ 3q/4\le y<8q/9\),
+or \(72Q_2(2r)<Q_2(r)\). The last inequality is excluded for
+\(1000\le r\le1250000\) by [GrowthTripleBinarySeed](A211384GrowthTripleBinarySeed.lean).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -3939,6 +3995,7 @@ build_a211384 Sieve LogCount Strong Single Uniform AllPowers Many \
   SquareSieve Before Collisions Conflict
 build_a211384 Super BoxWindows Windows
 build_a211384 SuperTripleCost SuperTripleWeight SuperTripleProduct SuperTripleIntervals SuperTripleOdd SuperTripleEven SuperTripleFive SuperTripleGrowth SuperTripleMain
+build_a211384 SuperTripleRows SuperTriplePrescribed SuperTripleMany SuperTriplePrimeBlocks SuperTripleSeveral
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
@@ -4142,6 +4199,7 @@ build_a211384 OddTripleBase OddTripleFar OddTripleWindow OddTripleWide GrowthTri
 build_a211384 TripleRatio TripleBalance TripleTight TripleCoprime TripleCancel TripleStrip TripleCharge TripleUnique
 build_a211384 OddTripleOverlap OddTripleThree OddTripleSmall OddTripleAdditive OddTriplePairs OddTripleMain OddTripleRepeat OddTripleTen OddTripleAll OddTripleWeight OddTripleCharge OddTripleLines OddTripleBand OddTripleLog OddTripleShort OddTripleLow OddTripleMany OddTripleFew OddTripleQuantitative OddTripleGcd OddTripleUniform OddTripleGrid OddTripleBands OddTripleBulk
 build_a211384 GrowthTripleWindow GrowthTripleGeometry GrowthTripleDichotomy GrowthTriplePair GrowthTripleDropBound GrowthTripleWeighted GrowthTripleCross GrowthTripleCrossBand EvenTripleThree EvenTripleTwice EvenTripleCarry EvenTripleBefore
+build_a211384 OddTripleShift OddTripleVary OddTripleRatio OddTripleList OddTripleSet OddTripleFixed OddTripleCount OddTripleDensity OddTripleBinary OddTripleEither OddTripleThird GrowthTripleBinary GrowthTripleSevere GrowthTripleBinarySeed
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
