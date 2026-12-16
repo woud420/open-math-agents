@@ -3617,6 +3617,47 @@ There are further bounds that allow either alternative.
   Indeed every prime in \((x,1.1x]\) avoids \(1\bmod v\) for all these \(v\),
   so the uniform sieve applies.
 
+### Restricting the earlier decreases and testing products of quotients
+
+Let \(p<q<r\) be primes with \(Q_2(n)=2,\ n=pqr\).
+[Jump17Local](A211384Jump17Local.lean) and [Jump17Specific](A211384Jump17Specific.lean)
+give the following alternative with **no monotonicity hypothesis on the quotients**.
+
+1. The first \(d\ge12000\) with \(Q_2(d)<2^{36}\) satisfies
+   \(2500000<d<n\) and has an odd prime divisor \(s\) with \(d/s\ge12000\).
+   Or the first \(d\ge48000\) with \(Q_3(d)<2^{128}\) has
+   \(1664100<d,\ 2d<n\) and a prime divisor \(s\) with \(d/s\ge48000\).
+   In either case deleting \(s\) takes the quotient back above or to the threshold.
+2. For \(x=p\) or \(q\), \(2Q_x(r-1)<Q_x(2)\).
+   Then \(x\ne2\), and \(Q_x(2st)<Q_x(2t)\) for a prime \(s\)
+   and positive \(t\) with \(2st\mid r-1\).
+3. For \(x=p\) or \(q\), \(8192a(x(r-1))<a(xr-1)\).
+   The sum of the \(x-1\) intervening greedy moduli exceeds
+   \(8191a(x(r-1))\).
+4. \(510 T(p,q,r-1)<T(p,q,r)\).
+
+If there is no Decrease below \(2n\), [Jump17Reset](A211384Jump17Reset.lean)
+also gives, outside case 3,
+\[
+ 384 T(p,q,r-1)<T(p,q,r),\qquad24 T(p,q,2r-2)<T(p,q,r).
+\]
+Either \(T(p,q,2r-1)<T(p,q,r)\), or \(2r-1\) is neither a prime power
+nor a semiprime and \(a(2r-1)=M(2r-1)>24a(2r-2)\).
+
+Still assuming no Decrease below \(2n\), fix \(H=2^k\) with
+\(4(2H+1)^2\le p\). For **any finite list** of pairs
+\(i,t\ge2,\ 40Ht\le n\), allowing repetitions, with \(\prod i\le H\),
+[MidLadderRows](A211384MidLadderRows.lean) gives
+\[
+ \gcd(Q_p(r),Q_q(r))^{k+1}\prod Q_i(t)<(2C_{pq})^{k+1}.
+\]
+This includes \(Q_2(t)^k\). At \(n=pqd\) for arbitrary \(d>1\),
+the same result holds with \(r\) replaced by \(d\) and \(C_{pq}\)
+by \(\gcd(Q_p(qd),Q_q(pd))\). [MidCeiling](A211384MidCeiling.lean)
+bounds the rise from some \(u<n/(2H)\) to some \(v>3n/5\).
+[MidLadder](A211384MidLadder.lean) fits the list into this interval
+by lifting each base to an odd multiple.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5216,6 +5257,7 @@ build_a211384 MidGrid MidDiff MidBoxes MidLoss
 build_a211384 Jump17Semi Jump17Sparse Jump17Most Jump17Short Jump17Wide Jump17Small Jump17Two Jump17Three
 build_a211384 MidAPData MidAPBatch0 MidAPBatch800 MidAPBatch1600 MidAPBatch2400 MidAPBatch3200 MidAPBatch4000 MidAPBatch4800 MidAPBatch5600 MidAPBatch6400 MidAPBatch7200 MidAPCheck MidAPSample MidRatio MidPower MidRows MidLift
 build_a211384 Jump17Fifth Jump17Top Jump17Rows
+build_a211384 Jump17Before Jump17After Jump17Reset Jump17Cross Jump17Local Jump17Specific MidCeiling MidLadder MidLadderRows
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
