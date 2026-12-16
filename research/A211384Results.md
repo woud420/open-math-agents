@@ -3916,6 +3916,36 @@ the lcm of pair gains across every nontrivial partition from below by
 three halves of the larger of the two lcm ratios. Neither argument
 alone excludes large pair gains.
 
+### Two smaller cofactors at each crossing
+
+[Edge18Cross](A211384Edge18Cross.lean) combines both reductions.
+If \(n\ge7,\ Q_2(n)=2\) and there is no Bad below \(2n\),
+take the **first** \(d\ge7\) with \(Q_2(d)=2\). Two different
+prime deletions leave cofactors at least 64 with quotient at least
+three. Moreover one of the following holds.
+
+* \(a(d)=M(d)>2a(d-1)\), and two prime deletions leave cofactors
+  at least 81 with quotient at least four.
+* The first \(m\ge8\) with quotient below four occurs before \(d\).
+  It has quotient three and two prime deletions leaving cofactors
+  at least nine with quotient at least four. They can be chosen at
+  least 16 unless \(m=9q\) for a prime \(q\). In that case
+  [Low18Nine](A211384Low18Nine.lean) forces \(Q_2(3q)=5\),
+  \(Q_2(m-1)=4\), \(M(m)=5a(3q)\), \(a(2m)=45a(3q)\)
+  and \(12\mid a(3q),\ 5\nmid a(3q)\).
+
+[Low18Powers](A211384Low18Powers.lean) excludes \(8q\) at this first
+crossing. At \(16q\) it forces \(Q_2(16q-1)=4\), \(a(16q)=12a(8q)\),
+\(a(32q)=36a(8q)\), \(90\mid a(8q)\) and \(36\nmid a(8q)\).
+
+In the first alternative suppose \(d\) is a product of three
+primes and every pair gain \(G\) from the preceding section is
+below seven. [Dual18Triple](A211384Dual18Triple.lean) labels the
+three deletions \(x,y,z\) in order of quotients \(4,5,6\).
+The three greedy multipliers \(a(i)/M(i)\) are divisible respectively
+by \(15,9,6\). This forces \(Q_2(x-1)=4,\ Q_2(y-1)\le5,\ Q_2(z-1)\le7\).
+The run at four already satisfies \(Q_2((x-1)/2)\ge6\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5533,6 +5563,8 @@ build_a211384 Low18Binary Edge18Prime Edge18Supply Edge18Both
 build_a211384 Dual18Base Dual18Cover Dual18Cycle Dual18Rows Dual18First Dual18Growth Dual18Cut
 build_a211384 Dual18Bound Dual18Small Dual18Class Dual18Pass Dual18Six Dual18Triad Dual18Seven
 build_a211384 Dual18Result Dual18Ladder Dual18Sharp
+build_a211384 Low18Powers Low18Nine Edge18Joint Edge18Cross Dual18Weights Dual18Previous
+build_a211384 Dual18Triple
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
