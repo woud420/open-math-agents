@@ -3510,6 +3510,23 @@ product estimate at the smaller common multiple. In fact for an absolute
 \(D>0\) and every \(0<t^D\le y\), it gives
 \(a(t)a(x)^4a(y)^2<a(2xy)^4\).
 
+### Avoiding prime powers at the simultaneous step
+
+The step \(d\) in the preceding simultaneous fall theorem can always
+be chosen with **at least two distinct prime divisors**.
+[InteriorMulti](A211384SuperTripleInteriorMulti.lean) proves more generally
+that the same argument can avoid any set whose total logarithmic gain
+is bounded uniformly in \((b,2b]\) for \(b\ge2\).
+
+Indeed for \(d=p^i\ge3,\ i\ge1\), the increment is at most
+\(a(p^{i-1})\). Applying the uniform multiplier estimate at
+\(\lfloor p/3\rfloor\) bounds this by \(C a(d-1)/p^2\) for an
+absolute \(C\). Each prime contributes at most once in \((b,2b]\).
+Thus the total log gain on prime powers there is at most
+\(C\sum_{p\ge2}1/p^2\). See [InteriorSum](A211384SuperTripleInteriorSum.lean).
+The argument does not bound the same sum for indices with two distinct
+prime factors.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4888,6 +4905,7 @@ build_a211384 SuperTriplePlateauMoreSieve SuperTriplePlateauMoreFraction SuperTr
 build_a211384 SuperTriplePlateauMoreRows SuperTriplePlateauMoreAny SuperTriplePlateauMoreProduct SuperTriplePlateauMoreReserve
 build_a211384 SuperTripleInteriorFalls SuperTripleInteriorBlocks SuperTripleInteriorShared SuperTripleInteriorMass SuperTripleInteriorPrimes SuperTripleInteriorFamily SuperTripleInteriorStep SuperTripleInteriorCounting SuperTripleInteriorAverage SuperTripleInteriorTotal SuperTripleInteriorDense SuperTripleInteriorAlmost
 build_a211384 SuperTriplePlateauLift
+build_a211384 SuperTripleInteriorPrimePower SuperTripleInteriorSum SuperTripleInteriorAvoid SuperTripleInteriorOutside SuperTripleInteriorMulti
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
