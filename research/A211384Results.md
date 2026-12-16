@@ -3316,6 +3316,33 @@ whenever \(48C^2\le Q_2(\lfloor3r/2\rfloor)\), at least one of
 \(C T(2,p,r),C T(3,p,r)\) is strictly below \(T(p,q,r)\).
 This relative comparison does not assume absence of Decrease.
 
+### An exponent strictly above five quarters
+
+There are fixed positive integers \(A,B\) with \(5B<4A\) such that for
+every sufficiently large \(n\) and **every** \(m^3\le n^2\),
+\[
+ a(m)^A<a(2n)^B.
+\]
+See [MoreGrowth](A211384SuperTriplePlateauMoreGrowth.lean).
+
+The main input is a shifted prime. For all large \(m\), there are primes
+\(m<p\le6m/5+1\) and \(d\mid p-1\) with \(d^4\le m\le d^D\)
+for an absolute \(D>0\). [MoreSieve](A211384SuperTriplePlateauMoreSieve.lean)
+ports the uniform sieve through A211384Strong.cross_count to Lean 4.36.
+[MoreShift](A211384SuperTriplePlateauMoreShift.lean) applies it to primes
+in a range with a large sum of reciprocals.
+
+Take a prime \(t\) just above \(\sqrt m\), round \(t\) up to a multiple
+\(z\) of \(d\), and put \(u=(p-1)z/d,\ y=\min(2n,2m^2)\).
+Then \(pz,t^2(t+1)\le y\). The terms \(a(p),a(p-1)\) are coprime,
+so their two gcds with \(a(z)\) have product at most \(a(z)\).
+[MoreMeet](A211384SuperTriplePlateauMoreMeet.lean) gives
+\(a(m)^2a(z)\le a(y)a(u)\). The prime square estimate gives
+\(a(m)^3<a(z)a(y)^2\), hence \(a(m)^5<a(y)^3a(u)\).
+[MorePower](A211384SuperTriplePlateauMorePower.lean) ensures
+\(u^{3D+1}\le y^{3D}\), so the power scale theorem absorbs the last
+factor with a strict saving in the exponent.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -4690,6 +4717,7 @@ build_a211384 SuperTriplePairWindow SuperTriplePairScales SuperTriplePairUniform
 build_a211384 SuperTriplePairSize SuperTriplePairAvoid SuperTriplePairPowers SuperTripleGrid SuperTripleSixGrid SuperTripleSixLower SuperTripleThirdGcd SuperTripleThirdRect SuperTripleThirdPrimes SuperTripleThirdDrop
 build_a211384 SuperTriplePlateauSize SuperTriplePlateauBridge SuperTriplePlateauCube SuperTriplePlateauRegion SuperTriplePlateauRows
 build_a211384 SuperTriplePlateauLayer SuperTriplePlateauGrid SuperTriplePlateauLarge SuperTripleWalk SuperTripleWalkFactors SuperTripleWalkCyclotomic SuperTripleWalkTransfer SuperTripleWalkTotient SuperTripleWalkGrowth
+build_a211384 SuperTriplePlateauMoreSieve SuperTriplePlateauMoreFraction SuperTriplePlateauMoreHarmonic SuperTriplePlateauMoreShift SuperTriplePlateauMoreMeet SuperTriplePlateauMorePower SuperTriplePlateauMoreGrowth
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
