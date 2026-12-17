@@ -4390,6 +4390,37 @@ This contradicts the eightfold bound. In the second case `at128` in
 respectively by the same argument and the lower bound on Q₂. The Q₄
 value follows immediately by doubling a(n).
 
+### All fixed powers in the relative tests
+
+The following uniform conclusions use the separate Lean 4.36.0 proof of
+growth above two. Retain \(A,D\) from the two relative tests. They hold
+for every sufficiently large \(d\), simultaneously over its prime pairs
+\(p<q\), regardless of any change of the doubling quotients.
+The cutoffs may depend on the fixed constants.
+
+* For every natural \(k\), \(q^k A<(2p)^k D\).
+* For every \(C,k\) and fixed rational \(u/v>2\), if \(up\le vq\)
+  then \(Cq^k A<p^k D\).
+* For every natural \(B\), if \(i\ge1\) and \(3^i p\le q\), then
+  \(B^i A<D\). This includes the original spacing \(4^i p\le q\).
+
+[OffsetPower](A211384SuperTripleOffsetPower.lean) iterates growth by
+\(3^k\) at each tripling, using a larger factor for the first interval.
+It also handles small starting indices using superpolynomial growth.
+[OffsetEndpoint](A211384SuperTripleOffsetEndpoint.lean) treats ratios
+close to two by the elementary inequality
+\(x^k-(2y)^k\le k(x-2y)x^{k-1}\) for \(x\ge2y,\ k>0\).
+[OffsetBalance](A211384SuperTripleOffsetBalance.lean) uses
+\(A\,a(2d/p)=D\,a(2d/q)\) to transfer these estimates.
+[OffsetAll](A211384SuperTripleOffsetAll.lean) uses \(d\le(d/p)^2\)
+to make the cutoff independent of the chosen pair.
+
+[OffsetPrevious](A211384SuperTripleOffsetPrevious.lean) also shows that
+for fixed \(B,H\) and sufficiently large \(x=p^e q\) with primes
+\(p\ge3,q\), \(e>0\) and \(p^e\le H\), the relative jump satisfies
+\(B(a(x)-a(x-1))<a(x-1)\). In particular, a unit step at \(x+1\)
+then gives \(4a(x+1)<5a(x-1)+4\) on taking \(B=4\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5780,6 +5811,8 @@ build_a211384 SuperTripleDualSquare
 build_a211384 SuperTripleDualWide SuperTripleDualRun SuperTripleDualSaturate SuperTripleDualSharp
 build_a211384 SuperTripleDualZone SuperTripleDualDense SuperTripleDualDilations
 build_a211384 SuperTripleDualDistinct
+build_a211384 SuperTripleOffsetPower SuperTripleOffsetEndpoint SuperTripleOffsetBalance
+build_a211384 SuperTripleOffsetAll SuperTripleOffsetPrevious
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
