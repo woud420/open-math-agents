@@ -4233,6 +4233,26 @@ A decrease \(Q_2(x)<Q_2(y)\) can be offset by the ratio
 \(Q_q(y)/Q_p(x)\). Showing that some pair passes either test
 remains open. The pair conditions are vacuous at prime powers.
 
+### Opposite sides of two consecutive indices
+
+[Dyn19Growth](A211384Dyn19Growth.lean) proves
+\(6a(m)<a(n)\) for \(155\le m\le 2^{127}\) and \(20m\le9n\).
+In the part above 2,500,000 the proof certifies three primes congruent
+to 17 modulo 24 on each interval. If doubling at such a prime has
+quotient less than six, its predecessor has quotient at most two.
+Three occurrences force more growth than the assumed upper bound allows.
+
+[Dyn19Adjacent](A211384Dyn19Adjacent.lean) and
+[Dyn19Strict](A211384Dyn19Strict.lean) handle odd primes \(p<q\) on
+opposite sides of a least bad step \(n\). Write \(kp,\ell q\) for
+the two indices \(n-1,n\) in either order and set
+\(U=a(kp)/a(p)\), \(V=a(\ell q)/a(q)\).
+Then \(V+(k-\ell)<U\), with one possible exception when \(kp=n\),
+\(k=\ell+1\) and \(U=V+1\). A strict deficit at any bad step
+therefore gives a genuinely smaller bad step. These are comparisons
+across adjacent indices. They do not establish a deficit for a pair of
+prime factors of the same index.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5884,6 +5904,9 @@ build_a211384 Dual18Next Dual18Last Edge18InteriorPair Edge18Composite Edge18Lar
 build_a211384 Edge18Reverse
 build_a211384 Edge18BaseRange Edge18RatioPair Edge18Local Edge18Repeated Edge18FullRange
 build_a211384 Edge18Least
+build_a211384 Dyn19Prime Dyn19Cert0 Dyn19Cert1 Dyn19Cert2 Dyn19Cert3 Dyn19Cert4 Dyn19Cert5
+build_a211384 Dyn19Cert6 Dyn19Cert7 Dyn19Growth Dyn19Fit Dyn19Link Dyn19Shift Dyn19Cover
+build_a211384 Dyn19Adjacent Dyn19Strict
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
