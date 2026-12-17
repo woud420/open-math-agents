@@ -1,0 +1,59 @@
+import A211384AP19Part0
+import A211384AP19Part1
+import A211384AP19Part2
+import A211384AP19Part3
+import A211384AP19Part4
+import A211384AP19Part5
+import A211384AP19Part6
+import A211384AP19Part7
+import A211384AP19Part8
+import A211384AP19Part9
+import A211384AP19Part10
+import A211384AP19Part11
+import A211384AP19Part12
+import A211384AP19Part13
+import A211384AP19Part14
+import A211384AP19Part15
+import A211384AP19Part16
+import A211384AP19Part17
+import A211384AP19Part18
+import A211384AP19Part19
+import A211384AP19Part20
+import A211384AP19Part21
+import A211384AP19Part22
+import A211384AP19Part23
+import A211384AP19Part24
+import A211384AP19Part25
+import A211384AP19Part26
+import A211384AP19Part27
+import A211384AP19Part28
+import A211384AP19Part29
+import A211384AP19Part30
+import A211384AP19Part31
+import A211384AP19Part32
+import A211384AP19Part33
+import A211384AP19Part34
+import A211384AP19Part35
+import A211384AP19Part36
+import A211384AP19Part37
+import A211384AP19Part38
+import A211384AP19Part39
+import A211384AP19Part40
+import A211384AP19Part41
+import A211384AP19Part42
+import A211384AP19Part43
+import A211384AP19Part44
+import A211384AP19Part45
+import A211384AP19Part46
+import A211384AP19Part47
+import A211384AP19Part48
+import A211384AP19Part49
+import A211384AP19Part50
+import A211384AP19Part51
+namespace A211384AP19
+
+theorem scanned : window 0 13000 :=
+  (window.add (window.add (window.add (window.add (window.add sweep_0 (window.add sweep_1 sweep_2)) (window.add sweep_3 (window.add sweep_4 sweep_5))) (window.add (window.add sweep_6 (window.add sweep_7 sweep_8)) (window.add (window.add sweep_9 sweep_10) (window.add sweep_11 sweep_12)))) (window.add (window.add (window.add sweep_13 (window.add sweep_14 sweep_15)) (window.add sweep_16 (window.add sweep_17 sweep_18))) (window.add (window.add sweep_19 (window.add sweep_20 sweep_21)) (window.add (window.add sweep_22 sweep_23) (window.add sweep_24 sweep_25))))) (window.add (window.add (window.add (window.add sweep_26 (window.add sweep_27 sweep_28)) (window.add sweep_29 (window.add sweep_30 sweep_31))) (window.add (window.add sweep_32 (window.add sweep_33 sweep_34)) (window.add (window.add sweep_35 sweep_36) (window.add sweep_37 sweep_38)))) (window.add (window.add (window.add sweep_39 (window.add sweep_40 sweep_41)) (window.add sweep_42 (window.add sweep_43 sweep_44))) (window.add (window.add sweep_45 (window.add sweep_46 sweep_47)) (window.add (window.add sweep_48 sweep_49) (window.add sweep_50 sweep_51))))))
+
+end A211384AP19
+#print axioms A211384AP19.scanned

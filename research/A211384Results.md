@@ -4455,6 +4455,43 @@ instead gives \(a(q)/M(q)+2\le3b\), where
 \(b=a(2d-1)/\operatorname{lcm}(a(p),a(q))\). In particular \(b=1\)
 forces \(a(q)=M(q)\).
 
+### Quadratic bounds for all divisors and a joint alternative at every drop
+
+[AP19Verified](A211384AP19Verified.lean) proves the following without
+a least-counterexample or first-drop hypothesis.
+
+* If \(d\ge7,\ Q_2(d)=2\), then \(Q_p(d/p)>2p^2\) for **every divisor**
+  \(p>1\), including composite divisors.
+* At a drop \(Q_2(d-1)>2=Q_2(d)\), for each prime divisor \(p\)
+  one has \(p^2a(d/p)<M(d)\) and \(p^2\) is strictly below the recovered
+  value at every depth in the formula with \(a(d)=B M(d)\).
+  For \(d=pqr\) with \(a(d)=M(d)\) the two sufficient tests in
+  [Dual18Test](A211384Dual18Test.lean) and
+  [Dual18Both](A211384Dual18Both.lean) are impossible under their respective
+  hypotheses. In fact [Bit19Three](A211384Bit19Three.lean) proves the
+  reverse strict inequality for every divisor of the defect.
+* At every drop from index 8 onward, two distinct prime divisors leave
+  cofactors at least 243, with just two possible exceptional families.
+  In either exception \(d>2^{129},\ a(d)=2M(d),\ Q_2(d-1)=3\).
+  For \(d=64q\) with prime \(q\), the ratios \(Q_2,Q_3\) at \(d/2\)
+  must be \(28\) and one of \(32,40,48\), respectively.
+  For \(d=128q\) they must be \(18,27\).
+* The earlier comparison of odd primes \(p<q\) dividing opposite
+  sides of a bad step now holds at **every** bad step \(n\).
+  If \(kp,\ell q\) are \(n,n-1\) in either order, then
+  \(Q_\ell(q)+(k-\ell)<Q_k(p)\) or
+  \(kp=n,\ k=\ell+1,\ Q_k(p)=Q_\ell(q)+1\).
+
+The new growth input is \(6a(m)<a(n)\) when \(m\ge155,\ 12m\le5n\).
+The finite range comes from [Dyn19Growth](A211384Dyn19Growth.lean).
+Starting at \(2^{127}\), [AP19Count](A211384AP19Count.lean) with
+[AP19Scanned](A211384AP19Scanned.lean) gives 100001 primes
+\(m<t<6m/5,\ t\equiv17\bmod24\). The certificate checks 52 batches
+of 250 groups of ten positions. Interpolation covers all 390000
+arguments below the tail cutoff. Each inequality is checked by kernel
+reduction. [AP19Rise](A211384AP19Rise.lean) needs only three primes
+from the interval.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6133,6 +6170,18 @@ build_a211384 Reflect19Previous Reflect19PreviousJump Reflect19Exclusion Reflect
 build_a211384 Reflect19PrimeGap Reflect19EdgeModulus Reflect19UnitGrowth Reflect19EdgeRow
 build_a211384 Reflect19EdgeMultiplier Reflect19Budget Reflect19Comparable Reflect19Lcm
 build_a211384 Reflect19EdgeGain Reflect19Common
+build_a211384 AP19Table AP19Sum AP19Charge AP19Cost AP19Data AP19Bounds AP19Rate AP19Sweep
+build_a211384 AP19Grid AP19Tail AP19Count AP19Rise AP19Part0 AP19Part1 AP19Part2 AP19Part3
+build_a211384 AP19Part4 AP19Part5 AP19Part6 AP19Part7 AP19Part8 AP19Part9 AP19Part10 AP19Part11
+build_a211384 AP19Part12 AP19Part13 AP19Part14 AP19Part15 AP19Part16 AP19Part17 AP19Part18
+build_a211384 AP19Part19 AP19Part20 AP19Part21 AP19Part22 AP19Part23 AP19Part24 AP19Part25
+build_a211384 AP19Part26 AP19Part27 AP19Part28 AP19Part29 AP19Part30 AP19Part31 AP19Part32
+build_a211384 AP19Part33 AP19Part34 AP19Part35 AP19Part36 AP19Part37 AP19Part38 AP19Part39
+build_a211384 AP19Part40 AP19Part41 AP19Part42 AP19Part43 AP19Part44 AP19Part45 AP19Part46
+build_a211384 AP19Part47 AP19Part48 AP19Part49 AP19Part50 AP19Part51 AP19Scanned Offset19At64
+build_a211384 Bit19Quadratic Bit19Rows Bit19Divisors Bit19Falls Bit19Joint Bit19Lift Bit19Three
+build_a211384 Dyn19AllFit Dyn19AllLink Dyn19AllShift Dyn19AllCover Dyn19AllAdjacent
+build_a211384 Dyn19AllStrict Dyn19All AP19Verified
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
