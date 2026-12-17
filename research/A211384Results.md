@@ -4184,7 +4184,8 @@ There is a limitation at the first \(Q_2<4\) from 8. If it occurs at
 \]
 for every prime pair. Both conclusions hold without assuming absence
 of earlier Bad steps. Thus the displayed sufficient test cannot fire
-at this first crossing. Its use at a later quotient of two remains open.
+at this first crossing. [Bit19Verified](A211384Bit19Verified.lean)
+extends the second inequality to later quotients of two as well.
 
 ### Two cofactors at least 243 at a first drop to two
 
@@ -4229,9 +4230,9 @@ small bases by proving \(a(16000)\ge2^{63}\).
 [Edge18Least](A211384Edge18Least.lean) applies both bounds to every
 prime pair in a least counterexample with no hypothesis on \(Q_2(d)\).
 
-A decrease \(Q_2(x)<Q_2(y)\) can be offset by the ratio
-\(Q_q(y)/Q_p(x)\). Showing that some pair passes either test
-remains open. The pair conditions are vacuous at prime powers.
+Even when \(Q_2(x)<Q_2(y)\), the growth of \(Q_q(y)/Q_p(x)\)
+always offsets the decrease enough to prevent both tests from passing
+in this range. See [Bit19Verified](A211384Bit19Verified.lean) below.
 
 ### Opposite sides of two consecutive indices
 
@@ -4317,6 +4318,46 @@ by \(115520z\) and leaves a weighted sum of at least \(1500z\).
 Removing higher prime powers, compensating for rounding the lower
 endpoint, and bounding each prime weight by \(10^8\log z\) gives the
 stated count.
+
+### Exact classification of the relative descent tests
+
+[Bit19Verified](A211384Bit19Verified.lean) proves, for every \(d\) and
+every pair of distinct prime divisors \(p<q\), that **either test passes
+if and only if** \(d=39,\ p=3,\ q=13\). In that case the second test
+passes with \(j=1\), since \(a(26)=225\le28a(6)=336\). The step at
+39 is already excluded by the finite check. In particular, any Bad
+step has **no** qualifying pair. Requiring a passing pair at every Bad
+step is equivalent to the full conjecture.
+
+The proof uses fourfold growth \(30a(m)\le a(4m)\) for all \(m\ge10\).
+For large \(m\), consider primes in the preceding progression.
+If \(a(4m)\le28a(m)\), the tripling quotient at each such prime is
+below 28. [Reflect19Residue](A211384Reflect19Residue.lean) excludes
+a steady quotient using \(360\mid a(3t-1)\). The resulting disjoint
+increments each cost at least \(a(m)\). This proves strict growth above
+28. Since \(Q_4\) is a product of two integers greater than one, it
+cannot equal 29. The smaller arguments are covered separately.
+
+[Reflect19Small49](A211384Reflect19Small49.lean) and
+[Bit19Classify](A211384Bit19Classify.lean) give
+\[
+ q^{49}A^{20}\le(2p)^{49}D^{20}.
+\]
+The first test therefore fails everywhere, using \(A\le D\) for \(q\le2p\).
+For the second, iterate the fourfold bound and handle \(d/q\le4\)
+separately in [Bit19Unique](A211384Bit19Unique.lean). The same conclusions
+hold after substituting the recovered lower terms by
+[Bit19Local](A211384Bit19Local.lean). [Bit19Gains](A211384Bit19Gains.lean)
+also excludes the older gcd and lcm test at **every** \(d\ge7\) with
+\(Q_2(d)=2\).
+
+There are useful consequences for actual drops \(Q_2(d-1)>2=Q_2(d)\).
+[Bit19Thirteen](A211384Bit19Thirteen.lean) proves \(400a(m)<a(13m)\)
+for \(m\ge600\), excluding \(d=49q\) with prime \(q\).
+[Bit19Cover](A211384Bit19Cover.lean) excludes \(d=2^i q\) for
+\(1\le i\le5,\ d\ge8\). At \(d=64q\) a drop forces \(Q_2(32q)=28\),
+\(Q_2(d-1)=3\), \(9\mid Q_q(32)\), and \(\gcd(Q_q(32),14)=1\).
+None of these conclusions requires minimality.
 
 ### Large jumps through five million
 
@@ -5985,6 +6026,9 @@ build_a211384 Bit19Part1972 Bit19Part2212 Bit19Part2452 Bit19Part2692 Bit19Part2
 build_a211384 Bit19Part3319 Bit19Part3559 Bit19Part3799 Bit19Part4039 Bit19Part4279 Bit19Part4519
 build_a211384 Bit19Part4759 Bit19Part4999 Bit19Part5239 Bit19Part5479 Bit19Part5719 Bit19Part5959
 build_a211384 Bit19Scanned
+build_a211384 Reflect19Residue Reflect19Composite Bit19Power Bit19Tests Reflect19Power49
+build_a211384 Reflect19Small49 Reflect19Sharp49 Bit19Small Bit19Unique Bit19Classify Bit19Gains
+build_a211384 Bit19Local Bit19Thirteen Bit19Cover Bit19Verified
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
