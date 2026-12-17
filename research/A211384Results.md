@@ -4359,6 +4359,37 @@ for \(m\ge600\), excluding \(d=49q\) with prime \(q\).
 \(Q_2(d-1)=3\), \(9\mid Q_q(32)\), and \(\gcd(Q_q(32),14)=1\).
 None of these conclusions requires minimality.
 
+### Growth after a small doubling quotient
+
+Write Q_k(m) = a(km)/a(m) and L(m) = floor(log₂ m) + 6. The bounds in
+`Bit19Compensation` hold without assuming a first drop or a least counterexample.
+
+* If m ≥ 2^127 and Q₂(m) = 2 then 3m < 4000000 L(m) Q₂(y)
+  throughout 9m/5 ≤ y ≤ 2m. The separate bound in `Dyn19Root` is
+  Q₂(y) > 2500 floor(√m).
+* If m ≥ 2^128 and Q₂(m) ≤ 4 then 3m < 2000000 L(m) Q₂(2m) Q₂(m).
+  In particular `Bit19After` also proves a(4m−1) > 50000 a(m) here.
+  The weaker a(4m−1) > 292 a(m) applies from m = 600 under Q₂(m) ≤ 4.
+  The unconditional consequence a(8m) ≥ 150 a(m) starts at 600.
+
+For a prime t > m put r = (3t−1)/2. If a(r) ≤ C a(m) and both a(r)
+and a(r−1) are multiples of C, either Q₂ falls at r or a(3t) increases
+by at least a(m) from a(3t−3). The sum in `Dyn19Jumps` charges both
+kinds of event using a(2r) + a(3t) − Q₂(r) a(m). This controls
+alternating falls and rises. The prime counts use the existing certificates
+for 11 modulo 16 and 11 modulo 32.
+
+At a drop, meaning Q₂(n) = 2 < Q₂(n−1), `Bit19Squares` excludes 121q and
+169q for every prime q. For p = 11 or 13 the cut on Q_p(pq) forces Q₂(pq)
+to be at most four, making the subsequent growth too large. For n = 125q
+or 128q there is a multiple of M(n) strictly between a(n) and a(2n).
+It must equal 3M(n), with a(n) = 2M(n). In the first case the term at
+200q makes the reduced numerator M(n)/a(25q) odd, hence at most 49.
+This contradicts the eightfold bound. In the second case `at128` in
+`Bit19OddTop` forces the three ratios Q₂, Q₃, Q₄ at 64q to be 18, 27, 36
+respectively by the same argument and the lower bound on Q₂. The Q₄
+value follows immediately by doubling a(n).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6029,6 +6060,8 @@ build_a211384 Bit19Scanned
 build_a211384 Reflect19Residue Reflect19Composite Bit19Power Bit19Tests Reflect19Power49
 build_a211384 Reflect19Small49 Reflect19Sharp49 Bit19Small Bit19Unique Bit19Classify Bit19Gains
 build_a211384 Bit19Local Bit19Thirteen Bit19Cover Bit19Verified
+build_a211384 Dyn19Jumps Dyn19Rebound Dyn19Root Bit19After Bit19Log Bit19LogPrimes
+build_a211384 Bit19Compensation Bit19PrimeCap Bit19Squares Bit19Interior Bit19OddTop
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
