@@ -4253,6 +4253,25 @@ therefore gives a genuinely smaller bad step. These are comparisons
 across adjacent indices. They do not establish a deficit for a pair of
 prime factors of the same index.
 
+### A prime-power term under the exact product hypothesis
+
+[Reflect19Progression](A211384Reflect19Progression.lean) assumes a
+least bad index \(n\) is `Tight`. This means that \(p-1\mid n-1\)
+for each prime factor \(p\) and that the product of \(a(p-1)+1\),
+with multiplicities, is exactly \(a(n)\). If \(a(n)\) is a prime power,
+then either \(n=p^2\) and \(a(n)=a(p)^2\), or \(n\) has at least
+**38 distinct prime divisors**. In the latter case the first two
+prime factors \(p<q\) and \(y=n/(pq)\) satisfy
+\[
+  (p-1)^{37}<qy,\qquad (qy)^{36}\le y^{37}.
+\]
+There is no prime congruent to one modulo \(p-1\) strictly between
+\((q-1)y\) and \(qy\). The count uses the divisibility comparisons
+in [Reflect19Cover](A211384Reflect19Cover.lean) and
+[Reflect19Count](A211384Reflect19Count.lean). Neither the exact
+product hypothesis nor the prime-power hypothesis is known here for
+an arbitrary least bad index.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5907,6 +5926,9 @@ build_a211384 Edge18Least
 build_a211384 Dyn19Prime Dyn19Cert0 Dyn19Cert1 Dyn19Cert2 Dyn19Cert3 Dyn19Cert4 Dyn19Cert5
 build_a211384 Dyn19Cert6 Dyn19Cert7 Dyn19Growth Dyn19Fit Dyn19Link Dyn19Shift Dyn19Cover
 build_a211384 Dyn19Adjacent Dyn19Strict
+build_a211384 Reflect19Stride Reflect19Tight Reflect19Pair Reflect19Power Reflect19Strip
+build_a211384 Reflect19Marker Reflect19Chains Reflect19Cover Reflect19Relative Reflect19Count
+build_a211384 Reflect19Alternatives Reflect19Progression
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
