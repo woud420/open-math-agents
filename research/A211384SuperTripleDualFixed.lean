@@ -20,7 +20,7 @@ def Left (m p x : ℕ) : Prop :=
 def Right (m q l y : ℕ) : Prop :=
   q ≤ y*l ∧ 8*m*(y*l) ≤ (8*m+1)*q
 
-def Hit (m p q d B l : ℕ) : Prop :=
+def BaseDecrease (m p q d B l : ℕ) : Prop :=
   Loss p l B d ∨ ∀ x y : ℕ, Left m p x → Right m q l y → Loss y x B (l*d)
 
 theorem left_bound (hm : 1 ≤ m) (hx : Left m p x) : 3*p ≤ 2*x := by
@@ -43,9 +43,9 @@ theorem fixed_position (hm : 1 ≤ m) (hp : 0 < p) (hq : 0 < q) (hd : 0 < d)
   nlinarith only [ha,hb,ht,Nat.mul_pos hp hq]
 
 theorem fixed_price (hm : 1 ≤ m) (hp : 0 < p) (hq : 0 < q) (hd : 0 < d)
-    (h : a (2*(p*q*d))*a d ≤ C*(a (p*d)*a (q*d))) (he : ¬Hit m p q d B l) :
+    (h : a (2*(p*q*d))*a d ≤ C*(a (p*d)*a (q*d))) (he : ¬BaseDecrease m p q d B l) :
     ∃ x, Left m p x ∧ a (x*l*d) ≤ B*C*B*a (p*l*d) := by
-  unfold Hit Loss at he
+  unfold BaseDecrease Loss at he
   push Not at he
   obtain ⟨hv,x,y,hx,hy,hs⟩ := he
   have hl := hq.trans_le hy.1
@@ -66,7 +66,7 @@ theorem merge (hm : 1 ≤ m) (hu : m ≤ u) (hv : 2*v ≤ 3*m) (ho : u<v)
 theorem fixed (hm : 1 ≤ m) (B C : ℕ) :
     ∀ᶠ p : ℕ in atTop, ∀ q d : ℕ, 0 < q → 0 < d →
       a (2*(p*q*d))*a d ≤ C*(a (p*d)*a (q*d)) →
-      ∀ u v : ℕ, m ≤ u → u < v → 2*v ≤ 3*m → Hit m p q d B u ∨ Hit m p q d B v := by
+      ∀ u v : ℕ, m ≤ u → u < v → 2*v ≤ 3*m → BaseDecrease m p q d B u ∨ BaseDecrease m p q d B v := by
   obtain ⟨T,hT⟩ := eventually_atTop.mp (above_two ((B*C*B)^2)
     (8*m+1) (4*m) (by omega) (by omega))
   filter_upwards [eventually_gt_atTop T] with p hp q d hq hd h u v hu ho hv
