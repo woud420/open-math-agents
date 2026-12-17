@@ -4095,6 +4095,34 @@ no-Bad hypothesis. When \(3m\le d\) and no Bad lies below \(6m\),
 \(49a(m)<a(6m)\). These estimates leave the other cases of a
 simultaneous loss open.
 
+### Spacing and size of the remaining divisors
+
+Write \(L(2d)\) for the existence of odd \(u,v>1\) with \(uv<d\) and
+\(Q_2(u)Q_2(v)>9Q_2(uv)\). At the first doubling quotient below four
+since 8, [Edge18Close](A211384Edge18Close.lean) proves \(L(2d)\)
+whenever \(d=pq\) for primes \(3\le p<q\le2p\).
+If \(L(2d)\) fails, [Edge18Space](A211384Edge18Space.lean) shows that
+for \(1416\le x<z<d\) with \(Q_2(z)Q_2(x)\le36\), either
+\(z-x\le354\) or \(2x<z\). This uses an odd multiple of 177 in the gap.
+
+Suppose in addition that \(Q_2(d)=2\), there is no Bad below \(2d\)
+and no pair gain of at least seven. Then
+
+* [Dual18Div](A211384Dual18Div.lean) gives \(Q_2(x)\le18\) for all
+  divisors \(x>1\) and excludes all divisors from 60 through 2500000.
+* [Dual18Big](A211384Dual18Big.lean) forces two prime factors above
+  2500000 counted with multiplicity, and \(d>6250005000000\).
+* [Edge18Sparse](A211384Edge18Sparse.lean) proves that for every
+  \(k\mid d,\ k>2500000\), divisors \(x<z\) of \(d/k\) satisfy \(2x<z\).
+  In particular if \(pq\mid d,\ p<q\le2p\) for primes \(p,q\), then
+  \(d/(pq)\le59\).
+
+Independently, for \(d=pqr\) and \(a(2d)\mid t M(d)\), write
+\(x=qr,\ y=pr,\ z=pq\) and \(X=Q_2(x), Y=Q_2(y), Z=Q_2(z)\).
+[Dual18Prod](A211384Dual18Prod.lean) gives
+\(X\mid tG(x,y)G(x,z)\) and \(XYZ\mid tG(x,y)G(x,z)G(y,z)\).
+An earlier binary inequality alone does not establish an earlier Bad.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5733,6 +5761,8 @@ build_a211384 Six18Scanned Six18Bounds Six18Grid Six18Tail Six18Count Edge18Inte
 build_a211384 Edge18Ten Low18Rotate Low18Seven Low18Gap Low18Sixth Edge18Odd Edge18Semi
 build_a211384 Low18Short Low18Semi Low18Pattern Low18Sixteen Edge18Larger Edge18Seven Edge18Front
 build_a211384 Low18Blocked Edge18Verified
+build_a211384 Dual18Window Dual18Shift Dual18Binary Dual18Outcome Dual18Div Dual18Big Dual18Prod
+build_a211384 Edge18Space Edge18Close Edge18Sparse
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
