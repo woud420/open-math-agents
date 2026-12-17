@@ -4492,6 +4492,38 @@ arguments below the tail cutoff. Each inequality is checked by kernel
 reduction. [AP19Rise](A211384AP19Rise.lean) needs only three primes
 from the interval.
 
+### Growth at a variable fraction of the prime ratio
+
+For fixed integers \(v\ge1,\ k\ge0\), [OffsetFull](A211384SuperTripleOffsetFull.lean)
+gives the following for every sufficiently large \(n\) and all \(x,y\ge2\),
+in either order.
+\[
+ (v+1)xy\le vn\quad\Longrightarrow\quad y^k a(x)^2 a(y)<a(n)^2.
+\]
+[OffsetMass](A211384SuperTripleOffsetMass.lean) uses the prime number theorem
+to bound the proportion of primes in \((jb,(j+1)b]\).
+[OffsetNarrow](A211384SuperTripleOffsetNarrow.lean) uses the sieve with
+that proportion to find a prime just above the larger input and a divisor
+of its predecessor with size controlled by the smaller input. Applying
+the product estimate twice gives the extra factor in
+[OffsetGain](A211384SuperTripleOffsetGain.lean). Growth above two handles
+a bounded smaller input, and [OffsetFull](A211384SuperTripleOffsetFull.lean)
+uses the endpoint bound to interchange the inputs.
+
+Consequently, at every prime pair \(p<q\) dividing a sufficiently large
+\(d\), with \(A,D\) as in the relative descent tests,
+[OffsetVariable](A211384SuperTripleOffsetVariable.lean) gives
+\[
+ t^k a(t)A^2<D^2\quad\text{for all }t\ge2,\ (v+1)pt\le vq.
+\]
+At the exact spacing \(pt\le q\),
+[OffsetExact](A211384SuperTripleOffsetExact.lean) instead has
+\((Q_2(d/q)D)^2\) on the right. Thus for any fixed \(C\), the original
+strict inequality holds even at \(t=\lfloor q/p\rfloor\ge2\) whenever
+\(Q_2(d/q)\le t^C\), by [OffsetThreshold](A211384SuperTripleOffsetThreshold.lean)
+applied with exponent \(2C+k\). The large-index thresholds in this
+Lean 4.36.0 argument are qualitative.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5884,6 +5916,10 @@ build_a211384 SuperTripleDualZone SuperTripleDualDense SuperTripleDualDilations
 build_a211384 SuperTripleDualDistinct
 build_a211384 SuperTripleOffsetPower SuperTripleOffsetEndpoint SuperTripleOffsetBalance
 build_a211384 SuperTripleOffsetAll SuperTripleOffsetPrevious
+build_a211384 SuperTripleOffsetMass SuperTripleOffsetSelect SuperTripleOffsetNarrow
+build_a211384 SuperTripleOffsetGain SuperTripleOffsetPowerGain SuperTripleOffsetOrdered
+build_a211384 SuperTripleOffsetFull SuperTripleOffsetVariable SuperTripleOffsetExact
+build_a211384 SuperTripleOffsetThreshold
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
