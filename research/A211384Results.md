@@ -4151,6 +4151,62 @@ Every integer in \([p(p-1),pq)\) is composite with quotient four or five.
 with \(t(t-1)\le2pq\) it gives \(a(t(t-1))=a(t)a(t-1)\) and
 \(Q_2(t)\mid a(t-1)\). The implications in this paragraph are effective.
 
+### Two recovered quotients and a limit on the descent test
+
+Suppose \(d\ge7,\ Q_2(d)=2\). Let \(p,q\mid d\) be primes, \(P=\max(p,q)\),
+\(G=G(d/p,d/q)\), and \(L=\operatorname{lcm}(Q_p(d/p),Q_q(d/q))\).
+Let \(L'\) denote the same lcm evaluated at the doubled cofactors.
+[Dual18Exact](A211384Dual18Exact.lean) proves \(GL'=2L\).
+[Dual18Pair](A211384Dual18Pair.lean) gives the following sufficient
+condition for a genuine earlier counterexample, with both quotients
+recovered from earlier terms using any two recovery exponents.
+\[
+ 2^{17} L^5 < P^{12}G^5 \quad\Longrightarrow\quad \mathrm{Earlier}(2d).
+\]
+
+[Dual18Floor](A211384Dual18Floor.lean) gives either a pair with \(G\ge83\)
+or an earlier threshold crossing. The latter means a first \(Q_2<2^{36}\)
+from 12000 at some \(i<d\) with two prime deletions above the threshold,
+or a first \(Q_3<2^{148}\) from 60000 at \(2i\le d\) with one such deletion.
+If neither occurs, [Dual18Contract](A211384Dual18Contract.lean) gives
+a pair with both cofactors at least 12000 whose recovered gcd or lcm
+shrinks by a factor of at least \(2^{35}\) upon doubling.
+For a product of three distinct odd primes, [Dual18Scale](A211384Dual18Scale.lean)
+raises the gain bound to 24196933, or 54542684831 if the product of
+the two smallest primes is at least 12000.
+
+There is a limitation at the first \(Q_2<4\) from 8. If it occurs at
+\(d\) with value two, [Dual18Strict](A211384Dual18Strict.lean) proves
+\(Q_p(d/p)>2p^2\) for **every** divisor \(p>1\).
+[Edge18Reverse](A211384Edge18Reverse.lean) proves
+\[
+ P^{13}G^5\le2^{18}L^5,\qquad P^{12}G^5\le2^{17}L^5
+\]
+for every prime pair. Both conclusions hold without assuming absence
+of earlier Bad steps. Thus the displayed sufficient test cannot fire
+at this first crossing. Its use at a later quotient of two remains open.
+
+### Two cofactors at least 243 at a first drop to two
+
+[Dual18Last](A211384Dual18Last.lean) separates the first doubling
+quotient below four into the cases two and three without assuming
+there is no earlier Bad. The shapes \(9q,25q,27q\) are impossible for
+prime \(q\) in both cases. At three there are two distinct prime deletions
+with cofactors at least 121, or one of \(16q,32q,49q,64q,81q\).
+At two, [Edge18LargerPair](A211384Edge18LargerPair.lean) raises the
+cofactor bound to 243 and both doubling quotients are at least four.
+
+* [Edge18InteriorPair](A211384Edge18InteriorPair.lean) rules out \(125q\)
+  and \(128q\). Since \(a(d)=M(d)\), a multiple of \(M(d)\) cannot occur
+  strictly between \(a(d)\) and \(a(2d)=2a(d)\). Yet \(a(125)\mid a(200)\)
+  and \(a(128)\mid a(192)\) force such a multiple at \(200q\) and \(192q\)
+  respectively.
+* [Edge18Composite](A211384Edge18Composite.lean) rules out all semiprimes.
+  For \(d=pm,\ p\ge3,\ m\ge8\), it also excludes a prime recovered
+  quotient \(Q_p(m)\). The identity
+  \(2Q_p(m)=Q_p(2m)Q_2(m)\) would factor twice a prime into two integers
+  larger than two. At \(169q\) this excludes the forced prime 3851.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5794,6 +5850,12 @@ build_a211384 Low18Short Low18Semi Low18Pattern Low18Sixteen Edge18Larger Edge18
 build_a211384 Low18Blocked Edge18Verified
 build_a211384 Dual18Window Dual18Shift Dual18Binary Dual18Outcome Dual18Div Dual18Big Dual18Prod
 build_a211384 Edge18Space Edge18Close Edge18Sparse
+build_a211384 Dual18Bridge Dual18Scale Dual18Broad Dual18Aggregate Dual18Split Dual18Floor
+build_a211384 Dual18Power Dual18Extra Dual18Recovery Dual18Strong Dual18Strict Dual18Ninety
+build_a211384 Dual18Generic Dual18Prior Dual18Exact Dual18Contract Dual18Pair Dual18Free
+build_a211384 Dual18Nine Dual18Odd Dual18Finish Dual18Semi Dual18High Dual18Left Dual18Joint
+build_a211384 Dual18Next Dual18Last Edge18InteriorPair Edge18Composite Edge18LargerPair
+build_a211384 Edge18Reverse
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
