@@ -4293,6 +4293,31 @@ One deletion supplies the stronger lower bound. Either all three
 do or one supplies the stronger upper bound. The proof does not
 force a violation of the rounded inequality.
 
+### Primes congruent to eleven modulo thirty-two
+
+For \(m\ge2^{128}\), there are at least 100001 primes \(t\) with
+\(m<t<4m/3\) and \(t\equiv11\bmod32\). The proof combines
+[Bit19Count](A211384Bit19Count.lean) with the six checked subranges
+in [Bit19Scanned](A211384Bit19Scanned.lean).
+
+[Bit19Data](A211384Bit19Data.lean) contains 257 integer rows.
+The coefficients have one slot for each odd residue and one for the
+even residues. [Bit19Vector](A211384Bit19Vector.lean) packs each set
+of 17 coefficients in 40-bit slots and evaluates 384 consecutive
+arguments at a time, repeating constant spans by multiplication.
+[Bit19Read](A211384Bit19Read.lean) and [Bit19Mask](A211384Bit19Mask.lean)
+justify reading individual inequalities back from the packed integers.
+[Bit19Grid](A211384Bit19Grid.lean) supplies the resulting majorant on
+the first 2304000 arguments and bounds all later arguments by the total
+row cost. These are finite kernel reductions on constants.
+
+At multiples \(z\) of the common denominator used in the proof, with
+\(z\ge10^{39}\), [Bit19Tail](A211384Bit19Tail.lean) bounds the error
+by \(115520z\) and leaves a weighted sum of at least \(1500z\).
+Removing higher prime powers, compensating for rounding the lower
+endpoint, and bounding each prime weight by \(10^8\log z\) gives the
+stated count.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5952,6 +5977,14 @@ build_a211384 Reflect19Marker Reflect19Chains Reflect19Cover Reflect19Relative R
 build_a211384 Reflect19Alternatives Reflect19Progression
 build_a211384 Offset19Det Offset19Steady Offset19Pair Offset19Descent Offset19CRT Offset19Family
 build_a211384 Offset19Small Offset19Mixed Offset19Round Offset19Triple
+build_a211384 Bit19Vector Bit19Data Bit19Batch Bit19Digit Bit19Row Bit19Sum Bit19Charge Bit19Cost
+build_a211384 Bit19Bounds Bit19Span Bit19Read Bit19Mask Bit19Start Bit19Grid Bit19Upper Bit19Tail
+build_a211384 Bit19Count Bit19Part15 Bit19Part100 Bit19Part108 Bit19Part151 Bit19Part292
+build_a211384 Bit19Part532 Bit19Part772 Bit19Part1012 Bit19Part1252 Bit19Part1492 Bit19Part1732
+build_a211384 Bit19Part1972 Bit19Part2212 Bit19Part2452 Bit19Part2692 Bit19Part2839 Bit19Part3079
+build_a211384 Bit19Part3319 Bit19Part3559 Bit19Part3799 Bit19Part4039 Bit19Part4279 Bit19Part4519
+build_a211384 Bit19Part4759 Bit19Part4999 Bit19Part5239 Bit19Part5479 Bit19Part5719 Bit19Part5959
+build_a211384 Bit19Scanned
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
