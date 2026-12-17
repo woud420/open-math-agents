@@ -4421,6 +4421,40 @@ for fixed \(B,H\) and sufficiently large \(x=p^e q\) with primes
 \(B(a(x)-a(x-1))<a(x-1)\). In particular, a unit step at \(x+1\)
 then gives \(4a(x+1)<5a(x-1)+4\) on taking \(B=4\).
 
+### A large jump at the semiprime before a unit step
+
+Suppose \(n\ge4,\ a(n)=a(n-1)+1,\ 6\mid a(n)\) and \(n-1=pq\)
+with primes \(p\le q\). Put \(X=a(p), Y=a(q), g=\gcd(X,Y)\) and
+\(j=\gcd(X-1,Y-1)\). The following restrictions apply if
+\(5a(n-2)<4a(n-1)\).
+
+* [Reflect19Exclusion](A211384Reflect19Exclusion.lean) and
+  [Reflect19PrimeGap](A211384Reflect19PrimeGap.lean) rule out
+  \(p-1\mid q\pm1\) and \(q-1\mid p\pm1\).
+  There is no unit step at \(t\ge q\) with \((p-1)t<pq\)
+  and \(p-1\mid t-1\). Without the congruence, any collection of
+  \(k\) such indices with increments at most six still satisfies
+  \(25k<4X\) by [Reflect19Budget](A211384Reflect19Budget.lean).
+* [Reflect19Split](A211384Reflect19Split.lean) shows \(5g<4h\) for
+  each of \(h=j,\gcd(X-1,Y),\gcd(X,Y-1)\). For every unit step at
+  \(t\ge p\) with \(t(t-1)<pq\), [Reflect19UnitGrowth](A211384Reflect19UnitGrowth.lean)
+  gives \((5g-1)a(t)^2<4XY\) and \(6a(t)<Y\).
+  If \(q\le2p\), [Reflect19Comparable](A211384Reflect19Comparable.lean)
+  proves \(q<2p-1\) and \(Q_2((q-1)/2)\ge39\).
+* For \(r\mid\gcd(p-1,q-1)\) and \(4^i\le r\),
+  [Reflect19Common](A211384Reflect19Common.lean) gives
+  \(5\cdot30^i g<4j,\ 25\cdot30^i g^2<16(X-1)\).
+
+At a bad double \(n=2d,\ d\ge3,\ Q_2(d)=2,\ a(d)=2a(d-1)+1\)
+the jump inequality holds automatically. Then \(a(r)\mid3(g-1)\)
+and for \(2\cdot4^i\le r\) the estimates sharpen to
+\(4\cdot30^i(a(r)+3)<3j\) and \(5\cdot30^i(a(r)+3)^2<9(X-1)\).
+With \(p\) prime and arbitrary \(q\ge3\) such that \(q-1\mid p-1\),
+[Reflect19EdgeMultiplier](A211384Reflect19EdgeMultiplier.lean)
+instead gives \(a(q)/M(q)+2\le3b\), where
+\(b=a(2d-1)/\operatorname{lcm}(a(p),a(q))\). In particular \(b=1\)
+forces \(a(q)=M(q)\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6095,6 +6129,10 @@ build_a211384 Reflect19Small49 Reflect19Sharp49 Bit19Small Bit19Unique Bit19Clas
 build_a211384 Bit19Local Bit19Thirteen Bit19Cover Bit19Verified
 build_a211384 Dyn19Jumps Dyn19Rebound Dyn19Root Bit19After Bit19Log Bit19LogPrimes
 build_a211384 Bit19Compensation Bit19PrimeCap Bit19Squares Bit19Interior Bit19OddTop
+build_a211384 Reflect19Previous Reflect19PreviousJump Reflect19Exclusion Reflect19Split
+build_a211384 Reflect19PrimeGap Reflect19EdgeModulus Reflect19UnitGrowth Reflect19EdgeRow
+build_a211384 Reflect19EdgeMultiplier Reflect19Budget Reflect19Comparable Reflect19Lcm
+build_a211384 Reflect19EdgeGain Reflect19Common
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
