@@ -4123,6 +4123,34 @@ Independently, for \(d=pqr\) and \(a(2d)\mid t M(d)\), write
 \(X\mid tG(x,y)G(x,z)\) and \(XYZ\mid tG(x,y)G(x,z)G(y,z)\).
 An earlier binary inequality alone does not establish an earlier Bad.
 
+### Arbitrarily many distinct earlier decreases above the prime square
+
+Let \(p<q\le2p\) be primes with \(Q_2(pq)\le C\) and
+\(Q_2(pq)<Q_2(pq-1)\). Fix positive integers \(K,B,C\).
+For all sufficiently large \(p\), [DualDistinct](A211384SuperTripleDualDistinct.lean)
+gives \(K\) distinct primes \(k\in[3p/4,5p/6]\) and distinct indices \(z=kt\)
+satisfying
+\[
+ q<t,\quad p^2<z<p^2+p\le pq,\quad Q_2(z)\le C^4,\quad B Q_2(z)<Q_2(t).
+\]
+[DualDilations](A211384SuperTripleDualDilations.lean) takes the first
+multiple of each \(k\) after \(p^2\). It works even for composite \(k\).
+[DualWide](A211384SuperTripleDualWide.lean) gives \(Q_2(t)>B\)
+throughout \([11p/10,7p/5]\). For each fixed \(U\) it also gives
+\(B Q_t(x)<Q_t(u)\) for every \(2\le u\le U,\ q\le x,\ tx\le2pq\)
+after increasing the threshold for \(p\).
+
+In the special case \(p\ge5\), where \(pq\) is the first doubling
+quotient below four since 8 and \(\gcd(a(p),a(q))=4\),
+[DualRun](A211384SuperTripleDualRun.lean) and
+[DualSharp](A211384SuperTripleDualSharp.lean) force
+\(p\equiv q\equiv11\bmod12,\ 4a(2pq)=9a(p)a(q)\).
+Every integer in \([p(p-1),pq)\) is composite with quotient four or five.
+[DualZone](A211384SuperTripleDualZone.lean) forces \(4pq<t(t-1)\) and
+\(5p+3q<4t\) at every prime \(t>2p\). At every prime \(t\ge q\)
+with \(t(t-1)\le2pq\) it gives \(a(t(t-1))=a(t)a(t-1)\) and
+\(Q_2(t)\mid a(t-1)\). The implications in this paragraph are effective.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5510,6 +5538,9 @@ build_a211384 SuperTripleDualCluster SuperTripleDualRecord SuperTripleDualTangen
 build_a211384 SuperTripleDualGap
 build_a211384 SuperTripleDualHalf SuperTripleDualComparable SuperTripleDualSemi
 build_a211384 SuperTripleDualSquare
+build_a211384 SuperTripleDualWide SuperTripleDualRun SuperTripleDualSaturate SuperTripleDualSharp
+build_a211384 SuperTripleDualZone SuperTripleDualDense SuperTripleDualDilations
+build_a211384 SuperTripleDualDistinct
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
