@@ -4272,6 +4272,27 @@ in [Reflect19Cover](A211384Reflect19Cover.lean) and
 product hypothesis nor the prime-power hypothesis is known here for
 an arbitrary least bad index.
 
+### Simultaneous congruences for three deletions
+
+Suppose \(n\equiv1\pmod6\) is the least bad index. Write
+\(a(n)=dP\) and, for each selected composite divisor
+\(26\le i<n-1\), write \(P=X_i a(i)\) and choose \(Z_i\mid a(i)\).
+Put \(L=\operatorname{lcm}_i(X_iZ_i)\).
+[Offset19Round](A211384Offset19Round.lean) bounds the same \(P\)
+from both sides using every ordered pair of divisors. Round the lower
+bound \(X_v\operatorname{lo}(v)\) up to the first multiple of \(L\)
+whose quotient is \(dL\bmod12\). The result cannot exceed
+\(X_u\operatorname{hi}(u)\). A violation gives an earlier bad step.
+
+The lower bound on \(a(v)\) is \(a(v-1)+5\) when \(v\equiv1\pmod6\)
+and \(a(v-1)+2\) otherwise. The upper bound is \(a(u+1)-5\) when
+\(u\equiv5\pmod6\) and \(a(u-1)+M(u)\) otherwise.
+[Offset19Triple](A211384Offset19Triple.lean) applies this to
+\(pq,pr,qr\) for \(n=pqr\) with all three products at least 26.
+One deletion supplies the stronger lower bound. Either all three
+do or one supplies the stronger upper bound. The proof does not
+force a violation of the rounded inequality.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5929,6 +5950,8 @@ build_a211384 Dyn19Adjacent Dyn19Strict
 build_a211384 Reflect19Stride Reflect19Tight Reflect19Pair Reflect19Power Reflect19Strip
 build_a211384 Reflect19Marker Reflect19Chains Reflect19Cover Reflect19Relative Reflect19Count
 build_a211384 Reflect19Alternatives Reflect19Progression
+build_a211384 Offset19Det Offset19Steady Offset19Pair Offset19Descent Offset19CRT Offset19Family
+build_a211384 Offset19Small Offset19Mixed Offset19Round Offset19Triple
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
