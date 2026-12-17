@@ -4207,6 +4207,32 @@ cofactor bound to 243 and both doubling quotients are at least four.
   \(2Q_p(m)=Q_p(2m)Q_2(m)\) would factor twice a prime into two integers
   larger than two. At \(169q\) this excludes the forced prime 3851.
 
+### Relative descent below both the top index and the larger doubled cofactor
+
+Take any \(d>2500000\) with distinct prime divisors \(p<q\).
+Put \(x=d/p,\ y=d/q,\ A=Q_p(x)Q_2(y),\ D=Q_q(y)Q_2(x)\).
+The two quantities \(A,D\) are positive and \(D/A=a(2x)/a(2y)\).
+Either of the following conditions gives a genuine smaller counterexample.
+
+* [Edge18Local](A211384Edge18Local.lean) and
+  [Edge18RatioPair](A211384Edge18RatioPair.lean) give the test
+  \((2p)^{12}D^5<q^{12}A^5\).
+  In the recovery formula \(a(d)=B M(d)\), the factor \(B\) cancels
+  on both sides, so the two lower-term expressions can be used directly.
+* [Edge18FullRange](A211384Edge18FullRange.lean) gives the test
+  \(D\le28^j A\) for any \(j\ge1\) with \(4^j p\le q\).
+
+In each case the bad step is at some \(5000000<n<2x\le d\).
+The proof uses \(y\ge300\) or \(x\ge8000\), since \(q\le x\) and
+\(d=qy\). [Edge18BaseRange](A211384Edge18BaseRange.lean) bridges the
+small bases by proving \(a(16000)\ge2^{63}\).
+[Edge18Least](A211384Edge18Least.lean) applies both bounds to every
+prime pair in a least counterexample with no hypothesis on \(Q_2(d)\).
+
+A decrease \(Q_2(x)<Q_2(y)\) can be offset by the ratio
+\(Q_q(y)/Q_p(x)\). Showing that some pair passes either test
+remains open. The pair conditions are vacuous at prime powers.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5856,6 +5882,8 @@ build_a211384 Dual18Generic Dual18Prior Dual18Exact Dual18Contract Dual18Pair Du
 build_a211384 Dual18Nine Dual18Odd Dual18Finish Dual18Semi Dual18High Dual18Left Dual18Joint
 build_a211384 Dual18Next Dual18Last Edge18InteriorPair Edge18Composite Edge18LargerPair
 build_a211384 Edge18Reverse
+build_a211384 Edge18BaseRange Edge18RatioPair Edge18Local Edge18Repeated Edge18FullRange
+build_a211384 Edge18Least
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
