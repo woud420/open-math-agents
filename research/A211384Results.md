@@ -5828,6 +5828,30 @@ Consequently a(xz)a(yz)≤a(xyz)a(z) when x,y are positive, at least
 one is odd, z>1 and xyz≤10000000. The five-million bound on the
 original unit-step conjecture is unchanged.
 
+### First crossing for a doubling quotient
+
+Choose z maximal with the first product 2qz and first prime 2. Let d
+be the first index after z with \(Q_2(d)<C=Q_2(z)\).
+[CrossPrice](A211384Track21CrossPrice.lean) gives
+\(2^{36}a(x)<M(d)\) whenever \(4\max(x,z)\le d\), by using two
+doublings before the crossing. This excludes odd semiprimes in that
+range. [CrossOdd](A211384Track21CrossOdd.lean) gives **\(d^2\le z^3\)**
+for every odd d.
+
+If \(d=bu\ge 2z\), with b a positive power of two and u odd,
+[CrossEven](A211384Track21CrossEven.lean) leaves two possibilities.
+
+* u is prime and \(b\le z\), with \(u=q\) if \(b=z\).
+* \(bd\le z^2\), and either \(bd^2\le z^3\) or \(u=rt\) for odd
+  primes \(r\le t\) with \(bt\le z\).
+
+For \(d=2r\) with r prime and \(4z<r\),
+[CrossPrime](A211384Track21CrossPrime.lean) gives
+\(C+2\le Q_2(r)<3C\). If \(2r-1\) is also prime,
+[CrossTwin](A211384Track21CrossTwin.lean) forces
+\(Q_2(r)=Q_2(r-1)+2\le 2C\) and
+\(Q_2(2r-2)=Q_2(2r-1)=Q_2(2r)+1=C\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7627,6 +7651,7 @@ build_a211384 Track21Strict Track21Scale
 build_a211384 Track21Size Track21Cofactor Track21Span Track21Exclude
 build_a211384 Track21GcdCore Track21GcdJoint Track21GcdRow Track21GcdLocal Track21GcdBound Track21GcdReduction Track21GcdExact
 build_a211384 Track21Compare Track21Range2 Track21Range3 Track21Range5 Track21Range7 Track21Far
+build_a211384 Track21CrossPrice Track21CrossOdd Track21CrossEven Track21CrossPrime Track21CrossTwin
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
