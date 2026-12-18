@@ -4827,6 +4827,50 @@ This forces \(B=1\). If there is no Decrease below \(n\) at all,
 \(Q_2(t)\ge2^{36}\). Here Decrease requires at least one odd prime
 and a base greater than one.
 
+### A common bound for decreases on different scales
+
+Let \(0<p\le q\) and \(T,z\) be nonnegative integers. Write
+\(D_c(i)=\max(0,Q_c(i)-Q_c(i+1))\).
+[Direct20Drop](A211384Direct20Drop.lean) proves
+\[
+ \sum_{i=p}^{q-1}\max_{1\le c\le z}
+ \left\lfloor T/a(c(i+1))\right\rfloor D_c(i)
+ \le \lfloor T/a(p)\rfloor-\lfloor T/a(q)\rfloor.
+\]
+The empty maximum is zero. Subtract \(wQ_c(i)\) from the first
+floor at \(i\), for any \(w\) with \(w a(c(i+1))\le T\). The
+remainder is \(\lfloor(T-wa(ci))/a(i)\rfloor\), nonincreasing across
+that step. At a bad \(n\) with \(a(n)=U a(p),a(n-1)=V a(q)\), taking
+\(T=a(n-1)\) gives \(U-V-1\) on the right.
+For \(a(n-1)=U a(p),a(n)=V a(q),p\ge2\), take \(T=a(n)\) to get \(U-V\).
+When \(p<q\) are odd primes and \(p-1,q-1\) have a common positive
+multiple below \(n-1\), [Direct20Bridge](A211384Direct20Bridge.lean)
+also gives \(U=V+1\) or \(a(q)-a(p)<(U-V)^2\) in the first orientation,
+and \(a(q)-a(p)\le(U-V+1)^2\) in the second.
+
+Select any \(3j\) distinct primes in \((p,q]\), with \(p\ge2\), where
+\(Q_c\) changes. For \(d^3\le a(c)\) and \(w a(cq)\le T\),
+[Direct20Stair](A211384Direct20Stair.lean) gives
+\[
+ w(Q_c(p)+jd)\le wQ_c(q)+(d+1)(\lfloor T/a(p)\rfloor-\lfloor T/a(q)\rfloor).
+\]
+The [three-pair determinant](A211384Direct20Three.lean) handles
+nondecreasing runs. For three pairs \(x<y\le u<v\le w<z\) with
+\(R\mid xy,uv,wz\), its value is positive, divisible by \(R\) and
+strictly below \((z-x)^3\).
+
+[Direct20Align](A211384Direct20Align.lean) proves that for \(3\le c\le14\),
+\(c\mid i,\ 26\le i,\ i+c<n\), absence of an earlier bad step gives
+\(a(i+c)-a(i)\ge2a(c)\). This propagates from \(c\) to \(rc\) if
+\(a(rc)<2r a(c)\). At an aligned pair from the preceding section,
+if there is no Decrease below \(n\), write \(t=q-p=2r\).
+[Direct20Witness](A211384Direct20Witness.lean) forces
+\(Q_r(2l)>Q_r(2(l+1))\), and a prime \(s\) and even \(d\) with
+\(sd\mid t,\ Q_s(ld)>Q_s((l+1)d)\). These bases need not divide
+one another. [Direct20Record](A211384Direct20Record.lean) shows that
+for all \(b\mid l,\ 2\le j\le t/2\), one has \(Q_b(j)\le Q_b(t)\).
+For odd \(b\) this holds up to \(j=\lfloor(q-1)/l\rfloor\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6541,6 +6585,9 @@ build_a211384 Odd20Circuit Odd20Wide Odd20Cover Odd20Merge
 build_a211384 Aligned20Grid Aligned20Even Aligned20Flat Aligned20Cap Aligned20Cross
 build_a211384 Aligned20Rectangle Aligned20Binary Aligned20Factors Aligned20Square
 build_a211384 Aligned20Residue Aligned20Localized Aligned20Internal
+build_a211384 Direct20Gap Direct20Bridge Direct20Drop Direct20Three Direct20Stair Direct20Block
+build_a211384 Direct20Long Direct20Align Direct20Split Direct20Binary Direct20Witness
+build_a211384 Direct20Record
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
