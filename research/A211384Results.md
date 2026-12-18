@@ -6243,6 +6243,31 @@ l odd with l≤2,857,145, and either (l mod 3,t mod 6)=(1,0) or
 The factor three in l is eliminated by a comparison of Q₃(t)
 with the square of Q₂(t).
 
+### Quotient loss and the last greedy multiple
+
+For a first decrease at pqz put G=gcd(Q_p(z),Q_q(z)) and
+H=gcd(Q_p(qz),Q_q(pz)). If 1<t<z and the product of the two
+quotients at t is at least the product at z, then G·a(t)<H·a(z).
+In particular if z is a product of two primes, one at least 500,
+and 128H≤127G, at least one quotient rises from z−1 to z.
+
+Suppose z≥26 is composite. With 2H≤G and both interior tests
+(narrow p z and narrow q z), either z is a smaller counterexample
+or a(z)=M(z)>2a(z−1) and z is not a prime power. In the latter
+case both side terms are below three times their own moduli.
+For 3H≤G both equal their moduli. For H=1, if neither side equals
+its modulus, both equal twice their moduli, G=2, and the gcd of
+the moduli is a(z)=2a(z−1)+j with 1≤j≤3. Thus a common divisor
+greater than three of both moduli and 2a(z−1) forces descent
+in this last test.
+
+There is also a test using only narrow q z. Suppose the interior
+increase from p(z−1) to pz−1 is less than a common divisor of
+M(pz) and a(p(z−1)). This holds for p=2 and 2z−1 prime. A rise
+of Q_q and descent to z follow if K=M(pz)/a(z) is at most
+Q_p(z)−Q_p(qz), if K divides Q_p(qz), or if gcd(K,G) divides H.
+The first condition holds in particular for 2H≤G and a(pz)≠M(pz).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8059,6 +8084,7 @@ build_a211384 Track21UnitTransfer Track21TripleCap Track21TripleProduct Track21G
 build_a211384 Track21TripleBand Track21TriplePair Track21TripleResidue Track21TripleMixed Track21TripleImprove Track21TripleShort Track21OddBox Track21QuadSeed Track21QuadFloor Track21QuadPrime Track21QuadHalf Track21QuadAdvance Track21QuadShift Track21QuadWidth Track21GcdFar Track21GcdFourth Track21GcdFifth
 build_a211384 Track21TripleSandwich Track21TripleCover Track21TripleSupport Track21TripleOrigin Track21TripleLarge Track21TripleDilation Track21TriplePower Track21TripleAdvance Track21TripleRepeated Track21TripleShift
 build_a211384 Track21GcdBetween Track21GcdEndpoint Track21GcdInside Track21GcdBreadth Track21GcdShift Track21InteriorWide Track21InteriorWideUpper Track21InteriorWideEdge Track21InteriorWideBound Track21InteriorThreeCap Track21InteriorThreeFlat Track21InteriorThreeMod
+build_a211384 Track21Ratio Track21RatioSide Track21RatioThree Track21RatioTwice Track21RatioModuli Track21RatioSkip Track21RatioCrossed
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
