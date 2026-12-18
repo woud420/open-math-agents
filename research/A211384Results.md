@@ -5118,6 +5118,82 @@ If \(d\ge26\) is composite, the two inequalities
 suffice for descent to \(d\). The prime-power hypothesis and these
 two inequalities remain restrictions on this descent argument.
 
+### A prime-square predecessor and its exponent quotient
+
+Assume \(2d-1=p^2\) for an odd prime \(p\), \(a(2d)=a(p^2)+1\),
+and \(a(p^2)=r^k\) for prime \(r\). [Track20SquareJump](A211384Track20SquareJump.lean)
+writes \(a(p)=r^e\) with even \(e>0\), \(2e<k\). Put \(t=\lfloor k/e\rfloor\)
+and \(j=k\bmod e\). Then \(j\) is odd and
+\[
+ a(p^2)-a(p^2-1)=r^j,\qquad a(2d)-a(2d-2)=r^j+1.
+\]
+[Track20DivisorTest](A211384Track20DivisorTest.lean) gives
+\(\gcd(Q_y(x),r^e-1)\mid t\) whenever \(p-1\mid x,\ xy=p^2-1\).
+This includes \(x=d-1\) and \(x=p-1\). The proof cancels \(r^j\)
+and reduces the geometric sum modulo the common divisor.
+
+If \(2d\) is bad, \(d\ge10\), \(G=a(d)-a(d-1)\), and \(Q_2(d-1)G\le a(d)\),
+[Track20SquareHalf](A211384Track20SquareHalf.lean) shows the two doubling
+quotients agree, \(Q_2(d)G=r^j+1\), and \(r+1\mid Gt\). More generally
+\(r^v+1\mid Gt\) whenever \(2v\mid e,\ v\mid j\).
+
+### Descent at a square or along a longer chain
+
+At a bad \(n\), let \(p\ge7\) be prime with \(p^2\mid n,\ p^2<n\)
+and \(p^2-1\mid n-1\). [Track20Cofactor](A211384Track20Cofactor.lean)
+gives a smaller bad step at \(p^2\) whenever \(a(p^2)=c\,a(p)^m\)
+with \(c\le a(p)\). Only \(c=1\) and \(c=a(p)\) are possible.
+Indeed the positive jump below \(a(p)-1\) is congruent to \(c\)
+modulo \(a(p)-1\) and coprime to \(a(p^2)\).
+
+For a composite \(d\ge26,\ k\ge2,\ d^k\le n\), put
+\(X=a(d),\ Y=a(d-1),\ g=X-Y,\ L=\max(g,\gcd(Y,a(d^{k-1})))\).
+[Track20ChainLoss](A211384Track20ChainLoss.lean) proves
+\(X^k\le gL^{k-2}a(d^k)\) by comparing each power with the preceding
+multiple of \(d-1\). [Track20ChainTest](A211384Track20ChainTest.lean)
+gives descent to \(d\) if
+\[
+ g^k a(n)\le X^k,\qquad g\ge2\ \Longrightarrow\ L^{k-2}<g^{k-1}.
+\]
+At a bad step with \(a(n)=XH\), the first inequality follows from
+\(g^kH<X^{k-1}+b\) for any \(b\mid\gcd(Y,a(n-1))\).
+In the equality case \(g^ka(n)=X^k\), [Track20Root](A211384Track20Root.lean)
+needs only \(d^{k-1}\mid n\) in place of the bound on \(L\).
+All of these tests allow \(d-1\nmid n-1\).
+
+### Localizing a rise when the previous index is a semiprime
+
+Take primes \(5\le p\le q,\ 2d-1=pq\).
+[Odd23Rise](A211384Odd23Rise.lean) proves \(a(d)\le M(pq)+1\)
+forces a quotient decrease strictly below \(d\), even without a unit
+step. The inequality is necessary at a bad \(2d\) if \(Q_2(d)>Q_2(d-1)\).
+Either there is a decrease at scale two or three by \(2(q-1)\), or
+there are primes \(r,s\), at least one odd, and a base \(4\mid z\)
+with \(Q_r(sz)<Q_r(z)\), \(r\mid v,\ s\mid u,\ 2rsz\mid vu\).
+Here \(u=q\pm1\) and \(v=p-1\), allowing also \(v=p-3\) for \(p<27\).
+
+### Two rounding congruences at a bad double
+
+At a least bad \(2d\) with \(d\ge26\) composite put \(X=a(d)\),
+\(L=Q_2(d-1),\ J=M(2d-1),\ R=M(2d)/X\).
+When \(J+1<2L\), [Direct23Least](A211384Direct23Least.lean) gives a
+positive drop \(s=L-Q_2(d)\) with \(sX/M(d)<L\).
+If \(L M(d)\le M(2d)J\), then \(s<RJ\) and the two congruences
+\(s\equiv L\pmod R,\ sX\equiv LX-1\pmod J\) determine it uniquely.
+[Direct23Reduce](A211384Direct23Reduce.lean) also gives a descent
+criterion after multiplying and reducing both congruences.
+
+### Increasing the cutoff at a prime upper quotient
+
+In the aligned case with \(V+1\) prime, [Aligned23Bound](A211384Aligned23Bound.lean)
+gives either \(l+1\ge269,\ V+1\ge8156017\), or
+\(l+1\in\{181,193\}\) and \(a(q)-a(p)\ge10^{57}\).
+If \(a(n)=r^k\) for prime \(r\), the two exceptions require
+\(13757436720720\mid k-1\) and \(118577659200\mid k-1\), respectively.
+The common calculation in [Aligned23Block](A211384Aligned23Block.lean)
+uses every \(c\mid q-p\). If \((V+1)Vx\mid a((l+1)lc)\), then
+\(x\mid a(q)-a(p)\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6851,6 +6927,12 @@ build_a211384 Aligned22Power Aligned22Side Aligned22Index Aligned22Lower Aligned
 build_a211384 Aligned22Prime Aligned22Both Aligned22Sharp Aligned22Base Aligned22Smooth Odd22Core
 build_a211384 Odd22Split Odd22Pair Track20Third Track20OddPower Track20General Track20Common
 build_a211384 Track20Shift Track20Unpaired Track20Prior Track20PrimeWeight Track20Half
+build_a211384 Aligned23Split Aligned23Scale Aligned23Lattice Aligned23Final Aligned23Block
+build_a211384 Aligned23Phase181 Aligned23Phase193 Aligned23Bound Odd23Core Odd23Gain Odd23Split
+build_a211384 Odd23Box Odd23Rise Direct23Grid Direct23Descent Direct23Canonical Direct23Reduce
+build_a211384 Direct23Shift Direct23Flat Direct23Least Track20Remainder Track20SquareJump
+build_a211384 Track20Block Track20BlockMod Track20SquareHalf Track20DivisorTest Track20Cofactor
+build_a211384 Track20Root Track20ChainLoss Track20ChainTest
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
