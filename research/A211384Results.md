@@ -4711,6 +4711,48 @@ in this range the smaller branch is impossible, and
 Together with the composite result, the decrease is at least \(G\)
 for every aligned \(26\le k\le101\) without an earlier bad step.
 
+### Factors retained by a single pair through doubling
+
+Let \(d\ge8\) with \(Q_2(d)=2<Q_2(d-1)\). For each prime divisor
+\(p\) put \(x_p=d/p,\ U_p=Q_p(x_p),\ V_p=Q_p(2x_p)\).
+Write \(D(b,c)=b/\gcd(b,c)\) and set
+\[
+ S_{pq}=\gcd(D(U_p,U_q),D(V_p,V_q)),\qquad
+ L_p=\operatorname{lcm}_{q\mid d,\ q\ {\rm prime}} S_{pq}.
+\]
+[Bit19PairRows](A211384Bit19PairRows.lean) shows that
+\(D(a(x_q),a(2x_p))\mid S_{pq}\) by cancelling the two common
+endpoints \(a(d)\) and \(a(2d)\) separately. Hence
+\(M(d)\mid a(2x_p)L_p\). Since \(a(2d)\mid4M(d)\),
+[Bit19Retained](A211384Bit19Retained.lean) gives
+\[
+ L_p\mid\gcd(U_p,V_p),\qquad V_p/L_p\in\{1,2,4\}.
+\]
+For **every** odd \(p\mid d\), [Bit19Largest](A211384Bit19Largest.lean)
+finds a distinct prime \(q\mid d\) with \(S_{pq}>1\),
+\(\gcd(S_{pq},S_{qp})=1\), and \(V_p\le4 S_{pq}^{\omega(d)-1}\).
+For three distinct prime divisors this gives \(S_{pq}\ge\sqrt{V_p}/2\).
+
+Alternatively, fix an odd prime \(r\). [Bit19Preserve](A211384Bit19Preserve.lean)
+finds a single \(q\mid d\) with \(r\nmid U_q V_q\).
+For every \(p\mid d\) prime and every \(i>0\) with \(r^i\mid V_p\),
+we have \(p\ne q\) and \(r^i\mid S_{pq}\). The choice of \(q\)
+uses a cofactor attaining the full \(r\)-valuation of \(M(d)\).
+It can depend on \(r\) and need not maximize \(S_{pq}\).
+Any integer dividing at least one of \(U_p,V_p\) for each prime
+\(p\mid d\) must divide four.
+
+[Bit19Reach](A211384Bit19Reach.lean) uses a different comparison at
+\(z=\lfloor p/2\rfloor x_p\), which works also for \(p=2\).
+Some other prime \(q\mid d\) contributes a power \(r^i>3\)
+dividing \(D(a(x_q),a(z))\), with \(v_r(a(x_q))=v_r(M(d))\).
+For every recovery exponent in the earlier jump formula, this power
+divides the recovered quotient \(M(d)/a(x_p)\) and \(r\) is absent
+from \(M(d)/a(x_q)\). [Bit19Routes](A211384Bit19Routes.lean)
+constructs a cycle of distinct deletion primes with different
+consecutive labels \(r\). These divisibility constraints leave the
+size of the compensating growth open.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6418,6 +6460,8 @@ build_a211384 Reflect19Rows Reflect19Stair Reflect19Charge Reflect19Fall Reflect
 build_a211384 Reflect19Divisor Offset19EvenHits Offset19Promotion Offset19At128
 build_a211384 Dyn19Tail Dyn19Single Dyn19Five Dyn19Shifts Offset19Tail Offset19SevenPlus
 build_a211384 Reflect19Through101
+build_a211384 Bit19Uncovered Bit19Reach Bit19Routes Bit19PairRows Bit19Retained Bit19Largest
+build_a211384 Bit19Hub Bit19Preserve
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
