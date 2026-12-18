@@ -6035,6 +6035,34 @@ quotients are multiples of three, so Q₂(q)+3 ≤ Q₂(z). If q > 2z,
 then Q₂(q−1) ≤ Q₂(q). When q = iz+2 = 2r+1 for odd i ≥ 3 and prime r,
 Q₂(r) < min(Q₂(z),3G) as well.
 
+### Odd factors of the lower cofactor and divisors of the prime predecessor
+
+With t = q−p and u = l(l+1)t as above, suppose B > 1. Unless there
+is a Decrease strictly before u, **l is a power of two**. For l = rx
+even and r > 1 odd, put j = rl+1. Both rlt and xjt are less than u.
+The earlier comparisons give
+
+    VB a(lt) = Q_x(t) Q_r(xt) a(lt) ≤ a(xjt) < a(u) = (V+1)a(lt).
+
+This forces B = 1, excluding the odd factor in the B > 1 case.
+See [GcdPure](A211384Track21GcdPure.lean).
+
+For the distinct case with no Decrease before n itself, t = (l+1)d
+and l even, every odd divisor b of l satisfies b² ≤ l. Thus l = 2
+or 4 divides l. When l > 2 the precise doubling from ld/2 to ld
+decreases Q₂, by [InteriorLast](A211384Track21InteriorLast.lean).
+
+At TopBase p q z with p or z odd and pz ≤ q, we have
+Q_p(q−1) ≤ Q_p(q) ≤ Q_p(qz), also bounding the permitted divisors of
+q−1. In particular, if p is odd and z divides q−1 then **q < pz** and
+**a(q) < G**. These tests work even for composite z.
+See [PrimePrior](A211384Track21PrimePrior.lean).
+
+At First p p z with z ≥ 3 write U = Q_p(z), W = Q_p(pz), K = M(pz)/a(z).
+If any divisor x > 1 of pz−1 has Q_p(x) ≥ U, then U−W < K and K does
+not divide W. In the pure cube case z = p, every such divisor satisfies
+Q_p(x) ≤ W, including p−1 and p+1.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7843,6 +7871,7 @@ build_a211384 Track21InteriorSquare Track21GcdInner Track21GcdOddCore Track21Gcd
 build_a211384 Track21Floor Track21FloorBound Track21ThreeScale Track21ThreeBefore Track21FloorPair
 build_a211384 Track21GcdRecover Track21GcdInternal Track21InteriorBinary Track21InteriorDyadic Track21ThreeCost
 build_a211384 Track21CoreFar Track21InteriorPlateau Track21GcdBefore Track21ThreeBinary
+build_a211384 Track21GcdPure Track21InteriorOddPart Track21InteriorLast Track21PrimePrior Track21ThreeRepeat
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
