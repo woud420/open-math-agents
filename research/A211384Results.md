@@ -5418,6 +5418,52 @@ by [Track20BitQuotient](A211384Track20BitQuotient.lean).
   so \(a(2d)-a(2d-2)\ge2^{67}+1\)
   by [Track20BitJump](A211384Track20BitJump.lean).
 
+### An exact common factor and two simultaneous gap bounds
+
+Keep \(2d-1=p^2,\ a(p^2)=r^k,\ a(p)=r^e\) with \(p,r\) prime
+and \(2d\) bad. Write \(t=\lfloor k/e\rfloor,\ j=k\bmod e,\)
+\(u=\gcd(j,et),\ g=\gcd(u,e)\), and \(P=a(p^2-1)/a(p-1)\).
+[Track20BlockFactor](A211384Track20BlockFactor.lean) proves
+\[
+ (r^g+1)\gcd(P,a(2d))=(r^u+1)\gcd(r^g+1,t/(u/g)).
+\]
+Indeed \(P=r^j\sum_{i<t}r^{ei}\) and \(a(2d)=P(r^e-1)+r^j+1\).
+The common factor is the gcd of the sum and \(r^j+1\).
+[Track20BlockExact](A211384Track20BlockExact.lean) first replaces
+\(j\) by \(u\), then groups the sum into periods of length \(u/g\).
+
+* For prime \(k\) the common factor is exactly \(\gcd(r+1,t)\).
+  It is a multiple of \(\gcd(Q_2(d-1),Q_2(d))\) by
+  [Track20BlockPrime](A211384Track20BlockPrime.lean).
+* If \(t\) is a power of two, \(\gcd(Q_2(d-1),Q_2(d))\mid t\).
+  For \(r=2\) this gives **coprime quotients and a strict drop** by
+  [Track20BlockStrict](A211384Track20BlockStrict.lean), even at
+  composite \(d\) and composite \(k\).
+* For \(D=a(p+1)-a(p)\), [Track20BlockSuccessor](A211384Track20BlockSuccessor.lean)
+  gives \(a(p+1)\mid D(D^t-(-1)^t)\). In particular
+  \(a(p)\le D^{t+1}\le M(p+1)^{t+1}\) for every \(t\).
+
+Suppose \(t=2\) and \(Q_2(d)<Q_2(d-1)\). Write \(Y=a(d)-a(d-1)\),
+\(B=a(d-1)/a(p-1),\ G=r^j,\ W=r^{e-j},\ A=\gcd(B,G)\).
+[Track20ShortControl](A211384Track20ShortControl.lean) proves
+\[
+ B<2Y^2,\qquad 2Y\le B\ \Longrightarrow\
+       AW<B/A<Y,\quad WB<Y^2,\quad B^2<GY.
+\]
+For the second case, [Track20ShortGap](A211384Track20ShortGap.lean)
+constructs positive integers \(F,C\) with \(C<Y\),
+\(B=FW+Y+C,\ F+hB^2=GY,\ GC+B(1+hY)=hB^2\), where
+\(h=Q_2(d-1)-Q_2(d)\). Since \(B\mid GC\), one has \(B/A\mid C\).
+If \(G\mid A^2\) then \(G\mid F\), contradicting \(F<B<G\).
+The prime power structure therefore forces \(A^2\mid G\) and
+\(A^2\mid F\), giving the strict lower bound on \(B/A\).
+
+For \(r=2,\ t=2\) the drop is automatic. Also \(64\mid A\)
+because \(60\mid d-1\). Then \(Y\ge129,\ 4Y^2>p+1\), and
+\(B/A\) is an odd divisor of \(2^e+1\) strictly less than \(Y\).
+[Track20ShortModuli](A211384Track20ShortModuli.lean) combines
+\(M(p+1)^3>a(p)\) with all the resulting lower bounds on \(M(d)\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7175,6 +7221,11 @@ build_a211384 Track20DropOnly Track20Ratio Track20ExponentsTwo Track20ExactTwo
 build_a211384 Track20Fermat Track20PrimeOrder Track20PrimeSquareOrder Track20BitFloor
 build_a211384 Track20BitParts Track20BitJump Track20BitQuotient Track20BitPair Track20BitScan
 build_a211384 Track20BitRough Track20ShortBlock Track20BlockData Track20BlockThree
+build_a211384 Track20BlockCommon Track20BlockPowerTwo Track20BlockStrict Track20BlockGcd
+build_a211384 Track20BlockExact Track20BlockFactor Track20BlockPrime Track20ShortGap
+build_a211384 Track20ShortGapBound Track20ShortSplit Track20ShortControl Track20ShortScale
+build_a211384 Track20ShortBinary Track20ShortPair Track20BlockSuccessor Track20BlockWindow
+build_a211384 Track20ShortModuli
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
