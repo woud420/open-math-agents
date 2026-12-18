@@ -5852,6 +5852,27 @@ For \(d=2r\) with r prime and \(4z<r\),
 \(Q_2(r)=Q_2(r-1)+2\le 2C\) and
 \(Q_2(2r-2)=Q_2(2r-1)=Q_2(2r)+1=C\).
 
+### The first decrease at the common predecessor of an aligned step
+
+Let \(t=q-p,\ u=l(l+1)t,\ a(q)-a(p)=B a(t)\). At any aligned step
+write \(l=rx,\ l+1=sy,\ z=xyt\), with r and s prime. Then
+[the exact formula](A211384Track21GcdAligned.lean) gives
+\[
+ a(u)=M(u)=\operatorname{lcm}(a(rz),a(sz)),\qquad
+ Q_r(z)=\gcd(Q_r(z),Q_s(z))Q_r(sz).
+\]
+Indeed the two upper quotients divide V and V+1 respectively.
+Any strict drop here loses at least a factor of two.
+
+If there is no decrease strictly below u,
+[every such gcd is at least B](A211384Track21GcdUniversal.lean).
+In particular if \(B>1\) every pair witnesses a first decrease.
+[GcdBinary](A211384Track21GcdBinary.lean) proves in that case
+\(l=r'2^k\) for odd \(r'\) and \(k>0\), with
+\(B Q_{2^k}(2^k t)\le Q_{2^k}(t)\).
+This last comparison involves two even multipliers, outside the
+definition of Decrease. For odd l it follows that \(B=1\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7652,6 +7673,7 @@ build_a211384 Track21Size Track21Cofactor Track21Span Track21Exclude
 build_a211384 Track21GcdCore Track21GcdJoint Track21GcdRow Track21GcdLocal Track21GcdBound Track21GcdReduction Track21GcdExact
 build_a211384 Track21Compare Track21Range2 Track21Range3 Track21Range5 Track21Range7 Track21Far
 build_a211384 Track21CrossPrice Track21CrossOdd Track21CrossEven Track21CrossPrime Track21CrossTwin
+build_a211384 Track21GcdAligned Track21GcdCorner Track21GcdUniversal Track21GcdBinary
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
