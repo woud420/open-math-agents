@@ -5896,6 +5896,30 @@ strictly smaller counterexample under either of these tests.
 
 The upper bounds on I remain hypotheses. They leave the final greedy jump unrestricted.
 
+### Divisibility of the gap by the upper cofactor and a smaller bad step
+
+At an aligned bad step suppose there is no earlier Decrease, and
+write \(k=l+1\) with k odd. [Interior](A211384Track21Interior.lean)
+transfers the quotient across **every** index of the shortened
+interval. In particular, if \(q-p=kd\), then
+\(Q_k(i)=V+1\) for \(ld\le i\le kd\).
+
+* [InteriorStep](A211384Track21InteriorStep.lean) proves that
+  **\(k(ld+1)\) is a strictly smaller bad step** whenever \(ld+1\)
+  and \(kd+1\) are prime. For the second prime it suffices that
+  \((V-1)(a(kd+1)-a(kd))\le a(kd)\). In fact this forces the step
+  at \(kd+1\) to be one. The argument compares \(k(ld+1)\) with its
+  immediate predecessor \(l(kd+1)\).
+* [InteriorCube](A211384Track21InteriorCube.lean) proves
+  **\(k^3\nmid q-p\)**. More generally if \(q-p=ksd\) and every
+  prime dividing s divides k, then \(s\le4l\). Rounding up to
+  a multiple in the shortened interval yields \(Q_k(x)\le V+1\)
+  for every \(1<x\le sd\). If \(s>4l\), for odd j from \(2l+1\)
+  to \(4l+1\) this gives
+  \(V(a((j+2)d)-a(jd))<a(jd)\) since \(l(j+2)<kj\).
+  [Summation](A211384Track21InteriorSum.lean) contradicts
+  \(a((4l+3)d)>2a((2l+1)d)\), using \(2(l+1)\le V\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7698,6 +7722,7 @@ build_a211384 Track21Compare Track21Range2 Track21Range3 Track21Range5 Track21Ra
 build_a211384 Track21CrossPrice Track21CrossOdd Track21CrossEven Track21CrossPrime Track21CrossTwin
 build_a211384 Track21GcdAligned Track21GcdCorner Track21GcdUniversal Track21GcdBinary
 build_a211384 Track21Grid Track21Narrow
+build_a211384 Track21Interior Track21InteriorRound Track21InteriorSum Track21InteriorCube Track21InteriorStep
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
