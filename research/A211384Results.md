@@ -4582,6 +4582,46 @@ The separate growth lemmas at 43 modulo 64 and 43 modulo 96 require a
 prime supply in those progressions. No such supply is assumed in the
 counts above.
 
+### Large contributions even after doubling one cofactor
+
+Fix \(C,k,A\) and take \(n\) sufficiently large. Suppose that
+\(Q_t(n)<Q_t(n-1)\) and \(Q_t(n)\le C\) at an integer scale \(t\ge2\).
+These estimates are uniform in \(t\). They require no assumption about
+a first drop or about unit steps.
+
+For every divisor \(p>1\), including composite divisors, put
+\(L_p=M(n)/a(n/p)\). [OffsetAnyDrop](A211384SuperTripleOffsetAnyDrop.lean)
+gives \(p^k a(p)<L_p^2\). Without the bound on \(Q_t(n)\) it gives
+\[
+ p^k a(p) < Q_t(n)^4 L_p^2 .
+\]
+The proof uses \(a(2n)\le Q_t(n)^2M(n)\) and
+[OffsetDivisors](A211384SuperTripleOffsetDivisors.lean). The latter also
+shows that just \(Q_2(n)\le C\) implies \(p^k a(p)<Q_p(n/p)^2\).
+
+Write \(D(u,v)=u/\gcd(u,v)\), \(x=n/p\). For every such \(p\) there is
+a prime \(q\ne p\) dividing \(n\) with \(y=n/q>A\),
+\(D(a(y),a(x))>A\) and \(a(y)\nmid A!\,a(x)\), by
+[OffsetTwo](A211384SuperTripleOffsetTwo.lean). For the least prime
+\(p\) dividing \(n\), the reduced numerator and denominator of
+\(a(y)/a(x)\) can both be required to have prime powers greater than
+\(A\) with distinct bases, by [OffsetMutual](A211384SuperTripleOffsetMutual.lean).
+This extends the earlier least-prime comparison for drops to two.
+
+For **odd** \(n\), [OffsetDouble](A211384SuperTripleOffsetDouble.lean)
+gives a stronger choice at the least prime. There are distinct primes
+\(r,s\) with
+\[
+ A<r^i\mid D(a(y),a(2x)),\qquad A<s^j\mid D(a(2x),a(2y)).
+\]
+The first power also divides \(D(a(2y),a(2x))\). Indeed, for any
+\(0<z\le 2n/3\), growth from \(z\) to \(2n\) beats any fixed factor.
+[OffsetShift](A211384SuperTripleOffsetShift.lean) shows that some
+deletion with \(y>A\) must have \(D(a(y),a(z))>A\). Otherwise
+\(M(n)\) would divide \(A!\,a(A!)a(z)\). Taking \(z=2x\) is possible
+when \(p\ge3\). These arguments in Lean 4.36.0 give no numerical
+threshold for \(n\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -5978,6 +6018,9 @@ build_a211384 SuperTripleOffsetMass SuperTripleOffsetSelect SuperTripleOffsetNar
 build_a211384 SuperTripleOffsetGain SuperTripleOffsetPowerGain SuperTripleOffsetOrdered
 build_a211384 SuperTripleOffsetFull SuperTripleOffsetVariable SuperTripleOffsetExact
 build_a211384 SuperTripleOffsetThreshold
+build_a211384 SuperTripleOffsetDivisors SuperTripleOffsetAnyDrop SuperTripleOffsetWitness
+build_a211384 SuperTripleOffsetTwo SuperTripleOffsetMutual SuperTripleOffsetShift
+build_a211384 SuperTripleOffsetDouble
 build_a211384 Box BoxUpper BoxProducts BoxBlock BoxScale VonMangoldt \
   BoxExcluded BoxSequence Vaughan BoxInterval Bilinear BoxUniform Weights \
   BoxTypeI BoxMoments BoxTypeII TypeI BoxCut BoxTriangle Gram BoxCauchy \
