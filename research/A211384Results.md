@@ -4622,6 +4622,65 @@ deletion with \(y>A\) must have \(D(a(y),a(z))>A\). Otherwise
 when \(p\ge3\). These arguments in Lean 4.36.0 give no numerical
 threshold for \(n\).
 
+### Actual earlier unit steps from short intervals
+
+[Offset19EvenHits](A211384Offset19EvenHits.lean) proves an explicit
+alternative for \(m\ge 2^{127}\), \(20m\le9n\). If \(a(n)\le6a(m)\)
+then at least **99999 distinct primes** \(m<s<10m/9\) have
+\(2s<n\) and a bad step at \(2s\). Each such prime has
+\(Q_2(s-1)=Q_2(s)=3,\ a(s-1)\equiv6\bmod12,\ s\not\equiv1\bmod8\).
+For \(s\equiv2\bmod3\) the two interior increments sum to three.
+The first is even since \(6\mid a(2s-2)\) and \(4\mid a(2s-1)\),
+so the unit increment occurs at the even endpoint.
+
+Suppose \(n=64q\) or \(128q\) is a drop with \(q\) prime and
+\(m=n/2\). For a steady prime \(m<t<6m/5,\ t\equiv11\bmod32\)
+as in the simultaneous count, let \(2r=3t-1\).
+If \((t-1)/2\) has a divisor strictly between 1 and 1063, then
+
+* At \(128q\), [Offset19At128](A211384Offset19At128.lean) forces
+  100001 distinct even bad steps below \(2n\).
+* At \(64q\), [Offset19Promotion](A211384Offset19Promotion.lean) forces
+  100000 such steps or \(Q_3(t)=52,\ a(3t)-a(3t-1)=4\).
+  In the latter case either \(Q_2(r)=6,\ \Delta a(r)=8,\ a(t-1)\equiv456\bmod540\)
+  or \(Q_2(r)=12,\ \Delta a(r)=4,\ a(t-1)\equiv996\bmod1080\).
+
+[Offset19Result](A211384Offset19Result.lean) also shows at \(64q\) that
+throughout \(m<t<4m/3\) the only possible composite divisor of
+\((t-1)/2\) below 8285 at such a steady prime is 305.
+[Dyn19Short](A211384Dyn19Short.lean) treats the shorter interval at
+\(128q\) for \(t\equiv11\bmod16\), assuming no Bad below \(2n\).
+
+### Descent when both index quotients and term quotients are consecutive
+
+Suppose \(n=kp,\ n-1=(k-1)q\) with \(3\le p<q\) prime and a bad
+step at \(n\). Assume \(Q_k(p)=V+1,\ Q_{k-1}(q)=V\).
+Put \(t=q-p,\ G=a(q)-a(p)\).
+[Reflect19Adjacent](A211384Reflect19Adjacent.lean) proves that every
+\(Q_c\) for \(c<k\) is nondecreasing on \([p-1,q]\).
+If \(e a(c)<Q_c(p)\le Q_c(q)<(e+1)a(c)\), let \(x=Q_c(q)-e a(c)\).
+For \(j\) primes in \((p,q]\), [Reflect19Stair](A211384Reflect19Stair.lean)
+and [Reflect19Charge](A211384Reflect19Charge.lean) give
+\(j a(c)+x\le x^2\) and \(\lceil j/2\rceil S\le x\) for each prime
+power \(S\mid a(c)\). For an odd prime \(c<k\) with \(c-1\mid p-1\)
+and \(Q_c(q)<2a(c)\), violations of these bounds with \(e=1\)
+force a bad step at \(cp\) whenever \(Q_c(p)\ge a(c)\), which
+[Reflect19Rows](A211384Reflect19Rows.lean) proves automatically.
+
+At the smaller index \(k\), [Reflect19Fall](A211384Reflect19Fall.lean)
+gives \(V+1=a(k)B,\ V=a(k-1)D\) and
+\[
+ Q_t(k-1)-Q_t(k)=G(D-B),\qquad
+ D\Delta a(k)=(D-B)a(k)+1,\quad B\le D.
+\]
+For composite \(k\ge26\), a decrease smaller than \(G\) forces a bad
+step at \(k\). For prime \(k\ge3\), either \(V+1\ge a(k)^2\) or
+\(V=a(k-1)\). In the second case, write \(k-1=sr\) with \(s\ge2\)
+and \(r\) an odd prime satisfying \(r-1\mid p-1\).
+[Reflect19Divisor](A211384Reflect19Divisor.lean) gives a bad step at
+\(rp\) if \(Q_s(r)\) is prime or less than \(s\) times its least prime
+factor.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6324,6 +6383,9 @@ build_a211384 Reflect19Endpoints
 build_a211384 Dyn19SixtyFour Dyn19NinetySix Dyn19Cut Dyn19Census Offset19Sieve Offset19Sift
 build_a211384 Dyn19Joint Dyn19Patterns Dyn19Rough Offset19Changes Offset19TripleShift
 build_a211384 Bit19Dichotomy
+build_a211384 Dyn19Short Offset19Shifted Offset19Rough Offset19Result Reflect19Adjacent
+build_a211384 Reflect19Rows Reflect19Stair Reflect19Charge Reflect19Fall Reflect19FallCases
+build_a211384 Reflect19Divisor Offset19EvenHits Offset19Promotion Offset19At128
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
