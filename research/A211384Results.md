@@ -6208,6 +6208,23 @@ at any First p p p or First p q p with \(5\le p\le q\), and
 For example, \(4(q-1)\) or \(4(q+1)\) divides \(q^2-1\) for odd q.
 The comparisons at the predecessor exclude these divisors.
 
+### Transferring bounds through divisors of qz−1
+
+For a first decrease at pqz take mt=qz−1 with t>1 and p or m odd.
+If z≥3 and a(pz)·pitch(q,z)≤a(qz), then Q_p(t)≤Q_p(qz).
+If Q_p(t)≥Q_p(z), the failure can be traced to an individual prime
+r dividing z, different from q. The gcd of Q_p(z) with the part of
+Q_q(z/r) missing from Q_r(z/r) does not divide the upper gcd.
+
+With q≥3, pz≥5,007,974,400 and 3z≤t≤5,000,000, the term a(qz)
+must equal its modulus and exceed a(z)·a(qz−1). In this range z has
+at least two distinct prime factors other than q.
+
+For z=q^i the transfer gives Q_p(t)<Q_p(z) unconditionally under
+the stated factorization and parity conditions, and Q_p(t)≤Q_p(qz)
+when p≤q. For z=q and p≤q the checked comparison intervals now
+give q>1,250,000, including p=2.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8022,6 +8039,7 @@ build_a211384 Track21GridSquare Track21GcdGap Track21GcdWindow Track21GcdReduce 
 build_a211384 Track21TripleFar Track21TripleFloor Track21TripleDivisor Track21InteriorTwo Track21InteriorTwoFar Track21GridTwice
 build_a211384 Track21UnitTransfer Track21TripleCap Track21TripleProduct Track21GcdAntitone Track21GcdBand Track21InteriorClass Track21InteriorFraction Track21InteriorEvenFar
 build_a211384 Track21TripleBand Track21TriplePair Track21TripleResidue Track21TripleMixed Track21TripleImprove Track21TripleShort Track21OddBox Track21QuadSeed Track21QuadFloor Track21QuadPrime Track21QuadHalf Track21QuadAdvance Track21QuadShift Track21QuadWidth Track21GcdFar Track21GcdFourth Track21GcdFifth
+build_a211384 Track21TripleSandwich Track21TripleCover Track21TripleSupport Track21TripleOrigin Track21TripleLarge Track21TripleDilation Track21TriplePower Track21TripleAdvance Track21TripleRepeated Track21TripleShift
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
