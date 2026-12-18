@@ -6296,6 +6296,32 @@ l=rs with r≤s has r≤20. [InteriorHalvingPower](A211384Track21InteriorHalving
 iterates a comparison at odd integers just above half the scale
 to bound a constant row Q_r(t) by powers of Q₂(t).
 
+### Jumps on both sides of the first decrease
+
+The one-sided comparison can end at any i=m(z−1)<pz with m positive and
+q or m odd. For a positive common divisor D of M(pz) and a(i), it suffices
+that M(pz) plus the interior increase a(pz−1)−a(i) rounded down to a
+multiple of D is at most (Q_p(z)−Q_p(qz))a(z). This gives a rise of Q_q,
+and with narrow q z gives descent for composite z≥26.
+
+For 2(z+1)≤p and z+1≤q we have G·a(z)<H·a(z+1). If 2H≤G this
+forces a(z+1)=M(z+1)>2a(z). With both interior bounds, composite
+z≥26 and no descent to z, a(z)=M(z)>2a(z−1) as well.
+
+Before the first decrease an odd d>2 with a(d)>2a(d−1) must exceed
+five million. [RatioOdd](A211384Track21RatioOdd.lean) proves that
+if d≤15,000,000 it needs at least three distinct prime factors.
+For two primes r<s and d=rst one would have t>1, G=H=1 for
+the triple (r,s,t), and Q_r(st)=Q_r(t), forcing st>5,000,000.
+
+Thus for odd composite z from 26 through 15,000,000 with at most
+two distinct prime factors, 2H≤G and both interior bounds suffice
+for Bad z, with no size condition on p and q. For even z below
+15,000,000 in the right-hand comparison above, z+1 has at least
+three distinct prime factors without any interior hypotheses.
+In the B>1 aligned grid with no decrease before l(l+1)t, if
+t=q−p<l and t<15,000,000 the same conclusion holds for t+1.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8115,6 +8141,7 @@ build_a211384 Track21GcdBetween Track21GcdEndpoint Track21GcdInside Track21GcdBr
 build_a211384 Track21Ratio Track21RatioSide Track21RatioThree Track21RatioTwice Track21RatioModuli Track21RatioSkip Track21RatioCrossed
 build_a211384 Track21TripleBoost Track21TripleBoostFloor Track21TripleThreeLong Track21TripleFourScale Track21TripleFourFloor Track21TripleSmallPrimes Track21TripleOffset Track21TripleOffsetList Track21TripleOffsetFour Track21TripleSquare
 build_a211384 Track21GcdShared Track21GcdOddPair Track21GcdMulti Track21GcdRidge Track21GcdTwin Track21InteriorHalving Track21InteriorHalvingPower Track21InteriorHalvingTable Track21InteriorHalvingBound
+build_a211384 Track21RatioCut Track21RatioNext Track21RatioBracket Track21RatioPair Track21RatioOdd Track21RatioSupport
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
