@@ -5618,6 +5618,48 @@ Whenever \(0<k,\ pk\le m\) and \(p\) or \(k\) is odd, this forces
 
 A unit step at an earlier composite index still requires a separate argument.
 
+### A six-figure lower bound for the base at the first product
+
+[Track20LargerAll](A211384Track20LargerAll.lean) proves that if a
+Decrease occurs below \(N\), then the **first product** has a witness
+with \(z\ge105105\). For this witness two odd primes require
+\(z\ge120890\), and two primes at least five require \(z\ge142643\).
+The first two bounds use a choice of witness. The last applies to
+every first pair with \(5\le p\le q\).
+
+* Before the first product, \(Q_2(n)\ge2^{122}\) at \(n\ge120000\)
+  and \(Q_3(n)\ge2^{220}\) at \(n\ge150000\), where the product
+  being tested is \(2n\) or \(3n\). In each case the first failure
+  of the lower bound \(C\) needs \(a(n)<CM(n)\) by the greedy rule.
+  [Track20LargerMod](A211384Track20LargerMod.lean) and
+  [Track20LargerTriMod](A211384Track20LargerTriMod.lean) show that
+  such a failure beyond the finite seed forces a large cofactor \(n/r\)
+  with \(r\) prime, odd for the binary test. This would give a decrease
+  at the product being tested. At the first product itself it gives
+  a new witness. Finite upper bounds on the starting quotients for
+  \(z\le105104\) and \(z\le120889\) finish the argument.
+* The cofactor proofs use the product of the distinct primes dividing
+  \(n\). For tripling, if every cofactor is too small, the least prime
+  is at least 13. Four remaining primes would have product at least
+  \(17\cdot19\cdot23^2>150000\). Thus \(M(n)\le a(150000)^4\),
+  too small for \(a(3n)<2^{440}M(n)\).
+  For doubling and \(n=2m\), the small odd-prime cofactors would give
+  \(M(n)\le 2^{392}a(m)\), contradicting \(2^{637}a(m)<a(4m)\).
+  The latter follows by rounding an earlier tripling estimate.
+* [Track20LargerOdd](A211384Track20LargerOdd.lean) compares
+  \(Q_4(m)\ge2^{637}\) for \(m\ge714286,\ 4m\) at or before the first
+  product with \(Q_8(z)\le2^{637}\) up to \(z=142642\).
+  For \(p\ge11\), an odd \(i\) and a positive \(y\) with
+  \(q\le2i,\ p\le8y,\ 8iy<pq\) allow the comparison at \(m=2iz\).
+  For 5 and 7 the comparison is direct at \(m=qz\).
+
+Independently, [Track20FirstCrossComplete](A211384Track20FirstCrossComplete.lean)
+shows that for a maximal binary base \(z\le2500000\) the first crossing
+after \(z\) occurs strictly before \(z^2\). The proof bounds fourfold
+growth there using tripling at smaller arguments and the forced form
+of a crossing at or above \(z^2\). These results still allow a first
+decrease at a larger product.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7399,6 +7441,11 @@ build_a211384 Track20FirstCrossWeight Track20FirstCrossBinary Track20FirstCrossM
 build_a211384 Track20FirstCrossSquare Track20FirstCrossShape Track20FifthMod Track20FifthReduce
 build_a211384 Track20FifthBounds Track20FifthLeft Track20FifthRight Track20FifthPower
 build_a211384 Track20FifthDrop Track20FifthExponent
+build_a211384 Track20FirstCrossRatio Track20FirstCrossCheck Track20FirstCrossBound
+build_a211384 Track20FirstCrossHigh Track20FirstCrossHighCap Track20FirstCrossComplete
+build_a211384 Track20LargerSeed Track20LargerTriple Track20LargerArity Track20LargerMod
+build_a211384 Track20LargerBase Track20LargerFour Track20LargerOdd Track20LargerTriSeed
+build_a211384 Track20LargerTriArity Track20LargerTriMod Track20LargerAll
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
