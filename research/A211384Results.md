@@ -6116,6 +6116,28 @@ t > 1 and p or m odd, Q_p(t) ≥ Q_p(z) would force the loss
 Q_q(z)−Q_q(pz) to be less than K and gcd(K,G) not to divide H.
 At prime z, gcd(a(q),Q_p(z)) cannot divide H either.
 
+### Locating both sides of a doubling loss
+
+[InteriorTwo](A211384Track21InteriorTwo.lean) certifies
+Q₂(d) < Q₂(2d) for 105000 < d ≤ 2500000 using 31 interval comparisons.
+For aligned steps and u = l(l+1)(q−p), if l is even and there is no
+Decrease strictly before u, this forces p > 5000001. If also B > 1,
+write q−p = 2d and z = ld. [GridTwice](A211384Track21GridTwice.lean)
+gives z > 2500000 and all three inequalities
+
+    B Q₂(d) ≤ Q₂(z),   B Q₂(2z) ≤ Q₂(z),   B Q₂((l+1)z) ≤ Q₂(z).
+
+Under no Decrease before n, if 4 divides l and l has an odd factor
+greater than one then q−p > 2500000. For even l > 2 with l+1 dividing
+the gap, the stronger conclusion (q−p)/(l+1) > 2500000 holds.
+
+For First p q z with 5 ≤ p ≤ q and q ≥ 25000, z > 625000.
+At TopBase 3 q z with q ≥ 41426 the bound is z > 1250000.
+[TripleFloor](A211384Track21TripleFloor.lean) uses six triplings to get
+Q₄(x) > 2^3568 at x ≥ 3565247400 with no Decrease before 4x.
+For odd prime z and pz dividing q−1, every mt = qz−1 with t > 1 and
+p or m odd gives Q_p(t) < Q_p(z) by coprimality at q.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7927,6 +7949,7 @@ build_a211384 Track21CoreFar Track21InteriorPlateau Track21GcdBefore Track21Thre
 build_a211384 Track21GcdPure Track21InteriorOddPart Track21InteriorLast Track21PrimePrior Track21ThreeRepeat
 build_a211384 Track21GcdFermat Track21GcdSieve Track21InteriorSplit Track21InteriorChain Track21ThreeCube Track21ThreeCubeGap Track21ThreeCubeStrong Track21ThreeCubeChain Track21ThreeCubeResidue
 build_a211384 Track21GridSquare Track21GcdGap Track21GcdWindow Track21GcdReduce Track21InteriorGeneral Track21InteriorMixed Track21InteriorFull Track21InteriorPower Track21TripleTransfer
+build_a211384 Track21TripleFar Track21TripleFloor Track21TripleDivisor Track21InteriorTwo Track21InteriorTwoFar Track21GridTwice
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
