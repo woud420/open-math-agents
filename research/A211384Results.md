@@ -5569,6 +5569,55 @@ There is no minimality hypothesis.
 These are necessary conditions. The recurrence still permits a large upper
 bound for the jump at a composite \(d\).
 
+### Sharper exponent and modulus tests using the preceding multiple of \(p\)
+
+Retain the two-block binary hypotheses and write \(p=2q+1,\ R=Q_2(q)\).
+[Track20HalfRow](A211384Track20HalfRow.lean) uses
+\(pq<d-1\) and \(a(p)a(q)\mid a(pq)\) to give \(a(q)<B\) and
+\(a(p)\le RB\). Thus [Track20HalfCost](A211384Track20HalfCost.lean) gives
+\[
+ WB<RY,\qquad 2^{2e-j}<R^2Y\le R^2 M(d).
+\]
+If \(Y\le B\) this forces \(W<R\). If \(d=s^2\) with \(s\) prime,
+then \(M(d)\le a(s)<a(p)\), hence \(W<R^2\). In particular
+\(R\le2^\ell\) forces \(3e<k+2\ell\) in this case.
+
+For \(Y<B\), [Track20FifthExponent](A211384Track20FifthExponent.lean)
+improves the exponent restriction to
+\[
+ 2^{19} W^5<G^2,\qquad 5e+21\le7j,\qquad 19e+21\le7k.
+\]
+Put \(b=B/A,\ U=G/A^2,\ S=A^2 W,\ f=F/A^2,\ m=hf\) and
+\(c=(B-Y-FW)/b\). These are positive integers in this case.
+[Track20FifthMod](A211384Track20FifthMod.lean) gives
+\(AU\mid (mS-1)^2+c^2(m+U)\). For \(S\le U\) this yields
+\(\min(S^2,U)\mid c^4m+c^2+2S\). For \(U\le S\), write
+\(1+c^2m=Uv,\ S=Ut\) and use \(\min(A,U,t)\mid mv-1\).
+The size estimates are \(4c<A,\ 7\le m,\ 4mW<U\).
+
+### Locating the first crossing after an earlier multiple
+
+For a first decrease at \(pqz\), put \(U=Q_p(z)\). For each
+\(0<m<q\) with \(p\) or \(m\) odd, let \(d\) be the first index
+after \(mz\) with \(Q_p(d)<U\). [Track20FirstCrossLast](A211384Track20FirstCrossLast.lean)
+gives \(d\le qz,\ a(d)+p\le UJ(d)\) for the greedy increment \(J(d)\).
+Whenever \(0<k,\ pk\le m\) and \(p\) or \(k\) is odd, this forces
+\(a(kz)<J(d)\le M(d)\) and \(d\) composite.
+
+* For odd \(p<q\) and \(m=q-1\), a prime power \(d=r^{i+1}\)
+  requires \(r\lfloor(q-1)/p\rfloor<q,\ r<2p,\ Q_r(r^i)<U\).
+  For \(p=2,\ q\ge13,\ m=q-2\), a prime power forces \(r=2\)
+  and \(Q_2(d/2)<U\) by [Track20FirstCrossBinary](A211384Track20FirstCrossBinary.lean).
+* Maximize \(z\) among witnesses at this product with \(p\) fixed.
+  For \(m=1\), each factorization \(d=rt\) with \(r\) prime and
+  \(p\) or \(r\) odd has \(t<z\) or \((r,t)=(q,z)\).
+  If \(p\le q\) and \(d\ge z^2\), then odd \(p\) requires \(d\)
+  prime below \(pz\). For \(p=2\), [Track20FirstCrossShape](A211384Track20FirstCrossShape.lean)
+  forces \(d=2^i r\) with \(r\) an odd prime, \(2\le 2^i\le z\),
+  and \(r=q\) in case of equality.
+
+A unit step at an earlier composite index still requires a separate argument.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7345,6 +7394,11 @@ build_a211384 Track20ShortIdentity Track20ShortSide Track20ShortQuarter Track20S
 build_a211384 Track20ShortPower Track20ShortReduce Track20ShortSize Track20ShortImprove
 build_a211384 Track20ShortUpper Track20ShortLargeMod Track20ShortLargeSize Track20ShortLargePower
 build_a211384 Track20ShortExact Track20ShortDivisor Track20ShortCombine Track20ShortExponent
+build_a211384 Track20HalfRow Track20HalfCost Track20HalfSquare Track20FirstCrossLast
+build_a211384 Track20FirstCrossWeight Track20FirstCrossBinary Track20FirstCrossMax
+build_a211384 Track20FirstCrossSquare Track20FirstCrossShape Track20FifthMod Track20FifthReduce
+build_a211384 Track20FifthBounds Track20FifthLeft Track20FifthRight Track20FifthPower
+build_a211384 Track20FifthDrop Track20FifthExponent
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
