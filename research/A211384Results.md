@@ -5546,6 +5546,29 @@ base range. For \(p\ge7\) it suffices to check \(a(y)^2\le a(7y)\)
 through \(y=714285\), then take \(y=qz\). The argument leaves
 open both the existence of a larger decrease and descent from it.
 
+### A lower bound on the earlier greedy modulus for two complete blocks
+
+Suppose \(2d\) is bad, \(2d-1=p^2\) for prime \(p\),
+\(a(p^2)=2^k,\ a(p)=2^e\), and \(\lfloor k/e\rfloor=2\).
+Put \(j=k-2e,\ G=2^j,\ W=2^{e-j},\ B=a(d-1)/a(p-1)\),
+\(Y=a(d)-a(d-1),\ D=a(p+1)-a(p),\ A=\gcd(B,G)\).
+There is no minimality hypothesis.
+
+* With \(h=Q_2(d-1)-Q_2(d)>0\), the positive integer \(F=GY-hB^2\)
+  satisfies \(F a(d)=B^2+G(B-Y)^2\). In particular \(B^2<GY\).
+* The theorem `short_binary_separation` gives \(126\mid e\).
+  If \(Y<B\), then \(G>28 A^2 W,\ G>1024 W^2\) and \(3k\ge8e+15\).
+  For every positive integer \(r\) with \(Y\le rB\) we have
+  \(W^2<2r^{10}G\), including when \(Y\ge B\).
+* In particular, for any nonnegative integer \(\ell\) with
+  \(3k+10\ell+1\le8e\), `modulus_exponent` gives
+  \(M(d)\ge Y>2^\ell B\) and \(2M(d)>2^\ell(p+1)\).
+* Independently, `short_joint` gives \(a(p+1)\mid A(D^2-1)\) and
+  \(a(p+1)\mid (D+1)B\), and \(2^e<YD^2\le M(d)M(p+1)^2\).
+
+These are necessary conditions. The recurrence still permits a large upper
+bound for the jump at a composite \(d\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7318,6 +7341,10 @@ build_a211384 Track20FirstBand5 Track20FirstSeven Track20FirstCeiling Track20Fir
 build_a211384 Track20FirstLarge Track20FirstEnd Track20FirstMinimum Track20FirstOuter
 build_a211384 Track20FirstExtended2 Track20FirstExtended3 Track20FirstExtended5
 build_a211384 Track20FirstOuterSeven Track20FirstProduct
+build_a211384 Track20ShortIdentity Track20ShortSide Track20ShortQuarter Track20ShortBits
+build_a211384 Track20ShortPower Track20ShortReduce Track20ShortSize Track20ShortImprove
+build_a211384 Track20ShortUpper Track20ShortLargeMod Track20ShortLargeSize Track20ShortLargePower
+build_a211384 Track20ShortExact Track20ShortDivisor Track20ShortCombine Track20ShortExponent
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
