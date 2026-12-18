@@ -5943,6 +5943,30 @@ put \(B=Q_2(2^i)\) and \(G=\gcd(B,Q_q(2^i))\).
 \(Q_q(z)=D(Q_q(2^i)/G)\), and \(Q_q(2^i)/G\) shares a nontrivial
 factor with C while being coprime to \(B/G\).
 
+### A square exclusion and the odd index just after the gap
+
+[InteriorSquare](A211384Track21InteriorSquare.lean) strengthens the
+cube exclusion. Suppose \(k=l+1\) is odd, with \(q-p=k^2d\).
+Then **there is an earlier Decrease**, with no size cutoff.
+Otherwise \(Q_k(d)=Q_k(kd)=Q_k(k^2d)=V+1\).
+Since \(Q_2(d)\ge3\) divides \(Q_l(d)=V\) and \(Q_{l+2}(d)\),
+the latter is at least \(V+3\). For the odd integer \(j=k(k+1)+1\)
+we have \(lj=k^3-1\). Comparing the terms at \(k(k+1)d,jd,ljd\)
+forces \(a(k^3d)>(V+1)^3a(d)\), a contradiction.
+
+Now suppose \(t=q-p,\ a(q)-a(p)=B a(t)\) with \(B>1\) and
+there is no decrease strictly below \(l(l+1)t\).
+[GcdInner](A211384Track21GcdInner.lean) proves
+\(B a(t)<a(t+d)\) whenever \(t\le(l-1)d\).
+Thus if \(t<l\) we must have
+\[
+ 5000000<t+1,\qquad a(t+1)=M(t+1)>B a(t).
+\]
+The odd index \(t+1\) can be neither a prime power nor a semiprime
+by [GcdOddNext](A211384Track21GcdOddNext.lean). The finite input is
+[the bound](A211384Track21GcdOddMarks.lean) \(2a(i)\le3a(i-1)\)
+at every odd \(3\le i\le5000000\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7747,6 +7771,7 @@ build_a211384 Track21GcdAligned Track21GcdCorner Track21GcdUniversal Track21GcdB
 build_a211384 Track21Grid Track21Narrow
 build_a211384 Track21Interior Track21InteriorRound Track21InteriorSum Track21InteriorCube Track21InteriorStep
 build_a211384 Track21CrossGeneral Track21CrossSmall Track21CrossLoss Track21CrossDyadic Track21CrossShared
+build_a211384 Track21InteriorSquare Track21GcdInner Track21GcdOddCore Track21GcdOddMarks Track21GcdOddNext
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
