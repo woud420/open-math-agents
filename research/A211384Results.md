@@ -5464,6 +5464,43 @@ because \(60\mid d-1\). Then \(Y\ge129,\ 4Y^2>p+1\), and
 [Track20ShortModuli](A211384Track20ShortModuli.lean) combines
 \(M(p+1)^3>a(p)\) with all the resulting lower bounds on \(M(d)\).
 
+### Two-sided growth tests at the first prime decrease
+
+Use \(p,q,z,U,V,G\) from the least decrease above. Let \(X=a(z)\),
+\(Y=a(z-1)\), \(D=UV-Q_{pq}(z)\), \(d_p=U-Q_p(qz)\) and \(d_q=V-Q_q(pz)\).
+Thus \(D=d_pV=d_qU\). For \(z\ge26\) composite, the improved test in
+[Track20FirstFull](A211384Track20FirstFull.lean) gives descent to \(z\) if
+\[
+ (VB_p+UB_q)X<2UVX+B_pB_q+(DX+B_{pq})Y.
+\]
+In particular \(VB_p+UB_q\le2UV+DY\) suffices. Independently,
+[Track20FirstAsym](A211384Track20FirstAsym.lean) needs only
+\(B_p\le d_p X,\ B_q<Y+2V\). For \(G\le X/M(z)\),
+[Track20FirstStep](A211384Track20FirstStep.lean) allows
+\(B_p<Y+2U,\ B_q<Y+2V\).
+
+There are restrictions on both sides of the index \(pz\).
+
+* For \(1<t,\ 0<m,\ mt<pz\) with \(m\) or \(q\) odd,
+  \(a(mt)\ge Q_p(qz)X\) forces \(Q_q(t)<V\)
+  by [Track20FirstWindow](A211384Track20FirstWindow.lean).
+* For any \(x>1,\ k>0\), put \(c=1\) for odd \(k\) and \(c=2\)
+  for even \(k\). [Track20FirstRecord](A211384Track20FirstRecord.lean)
+  proves \(Q_k(x)<Q_p(qz)\) throughout \(k(qz+cx)\le pqz\).
+  The proof rounds \(qz/x\) up, to an odd multiplier if needed,
+  and uses the absence of any earlier decrease.
+* For \(3\le p\le q\), \(x=\lceil pz/(p-2)\rceil\) gives
+  \(GX<(G-1)a(x)\) by [Track20FirstUniversal](A211384Track20FirstUniversal.lean).
+  If \(p,q>z+1\), the same inequality holds at \(x=z+2\) by
+  [Track20FirstTwo](A211384Track20FirstTwo.lean).
+* If \(p\ge2(z+1),\ q>z+1\), write \(Z=a(z+1)\).
+  [Track20FirstBoth](A211384Track20FirstBoth.lean) proves
+  \((d_p+1)Z<U(Z-X)\) and \((d_q+1)Z<V(Z-X)\).
+  For example at a prime \(z+1\) this requires
+  \(U>(d_p+1)Z,\ V>(d_q+1)Z\).
+
+The bounds do not yet force the earlier blocks to be small.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7226,6 +7263,11 @@ build_a211384 Track20BlockExact Track20BlockFactor Track20BlockPrime Track20Shor
 build_a211384 Track20ShortGapBound Track20ShortSplit Track20ShortControl Track20ShortScale
 build_a211384 Track20ShortBinary Track20ShortPair Track20BlockSuccessor Track20BlockWindow
 build_a211384 Track20ShortModuli
+build_a211384 Track20FirstMargin Track20FirstFull Track20FirstThreshold Track20FirstStep
+build_a211384 Track20FirstOther Track20FirstAsym Track20FirstWindow Track20FirstAcross
+build_a211384 Track20FirstRight Track20FirstOverlap Track20FirstNext Track20FirstRounded
+build_a211384 Track20FirstSqueeze Track20FirstFit Track20FirstBoth Track20FirstTwo
+build_a211384 Track20FirstScale Track20FirstUniversal Track20FirstRecord
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
