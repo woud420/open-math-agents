@@ -5920,6 +5920,29 @@ interval. In particular, if \(q-p=kd\), then
   [Summation](A211384Track21InteriorSum.lean) contradicts
   \(a((4l+3)d)>2a((2l+1)d)\), using \(2(l+1)\le V\).
 
+### Where the first crossing can end
+
+For the first product pqz, maximize z with p fixed. Let d be the
+first index after z where \(Q_p(d)<C=Q_p(z)\).
+[CrossSmall](A211384Track21CrossSmall.lean) proves \(d^2\le z^3\)
+whenever \(3\le p\le181,\ p\le q\). This uses \(a(x)<M(d)\)
+for all \(z\le x\) with \(px\le d\) and a product comparison to
+exclude semiprimes. For \(p=2,\ z=2^i\), maximality is automatic
+and [CrossDyadic](A211384Track21CrossDyadic.lean) gives \(i\ge17\)
+regardless of d.
+
+Write \(\Delta=C-Q_p(d)\) and \(D=a(d)/M(d)\).
+[CrossLoss](A211384Track21CrossLoss.lean) gives \(\Delta D<C\).
+When \(p=2,\ d\ge2z\), we have \(\Delta\le2\) at twice a prime
+and \(\Delta=1\) at four times a prime.
+
+If \(d=qz\), then \(C\le\Delta\gcd(C,Q_q(z))\), so
+\(D<\gcd(C,Q_q(z))\). In the binary case \(p=2,\ z=2^{i+1}\),
+put \(B=Q_2(2^i)\) and \(G=\gcd(B,Q_q(2^i))\).
+[CrossShared](A211384Track21CrossShared.lean) proves
+\(Q_q(z)=D(Q_q(2^i)/G)\), and \(Q_q(2^i)/G\) shares a nontrivial
+factor with C while being coprime to \(B/G\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7723,6 +7746,7 @@ build_a211384 Track21CrossPrice Track21CrossOdd Track21CrossEven Track21CrossPri
 build_a211384 Track21GcdAligned Track21GcdCorner Track21GcdUniversal Track21GcdBinary
 build_a211384 Track21Grid Track21Narrow
 build_a211384 Track21Interior Track21InteriorRound Track21InteriorSum Track21InteriorCube Track21InteriorStep
+build_a211384 Track21CrossGeneral Track21CrossSmall Track21CrossLoss Track21CrossDyadic Track21CrossShared
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
