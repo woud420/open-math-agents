@@ -4753,6 +4753,45 @@ constructs a cycle of distinct deletion primes with different
 consecutive labels \(r\). These divisibility constraints leave the
 size of the compensating growth open.
 
+### Tracking common factors through repeated powers and cycles
+
+Assume \(d\ge8,\ Q_2(d)=2<Q_2(d-1)\) and use \(U_p,V_p,S_{pq}\)
+from the previous section. Let \(q\) be one prime divisor of \(d\),
+with at least one other prime divisor. Write \(d=q^{e+1}m,\ q\nmid m\).
+If for **every** prime \(p\ne q\) dividing \(d\), either \(k\mid U_p\)
+or \(k\mid V_p\), then
+\[
+ k\ \bigm|\ 4\prod_{i=0}^e\frac{a(q^i m)}{M(q^i m)}.
+\]
+[Track20Peel](A211384Track20Peel.lean) proves the one-factor case.
+[Track20Stack](A211384Track20Stack.lean) treats repetitions. At each
+level, every proper divisor obtained by deleting a prime other than
+\(q\) already contributes to the lcm over the other rows. The same
+argument replaces four by any \(C\) with \(a(2d)\mid C M(d)\).
+
+[Odd20Circuit](A211384Odd20Circuit.lean) chooses the successor of a
+deletion prime by fixing a single cofactor of maximum valuation for
+each label prime. Thus **all** prime labels on the cycle can be taken
+distinct. For each fixed odd prime, [Odd20Core](A211384Odd20Core.lean)
+finds one cofactor whose term retains all powers appearing at doubled
+divisors. On an odd triple, the full power of three occurs in a
+semiprime rounding multiplier. In the earlier \(4,5,6\) configuration
+at \(qr,pr,pq\), if \(Q_2(p),Q_2(r)\) are even, then 18 divides
+both the rounding multiplier at \(pr\) and the defect. Unless
+\(v_2(a(q))>\max(v_2(a(p)),v_2(a(r)))\), 36 divides the defect.
+See [Odd20Parity](A211384Odd20Parity.lean).
+
+Assume additionally that \(Q_2(x)Q_2(y)\le9Q_2(xy)\) for all odd
+\(x,y>1\) with \(xy<d\), the absence of BinaryLoss below \(2d\).
+For \(0<x\le z-16,\ z\le d\), [Odd20Growth](A211384Odd20Growth.lean)
+gives \(2(z-x)^{29}a(x)<3\cdot36840016^{29}a(2z)\).
+The [seed](A211384Odd20Spread.lean) is the certified value at 2302501.
+[Odd20Wide](A211384Odd20Wide.lean) obtains a cycle with every
+label power \(r^i>180\). For odd \(d\), [Odd20Merge](A211384Odd20Merge.lean)
+obtains a cycle with \(r^i>82\) **and** \(r^i\mid S_{pq}\) on every
+edge, keeping the original comparison at \(\lfloor p/2\rfloor d/p\).
+The cycles may differ. These conditions do not yet exclude all cycles.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6462,6 +6501,8 @@ build_a211384 Dyn19Tail Dyn19Single Dyn19Five Dyn19Shifts Offset19Tail Offset19S
 build_a211384 Reflect19Through101
 build_a211384 Bit19Uncovered Bit19Reach Bit19Routes Bit19PairRows Bit19Retained Bit19Largest
 build_a211384 Bit19Hub Bit19Preserve
+build_a211384 Track20Peel Track20Stack Odd20Core Odd20Parity Odd20Spread Odd20Growth Odd20Hub
+build_a211384 Odd20Circuit Odd20Wide Odd20Cover Odd20Merge
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
