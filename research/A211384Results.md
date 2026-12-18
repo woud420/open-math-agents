@@ -5759,6 +5759,35 @@ dividing the odd member of \(l,l+1\) satisfies
 \(sd>2500000\) and \(Q_2(sd)=Q_2(t)\).
 These implications alone do not produce a smaller bad step.
 
+### Excluding all aligned steps through the full larger-prime table
+
+[Track21Exclude](A211384Track21Exclude.lean) proves that **any aligned
+bad step has \(q>5000001,\ p>3333334,\ n>10000003\)**. This holds whether
+or not any earlier quotient decreases. There is no minimality assumption.
+
+Writing \(G=a(q)-a(p)\), one has \(VG=a(p-1)\), \(2\le V<a(p)\).
+[Track21Size](A211384Track21Size.lean) uses the prime increments to obtain
+\[
+ a(n-1)<a(q-1)^2,\qquad a(q-1)<2a(p-1).
+\]
+The first forces \(q-1\ge1165710\) by comparison with \(a(5000000)\).
+If \(q\le5000001\), [Track21Cofactor](A211384Track21Cofactor.lean)
+then forces \(l\le7\). For each upper endpoint \(u\) of the four
+successive ranges for \(q-1\), the lcm of terms at selected divisors
+of \(m\) proves \(a(u)^2<a(m)\).
+
+| \(u\) | \(m\) |
+| ---: | ---: |
+| 2000000 | 8883000 |
+| 2750000 | 13860000 |
+| 3800000 | 18837000 |
+| 5000000 | 30030000 |
+
+In each range \(8q\ge m\) and \(lq=n-1<m\). Hence
+\(8(p-1)\le7(q-1)\), so [Track21Span](A211384Track21Span.lean)
+gives \(2a(p-1)\le a(q-1)\), contradicting the second inequality.
+This extends the exclusion for aligned steps only.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7555,6 +7584,7 @@ build_a211384 Track20Width Track20WidthDivisor Track20WidthStrip Track20WidthRed
 build_a211384 Track20WidthKeep Track20WidthBoth Track20WidthLocal
 build_a211384 Track20WidthSide Track20WidthCut
 build_a211384 Track21Strict Track21Scale
+build_a211384 Track21Size Track21Cofactor Track21Span Track21Exclude
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
