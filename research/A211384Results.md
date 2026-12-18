@@ -6014,6 +6014,27 @@ The index iz+1 cannot be prime if i ≥ p. If iz+1 is a product of two
 primes and one factor v is at least 120000, then the common quotient
 factor G must exceed 2^120, by Q₂(v) < 4G.
 
+### The binary part, constant intervals and simultaneous rises
+
+For an aligned step with no Decrease before n, put k = l+1 and t = q−p.
+If t = sd with s odd supported on primes dividing k, every divisor r ≥ 3
+of the odd member of l,k now satisfies rd > 5000000. For every c dividing
+l, Q_c(i) = Q_c(d) from p−1+d to q−1 inclusive.
+
+For k odd and t = kd, take the member of l,l+2 divisible by four and
+write it as 2^i u with u odd. [CoreFar](A211384Track21CoreFar.lean)
+proves 2^i d > 5000000 and Q₂(2^i d) < Q₂(d) regardless of u.
+
+Under the weaker assumption of no Decrease strictly before lkt, if
+B > 1 and t > l, then for each odd r > 1 with rx = l the rise found at
+q−1 has a counterpart at t. In fact B Q_x(t−1) ≤ Q_x(t) and
+B a(x(t−1)) < a(xt).
+
+Separately, at TopBase 2 q z with z prime and q > z, both doubling
+quotients are multiples of three, so Q₂(q)+3 ≤ Q₂(z). If q > 2z,
+then Q₂(q−1) ≤ Q₂(q). When q = iz+2 = 2r+1 for odd i ≥ 3 and prime r,
+Q₂(r) < min(Q₂(z),3G) as well.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7821,6 +7842,7 @@ build_a211384 Track21CrossGeneral Track21CrossSmall Track21CrossLoss Track21Cros
 build_a211384 Track21InteriorSquare Track21GcdInner Track21GcdOddCore Track21GcdOddMarks Track21GcdOddNext
 build_a211384 Track21Floor Track21FloorBound Track21ThreeScale Track21ThreeBefore Track21FloorPair
 build_a211384 Track21GcdRecover Track21GcdInternal Track21InteriorBinary Track21InteriorDyadic Track21ThreeCost
+build_a211384 Track21CoreFar Track21InteriorPlateau Track21GcdBefore Track21ThreeBinary
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
