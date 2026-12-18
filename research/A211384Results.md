@@ -4550,6 +4550,38 @@ Also \(q-p\equiv6\bmod12\). If \(q\le2p\) then \(p+6\le q\le2p-5\).
   In the exact case with \(p+2\) prime, [Reflect19Lower](A211384Reflect19Lower.lean)
   forces \(9a(t-1)<5a(t)\) somewhere from \(p+3\) through \(p+5\).
 
+### Three quotients at the same prime
+
+Suppose \(n\ge8\) and \(Q_2(n-1)>2=Q_2(n)\). If two distinct prime
+divisors leaving cofactors at least 243 are unavailable, set \(m=n/2\).
+For a prime \(m<t<4m/3\) put \(r=(3t-1)/2\).
+[Bit19Dichotomy](A211384Bit19Dichotomy.lean) shows that all but at most
+80 such primes have each of \(Q_2(t),Q_3(t),Q_2(r)\) unchanged from the
+preceding index. For \(n=128q\) with \(q\) prime,
+[Dyn19Joint](A211384Dyn19Joint.lean) lowers the bound to 50.
+
+For each integer \(k\) with \(10^6 k(\lfloor\log_2 m\rfloor+6)\le3m\),
+there are at least \(k-80\) primes with these equalities and
+\(t\equiv11\bmod32\). Every such prime satisfies the following.
+
+* [Offset19Sieve](A211384Offset19Sieve.lean) gives \(t\equiv11\bmod96\)
+  and \(Q_3(t)\in\{28,32,44,52\}\).
+  By [Offset19Sift](A211384Offset19Sift.lean), the only possible divisors
+  of \((t-1)/2\) up to 100 are \(1,5,23,41,61\). A pair of prime
+  factors at most 100, counted with multiplicity, must be \(5,61\).
+* [Offset19TripleShift](A211384Offset19TripleShift.lean) gives
+  \(\gcd(Q_2(r),Q_3(t))\mid4\). At \(3(t-1)\) the greedy rule takes
+  the first, second or fourth positive multiple of its modulus.
+* For \(n=128q\), [Dyn19Patterns](A211384Dyn19Patterns.lean) and
+  [Dyn19Rough](A211384Dyn19Rough.lean) give two possibilities. Either
+  \(5r>8m\) and \(Q_2\) equals three on \([r,2m)\), or
+  \(Q_2(r)=6,\ Q_3(t)=28\), both increments at \(r,3t\) are four,
+  and **every** divisor of \((t-1)/2\) larger than one is at least 1063.
+
+The separate growth lemmas at 43 modulo 64 and 43 modulo 96 require a
+prime supply in those progressions. No such supply is assumed in the
+counts above.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6246,6 +6278,9 @@ build_a211384 Dyn19AllFit Dyn19AllLink Dyn19AllShift Dyn19AllCover Dyn19AllAdjac
 build_a211384 Dyn19AllStrict Dyn19All AP19Verified
 build_a211384 Reflect19Joint Reflect19Alignments Reflect19Window Reflect19Upper Reflect19Lower
 build_a211384 Reflect19Endpoints
+build_a211384 Dyn19SixtyFour Dyn19NinetySix Dyn19Cut Dyn19Census Offset19Sieve Offset19Sift
+build_a211384 Dyn19Joint Dyn19Patterns Dyn19Rough Offset19Changes Offset19TripleShift
+build_a211384 Bit19Dichotomy
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
