@@ -6355,6 +6355,21 @@ of l+1. Under no decrease before n and t≤2,500,000,
 [InteriorFactorLast](A211384Track21InteriorFactorLast.lean) sharpens
 the remaining prime range to l+1≤2,500,000.
 
+### Every exponent of the larger prime
+
+[TriplePowerFinal](A211384Track21TriplePowerFinal.lean) proves
+**First p q (q^i) with p≤q implies q^i>1,250,000** for every i.
+The binary case uses the divisors of q^(i+1)−1 having odd complementary
+factor. For odd p and q≥87, [TripleTernary](A211384Track21TripleTernary.lean)
+works for arbitrary z when p≤q, with TopBase needed only for p=3.
+For smaller q the bounds on qz leave a finite list of powers.
+The proofs use intermediate products strictly below pqz and bounds
+on the quotients at divisors of the predecessor. The remaining
+power 7^7 at p=q=7 uses a separate comparison with scales 6 and 3.
+
+[TripleWideFive](A211384Track21TripleWideFive.lean) gives the
+stronger bound z>1,298,000 for First 5 q z with q≥39.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8177,6 +8192,7 @@ build_a211384 Track21GcdShared Track21GcdOddPair Track21GcdMulti Track21GcdRidge
 build_a211384 Track21RatioCut Track21RatioNext Track21RatioBracket Track21RatioPair Track21RatioOdd Track21RatioSupport
 build_a211384 Track21TripleLastEdges Track21TripleLast Track21TripleFiveScale Track21InteriorFactorTable Track21InteriorFactorCert Track21InteriorFactorSmall
 build_a211384 Track21GcdReach Track21GcdTop Track21GcdTopExact Track21GcdTopDelete Track21GcdTopSide Track21GcdTopBracket Track21InteriorFactorLast
+build_a211384 Track21TripleEleven Track21TripleFit Track21TripleTernary Track21TripleAllPowers Track21TriplePrimePower Track21TripleOddList Track21TripleSeven Track21TriplePowerFinal Track21TripleWideFive
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
