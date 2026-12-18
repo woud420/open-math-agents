@@ -6167,6 +6167,47 @@ If instead B > 1 with no Decrease strictly before u, then for every
 For \(t=rd,\ 1<r<l,\ d>1\), equality at the endpoints forces the
 constant value \(B Q_r(d)\).
 
+### Aligned steps through width 1250000 for arbitrarily large primes
+
+For every aligned step, [QuadWidth](A211384Track21QuadWidth.lean)
+proves **Decrease n if \(t=q-p\le1250000\)**, extended to 2500000
+for even l. There is no restriction on q. This produces a smaller
+quotient decrease. Turning it into an earlier bad step remains open.
+
+* Under no Decrease before n, [OddBox](A211384Track21OddBox.lean)
+  puts \(2500000<rt<5007974400\) for every proper divisor \(r>1\)
+  of odd l when \(t\le1666666\).
+* [QuadFloor](A211384Track21QuadFloor.lean) uses three verified
+  triplings to give \(2^{1100}<Q_4(x)\) for \(2500000\le x,\ 4x<n\).
+  In contrast \(Q_4(t)\le2^{1100}\) for \(105105\le t\le1250000\).
+  Writing \(l=rs\) with \(r>1,\ s\ge4\) gives \(Q_4(rt)=Q_4(t)\).
+  The remaining composite case \(l=9\) fails the odd square test.
+  The rectangle with \(4\mid l+1\) gives the same contradiction at
+  \(x=lt\). Thus [QuadPrime](A211384Track21QuadPrime.lean) leaves
+  only primes \(l\equiv1\bmod4\).
+* For \(l\ge17\), multiply \(4t\) by \((l+3)/4\) and compare the
+  row \(l-2\) with the row l at \((l+1)t\).
+  Since \((l-2)(l+3)=l(l+1)-6\), [QuadShift](A211384Track21QuadShift.lean)
+  gives \(Q_{l-2}(4t)\le V\). Hence \(a(4(l-2)t)\le2^{1100}a(lt)\).
+  But \(8(l-2)\ge7l\), contradicting the
+  [growth bound at seven halves](A211384Track21QuadAdvance.lean)
+  for \(lt>5000000\). At \(l=13\), use \(4(7t/2)=14t\) instead.
+  At \(l=5\), the rectangle and divisibility give
+  \(Q_3(5t/2)\le Q_3(5t)=Q_3(t)\), excluded by
+  [QuadHalf](A211384Track21QuadHalf.lean).
+* With \(B>1\) and no Decrease strictly before \(u=l(l+1)t\),
+  [GcdFifth](A211384Track21GcdFifth.lean) gives a strict inequality
+  \(Q_r((l+1)d)<Q_r(ld)\) for **every** \(t=rd,\ r,d>1,\ d\le1250000\).
+  These two bases need not divide one another.
+
+For First p q z with \(5\le p\le q,\ q\ge13166\) one now has
+\(625000<z\). In particular [TripleResidue](A211384Track21TripleResidue.lean)
+and [TripleShort](A211384Track21TripleShort.lean) give \(p>1250000\)
+at any First p p p or First p q p with \(5\le p\le q\), and
+\(q>1250000\) for First p q q with \(3005\le p\le q\).
+For example, \(4(q-1)\) or \(4(q+1)\) divides \(q^2-1\) for odd q.
+The comparisons at the predecessor exclude these divisors.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7980,6 +8021,7 @@ build_a211384 Track21GcdFermat Track21GcdSieve Track21InteriorSplit Track21Inter
 build_a211384 Track21GridSquare Track21GcdGap Track21GcdWindow Track21GcdReduce Track21InteriorGeneral Track21InteriorMixed Track21InteriorFull Track21InteriorPower Track21TripleTransfer
 build_a211384 Track21TripleFar Track21TripleFloor Track21TripleDivisor Track21InteriorTwo Track21InteriorTwoFar Track21GridTwice
 build_a211384 Track21UnitTransfer Track21TripleCap Track21TripleProduct Track21GcdAntitone Track21GcdBand Track21InteriorClass Track21InteriorFraction Track21InteriorEvenFar
+build_a211384 Track21TripleBand Track21TriplePair Track21TripleResidue Track21TripleMixed Track21TripleImprove Track21TripleShort Track21OddBox Track21QuadSeed Track21QuadFloor Track21QuadPrime Track21QuadHalf Track21QuadAdvance Track21QuadShift Track21QuadWidth Track21GcdFar Track21GcdFourth Track21GcdFifth
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
