@@ -5967,6 +5967,30 @@ by [GcdOddNext](A211384Track21GcdOddNext.lean). The finite input is
 [the bound](A211384Track21GcdOddMarks.lean) \(2a(i)\le3a(i-1)\)
 at every odd \(3\le i\le5000000\).
 
+### Testing the final quotient at two neighboring indices
+
+At the first product pqz choose z maximal with p fixed. Let d be the
+**first index after z with \(Q_p(d)\le Q_p(qz)\)**, allowing the
+quotient to have fallen and recovered before d.
+[Floor](A211384Track21Floor.lean) proves
+\(a(x)<a(d)-a(d-1)\) whenever \(z\le x,\ px\le d\).
+Every prime factor r of d with r or p odd leaves a cofactor less
+than z, except at \(d=qz,\ r=q\). If \(z=rt,\ 1<r<q\) and p or r is odd,
+[FloorBound](A211384Track21FloorBound.lean) gives \(d\le qt<qz\).
+
+Suppose also z is prime, \(p\le944,\ 2p<q\). Then
+[ThreeScale](A211384Track21ThreeScale.lean) gives
+\(a(pz)a(q)\le a(qz)\), so [ThreeBefore](A211384Track21ThreeBefore.lean)
+gives \(Q_p(qz-1)\le Q_p(qz)\). These two facts hold without maximality.
+
+If \(mt\) equals **either \(qz\) or \(qz-1\)** and \(kz<t\), with
+\(k>0\) and either p odd or m and k both odd, then
+[FloorPair](A211384Track21FloorPair.lean) proves
+\[
+ (Q_p(z)-Q_p(qz))a(t)<Q_p(z)(a(t)-a(kz)).
+\]
+For \(t=kz+1\) it follows that \(a(t)/M(t)<\gcd(Q_p(z),Q_q(z))\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7772,6 +7796,7 @@ build_a211384 Track21Grid Track21Narrow
 build_a211384 Track21Interior Track21InteriorRound Track21InteriorSum Track21InteriorCube Track21InteriorStep
 build_a211384 Track21CrossGeneral Track21CrossSmall Track21CrossLoss Track21CrossDyadic Track21CrossShared
 build_a211384 Track21InteriorSquare Track21GcdInner Track21GcdOddCore Track21GcdOddMarks Track21GcdOddNext
+build_a211384 Track21Floor Track21FloorBound Track21ThreeScale Track21ThreeBefore Track21FloorPair
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
