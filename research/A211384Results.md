@@ -5304,6 +5304,73 @@ and [Odd24Cap](A211384Odd24Cap.lean).
 with \(q\le35489p<35490p\le d-2\) and \(1400Q_p(35490)<Q_p(35489)\).
 These are adjacent falls. Decrease requires a fall along divisibility.
 
+### Excluding prime power increases at a prime-square predecessor
+
+Let \(2d\) be bad and suppose \(2d-1=p^2,\ a(p^2)=r^k\) with
+\(p,r\) prime. Write \(T=a(2d)-a(2d-2),\ L=Q_2(d-1)\). There is no
+minimality assumption in the following results.
+
+* **\(T\) cannot be a prime power.** It is divisible by three.
+  [Direct25Square](A211384Direct25Square.lean) reduces \(T=3^b\) to
+  \(r=2,\ T\in\{3,9\}\). Then \(5\nmid p^2+1\) since \(a(5)=7\)
+  and \(7\nmid2^k+1\). Thus \(120\mid p^2-1\) and
+  \(64\mid a(p^2-1)\), forcing \(T\ge65\) by
+  [Track20NoNine](A211384Track20NoNine.lean).
+* If \(L\) is a prime power then \(L\le a(d-1)\), \(T\ne L\)
+  and **\(d\) is composite** by [Track20DropOnly](A211384Track20DropOnly.lean).
+  Put \(a(p)=r^e,\ k=et+j\) with \(0<j<e\), \(e\) even and \(j\) odd.
+  [Track20FloorPower](A211384Track20FloorPower.lean) uses
+  \(La(d-1)=r^j(W-1)(W+1)\) where \(W=r^{(k-j)/2}\).
+  A prime power dividing the last two factors divides twice one of them.
+  If \(d\) were prime the size bound would force \(T=L\).
+* For \(r=2\), [Track20ExponentsTwo](A211384Track20ExponentsTwo.lean)
+  gives \(j\ge7,\ 126\mid k-j\) since \(1323\mid a(120)\) and two
+  has order 126 modulo 1323.
+
+### An exact period for the previous quotient
+
+For \(g=\gcd(j,e)\), [Track20Period](A211384Track20Period.lean) proves
+\[
+ r^j+1\mid\sum_{i=0}^{t-1}r^{ei}
+ \quad\Longleftrightarrow\quad (j/g)(r^g+1)\mid t.
+\]
+After setting \(R=r^g,\ J=j/g\), divisibility first forces \(J\mid t\).
+In a full block, multiplication by \(e/(2g)\) permutes residues
+modulo \(J\). The sum of the even powers through \(R^{2J-2}\),
+multiplied by \(R+1\), is \(R^J+1\) times a sum congruent to one
+modulo \(R+1\).
+
+Whenever \(v\) is odd and \(r^v+1\mid L\), the same test holds with
+\(v\) replacing \(j\) on the right by [Track20Subperiod](A211384Track20Subperiod.lean).
+In particular \(T=L\) gives
+\[
+ j\mid k,\qquad 2(r^g+1)\mid k/j-1,\qquad (j/g)(r^g+1)\mid k/e.
+\]
+For \(r=2\) this forces composite \(k\), \(6\mid k/j-1\),
+\(2^j\mid a(d-1)\), \(L\ge129\), and \(3j\le k/e\) by
+[Track20ExactTwo](A211384Track20ExactTwo.lean).
+
+Without either square or prime power predecessor hypotheses, suppose
+\(2d\) is the least bad index with \(d\ge26\) composite, \(T=L\)
+and \(L\) prime. [Direct25Prime](A211384Direct25Prime.lean) gives
+\(L=3,\ Q_2(d)=2,\ 3\mid d,\ a(d-1)\equiv7\bmod8\).
+[Direct25Power](A211384Direct25Power.lean) gives a sufficient
+divisibility test for \(T=3\) using any divisor of \(2d-1\).
+
+### Moving a prime out of the base at the first decrease
+
+Use \(p,q,z,G\) as in the least decrease above. For \(z=rt,\ r>1\),
+[Odd25Cube](A211384Odd25Cube.lean) gives
+\[
+ G Q_r(pqt) Q_r(t)\le (G-1) Q_r(pt) Q_r(qt).
+\]
+For prime \(r\), if at least one of \(p,r\) is odd, either
+\(p,r,qt\) is another first decrease or \(GQ_r(t)\le(G-1)Q_r(pt)\).
+Among witnesses at the first product choose one minimizing \(z\).
+Then for every prime \(r>q\) dividing \(z\),
+[Odd25Strength](A211384Odd25Strength.lean) gives
+\(GQ_r(t)Q_q(pt)\le(G-1)Q_r(pt)Q_q(t)\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7053,6 +7120,11 @@ build_a211384 Odd24Core Odd24Bound Odd24Triple Odd24Cap Odd24First Odd24All Odd2
 build_a211384 Direct24Anchor Direct24Scale Direct24Unit Direct24Single Direct24Large
 build_a211384 Direct24Overshoot Direct24Cancel Direct24Pair Track20First Track20Loss Track20Row
 build_a211384 Track20Rise Track20Balance Track20Recover
+build_a211384 Odd25Base Odd25Cube Odd25Transfer Odd25Choice Odd25Side Odd25Family Odd25Strength
+build_a211384 Direct25Prime Direct25Power Direct25Twin Direct25Square Direct25Nine Track20Five
+build_a211384 Track20NoNine Track20Orbit Track20Alternating Track20BlockIff Track20Period
+build_a211384 Track20Subperiod Track20SplitPower Track20CofactorSize Track20FloorPower
+build_a211384 Track20DropOnly Track20Ratio Track20ExponentsTwo Track20ExactTwo
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
