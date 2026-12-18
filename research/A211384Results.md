@@ -5371,6 +5371,53 @@ Then for every prime \(r>q\) dividing \(z\),
 [Odd25Strength](A211384Odd25Strength.lean) gives
 \(GQ_r(t)Q_q(pt)\le(G-1)Q_r(pt)Q_q(t)\).
 
+### Excluding the two-block case at a prime half-index
+
+Suppose \(2d\) is bad, \(2d-1=p^2\), \(a(p^2)=r^k,\ a(p)=r^e\)
+with \(p,r\) prime. **If \(a(d)=a(d-1)+1\), then \(3e<k\).**
+Equivalently \(k\le3e\) forces a composite half-index with a gap
+of at least two by [Track20BlockThree](A211384Track20BlockThree.lean).
+The proof allows arbitrary exponents and does not require minimality.
+
+Write \(H=r^e,\ G=r^{k\bmod e},\ L=Q_2(d-1),\ X=a(d)\).
+By [Track20BlockData](A211384Track20BlockData.lean) there are integers
+\(B\ge3,\ h\ge0\) with
+\[
+ a(d-1)=(H-1)B,\quad L(X-a(d-1))=G+1+hX,\quad
+ LB=G\sum_{i=0}^{\lfloor k/e\rfloor-1}H^i.
+\]
+For a unit gap at \(d\), if \(k\le3e\) then \(k/e\) has integer
+part two, since \(2e<k\) and \(k\) is odd. For \(h=0\) the
+flat quotient test gives \(r+1\mid 2\). For \(h>0\),
+\(LB=G(H+1)\) forces \(hB^2<G\). Reducing modulo \(G\) now gives
+\(G\mid hB^2-hB-B\), whose right hand side lies strictly between
+zero and \(G\) by [Track20ShortBlock](A211384Track20ShortBlock.lean).
+
+### Prime binary exponents restrict every even divisor
+
+Suppose \(n\) is even and bad with \(a(n-1)=2^k\) for prime \(k\).
+The checked value at five million forces \(k\ge2048\).
+Every divisor of \(2^k+1\) coprime to three is one modulo \(2k\),
+and nine does not divide \(2^k+1\). Hence \(Q_m(x)\ge2k+1\)
+and \(Q_m(x)\equiv1\bmod 2k\) whenever \(2\mid x,\ m>1,\ mx\mid n\)
+by [Track20BitQuotient](A211384Track20BitQuotient.lean).
+
+* For every odd prime \(q\mid n\), the same argument gives
+  \(2k\mid a(q)-1,\ 6k\mid a(2q)-3\). Divide the gcd of the two
+  differences by its gcd with \(10!\). The result still contains \(k\).
+  [Track20BitScan](A211384Track20BitScan.lean) checks the resulting
+  test on the greedy table. Thus **all odd prime factors exceed 8001**
+  and \(n/2\) is prime or exceeds \(8001^2\)
+  by [Track20BitRough](A211384Track20BitRough.lean).
+* If \(n=2d,\ n-1=p^2\) with \(d,p\) prime, then
+  \(k\mid a(d-1),\ a(d)<Q_2(d-1)\). Writing \(j=k\bmod e\) for
+  \(a(p)=2^e\), Fermat gives \(k\mid 2^{(j-1)/2}\pm1\)
+  by [Track20PrimeSquareOrder](A211384Track20PrimeSquareOrder.lean).
+  Since \(126\mid k-j\), the short factorizations in
+  [Track20BitParts](A211384Track20BitParts.lean) force **\(j\ge67\)**,
+  so \(a(2d)-a(2d-2)\ge2^{67}+1\)
+  by [Track20BitJump](A211384Track20BitJump.lean).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7125,6 +7172,9 @@ build_a211384 Direct25Prime Direct25Power Direct25Twin Direct25Square Direct25Ni
 build_a211384 Track20NoNine Track20Orbit Track20Alternating Track20BlockIff Track20Period
 build_a211384 Track20Subperiod Track20SplitPower Track20CofactorSize Track20FloorPower
 build_a211384 Track20DropOnly Track20Ratio Track20ExponentsTwo Track20ExactTwo
+build_a211384 Track20Fermat Track20PrimeOrder Track20PrimeSquareOrder Track20BitFloor
+build_a211384 Track20BitParts Track20BitJump Track20BitQuotient Track20BitPair Track20BitScan
+build_a211384 Track20BitRough Track20ShortBlock Track20BlockData Track20BlockThree
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
