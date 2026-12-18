@@ -6370,6 +6370,30 @@ power 7^7 at p=q=7 uses a separate comparison with scales 6 and 3.
 [TripleWideFive](A211384Track21TripleWideFive.lean) gives the
 stronger bound z>1,298,000 for First 5 q z with q≥39.
 
+### Odd jumps at a repeated prime
+
+Suppose d=x²y with x,y odd primes, d<N, no Decrease before N and
+2a(d−1)<a(d). [RatioSquareFar](A211384Track21RatioSquareFar.lean)
+proves **x>1,250,000 and yx>5,000,000**. In addition
+2(x−1)a(x)<x·a(x+1), and x+1 is neither a prime power nor a
+product of two primes. In particular a(x+1) equals its modulus or
+twice its modulus.
+
+Indeed a(d)=M(d) and both quotients at x are unchanged by the
+other prime. For each divisor u>1 of x²−1, the jump at d and the
+greedy bound at x² imply Q_y(u)<Q_y(x). Using u=x+1 gives the
+successor test. If yx>5,000,000, take 4(x−1) or 4(x+1), whichever
+divides x²−1, and use the growth bound at seven halves. The other
+case uses both the verified table and the strict comparison of
+[RatioSquareInner](A211384Track21RatioSquareInner.lean) at an
+intermediate product below d. This comparison works even for equal
+quotients at d.
+
+Consequently First p q z with z=x²y odd, 2H≤G and both narrow
+bounds implies Bad z and Earlier(pqz) if x≤1,250,000 or xy≤5,000,000,
+in particular for z≤6,250,000,000,000. The interior and loss
+hypotheses are essential to this deduction as presently proved.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8193,6 +8217,7 @@ build_a211384 Track21RatioCut Track21RatioNext Track21RatioBracket Track21RatioP
 build_a211384 Track21TripleLastEdges Track21TripleLast Track21TripleFiveScale Track21InteriorFactorTable Track21InteriorFactorCert Track21InteriorFactorSmall
 build_a211384 Track21GcdReach Track21GcdTop Track21GcdTopExact Track21GcdTopDelete Track21GcdTopSide Track21GcdTopBracket Track21InteriorFactorLast
 build_a211384 Track21TripleEleven Track21TripleFit Track21TripleTernary Track21TripleAllPowers Track21TriplePrimePower Track21TripleOddList Track21TripleSeven Track21TriplePowerFinal Track21TripleWideFive
+build_a211384 Track21RatioPower Track21RatioSquare Track21RatioSquareLower Track21RatioSquareEnd Track21RatioSquareOuter Track21RatioSquareInner Track21RatioSquareFar
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
