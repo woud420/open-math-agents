@@ -6138,6 +6138,35 @@ Q₄(x) > 2^3568 at x ≥ 3565247400 with no Decrease before 4x.
 For odd prime z and pz dividing q−1, every mt = qz−1 with t > 1 and
 p or m odd gives Q_p(t) < Q_p(z) by coprimality at q.
 
+### One interior block and a restriction independent of the larger prime
+
+At a first decrease, let \(G=\gcd(Q_p(z),Q_q(z))\). If \(x=mt+1\le qz\)
+is a unit step, \(t>1\), p or m is odd and
+\(Q_p(x)\le Q_p(qz)<Q_p(z)\le Q_p(t)\), then \(a(x)<G\).
+[UnitTransfer](A211384Track21UnitTransfer.lean) applies this at x=q.
+For maximal z, if z is composite, \(26\le z<q,\ m(z-1)=q-1\),
+p or z is odd, p or m is odd, and either \(G\le a(q)\) or \(pz\le q\),
+then the interior test \(I+e\,a(z-1)<2A\) at p alone forces Bad z.
+There is also a version at \(m(z-1)=qz-1\) using the gcd with the pitch.
+[TripleProduct](A211384Track21TripleProduct.lean) extends the
+predecessor test for prime z to \(p\le833317,\ 3p\le q\).
+
+In the aligned case with no Decrease before n, **even l forces
+\(q-p>2500000\)**, with no upper bound on q.
+[InteriorClass](A211384Track21InteriorClass.lean) reduces a smaller
+gap to \(l=2^j\) with j even. Thus \(2l+1\) is divisible by three.
+Write \(q-p=6d\). The midpoint of \([p-1,q-1]\) is an odd multiple
+of \(9d\). Therefore \(Q_2(9d)\le Q_2(6d)\), contradicting a
+[51-interval certificate](A211384Track21InteriorFraction.lean)
+by [InteriorEvenFar](A211384Track21InteriorEvenFar.lean).
+
+If instead B > 1 with no Decrease strictly before u, then for every
+\(0<r<l\) and \(lt\le rx\le(l+1)t\), one has
+\(Q_r(x)=\lfloor a((l+1)t)/a(x)\rfloor\) by
+[GcdBand](A211384Track21GcdBand.lean). The entire row is nonincreasing.
+For \(t=rd,\ 1<r<l,\ d>1\), equality at the endpoints forces the
+constant value \(B Q_r(d)\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7950,6 +7979,7 @@ build_a211384 Track21GcdPure Track21InteriorOddPart Track21InteriorLast Track21P
 build_a211384 Track21GcdFermat Track21GcdSieve Track21InteriorSplit Track21InteriorChain Track21ThreeCube Track21ThreeCubeGap Track21ThreeCubeStrong Track21ThreeCubeChain Track21ThreeCubeResidue
 build_a211384 Track21GridSquare Track21GcdGap Track21GcdWindow Track21GcdReduce Track21InteriorGeneral Track21InteriorMixed Track21InteriorFull Track21InteriorPower Track21TripleTransfer
 build_a211384 Track21TripleFar Track21TripleFloor Track21TripleDivisor Track21InteriorTwo Track21InteriorTwoFar Track21GridTwice
+build_a211384 Track21UnitTransfer Track21TripleCap Track21TripleProduct Track21GcdAntitone Track21GcdBand Track21InteriorClass Track21InteriorFraction Track21InteriorEvenFar
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
