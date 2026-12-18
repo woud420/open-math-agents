@@ -6063,6 +6063,31 @@ If any divisor x > 1 of pz−1 has Q_p(x) ≥ U, then U−W < K and K does
 not divide W. In the pure cube case z = p, every such divisor satisfies
 Q_p(x) ≤ W, including p−1 and p+1.
 
+### The last doubling, binary exponents and prime cubes
+
+For t = (l+1)d with l even and no Decrease before n,
+[InteriorSplit](A211384Track21InteriorSplit.lean) gives
+Q_c(d) Q_x(d) = V for every cx = l, even when both factors are even.
+For l > 2, [InteriorChain](A211384Track21InteriorChain.lean) gives
+Q₂(cd) = Q₂(d) for every 2c dividing l, before the strict fall at ld.
+
+Independently, every aligned step with l = 2^i and i > 0 has
+i in {1,2,4,8,16} or i ≥ 28 with 4 dividing i. In the latter case
+16 dividing i forces 32 dividing i. The [sieve](A211384Track21GcdSieve.lean)
+excludes the odd multiples of 29 exponents in this range using the
+coprimality of a(l) and a(l+1).
+
+At First p p p put T = Q_p(p−1), W = Q_p(p²−1), U = Q_p(p) and
+P = Q_{p+1}(p−1). Then T ≤ W ≤ Q_p(p²) < U and T divides (W−T)(P−T).
+[ThreeCubeStrong](A211384Track21ThreeCubeStrong.lean) shows that
+U−T ≤ 2^120 forces W = T and, for every k dividing p+1,
+
+    Q_p(k(p−1)) = T,     Q_k(p(p−1)) = Q_k(p−1).
+
+For p ≤ 1250001 that would require p ≡ 1 modulo 12. The general estimate
+used here is Q₃(x) > 2^2378 for x ≥ 5007974400 with no Decrease before 3x,
+by comparing nine doublings with a certified multiple of 4890600.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7872,6 +7897,7 @@ build_a211384 Track21Floor Track21FloorBound Track21ThreeScale Track21ThreeBefor
 build_a211384 Track21GcdRecover Track21GcdInternal Track21InteriorBinary Track21InteriorDyadic Track21ThreeCost
 build_a211384 Track21CoreFar Track21InteriorPlateau Track21GcdBefore Track21ThreeBinary
 build_a211384 Track21GcdPure Track21InteriorOddPart Track21InteriorLast Track21PrimePrior Track21ThreeRepeat
+build_a211384 Track21GcdFermat Track21GcdSieve Track21InteriorSplit Track21InteriorChain Track21ThreeCube Track21ThreeCubeGap Track21ThreeCubeStrong Track21ThreeCubeChain Track21ThreeCubeResidue
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
