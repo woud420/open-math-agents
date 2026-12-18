@@ -6281,6 +6281,21 @@ z=q²≤1,250,000 either p=2 with q in {641,857,929,1097}, or
 p=5 and q>1000. The binary argument uses divisors of q³−1 with
 odd complementary factor. In all cases z=q² implies q≥641.
 
+### Divisors on both sides of the aligned grid
+
+When B>1 and there is no earlier decrease strictly before l(l+1)t,
+write l+1=rs, with r,s>1. If r divides t, every pair of primes
+i dividing r and j dividing s gives a first decrease at l(l+1)t.
+For z=l(l+1)t/(ij) the ratio Q_i(z)/Q_i(jz) is at least B.
+For any l+1=rm with 1<r≤t one also has B·a(l(mt−1))<a(lmt).
+In the band (2m−1)t≤r−2≤2mt an odd jump above five million
+is required at mt+1, with B·a(mt)<a(mt+1)=M(mt+1).
+
+Under no decrease before n, for t≤2,500,000 every factorization
+l=rs with r≤s has r≤20. [InteriorHalvingPower](A211384Track21InteriorHalvingPower.lean)
+iterates a comparison at odd integers just above half the scale
+to bound a constant row Q_r(t) by powers of Q₂(t).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8099,6 +8114,7 @@ build_a211384 Track21TripleSandwich Track21TripleCover Track21TripleSupport Trac
 build_a211384 Track21GcdBetween Track21GcdEndpoint Track21GcdInside Track21GcdBreadth Track21GcdShift Track21InteriorWide Track21InteriorWideUpper Track21InteriorWideEdge Track21InteriorWideBound Track21InteriorThreeCap Track21InteriorThreeFlat Track21InteriorThreeMod
 build_a211384 Track21Ratio Track21RatioSide Track21RatioThree Track21RatioTwice Track21RatioModuli Track21RatioSkip Track21RatioCrossed
 build_a211384 Track21TripleBoost Track21TripleBoostFloor Track21TripleThreeLong Track21TripleFourScale Track21TripleFourFloor Track21TripleSmallPrimes Track21TripleOffset Track21TripleOffsetList Track21TripleOffsetFour Track21TripleSquare
+build_a211384 Track21GcdShared Track21GcdOddPair Track21GcdMulti Track21GcdRidge Track21GcdTwin Track21InteriorHalving Track21InteriorHalvingPower Track21InteriorHalvingTable Track21InteriorHalvingBound
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
