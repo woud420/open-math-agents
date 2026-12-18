@@ -6225,6 +6225,24 @@ the stated factorization and parity conditions, and Q_p(t)≤Q_p(qz)
 when p≤q. For z=q and p≤q the checked comparison intervals now
 give q>1,250,000, including p=2.
 
+### Reduced widths and the odd cofactor
+
+Put t=q−p. In the B>1 grid, assume no decrease strictly before
+l(l+1)t and t=rd with r,d>1. If Q_r(ld)≤Q_r((l+1)d), the reduced
+width d exceeds 2,500,000 when r≥4 or when l=2 and r is odd.
+For every c dividing l the quotient Q_c(sd) equals Q_c(d) at all
+odd proper divisors s of r. Also Q_c(x)≤Q_c(d) for 1<x with
+2x+2d≤t. If r is even and exceeds l+1, or r>2(l+1), the reduction
+gives an ExactWidth at d.
+
+Under the stronger assumption of no decrease before the aligned
+index n, t and l+1 have no common odd divisor above one for
+t≤5,000,000. For t≤2,500,000 we have 1,250,000<t≤2,499,998,
+l odd with l≤2,857,145, and either (l mod 3,t mod 6)=(1,0) or
+(2,2). In particular n<40,000,100,000,000,000,000 in that range.
+The factor three in l is eliminated by a comparison of Q₃(t)
+with the square of Q₂(t).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8040,6 +8058,7 @@ build_a211384 Track21TripleFar Track21TripleFloor Track21TripleDivisor Track21In
 build_a211384 Track21UnitTransfer Track21TripleCap Track21TripleProduct Track21GcdAntitone Track21GcdBand Track21InteriorClass Track21InteriorFraction Track21InteriorEvenFar
 build_a211384 Track21TripleBand Track21TriplePair Track21TripleResidue Track21TripleMixed Track21TripleImprove Track21TripleShort Track21OddBox Track21QuadSeed Track21QuadFloor Track21QuadPrime Track21QuadHalf Track21QuadAdvance Track21QuadShift Track21QuadWidth Track21GcdFar Track21GcdFourth Track21GcdFifth
 build_a211384 Track21TripleSandwich Track21TripleCover Track21TripleSupport Track21TripleOrigin Track21TripleLarge Track21TripleDilation Track21TriplePower Track21TripleAdvance Track21TripleRepeated Track21TripleShift
+build_a211384 Track21GcdBetween Track21GcdEndpoint Track21GcdInside Track21GcdBreadth Track21GcdShift Track21InteriorWide Track21InteriorWideUpper Track21InteriorWideEdge Track21InteriorWideBound Track21InteriorThreeCap Track21InteriorThreeFlat Track21InteriorThreeMod
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
