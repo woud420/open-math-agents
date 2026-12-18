@@ -5873,6 +5873,29 @@ In particular if \(B>1\) every pair witnesses a first decrease.
 This last comparison involves two even multipliers, outside the
 definition of Decrease. For odd l it follows that \(B=1\).
 
+### Descent from the terms before the last rounding
+
+At the first decrease with product pqz, suppose z is composite and
+\(z\ge26\). For each \(r=p,q\) put
+\[
+ K=M(rz)/a(z),\quad P=Q_r(z-1),\quad e=P\bmod K,\quad
+ A=P-e,\quad I=a(rz-1)-a(r(z-1)).
+\]
+[Grid](A211384Track21Grid.lean) proves that a rise \(P<Q_r(z)\)
+forces \(A(a(z)-a(z-1))\le I+e\,a(z-1)\). Indeed both A and
+\(Q_r(z)\) are multiples of K. The greedy rule puts \(A a(z)\)
+at or below the term immediately before the last rounding.
+
+[Narrow](A211384Track21Narrow.lean) gives **Bad z** and hence a
+strictly smaller counterexample under either of these tests.
+
+* \(\gcd(Q_p(z),Q_q(z))\le a(z)/M(z)\) and
+  \(I+e\,a(z-1)<2A\) for each r.
+* \(a(pz)-a(p(z-1))\le (Q_p(z)-Q_p(qz))a(z)\)
+  and \(I+e\,a(z-1)<2A\) for r=q.
+
+The upper bounds on I remain hypotheses. They leave the final greedy jump unrestricted.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7674,6 +7697,7 @@ build_a211384 Track21GcdCore Track21GcdJoint Track21GcdRow Track21GcdLocal Track
 build_a211384 Track21Compare Track21Range2 Track21Range3 Track21Range5 Track21Range7 Track21Far
 build_a211384 Track21CrossPrice Track21CrossOdd Track21CrossEven Track21CrossPrime Track21CrossTwin
 build_a211384 Track21GcdAligned Track21GcdCorner Track21GcdUniversal Track21GcdBinary
+build_a211384 Track21Grid Track21Narrow
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
