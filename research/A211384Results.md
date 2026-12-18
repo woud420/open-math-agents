@@ -4792,6 +4792,41 @@ obtains a cycle with \(r^i>82\) **and** \(r^i\mid S_{pq}\) on every
 edge, keeping the original comparison at \(\lfloor p/2\rfloor d/p\).
 The cycles may differ. These conditions do not yet exclude all cycles.
 
+### Locating the decreases for consecutive quotients
+
+Take a bad \(n=(l+1)p,\ n-1=lq\) with odd primes \(p<q\) and
+\(Q_{l+1}(p)=V+1,\ Q_l(q)=V\). Write \(t=q-p\).
+[Aligned20Grid](A211384Aligned20Grid.lean) gives an integer \(B>0\)
+with \(a(q)-a(p)=B a(t)\). Then
+\[
+ Q_l(t)=BV,\quad Q_{l+1}(t)=B(V+1),\quad
+ Q_l((l+1)t)=V,\quad Q_{l+1}(lt)=V+1.
+\]
+For \(L,K,T>0\), call a comparison local to \(L,K,T\) if it compares
+\(Q_r(z)\) with \(Q_r(sz)\), where \(z=Txy\), \(rx\mid L,\ sy\mid K\)
+and \(r,s\) are primes. If no such comparison for \(l,l+1,t\)
+strictly decreases, [Aligned20Rectangle](A211384Aligned20Rectangle.lean)
+gives equality for **all** of them, including composite scales.
+[Aligned20Binary](A211384Aligned20Binary.lean) then gives an odd prime
+\(s\) and \(z\) divisible by \(t\) with \(2sz=n-l-1\),
+\(Q_2(sz)=Q_2(z)\) and \(Q_2(st)=Q_2(t)\).
+
+[Aligned20Localized](A211384Aligned20Localized.lean) proves that when
+\(l=r^2\) and either \(l\) is odd or \(5\mid l+1\), there is a strict
+decrease local to \(r,r,T\) for \(T=t,rt\) or \(q-1\). Indeed otherwise
+\(V\) is a square, impossible modulo three or seven respectively.
+For general \(l\), [Aligned20Internal](A211384Aligned20Internal.lean)
+considers only prime pairs dividing \(l\), with base a multiple of \(t\)
+and the full product dividing \(l^2t\) or \(l(l+1)t\). In the absence
+of such a decrease, every factorization \(l=rs\) satisfies
+\[
+ Q_r(t)=Q_r(p-1)=Q_r(q-1),\qquad V=Q_r(t)Q_s(t)=Q_l(t).
+\]
+This forces \(B=1\). If there is no Decrease below \(n\) at all,
+[Aligned20Cap](A211384Aligned20Cap.lean) gives \(t\ge6000\) and
+\(Q_2(t)\ge2^{36}\). Here Decrease requires at least one odd prime
+and a base greater than one.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6503,6 +6538,9 @@ build_a211384 Bit19Uncovered Bit19Reach Bit19Routes Bit19PairRows Bit19Retained 
 build_a211384 Bit19Hub Bit19Preserve
 build_a211384 Track20Peel Track20Stack Odd20Core Odd20Parity Odd20Spread Odd20Growth Odd20Hub
 build_a211384 Odd20Circuit Odd20Wide Odd20Cover Odd20Merge
+build_a211384 Aligned20Grid Aligned20Even Aligned20Flat Aligned20Cap Aligned20Cross
+build_a211384 Aligned20Rectangle Aligned20Binary Aligned20Factors Aligned20Square
+build_a211384 Aligned20Residue Aligned20Localized Aligned20Internal
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
