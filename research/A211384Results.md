@@ -5691,6 +5691,36 @@ When \(U=SV\), parity makes \(\sigma AVc(m-Vc^2)-m^2\) nonzero.
 This yields \(W<R^2V\), and a second congruence controls \(V\).
 The resulting bound is \(W^3<R^7G\).
 
+### Removing factors from an aligned prime gap
+
+Let \(n=(l+1)p,\ n-1=lq\) be an aligned bad step, with \(p<q\)
+odd primes and \(Q_{l+1}(p)=V+1,\ Q_l(q)=V\). Write \(t=q-p\).
+Suppose there is no earlier Decrease. For every \(t=ud\), with
+\(u\) odd and **every prime factor of \(u\) dividing \(l+1\)**,
+[Track20WidthKeep](A211384Track20WidthKeep.lean) proves
+\[
+ d\ge105105,\quad 2^{122}\le Q_2(d)=Q_2(t)\le V,\quad
+ Q_l(d)=Q_l((l+1)d)=V,\qquad Q_{l+1}(d)=V+1.
+\]
+In fact \(Q_r(d)=Q_r(t)\) for every \(r\mid l\) or \(r\mid l+1\).
+Thus \(a(ld)+a(d)=a((l+1)d)\) even after removing **all**
+multiplicities of the specified odd primes. The case \(u=1\)
+improves the original lower bound on \(t\) from 6000 to 105105.
+
+For a single deletion \(t=rd,\ r\mid l+1\) odd,
+[Track20WidthStrip](A211384Track20WidthStrip.lean) uses
+\[
+ Q_r(ld)\le Q_r(lrd)=Q_r(rd)\le Q_r((l+1)d).
+\]
+The two consecutive quotients at \(rd\) force equality and the
+same quotients at \(d\). The third equality, at \((l+1)d\),
+then follows by monotonicity along multiples, allowing iteration.
+When instead \(r\mid l\) is odd, [Track20WidthBoth](A211384Track20WidthBoth.lean)
+gives \(Q_r(ld)=Q_r(rd)\). Either the two consecutive quotients
+persist or \(Q_r((l+1)d)<Q_r(rd)\).
+At the original width, [Track20WidthDivisor](A211384Track20WidthDivisor.lean)
+also bounds the common factors of interior terms and the two endpoints.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7483,6 +7513,8 @@ build_a211384 Track20EighthLeftSplit Track20EighthLeftEnd Track20EighthBound Tra
 build_a211384 Track20EighthSmall Track20EighthLarge Track20EighthExponent Track20CubicRightSize
 build_a211384 Track20CubicRight Track20CubicParity Track20CubicLeft Track20CubicBound
 build_a211384 Track20CubicSmall Track20CubicLarge Track20CubicExponent
+build_a211384 Track20Width Track20WidthDivisor Track20WidthStrip Track20WidthReduce
+build_a211384 Track20WidthKeep Track20WidthBoth Track20WidthLocal
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
