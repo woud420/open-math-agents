@@ -5991,6 +5991,29 @@ If \(mt\) equals **either \(qz\) or \(qz-1\)** and \(kz<t\), with
 \]
 For \(t=kz+1\) it follows that \(a(t)/M(t)<\gcd(Q_p(z),Q_q(z))\).
 
+### Simultaneous falls at aligned steps and one-step costs
+
+Write t = q−p, k = l+1 and u = lkt. With the aligned grid multiplier B
+and no Decrease strictly before u, every odd r > 1 with rx = l gives
+
+    B Q_x(q−2) ≤ Q_x(t) ≤ Q_x(q−1),    B a(x(q−2)) < a(x(q−1)).
+
+If r, s are primes, r odd and rsy = l, put z = y(q−1). Then
+B Q_r(sz) ≤ Q_r(z), giving a First witness at u whenever B > 1.
+
+With no Decrease before n itself, k odd and t = kd, the two adjacent
+rows at ld and kd force Q_{k+1}(ld) = V+2 and
+Q_{k²−1}(d) = V(V+2). Of l and l+2 the member y divisible by four
+has Q₂(yd) < Q₂(d). Some doubling along d, 2d, 4d, ... up to the
+binary part of y times d must decrease. A pure doubling pair is
+excluded by the definition of Decrease, so this case remains open.
+
+For First p q z with z prime, p ≤ 944 and 2p < q, suppose
+m(iz+1) = qz−1 with i positive, and either p odd or both m and i odd.
+The index iz+1 cannot be prime if i ≥ p. If iz+1 is a product of two
+primes and one factor v is at least 120000, then the common quotient
+factor G must exceed 2^120, by Q₂(v) < 4G.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7797,6 +7820,7 @@ build_a211384 Track21Interior Track21InteriorRound Track21InteriorSum Track21Int
 build_a211384 Track21CrossGeneral Track21CrossSmall Track21CrossLoss Track21CrossDyadic Track21CrossShared
 build_a211384 Track21InteriorSquare Track21GcdInner Track21GcdOddCore Track21GcdOddMarks Track21GcdOddNext
 build_a211384 Track21Floor Track21FloorBound Track21ThreeScale Track21ThreeBefore Track21FloorPair
+build_a211384 Track21GcdRecover Track21GcdInternal Track21InteriorBinary Track21InteriorDyadic Track21ThreeCost
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
