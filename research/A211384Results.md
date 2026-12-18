@@ -5788,6 +5788,32 @@ In each range \(8q\ge m\) and \(lq=n-1<m\). Hence
 gives \(2a(p-1)\le a(q-1)\), contradicting the second inequality.
 This extends the exclusion for aligned steps only.
 
+### Exact common factors at the first quotient decrease
+
+For primes \(p,q\), let \(L_z=\operatorname{lcm}(a(pz),a(qz))\),
+\(G_z=\gcd(Q_p(z),Q_q(z))\), \(H_z=\gcd(Q_p(qz),Q_q(pz))\),
+and \(D(x,y)=x/\gcd(x,y)\). Write
+\[
+ C_z=\operatorname{lcm}_{t\mid z,\ t<z} D(a(pqt),L_z),\qquad R_z=a(pqz)/M(pqz).
+\]
+[Track21GcdCore](A211384Track21GcdCore.lean) and
+[Track21GcdJoint](A211384Track21GcdJoint.lean) prove
+\(M(pqz)=L_z C_z\) and \(Q_p(qz)<Q_p(z)\iff C_z R_z<G_z\)
+for every \(z>0\), including repeated primes. In fact \(H_z=C_z R_z\).
+
+At a first decrease, every earlier \(0<t<z\) has \(G_t\le H_t\).
+For \(z=rt,\ r>1\), put \(A=a(pt), B=a(qt)\),
+\(g=\gcd(Q_r(pt),Q_q(pt))\), \(h=\gcd(Q_r(qt),Q_p(qt))\) and
+\[
+ S_r=\operatorname{lcm}\big(D(g,D(B,A)),D(h,D(A,B))\big).
+\]
+[Track21GcdExact](A211384Track21GcdExact.lean) proves that
+\(S_r\mid H_t\), \(H_t/S_r\mid C_z\), and **all these ratios
+together have lcm exactly \(C_z\)**. The key identity is
+\(\gcd(a(pqt),L_z)=\operatorname{lcm}(gA,hB)=L_t S_r\).
+Thus every deletion satisfies \(G_t\le H_t<S_r G_z\).
+This still allows \(G_z\) to be large.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7585,6 +7611,7 @@ build_a211384 Track20WidthKeep Track20WidthBoth Track20WidthLocal
 build_a211384 Track20WidthSide Track20WidthCut
 build_a211384 Track21Strict Track21Scale
 build_a211384 Track21Size Track21Cofactor Track21Span Track21Exclude
+build_a211384 Track21GcdCore Track21GcdJoint Track21GcdRow Track21GcdLocal Track21GcdBound Track21GcdReduction Track21GcdExact
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
