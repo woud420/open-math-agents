@@ -6337,6 +6337,24 @@ multiplications of a(xz)a(yz)≤a(xyz)a(z) and the flat quotient
 equalities. The case of an odd prime l is still possible under
 these tests.
 
+### A small prime divisor of a maximal base
+
+For TopBase p q (rx) with prime r<q, x>1 and p or r odd,
+Q_p(x)≤Q_p(qx)≤Q_p(qrx). If the only prime factors of rx are
+among p and r, then K=M(prx)/a(rx) divides Q_p(x).
+Suppose 2H≤G, rx≥26, narrow q (rx), and three times the interior
+increase from p(rx−1) to prx−1 is at most a(p(rx−1)).
+[GcdTopSide](A211384Track21GcdTopSide.lean) gives descent to rx
+unless 2H=G and K=Q_p(x)=Q_p(qx)=Q_p(qrx).
+Under both narrow bounds, failure to descend additionally implies
+gcd(Q_p(x),Q_r(x))=1 and Q_r(px)=2Q_r(x).
+
+In the B>1 aligned grid with no decrease strictly before l(l+1)t,
+the remainder t mod r is never one for r a nontrivial proper divisor
+of l+1. Under no decrease before n and t≤2,500,000,
+[InteriorFactorLast](A211384Track21InteriorFactorLast.lean) sharpens
+the remaining prime range to l+1≤2,500,000.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8158,6 +8176,7 @@ build_a211384 Track21TripleBoost Track21TripleBoostFloor Track21TripleThreeLong 
 build_a211384 Track21GcdShared Track21GcdOddPair Track21GcdMulti Track21GcdRidge Track21GcdTwin Track21InteriorHalving Track21InteriorHalvingPower Track21InteriorHalvingTable Track21InteriorHalvingBound
 build_a211384 Track21RatioCut Track21RatioNext Track21RatioBracket Track21RatioPair Track21RatioOdd Track21RatioSupport
 build_a211384 Track21TripleLastEdges Track21TripleLast Track21TripleFiveScale Track21InteriorFactorTable Track21InteriorFactorCert Track21InteriorFactorSmall
+build_a211384 Track21GcdReach Track21GcdTop Track21GcdTopExact Track21GcdTopDelete Track21GcdTopSide Track21GcdTopBracket Track21InteriorFactorLast
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
