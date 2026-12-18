@@ -5011,6 +5011,54 @@ and there is a positive integer \(w\) with
 \]
 It remains to force a suitable interval or exclude its exceptional parameters.
 
+### Determining an exact interval from earlier terms
+
+Let \(2d\) be bad, \(d\ge3,\ X=a(d), A=a(2d-2), J=M(2d-1)\),
+\(K=Q_2(d)\) and \(T=a(2d)-A\). For positive \(c\), \(0\le m\le X\)
+with \(c(J+1)<X,\ cAm\le X(X-m)\),
+[Direct22Normalize](A211384Direct22Normalize.lean) gives
+\[
+ T=Km\ \iff\ X-m\mid cA.
+\]
+In this case \(X-m\mid A\). Taking \(m=X-a(d-1)\) makes the
+divisibility automatic. With \(c=1\) the second size condition is
+\(Q_2(d-1)m\le X\), and [Direct22Earlier](A211384Direct22Earlier.lean)
+gives \(K=Q_2(d-1)\). If \(d\ge26\) is composite and
+\(J+1<2Q_2(d-1)\) as well, this proves descent to \(d\).
+[Direct22Power](A211384Direct22Power.lean) supplies \(J+1<X\)
+for \(d\ge10\) when \(2d-1\) is a prime power.
+
+### Gaps inside a block with exact increase
+
+Let \(k=rt,\ d\ge2,\ K=Q_k(d)\), and suppose
+\(a(kd)=a(k(d-1))+K,\ 0<k,\ K\le a(d-1)\).
+[Track20Shared](A211384Track20Shared.lean) gives
+\(\gcd(a(kd),a(k(d-1)))=K\). For **every** such factorization
+write \(F=Q_r(td), S=Q_t(d), R=Q_r(t(d-1)), H=a(t(d-1))\).
+Then \(U=a(td)-H\ge S\). By [Track20Transmit](A211384Track20Transmit.lean),
+either \(F=R,\ U=S,\ a(t)\mid S\), or
+\(F<R,\ FU\ge H+K,\ U\ge S+H/\gcd(H,F)\).
+
+If \(a(d)=a(d-1)+1\), put \(A=Q_t(d-1)\), so \(K=RA\).
+At every \(t(d-1)<i<td\), put \(D=a(i)-H\).
+[Track20Gap](A211384Track20Gap.lean) and [Track20Step](A211384Track20Step.lean)
+show that either \(D>A^2\) or \(D<A\). In the latter case \(Q_r\)
+is constant through \(i\) from the left endpoint and
+\(a(kd)-a(ri)=R(A-D)\). In particular when \(t=2\) and \(2d-1\)
+is prime, this last difference at \(i=2d-1\) is at least \(K/2\).
+
+For \(d\ge26,\ r,t\ge2\), also assume \(a(kd)-a(r(td-1))=F\)
+and that \(td\) is not bad. Then [Track20Second](A211384Track20Second.lean)
+and [Track20Interior](A211384Track20Interior.lean) give
+\[
+ F<P=Q_r(td-1)<R,\quad \gcd(P,R)\mid F,\quad
+ A^2+A\le a(td-1)-H .
+\]
+Thus [Track20Double](A211384Track20Double.lean) excludes the nested
+equalities at \(t=2\) when \(2d-1\) is prime. In this case the two
+consecutive unit steps ending at \(2d\) are already impossible modulo
+three. These results do not assume the large index is bad.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6737,6 +6785,9 @@ build_a211384 Aligned21Lift Aligned21Prefix Aligned21Reverse Aligned21Costs Alig
 build_a211384 Aligned21Prime Aligned21Round Aligned21Binary Aligned21Descent Aligned21Congruence
 build_a211384 Aligned21Test Track20Barrier Track20Replace Track20Reverse Track20Decide
 build_a211384 Track20Integral Track20Weight Track20Sharp
+build_a211384 Direct22Divisor Direct22Normalize Direct22Earlier Direct22Power Track20Shared
+build_a211384 Track20Cascade Track20Transmit Track20Nested Track20Second Track20Interior
+build_a211384 Track20Double Track20Gap Track20Step
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
