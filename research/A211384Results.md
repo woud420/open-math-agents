@@ -6419,6 +6419,34 @@ other quotient must rise.
 If k ≥ 2, kH ≤ (k−1)G, k M(pz) ≤ a(pz) and only the p interior
 is narrow, then Q_q(z−1) A < Q_q(z) (A+2).
 
+### Testing earlier composite steps using both rounded quotients
+
+For d dividing a(i), put C = 1 + d − ((a(i−1)+1) mod d).
+This is the least possible nonunit increase compatible with d.
+If i ≥ 26 is composite, i ≤ z and Bad i fails, then
+
+    a(z) ≥ B = a(i−1) + C + (z−i).
+
+The earlier interior test can use C in place of 2 at i = z.
+There is also a test requiring neither a rise hypothesis nor a specified
+loss ratio. Let K = M(pz)/a(z), G be the gcd of the two lower quotients,
+and H the gcd of the two upper quotients. Greedy rounding bounds Q_p(z)
+by K times (1 + floor(a(pz−1)/(KB))). Round this down to a multiple of
+lcm(G,K) and call the result P. Define Q the same way on the q side.
+Round G−1 down to a multiple of pairCarry to get T, so H ≤ T.
+
+At a first decrease, the previous row and the width between multiples
+of pq imply the necessary inequality in stepFits
+
+    G (Q_p(z−1) Q_q(z−1) a(z−1) + a(pq)) ≤ T P Q a(z).
+
+First.step_descent gives Bad i and Earlier(pqz) if this fails.
+Theorem residual_decrease shows that a decrease before N with no
+Earlier N admits a least-product witness with p ≤ q, z ≥ 105,105,
+qz > 5,000,000 and the inequality for every eligible i and d.
+Theorem decrease_last_descent specializes to the composite z or,
+for prime z, its predecessor. Forcing a failure is still open.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8245,6 +8273,7 @@ build_a211384 Track21TripleEleven Track21TripleFit Track21TripleTernary Track21T
 build_a211384 Track21RatioPower Track21RatioSquare Track21RatioSquareLower Track21RatioSquareEnd Track21RatioSquareOuter Track21RatioSquareInner Track21RatioSquareFar
 build_a211384 Track21GcdTopLoss Track21GcdWindowLoss Track21GcdWindowExact Track21GcdTopFinite Track21TripleMillionFive
 build_a211384 Track21GcdBinaryPower Track21GcdBaseRatio Track21GcdNarrowLoss Track21GcdPaired
+build_a211384 Track21RatioResidue Track21RatioCeiling Track21RatioFits Track21RatioStep Track21RatioResidual
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
