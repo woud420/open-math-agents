@@ -5059,6 +5059,65 @@ equalities at \(t=2\) when \(2d-1\) is prime. In this case the two
 consecutive unit steps ending at \(2d\) are already impossible modulo
 three. These results do not assume the large index is bad.
 
+### A localized decrease for every small prime product
+
+[Odd22Pair](A211384Odd22Pair.lean) proves the following without any unit
+step assumption. Let \(11\le p\le q\) be primes, possibly equal.
+If \(a(pq)\le3a(p)a(q)\), then there are primes \(r\mid p-1\)
+and \(s\mid u\), at least one odd, with \(u=q\pm1\) and a multiple
+\(z\) of 8 such that
+\[
+rsz\mid(p-1)u<pq,\qquad Q_r(sz)<Q_r(z).
+\]
+Here \(Q_k(d)=a(kd)/a(d)\). The theorem `tight_pairs` applies this
+to every such pair dividing a tight index.
+
+### Restrictions at both ends of an aligned step
+
+For an aligned bad step \(n=(l+1)p,\ n-1=lq\) with odd primes \(p<q\),
+write \(Q_{l+1}(p)=V+1,\ Q_l(q)=V\). [Track20Third](A211384Track20Third.lean)
+excludes prime \(V\). When \(l\) is odd, \(V\equiv2\pmod3\) and
+each prime \(t\mid l\) gives a proper divisor \(a(t)\mid V\) with
+\(a(t)\equiv1\pmod3\).
+
+* If \(a(n-1)=r^k\) for a prime \(r\),
+  [Aligned22Sharp](A211384Aligned22Sharp.lean) and
+  [Track20OddPower](A211384Track20OddPower.lean) give \(r\equiv5\pmod6\),
+  \(V=r^j,\ a(q)=V^{d-1},\ k=jd\) for odd \(j\ge3\) and \(d\ge7\)
+  with \(d\equiv1\pmod6\). Thus \(k\) is odd and composite, at least 21.
+  Every prime \(t\mid l\) satisfies \(a(t)=r^{2i}\) with \(0<2i<j\).
+* If \(a(n)=r^k\) for a prime \(r\), [Aligned22Index](A211384Aligned22Index.lean)
+  gives \(V+1=r^j,\ a(p)=(V+1)^d,\ k=j(d+1)\) for a positive multiple
+  \(d\) of 3. [Aligned22Smooth](A211384Aligned22Smooth.lean) excludes
+  \(k=2^u3^v\) with \(u\le1\). If \(V+1\) is prime,
+  [Aligned22Both](A211384Aligned22Both.lean) forces \(l+1\) prime above
+  101, \(V=a(l),\ V+1=a(l+1)\), and a quotient decrease.
+
+### Prime-power predecessors without aligned quotients
+
+For any unit step \(n\ge5\) with \(a(n-1)=r^k\) for a prime \(r\),
+[Track20Shift](A211384Track20Shift.lean) and [Track20General](A211384Track20General.lean)
+force \(n\) even, \(n-1\) composite, \(r\equiv2\pmod3\), and odd \(k\ge3\).
+Every prime \(t\mid n-1\) satisfies \(a(t)=r^{2i}\) for \(0<2i<k\).
+[Track20Common](A211384Track20Common.lean) proves
+\(\gcd(a(t-1),a(n))\mid r^{\gcd(i,k)}+1\), hence
+\((a(x)-1)^2\le a(t)\) for \(x\mid\gcd(t-1,n)\).
+[Track20Unpaired](A211384Track20Unpaired.lean) excludes \(t-1\mid n\)
+for \(t\ge5\) and \((t-1)/2\mid n\) for \(51\le t\le4{,}999{,}999\).
+
+Let \(p\) be the least prime factor of \(n-1\), \(x=(n-1)/p\), and
+\(J=a(n-1)-a(n-2)\). [Track20Prior](A211384Track20Prior.lean) and
+[Track20PrimeWeight](A211384Track20PrimeWeight.lean) give
+\(J\le M(n-1)=a(x)\) and \(a(p)J\le a(n-1)\). For prime \(x\) the
+odd exponent gives the stronger \(r a(p)J\le a(n-1)\).
+
+For a bad double \(n=2d,\ d\ge10\) with this prime-power predecessor,
+[Track20Half](A211384Track20Half.lean) gives \(Q_2(d)\le Q_2(d-1)\).
+If \(d\ge26\) is composite, the two inequalities
+\(Q_2(d-1)(a(d)-a(d-1))\le a(d)\) and \(a(x)+1<2Q_2(d-1)\)
+suffice for descent to \(d\). The prime-power hypothesis and these
+two inequalities remain restrictions on this descent argument.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6788,6 +6847,10 @@ build_a211384 Track20Integral Track20Weight Track20Sharp
 build_a211384 Direct22Divisor Direct22Normalize Direct22Earlier Direct22Power Track20Shared
 build_a211384 Track20Cascade Track20Transmit Track20Nested Track20Second Track20Interior
 build_a211384 Track20Double Track20Gap Track20Step
+build_a211384 Aligned22Power Aligned22Side Aligned22Index Aligned22Lower Aligned22Square
+build_a211384 Aligned22Prime Aligned22Both Aligned22Sharp Aligned22Base Aligned22Smooth Odd22Core
+build_a211384 Odd22Split Odd22Pair Track20Third Track20OddPower Track20General Track20Common
+build_a211384 Track20Shift Track20Unpaired Track20Prior Track20PrimeWeight Track20Half
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
