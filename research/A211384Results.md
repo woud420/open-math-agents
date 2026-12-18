@@ -5814,6 +5814,20 @@ together have lcm exactly \(C_z\)**. The key identity is
 Thus every deletion satisfies \(G_t\le H_t<S_r G_z\).
 This still allows \(G_z\) to be large.
 
+### Quotient decreases through product ten million
+
+[Far](A211384Track21Far.lean) proves that for primes p≤q with q odd
+and z>1, a decrease Q_p(qz)<Q_p(z) requires **qz>5000000**.
+This applies even when the original product exceeds ten million.
+For p=2,3,5, the [interval comparisons](A211384Track21Compare.lean)
+bound the quotients directly. For p≥7 we use a(qz)²<a(pqz) on the
+remaining range. Lower bounds use lcms of terms at certified divisors.
+
+By symmetry this rules out all such decreases with pqz≤10000000.
+Consequently a(xz)a(yz)≤a(xyz)a(z) when x,y are positive, at least
+one is odd, z>1 and xyz≤10000000. The five-million bound on the
+original unit-step conjecture is unchanged.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7612,6 +7626,7 @@ build_a211384 Track20WidthSide Track20WidthCut
 build_a211384 Track21Strict Track21Scale
 build_a211384 Track21Size Track21Cofactor Track21Span Track21Exclude
 build_a211384 Track21GcdCore Track21GcdJoint Track21GcdRow Track21GcdLocal Track21GcdBound Track21GcdReduction Track21GcdExact
+build_a211384 Track21Compare Track21Range2 Track21Range3 Track21Range5 Track21Range7 Track21Far
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
