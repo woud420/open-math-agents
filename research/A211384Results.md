@@ -5741,6 +5741,24 @@ also shows that the reduced width \(d\) above has
 \(Q_2(sd)=Q_2(d)=Q_2(q-p)\) for every divisor \(s\) of the odd
 member of \(l,l+1\). A decrease alone still does not give descent.
 
+### Localizing the decrease with no bound on the prime gap
+
+[Track21Scale](A211384Track21Scale.lean) removes the condition
+\(q-p\le105104\). **Every aligned bad step with \(q\le2500001\)**
+has a decrease local to \(l,l+1,q-p\). In the absence of one,
+the earlier local argument gives \(t=q-p\ge8645\) and
+\(Q_2(w)=Q_2(t)\) with \(3t\le w\le q-1\).
+[Track21Strict](A211384Track21Strict.lean) proves \(Q_2(t)<Q_2(w)\)
+for all \(8645\le t,\ 3t\le w\le2500000\) using 164 endpoint
+comparisons. For indices above 2500000 the lower bound rounds down
+to a verified multiple of 500.
+
+For arbitrary \(q\), suppose there is no earlier Decrease. Write
+\(t=ud\) as in the factor removal result. Every prime \(s\)
+dividing the odd member of \(l,l+1\) satisfies
+\(sd>2500000\) and \(Q_2(sd)=Q_2(t)\).
+These implications alone do not produce a smaller bad step.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7536,6 +7554,7 @@ build_a211384 Track20CubicSmall Track20CubicLarge Track20CubicExponent
 build_a211384 Track20Width Track20WidthDivisor Track20WidthStrip Track20WidthReduce
 build_a211384 Track20WidthKeep Track20WidthBoth Track20WidthLocal
 build_a211384 Track20WidthSide Track20WidthCut
+build_a211384 Track21Strict Track21Scale
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
