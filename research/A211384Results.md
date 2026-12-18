@@ -5660,6 +5660,37 @@ growth there using tripling at smaller arguments and the forced form
 of a crossing at or above \(z^2\). These results still allow a first
 decrease at a larger product.
 
+### A cubic restriction in the binary two-block case
+
+Under the preceding hypotheses on \(p^2=2d-1,\ a(p)=2^e,\ a(p^2)=2^k\)
+and \(\lfloor k/e\rfloor=2\) at a bad double, put \(j=k-2e\),
+\(G=2^j,\ W=2^{e-j},\ B=a(d-1)/a(p-1),\ Y=a(d)-a(d-1)\).
+[Track20CubicExponent](A211384Track20CubicExponent.lean) proves
+\[
+ Y<B\quad\Longrightarrow\quad W^3<G,\quad 3e<4j,\quad 11e<4k .
+\]
+For **every** positive integer \(r\), \(Y\le rB\) implies
+\(W^3<(4r^3)^7G\). Thus \(4k+14+21\ell\le11e\) forces
+\(2^\ell B<Y\le M(d)\) and \(2^\ell(p+1)<2M(d)\).
+This is still compatible with larger jumps at composite half-indices.
+
+The two signs in [Track20EighthData](A211384Track20EighthData.lean)
+allow the same identity to be used below and above \(B\).
+In the case \(A^2\mid G\), write \(A=\gcd(B,G),\ U=G/A^2,\ S=A^2W\).
+The normalized equality is
+\[
+ (mS-1)^2+c^2(m+U)=\sigma AUc(mS-1-Uc^2),\qquad \sigma\in\{1,-1\}.
+\]
+It gives an eighth-power bound in
+[Track20EighthExponent](A211384Track20EighthExponent.lean).
+For the cubic version use \(R=1\) below \(B\) and \(R=4r^3\) in
+the upper range. When \(S=UV\) the nonzero integer
+\((mV)^2-\sigma Ac(mV-c^2)\) is a multiple of \(\min(A,V^2)\),
+giving \(U\min(A,V^2)<R^2A^2\) in the critical range.
+When \(U=SV\), parity makes \(\sigma AVc(m-Vc^2)-m^2\) nonzero.
+This yields \(W<R^2V\), and a second congruence controls \(V\).
+The resulting bound is \(W^3<R^7G\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7446,6 +7477,12 @@ build_a211384 Track20FirstCrossHigh Track20FirstCrossHighCap Track20FirstCrossCo
 build_a211384 Track20LargerSeed Track20LargerTriple Track20LargerArity Track20LargerMod
 build_a211384 Track20LargerBase Track20LargerFour Track20LargerOdd Track20LargerTriSeed
 build_a211384 Track20LargerTriArity Track20LargerTriMod Track20LargerAll
+build_a211384 Track20EighthData Track20EighthRightEq Track20EighthRightSize Track20EighthRight
+build_a211384 Track20EighthLeftEq Track20EighthLeftMod Track20EighthLeftScale
+build_a211384 Track20EighthLeftSplit Track20EighthLeftEnd Track20EighthBound Track20EighthSigns
+build_a211384 Track20EighthSmall Track20EighthLarge Track20EighthExponent Track20CubicRightSize
+build_a211384 Track20CubicRight Track20CubicParity Track20CubicLeft Track20CubicBound
+build_a211384 Track20CubicSmall Track20CubicLarge Track20CubicExponent
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
