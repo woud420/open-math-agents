@@ -5250,6 +5250,60 @@ The factors may repeat and need not be coprime. The proof uses the
 odd member of \(x_i,x_i-1\) and the doubling quotient there.
 Turning a prime decrease into an earlier bad step remains open.
 
+### A combined descent test at the least prime decrease
+
+If there is a Decrease below \(n\), take \(p,q,z\) minimizing \(pqz<n\).
+Put \(U=Q_p(z), V=Q_q(z)\), \(G=\gcd(U,V)\), \(L=\mathrm{lcm}(U,V)\).
+For every \(1<t<z\), [Track20Row](A211384Track20Row.lean) gives
+\[
+ Q_p(t)Q_q(t)a(t)+(z-t)a(pq)+L a(z)\le UVa(z).
+\]
+The last term comes from the integral multiple of \(L\) lost at the
+decrease. In particular if \(z\ge3,\ G\le a(z)/M(z)\), then
+\(Q_p(z-1)Q_q(z-1)<UV\) by [Track20Rise](A211384Track20Rise.lean).
+
+Write \(B_k=a(kz)-a(k(z-1))\). For composite \(z\ge26\),
+[Track20Recover](A211384Track20Recover.lean) proves
+\[
+ V B_p+U B_q\le 2UV\quad\Longrightarrow\quad z\text{ is bad}.
+\]
+Indeed, comparing the product of the two earlier terms with
+\(UVa(z)a(z-1)\) bounds \(UV(a(z)-a(z-1))\) strictly by the
+left side. This allows either block to exceed its quotient.
+The combined upper bound is still a hypothesis.
+
+### Testing the final increase against both moduli
+
+At a bad \(2d\) with composite \(d\ge26\), take \(A=a(2d-2)\),
+\(T=a(2d)-A,\ L=Q_2(d-1),\ J=M(2d-1),\ B=M(2d),\ X=a(d)\).
+For every natural \(b\), [Direct24Anchor](A211384Direct24Anchor.lean)
+gives \(T\equiv b\bmod D(b)\) for
+\(D(b)=\gcd(B,A+b)\gcd(J,A+b-1)\). Hence \(J+1<b+D(b)\)
+implies \(T\le b\). [Direct24Scale](A211384Direct24Scale.lean)
+also treats rational trial values by clearing denominators.
+[Direct24Pair](A211384Direct24Pair.lean) proves descent to \(d\)
+whenever
+\[
+ 2L\le J+1<L+D(L),\qquad
+ \gcd(X,L/\gcd(L,B/X))\le X/M(d).
+\]
+It also gives a test with different upper and lower trial values.
+
+### A rise at a double after three times a prime
+
+Suppose \(2d\) is bad, \(2d-1=3q\) with \(q\) prime, and
+\(Q_2(d)>Q_2(d-1)\). Then \(Q_3(q)>Q_3(q-1)\), the doubling rise
+is at most three, and \(4\nmid a(q)\). If \(a(q)\) is even, the rise
+is one and \(q\equiv11\bmod12\). See [Odd24Triple](A211384Odd24Triple.lean)
+and [Odd24Cap](A211384Odd24Cap.lean).
+
+[Odd24All](A211384Odd24All.lean) finds a composite
+\(1666666<m<q\) such that for every \(2\le k<m/99\) some
+\(m<ki\le3(m-1)/2\) has \(Q_k(i)<Q_k(i-1)\).
+[Odd24Scale](A211384Odd24Scale.lean) gives a prime \(p\equiv3\bmod4\)
+with \(q\le35489p<35490p\le d-2\) and \(1400Q_p(35490)<Q_p(35489)\).
+These are adjacent falls. Decrease requires a fall along divisibility.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6995,6 +7049,10 @@ build_a211384 Aligned24Three Aligned24Sieve Aligned24Last Aligned24Range Aligned
 build_a211384 Aligned24Census Aligned24Close Aligned24Finish Aligned24Minimum Track20StrictChain
 build_a211384 Track20Cube Track20CubeLeft Track20CubePass Track20ParityProduct Track20AllPairs
 build_a211384 Track20GrowthPower Track20ListGain
+build_a211384 Odd24Core Odd24Bound Odd24Triple Odd24Cap Odd24First Odd24All Odd24Scale
+build_a211384 Direct24Anchor Direct24Scale Direct24Unit Direct24Single Direct24Large
+build_a211384 Direct24Overshoot Direct24Cancel Direct24Pair Track20First Track20Loss Track20Row
+build_a211384 Track20Rise Track20Balance Track20Recover
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
