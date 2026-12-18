@@ -4913,6 +4913,52 @@ Then \(k>c\) and \(k Q_q(pz)=i Q_q(z)\) for some \(1\le i\le c\).
 exact prime square, including when the threshold test at two fails.
 A decrease alone does not yet give a smaller bad step.
 
+### Rigidity of the denominators at an odd multiple
+
+Let \(kp,2e\) be the two indices of a bad step in either order,
+where \(p=2j+1\) is prime and \(j,k\ge2\). Set
+\(U=Q_k(p), L=Q_2(e), X=a(kj), Y=a(2j), D=a(e)-X\), and
+\[
+ P=\frac{U}{\gcd(U,X)}\frac{L}{\gcd(L,Y)}.
+\]
+[Direct21Rigid](A211384Direct21Rigid.lean) proves
+\(P\le L,\ PD\le U\) imply \(P=1\). Under these tests
+\(w=\gcd(X,Y)/a(j)\) satisfies
+\(Q_2(j)=wL,\ Q_k(j)=wU\). If \(w>1\),
+[Direct21Actual](A211384Direct21Actual.lean) finds an odd prime
+\(r\) and \(s\) with \(rs\mid k\) and \(Q_2(rjs)<Q_2(js)\).
+
+[Direct21Det](A211384Direct21Det.lean) treats the residual
+\(LX-UY=U\pm1-LD\) and generalizes two to an arbitrary divisor
+of \(p-1\). A nonzero residual has magnitude at least
+\(\gcd(LX,UY)\). At zero the quotients on both sides are unchanged
+from the corresponding predecessor multiples, and the doubling
+quotient is constant on \([kj,e]\). The bounds on \(P\) are
+sufficient conditions. They have not been established at all bad steps.
+
+### Odd indices with no earlier decrease
+
+At an odd bad \(n\) with no Decrease, write \(p\) for its least
+prime factor and \(x=n/p\). [Odd21Large](A211384Odd21Large.lean)
+gives \(2^{14}a(x)a(p)<a(n)\). More generally,
+[Odd21Chain](A211384Odd21Chain.lean) gives
+\[
+  2^{14m}a(x)\prod_{i=1}^m a(p_i)\le a(x\prod_{i=1}^m p_i)
+\]
+for any odd \(x\ge2237\) and list of odd primes whose product
+times \(x\) is at most \(n\).
+
+In particular every Tight counterexample from GreedyMixedSplit
+forces a Decrease. All its prime factors exceed 101.
+At a least bad index which is Tight, [Odd21Pair](A211384Odd21Pair.lean)
+gives, for every ordered pair of primes with \(pq\mid n\), a decrease
+local to \(q,\lfloor(p-1)/2\rfloor,2\), \(p,\lfloor(q-1)/3\rfloor,3\)
+or \(p,\lfloor(q-1)/4\rfloor,4\), or all of
+\[
+ q\equiv11\pmod{12},\ q-1>2500000,\ Q_2(q)=3,\ Q_2(q-1)=2,
+ \quad Q_2((q-1)/2)\ge15,\ Q_2(2(q-1))\ge147.
+\]
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6632,6 +6678,9 @@ build_a211384 Direct20Long Direct20Align Direct20Split Direct20Binary Direct20Wi
 build_a211384 Direct20Record
 build_a211384 Track20Square Track20Cone Track20Before Track20Last Track20Sides Track20Eight
 build_a211384 Track20Distinct Track20Split Track20TwentyFour Track20Exponent
+build_a211384 Direct21Shared Direct21Half Direct21Record Direct21Windows Direct21Det
+build_a211384 Direct21Bounds Direct21Triple Direct21Ratio Direct21Local Direct21Actual
+build_a211384 Direct21Rigid Odd21Core Odd21Large Odd21Endpoint Odd21Chain Odd21Grid Odd21Pair
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
