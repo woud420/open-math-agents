@@ -4959,6 +4959,58 @@ or \(p,\lfloor(q-1)/4\rfloor,4\), or all of
  \quad Q_2((q-1)/2)\ge15,\ Q_2(2(q-1))\ge147.
 \]
 
+### Exact increases at the end of the interval
+
+Use the aligned setting \(n=(l+1)p,\ n-1=lq\) above, and put
+\(t=q-p\). If \(l=rs\) is odd, \(s\ge2\) and there is no Decrease,
+[Aligned21Lift](A211384Aligned21Lift.lean) gives
+\(Q_r(i)=Q_r(t)\) for every \(s(p-1)\le i\le sq\).
+[Aligned21Prefix](A211384Aligned21Prefix.lean) gives
+\(Q_x(rt)=Q_x(t)\) even for \(1\le x\le s\) not dividing \(s\).
+
+For any aligned step, [Aligned21Reverse](A211384Aligned21Reverse.lean)
+shows that \(Q_r(i)\) is nonincreasing while \(n-l-1\le ri\le n\)
+for every \(1\le r\le l+1\). Now write \(rs=l+1,\ r,s\ge2\),
+\(A=Q_s(p-1), F=Q_r(s(p-1))\). For prime \(s\),
+[Aligned21Round](A211384Aligned21Round.lean) gives
+\[
+ Q_s(p)=A \iff a(s)\mid A\ \text{ and }\
+ a(sp-1)<a(s(p-1))+A.
+\]
+The actual increase here matters. For odd \(s\) the sum of the greedy
+moduli already exceeds \(A\) from its last summand alone, by
+[Track20Barrier](A211384Track20Barrier.lean).
+Whenever \(Q_s(p)=A\), [Track20Replace](A211384Track20Replace.lean)
+proves \(FA=V+1\) and
+\[
+ a(n-1)+1=a(n-r)+F\big(a(sp)-a(sp-1)\big).
+\]
+In particular a difference less than \(2F\) gives descent.
+[Aligned21Test](A211384Aligned21Test.lean) increases the threshold
+to \((a(c)+1)F\) when \(c\mid p-1,\ c\mid s-1,\ a(c)\mid A-1\).
+Independently, if \(Q_r(sp) M(sp)\le a(sp-1)\),
+[Track20Decide](A211384Track20Decide.lean) makes a bad step at \(sp\)
+equivalent to \(a(n-1)+1=a(n-r)+Q_r(sp)\).
+
+### A bound on the smaller greedy multiplier without alignment
+
+For any bad \(n=kd,\ k\ge2\) with \(d\ge26\) composite, let
+\(Y=a(d-1), K=Q_k(d), L=Q_k(d-1), T=a(n-1)+1-a(n-k)\) and
+\(g=\gcd(K,Y)\). If \(K,T\le Y\), [Track20Reverse](A211384Track20Reverse.lean)
+gives a bad step at \(d\) precisely when \(L=K,\ T<2K\).
+
+Without those two size assumptions, suppose \(|T-K|<g\).
+Both quantities are multiples of \(g\), so \(T=K\).
+[Track20Weight](A211384Track20Weight.lean) proves descent if
+\(a(d)/M(d)>g\). In fact, if no earlier index is bad,
+[Track20Sharp](A211384Track20Sharp.lean) proves \(a(k)\mid K\)
+and there is a positive integer \(w\) with
+\[
+ a(d)=Y+1+(Y/g)w,\quad L=K+(K/g)w,\quad
+ (a(d)/M(d)-1)w<g.
+\]
+It remains to force a suitable interval or exclude its exceptional parameters.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6681,6 +6733,10 @@ build_a211384 Track20Distinct Track20Split Track20TwentyFour Track20Exponent
 build_a211384 Direct21Shared Direct21Half Direct21Record Direct21Windows Direct21Det
 build_a211384 Direct21Bounds Direct21Triple Direct21Ratio Direct21Local Direct21Actual
 build_a211384 Direct21Rigid Odd21Core Odd21Large Odd21Endpoint Odd21Chain Odd21Grid Odd21Pair
+build_a211384 Aligned21Lift Aligned21Prefix Aligned21Reverse Aligned21Costs Aligned21Charge
+build_a211384 Aligned21Prime Aligned21Round Aligned21Binary Aligned21Descent Aligned21Congruence
+build_a211384 Aligned21Test Track20Barrier Track20Replace Track20Reverse Track20Decide
+build_a211384 Track20Integral Track20Weight Track20Sharp
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
