@@ -6407,6 +6407,18 @@ when all prime divisors of z other than p equal a smaller prime r.
 For a first decrease with p = 5 ≤ q the base exceeds 350,000.
 If qz exceeds 38,940,000 the base exceeds 1,298,000.
 
+### Descent without assuming a factor of two
+
+When z ≥ 26 is composite and both interiors are narrow, the base
+condition (G−H)a(z) ≥ G M(z) suffices for Bad z. Writing A = a(z−1)
+and a(pz) = k M(pz), another sufficient condition is
+k ((G−H)A−2H) ≥ G A. In the binary case with z a power of two,
+z ≥ 3 and 2z−1 prime, the binary quotient cannot rise and the
+other quotient must rise.
+
+If k ≥ 2, kH ≤ (k−1)G, k M(pz) ≤ a(pz) and only the p interior
+is narrow, then Q_q(z−1) A < Q_q(z) (A+2).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8232,6 +8244,7 @@ build_a211384 Track21GcdReach Track21GcdTop Track21GcdTopExact Track21GcdTopDele
 build_a211384 Track21TripleEleven Track21TripleFit Track21TripleTernary Track21TripleAllPowers Track21TriplePrimePower Track21TripleOddList Track21TripleSeven Track21TriplePowerFinal Track21TripleWideFive
 build_a211384 Track21RatioPower Track21RatioSquare Track21RatioSquareLower Track21RatioSquareEnd Track21RatioSquareOuter Track21RatioSquareInner Track21RatioSquareFar
 build_a211384 Track21GcdTopLoss Track21GcdWindowLoss Track21GcdWindowExact Track21GcdTopFinite Track21TripleMillionFive
+build_a211384 Track21GcdBinaryPower Track21GcdBaseRatio Track21GcdNarrowLoss Track21GcdPaired
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
