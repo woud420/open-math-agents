@@ -5721,6 +5721,26 @@ persist or \(Q_r((l+1)d)<Q_r(rd)\).
 At the original width, [Track20WidthDivisor](A211384Track20WidthDivisor.lean)
 also bounds the common factors of interior terms and the two endpoints.
 
+### Localizing a decrease using only the prime gap and the larger prime
+
+For **every** aligned bad step with \(q\le2500001,\ q-p\le105104\),
+[Track20WidthCut](A211384Track20WidthCut.lean) finds primes \(r,s\)
+and \(x,y\) with \(rx\mid l,\ sy\mid l+1\) such that
+\[
+ z=(q-p)xy,\qquad Q_r(sz)<Q_r(z).
+\]
+The proof requires neither minimality nor any prior quotient assumptions.
+In particular \(rsz\mid n-l-1\). If there were no such local decrease,
+[Track20WidthLocal](A211384Track20WidthLocal.lean) would give
+\(Q_2(w)=Q_2(q-p)\) with \(w=p-1\) or \(q-1\), \(3(q-p)\le w\).
+Finite lower bounds on \(Q_2(w)\) first force \(q-p\ge8645\) and
+then \(w\ge120000\), where the binary threshold gives a contradiction.
+
+In the no-Decrease case, [Track20WidthSide](A211384Track20WidthSide.lean)
+also shows that the reduced width \(d\) above has
+\(Q_2(sd)=Q_2(d)=Q_2(q-p)\) for every divisor \(s\) of the odd
+member of \(l,l+1\). A decrease alone still does not give descent.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7515,6 +7535,7 @@ build_a211384 Track20CubicRight Track20CubicParity Track20CubicLeft Track20Cubic
 build_a211384 Track20CubicSmall Track20CubicLarge Track20CubicExponent
 build_a211384 Track20Width Track20WidthDivisor Track20WidthStrip Track20WidthReduce
 build_a211384 Track20WidthKeep Track20WidthBoth Track20WidthLocal
+build_a211384 Track20WidthSide Track20WidthCut
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
