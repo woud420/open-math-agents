@@ -6088,6 +6088,34 @@ For p ≤ 1250001 that would require p ≡ 1 modulo 12. The general estimate
 used here is Q₃(x) > 2^2378 for x ≥ 5007974400 with no Decrease before 3x,
 by comparing nine doublings with a certified multiple of 4890600.
 
+### Exact factorization with no divisibility condition on the gap
+
+Write t = q−p, k = l+1, u = lkt, F(i) = Q_i(t). With no Decrease before
+n, whenever l has an odd divisor greater than one,
+[InteriorPower](A211384Track21InteriorPower.lean) gives
+**F(xy) = F(x)F(y) for every xy dividing l**, even if both factors are
+even. In particular l = 2^j c with odd c > 1 gives V = F(c)F(2)^j.
+
+Under the weaker hypothesis of no Decrease strictly before u, suppose l
+is even. For each rx = l with r > 1,
+[GridSquare](A211384Track21GridSquare.lean) gives
+F(x) Q_r(lt) ≤ V and B Q_r(lt) ≤ Q_r(xt). At r = 2 this gives two
+losses from xt, both at 2xt and at kxt, each by a factor at least B.
+
+If B > 1, l = 2^i. When i ≥ 2 we have 6 dividing t and t ≠ l.
+For each prime s dividing k, 2^c dividing i implies 2^(c+1) divides s−1.
+At every t = rd with r,d > 1, either Q_r(kd) < Q_r(ld) or
+
+    Q_l(d) = V,   Q_k(d) = V+1,   Q_r(ld) = Q_r(kd) = B Q_r(d).
+
+In the latter case Q_x(yd) = Q_x(d) for each x dividing l and odd y
+strictly between rl and rk. See [GcdReduce](A211384Track21GcdReduce.lean).
+
+Separately, at First p q z, z ≥ 3, put K = M(qz)/a(z). For any mt = qz−1,
+t > 1 and p or m odd, Q_p(t) ≥ Q_p(z) would force the loss
+Q_q(z)−Q_q(pz) to be less than K and gcd(K,G) not to divide H.
+At prime z, gcd(a(q),Q_p(z)) cannot divide H either.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7898,6 +7926,7 @@ build_a211384 Track21GcdRecover Track21GcdInternal Track21InteriorBinary Track21
 build_a211384 Track21CoreFar Track21InteriorPlateau Track21GcdBefore Track21ThreeBinary
 build_a211384 Track21GcdPure Track21InteriorOddPart Track21InteriorLast Track21PrimePrior Track21ThreeRepeat
 build_a211384 Track21GcdFermat Track21GcdSieve Track21InteriorSplit Track21InteriorChain Track21ThreeCube Track21ThreeCubeGap Track21ThreeCubeStrong Track21ThreeCubeChain Track21ThreeCubeResidue
+build_a211384 Track21GridSquare Track21GcdGap Track21GcdWindow Track21GcdReduce Track21InteriorGeneral Track21InteriorMixed Track21InteriorFull Track21InteriorPower Track21TripleTransfer
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
