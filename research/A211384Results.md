@@ -5194,6 +5194,62 @@ The common calculation in [Aligned23Block](A211384Aligned23Block.lean)
 uses every \(c\mid q-p\). If \((V+1)Vx\mid a((l+1)lc)\), then
 \(x\mid a(q)-a(p)\).
 
+### Descent through 1170 in the aligned prime case
+
+[Aligned24Minimum](A211384Aligned24Minimum.lean) gives genuine descent
+when \(V+1\) is prime and either \(l+1<1171\) or \(V+1<6914163110401\).
+There is no bound on \(p,q,n\) and no hypothesis on earlier quotient
+decreases. This includes both exceptions 181 and 193 above.
+
+Let \(u=(l+1)(p-1)\). Here \(a(u+l)=a(u)+a(l)\) and \(2l(l+1)\mid u\).
+[Aligned24Force](A211384Aligned24Force.lean) shows that if \(y>l\),
+\(a(y)\mid a(u)\), and \(y\le l+\gcd(y,u)\), then \(y\mid u\).
+For \(y<l\) with \(y\mid u,\ a(l)\le2a(y)\) the same equality holds
+at width \(y\). The certificates use these two rules to force narrower
+intervals, together with simultaneous congruences where needed.
+
+### Equality and strict growth along powers
+
+Retain \(d\ge2,\ k\ge2,\ d^k\le n,\ X=a(d),\ Y=a(d-1),
+g=X-Y,\ L=\max(g,\gcd(Y,a(d^{k-1})))\).
+[Track20StrictChain](A211384Track20StrictChain.lean) includes equality
+at the previous boundary. If \(g^k a(n)\le X^k\) and
+\(L^{k-2}\le g^{k-1}\), then \(n=d^k,\ g=1,\ a(n)=X^k\).
+No divisibility by \(d\) is required for this conclusion.
+
+If \(d^3\le n,\ g^3a(n)\le X^3,\ g\ge2\),
+[Track20CubeLeft](A211384Track20CubeLeft.lean) and
+[Track20CubePass](A211384Track20CubePass.lean) give
+\[
+ g^2<\min(\gcd(Y,a(d^2)),\gcd(X,a(d^2-1))),\qquad
+ g^3+2g<a(d^2)-a(d^2-1).
+\]
+The two common divisors have gcd dividing \(g\), and their lcm
+divides both terms at the square and its predecessor. In particular
+the comparison gives descent to composite \(d\ge26\) if any of the
+two gcds is at most \(g^2\), or if the gcd at the square or its
+greedy modulus is at most \(g^3+2g\).
+
+### A prime decrease below every short product
+
+Write \(J(x)=a(x)-a(x-1)\). For **all** \(x,y\ge27,\ xy\le n\),
+[Track20AllPairs](A211384Track20AllPairs.lean) proves
+\[
+  J(x)J(y)a(n)\le a(x)a(y)\ \Longrightarrow\ \mathrm{Decrease}(xy).
+\]
+The decrease has product strictly below \(xy\). For \(d\ge27\),
+\(k\ge2,\ d^k\le n\), [Track20GrowthPower](A211384Track20GrowthPower.lean)
+gives the analogous conclusion below \(d^k\) from \(J(d)^{k-1}a(n)\le a(d)^k\).
+For any nonempty list of integers \(x_i\ge27\) and \(y\ge2\),
+[Track20ListGain](A211384Track20ListGain.lean) gives
+\[
+ a(y)\prod_i a(x_i)<a(y\prod_i x_i)\prod_i J(x_i)
+\]
+if there is no Decrease at a product **at most** \(y\prod_i x_i\).
+The factors may repeat and need not be coprime. The proof uses the
+odd member of \(x_i,x_i-1\) and the doubling quotient there.
+Turning a prime decrease into an earlier bad step remains open.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6933,6 +6989,12 @@ build_a211384 Odd23Box Odd23Rise Direct23Grid Direct23Descent Direct23Canonical 
 build_a211384 Direct23Shift Direct23Flat Direct23Least Track20Remainder Track20SquareJump
 build_a211384 Track20Block Track20BlockMod Track20SquareHalf Track20DivisorTest Track20Cofactor
 build_a211384 Track20Root Track20ChainLoss Track20ChainTest
+build_a211384 Aligned24Force Aligned24Path Aligned24First Aligned24Transfer Aligned24Further
+build_a211384 Aligned24Through461 Aligned24Residue Aligned24Next Aligned24Filter Aligned24Pair
+build_a211384 Aligned24Three Aligned24Sieve Aligned24Last Aligned24Range Aligned24Lift
+build_a211384 Aligned24Census Aligned24Close Aligned24Finish Aligned24Minimum Track20StrictChain
+build_a211384 Track20Cube Track20CubeLeft Track20CubePass Track20ParityProduct Track20AllPairs
+build_a211384 Track20GrowthPower Track20ListGain
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
