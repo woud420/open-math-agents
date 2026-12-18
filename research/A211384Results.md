@@ -4871,6 +4871,48 @@ one another. [Direct20Record](A211384Direct20Record.lean) shows that
 for all \(b\mid l,\ 2\le j\le t/2\), one has \(Q_b(j)\le Q_b(t)\).
 For odd \(b\) this holds up to \(j=\lfloor(q-1)/l\rfloor\).
 
+### Two distinct primes on opposite sides of a prime square root
+
+Write \(Q_k(d)=a(kd)/a(d)\). For a bad prime square let \(X=a(p)\),
+\(Y=a(p-1)\), and \(a(p^2-1)=Y(XH+1)\). No minimality or restriction
+on the factorization of the terms is needed in the following test.
+
+* [Track20TwentyFour](A211384Track20TwentyFour.lean) proves that
+  \(H\le4\) forces distinct primes \(r\mid p-1,\ s\mid p+1\) and a
+  base \(z\) with \(24\mid z,\ rsz\mid p^2-1,\ Q_r(sz)<Q_r(z)\).
+* [Track20Exponent](A211384Track20Exponent.lean) proves that if this
+  fails, either there is a Decrease at product at most \(12(p+1)\),
+  or \(H\ge2^{43}\) and, for \(p\ge48001\), \(H\ge2^{228}\).
+  Indeed, split \(p^2-1=24xy\) with \(x,y\) coprime and dividing
+  \(p-1,p+1\), respectively. Without the indicated decrease,
+  \(a(24x)a(24y)\le216a(p^2-1)\). The two factors on the left
+  are obtained from \(p-1,p+1\) by three doublings and one tripling
+  in total. [Track20Split](A211384Track20Split.lean) gives a
+  factor of at least 1050 in the product even without assuming
+  any earlier quotient comparisons.
+* [Track20Distinct](A211384Track20Distinct.lean) gives the comparison
+  at base divisible by eight from \(a(p^2)=X^2\) alone. This equality
+  already forces a bad step and \(H=1\), so the factor 24 applies too.
+  [Track20Before](A211384Track20Before.lean) gives a separate test
+  inside \((p-1)^2\). Write \(j=(p-1)/2\). Unless a doubling quotient
+  crosses below the threshold of TriOnly along an odd prime by \(p-1\),
+  \(16Q_j(4j)\le6Q_j(4)\) and there is a decrease local to \(j,j,4\).
+  [Track20Sides](A211384Track20Sides.lean) instead uses \(j,j+1,4\).
+
+[Track20Last](A211384Track20Last.lean) proves a simultaneous
+divisibility result. In the exact case, if \(d\mid p-1\) and
+\(Q_p(d)>X\), take the largest \(d\mid z\mid p-1\) with \(Q_p(z)>X\).
+Then \(z<p-1\), \(Q_p(z)=kX\) with integral \(k>1\), and for **every**
+\(q>1\) with \(qz\mid p-1\) we have
+\[
+ Q_p(qz)=X,\qquad Q_q(z)=k Q_q(pz).
+\]
+More generally put \(Q_p(p-1)=cX\) and use the threshold \(cX\).
+Then \(k>c\) and \(k Q_q(pz)=i Q_q(z)\) for some \(1\le i\le c\).
+[Track20Cone](A211384Track20Cone.lean) gives a Decrease for every
+exact prime square, including when the threshold test at two fails.
+A decrease alone does not yet give a smaller bad step.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6588,6 +6630,8 @@ build_a211384 Aligned20Residue Aligned20Localized Aligned20Internal
 build_a211384 Direct20Gap Direct20Bridge Direct20Drop Direct20Three Direct20Stair Direct20Block
 build_a211384 Direct20Long Direct20Align Direct20Split Direct20Binary Direct20Witness
 build_a211384 Direct20Record
+build_a211384 Track20Square Track20Cone Track20Before Track20Last Track20Sides Track20Eight
+build_a211384 Track20Distinct Track20Split Track20TwentyFour Track20Exponent
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
