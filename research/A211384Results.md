@@ -6394,6 +6394,19 @@ bounds implies Bad z and Earlier(pqz) if x≤1,250,000 or xy≤5,000,000,
 in particular for z≤6,250,000,000,000. The interior and loss
 hypotheses are essential to this deduction as presently proved.
 
+### Interior tests using a side multiplier
+
+Write G and H for the lower and upper gcds. If a(pz) = k M(pz)
+and kH ≤ (k−1)G, a common divisor of M(pz) and a(p(z−1)) larger
+than the interior increase forces a rise on the q side. For a composite
+base z ≥ 26 the narrow q test then gives Bad z. The inequality on k
+holds automatically for k ≥ G. At p = 2 a prime 2z−1 certifies
+the interior test. The maximal base lemmas give further restrictions
+when all prime divisors of z other than p equal a smaller prime r.
+
+For a first decrease with p = 5 ≤ q the base exceeds 350,000.
+If qz exceeds 38,940,000 the base exceeds 1,298,000.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8218,6 +8231,7 @@ build_a211384 Track21TripleLastEdges Track21TripleLast Track21TripleFiveScale Tr
 build_a211384 Track21GcdReach Track21GcdTop Track21GcdTopExact Track21GcdTopDelete Track21GcdTopSide Track21GcdTopBracket Track21InteriorFactorLast
 build_a211384 Track21TripleEleven Track21TripleFit Track21TripleTernary Track21TripleAllPowers Track21TriplePrimePower Track21TripleOddList Track21TripleSeven Track21TriplePowerFinal Track21TripleWideFive
 build_a211384 Track21RatioPower Track21RatioSquare Track21RatioSquareLower Track21RatioSquareEnd Track21RatioSquareOuter Track21RatioSquareInner Track21RatioSquareFar
+build_a211384 Track21GcdTopLoss Track21GcdWindowLoss Track21GcdWindowExact Track21GcdTopFinite Track21TripleMillionFive
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
