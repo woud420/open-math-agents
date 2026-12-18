@@ -4524,6 +4524,32 @@ strict inequality holds even at \(t=\lfloor q/p\rfloor\ge2\) whenever
 applied with exponent \(2C+k\). The large-index thresholds in this
 Lean 4.36.0 argument are qualitative.
 
+### Endpoint restrictions at a large semiprime jump
+
+Retain the notation and jump hypotheses above for \(n-1=pq\), \(p\le q\),
+and put \(k=\gcd(X-1,Y)\). [Reflect19Joint](A211384Reflect19Joint.lean)
+gives \(jkH\mid(g+1)(X-1)\) and \(\gcd(H,j)\mid g+1\) whenever
+\(H\mid\gcd(X-1,a(n))\). If \(2^{127}\le q\) and \(2q\le3p\),
+[Reflect19Window](A211384Reflect19Window.lean) gives \(Q_2(i)\ge39\)
+for every \(q-1\le2i,\ 100i\le51q\).
+
+At the exact bad double \(n=2d\) with \(Q_2(d)=2,\ a(d)=2a(d-1)+1\),
+[Reflect19Alignments](A211384Reflect19Alignments.lean) gives
+\(25\cdot30^i(a(r)+3)a(s)<18(X-1)\) for \(r\mid\gcd(p-1,q-1)\),
+\(s\mid\gcd(p-1,q+1)\) and \(2\cdot4^i\le r\).
+Also \(q-p\equiv6\bmod12\). If \(q\le2p\) then \(p+6\le q\le2p-5\).
+
+* At \(q=2p-5\), [Reflect19Upper](A211384Reflect19Upper.lean) forces
+  \(p\equiv11,\ q\equiv17\bmod24\). One of \(t=p-1=2s,\ t=p-2=3s\)
+  has \(12a(t-1)<5a(t),\ a(t)=M(t)\), with \(s\) composite and
+  \(t\) not a prime power.
+* At \(q=p+6\), [Reflect19Endpoints](A211384Reflect19Endpoints.lean)
+  forces \(36a(t-1)<25a(t),\ a(t)\le3M(t)\) at some \(p<t<q\)
+  outside the prime powers and twice or three times a prime.
+  This implication also holds under the general jump hypotheses.
+  In the exact case with \(p+2\) prime, [Reflect19Lower](A211384Reflect19Lower.lean)
+  forces \(9a(t-1)<5a(t)\) somewhere from \(p+3\) through \(p+5\).
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6218,6 +6244,8 @@ build_a211384 AP19Part47 AP19Part48 AP19Part49 AP19Part50 AP19Part51 AP19Scanned
 build_a211384 Bit19Quadratic Bit19Rows Bit19Divisors Bit19Falls Bit19Joint Bit19Lift Bit19Three
 build_a211384 Dyn19AllFit Dyn19AllLink Dyn19AllShift Dyn19AllCover Dyn19AllAdjacent
 build_a211384 Dyn19AllStrict Dyn19All AP19Verified
+build_a211384 Reflect19Joint Reflect19Alignments Reflect19Window Reflect19Upper Reflect19Lower
+build_a211384 Reflect19Endpoints
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
