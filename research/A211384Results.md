@@ -6322,6 +6322,21 @@ three distinct prime factors without any interior hypotheses.
 In the B>1 aligned grid with no decrease before l(l+1)t, if
 t=q−p<l and t<15,000,000 the same conclusion holds for t+1.
 
+### Closing the square list and the composite cofactor case
+
+[TripleLast](A211384Track21TripleLast.lean) rules out all four binary
+square candidates via divisors of q³−1 and bounds on the last two
+greedy jumps at those divisors. [TripleFiveScale](A211384Track21TripleFiveScale.lean)
+gives z>1,298,000 for First 5 q z with q≥96. Thus **First p q (q²)
+and p≤q imply q²>1,250,000** without exceptions.
+
+For aligned n with t=q−p≤2,500,000 and no Decrease before n,
+[InteriorFactorSmall](A211384Track21InteriorFactorSmall.lean) gives
+**l prime**. It eliminates the remaining small factors by certified
+multiplications of a(xz)a(yz)≤a(xyz)a(z) and the flat quotient
+equalities. The case of an odd prime l is still possible under
+these tests.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8142,6 +8157,7 @@ build_a211384 Track21Ratio Track21RatioSide Track21RatioThree Track21RatioTwice 
 build_a211384 Track21TripleBoost Track21TripleBoostFloor Track21TripleThreeLong Track21TripleFourScale Track21TripleFourFloor Track21TripleSmallPrimes Track21TripleOffset Track21TripleOffsetList Track21TripleOffsetFour Track21TripleSquare
 build_a211384 Track21GcdShared Track21GcdOddPair Track21GcdMulti Track21GcdRidge Track21GcdTwin Track21InteriorHalving Track21InteriorHalvingPower Track21InteriorHalvingTable Track21InteriorHalvingBound
 build_a211384 Track21RatioCut Track21RatioNext Track21RatioBracket Track21RatioPair Track21RatioOdd Track21RatioSupport
+build_a211384 Track21TripleLastEdges Track21TripleLast Track21TripleFiveScale Track21InteriorFactorTable Track21InteriorFactorCert Track21InteriorFactorSmall
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
