@@ -5501,6 +5501,51 @@ There are restrictions on both sides of the index \(pz\).
 
 The bounds do not yet force the earlier blocks to be small.
 
+### A lower bound on the base and no decrease through five million
+
+[Track20FirstProduct](A211384Track20FirstProduct.lean) proves
+**there is no mixed or odd prime decrease at a product up to five million**.
+In fact, for \(x,y>0,\ z>1,\ xyz\le5000000\), if at least one of
+\(x,y\) is odd then
+\[
+ a(xz)a(yz)\le a(xyz)a(z).
+\]
+Both being even would allow \(x=y=2,\ z=3\), where the two sides are
+144 and 96. The new bound concerns increases along divisibility.
+Adjacent quotients can decrease.
+
+For any Decrease, [Track20FirstMinimum](A211384Track20FirstMinimum.lean)
+gives a witness at the **first product** with \(z\ge8645\).
+If both its primes are odd then \(z\ge10990\).
+The proof first orders \(p\le q\).
+
+* At \(p=2,\ z\le8644\), a decrease requires \(Q_2(qz)<2^{36}\).
+  [Track20FirstEnd](A211384Track20FirstEnd.lean) transfers it to a
+  first decrease at the same product with base at least 12000.
+  Indeed \(qz>2500000\). If deleting any odd prime leaves a base
+  below 12000, the modulus bounds used to propagate the doubling
+  estimate still apply at \(qz\), contradicting the decrease.
+  Otherwise delete such a prime and use the doubling estimate at
+  the resulting proper divisor.
+* At \(p=3,\ z\le37939\) the analogous transfer gives a base
+  at least 48000. At \(p=5\) one already has \(z\ge14196\).
+  See [Track20FirstFloor](A211384Track20FirstFloor.lean).
+* At \(p\ge7\) a finite square bound gives \(qz>180599\).
+  If \(z\le10989\) then \(q\ge17\). Choose \(i\) odd and \(y\)
+  with \(2i\ge q,\ 6y\ge p,\ 6iy<pq\). Comparing the two rows
+  at \(6z\) gives
+  \(2^{128}a(z)\le Q_3(2iz)a(z)<a(6z)\),
+  contradicting the finite upper bound.
+  See [Track20FirstLarge](A211384Track20FirstLarge.lean).
+
+Finally [Track20FirstOuter](A211384Track20FirstOuter.lean) checks
+interval endpoints against the verified sequence checkpoints.
+For \(p=2,3,5\) the certificates compare \(Q_p(z)\) with **every**
+\(Q_p(y)\) for \(\max(p,3)z\le y\le5000000/p\) in the remaining
+base range. For \(p\ge7\) it suffices to check \(a(y)^2\le a(7y)\)
+through \(y=714285\), then take \(y=qz\). The argument leaves
+open both the existence of a larger decrease and descent from it.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -7268,6 +7313,11 @@ build_a211384 Track20FirstOther Track20FirstAsym Track20FirstWindow Track20First
 build_a211384 Track20FirstRight Track20FirstOverlap Track20FirstNext Track20FirstRounded
 build_a211384 Track20FirstSqueeze Track20FirstFit Track20FirstBoth Track20FirstTwo
 build_a211384 Track20FirstScale Track20FirstUniversal Track20FirstRecord
+build_a211384 Track20FirstDilation Track20FirstBoxes Track20FirstBand2 Track20FirstBand3
+build_a211384 Track20FirstBand5 Track20FirstSeven Track20FirstCeiling Track20FirstFloor
+build_a211384 Track20FirstLarge Track20FirstEnd Track20FirstMinimum Track20FirstOuter
+build_a211384 Track20FirstExtended2 Track20FirstExtended3 Track20FirstExtended5
+build_a211384 Track20FirstOuterSeven Track20FirstProduct
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
