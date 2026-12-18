@@ -4681,6 +4681,36 @@ and \(r\) an odd prime satisfying \(r-1\mid p-1\).
 \(rp\) if \(Q_s(r)\) is prime or less than \(s\) times its least prime
 factor.
 
+### Prime counts after the steady sample
+
+At a drop to two at \(128q\) for prime \(q\), set \(m=64q\).
+Take a prime \(m<t<4m/3,\ t\equiv11\bmod32\) with steady
+\(Q_2,Q_3\) at \(t\) and steady \(Q_2\) at \(r=(3t-1)/2\).
+[Dyn19Single](A211384Dyn19Single.lean) bounds the number of rises
+of \(Q_2\) on \([r,2m]\) by one. Each rise costs more than
+\(14a(m)/3\) out of less than \(8a(m)\) left in the interval.
+[Dyn19Shifts](A211384Dyn19Shifts.lean) therefore allows at most one
+prime \(r<s<2m\) with \(6\mid a(2s-1)\), counting all such primes
+together. There are none if \(14a(t)\ge15a(m)\), \(Q_2(t)=15\),
+\(Q_3(t)=32\) or \(Q_2(r)=3\).
+
+At \(64q\) set \(m=32q\). For two high rows at \(t\le u<4m/3\)
+as in [Offset19Tail](A211384Offset19Tail.lean), set \(r=(3t-1)/2\)
+and \(y=(3u-1)/2\). [Offset19SevenPlus](A211384Offset19SevenPlus.lean)
+bounds the number of primes in \((t,u]\) congruent to 5 modulo 7
+by \(3+Q_2(r)-Q_2(y)\), hence by nine, and by three when the
+endpoint quotients agree. This count holds without excluding earlier
+bad steps. Neither count provides a lower bound for primes in the
+particular interval.
+
+[Reflect19Through101](A211384Reflect19Through101.lean) also strengthens
+the consecutive quotient result above. For \(3\le k\le101,\ p\ge600\)
+we have \(a(k)a(p)<a(kp)\). In the aligned case with prime \(k\)
+in this range the smaller branch is impossible, and
+\(Q_k(p)\ge a(k)^2,\ Q_t(k)+G\le Q_t(k-1)\) with \(t=q-p\).
+Together with the composite result, the decrease is at least \(G\)
+for every aligned \(26\le k\le101\) without an earlier bad step.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -6386,6 +6416,8 @@ build_a211384 Bit19Dichotomy
 build_a211384 Dyn19Short Offset19Shifted Offset19Rough Offset19Result Reflect19Adjacent
 build_a211384 Reflect19Rows Reflect19Stair Reflect19Charge Reflect19Fall Reflect19FallCases
 build_a211384 Reflect19Divisor Offset19EvenHits Offset19Promotion Offset19At128
+build_a211384 Dyn19Tail Dyn19Single Dyn19Five Dyn19Shifts Offset19Tail Offset19SevenPlus
+build_a211384 Reflect19Through101
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
