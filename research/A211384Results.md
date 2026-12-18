@@ -6268,6 +6268,19 @@ of Q_q and descent to z follow if K=M(pz)/a(z) is at most
 Q_p(z)−Q_p(qz), if K divides Q_p(qz), or if gcd(K,G) divides H.
 The first condition holds in particular for 2H≤G and a(pz)≠M(pz).
 
+### First decreases with a large prime and with base q²
+
+Suppose p≤q at the first decrease. [TripleFourFloor](A211384Track21TripleFourFloor.lean)
+gives z>1,250,000 if p≥7 and q≥152. The same lower bound holds
+for p=3 with q≥162 and TopBase. For p=5 and q≥96, z>1,000,000.
+The comparisons use a verified Q₂(4,867,500)>2^800 and bound
+early quadruplings by later triplings.
+
+[TripleSquare](A211384Track21TripleSquare.lean) shows that for
+z=q²≤1,250,000 either p=2 with q in {641,857,929,1097}, or
+p=5 and q>1000. The binary argument uses divisors of q³−1 with
+odd complementary factor. In all cases z=q² implies q≥641.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
@@ -8085,6 +8098,7 @@ build_a211384 Track21TripleBand Track21TriplePair Track21TripleResidue Track21Tr
 build_a211384 Track21TripleSandwich Track21TripleCover Track21TripleSupport Track21TripleOrigin Track21TripleLarge Track21TripleDilation Track21TriplePower Track21TripleAdvance Track21TripleRepeated Track21TripleShift
 build_a211384 Track21GcdBetween Track21GcdEndpoint Track21GcdInside Track21GcdBreadth Track21GcdShift Track21InteriorWide Track21InteriorWideUpper Track21InteriorWideEdge Track21InteriorWideBound Track21InteriorThreeCap Track21InteriorThreeFlat Track21InteriorThreeMod
 build_a211384 Track21Ratio Track21RatioSide Track21RatioThree Track21RatioTwice Track21RatioModuli Track21RatioSkip Track21RatioCrossed
+build_a211384 Track21TripleBoost Track21TripleBoostFloor Track21TripleThreeLong Track21TripleFourScale Track21TripleFourFloor Track21TripleSmallPrimes Track21TripleOffset Track21TripleOffsetList Track21TripleOffsetFour Track21TripleSquare
 build_a211384 ProngNinth ProngScan
 python3 "$src/prong211384.py" "$cert"
 check_greedy_data ProngBatch{00..24} ProngComplete
