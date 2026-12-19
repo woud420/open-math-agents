@@ -1,7 +1,7 @@
 import A211384Track22BoundedPart
 import A211384Track22RectCost
 import A211384Track22EvenLowReset
-import A211384Track22FourOddTwoLeast
+import A211384Track22FourOddDistinct
 import A211384Track22JointTailOdd
 import A211384Super
 
@@ -243,6 +243,12 @@ theorem bounded_binary_odd_endpoint (b c : ℕ) :
       a (q*z)≤c*modulus (q*z) → q*z<w :=
   above_two.joint_odd b c
 
+theorem eventual_odd_four_distinct (b c : ℕ) :
+    ∃ w, ∀ n y, Prior n → w≤y → 2*y<n → ¬2∣y → Q 2 y≤b → a y≤c*modulus y →
+      ∃ p q r s, Factor y p ∧ Factor y q ∧ Factor y r ∧ Factor y s ∧
+        7≤p ∧ p<q ∧ q<r ∧ r<s ∧ p*(q*(r*s))∣y :=
+  above_two.odd_four_distinct b c
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -284,3 +290,4 @@ end A211384Rounding
 #print axioms A211384Rounding.bounded_peak_fifteen
 #print axioms A211384Rounding.bounded_peak_odd_reset
 #print axioms A211384Rounding.bounded_binary_odd_endpoint
+#print axioms A211384Rounding.eventual_odd_four_distinct
