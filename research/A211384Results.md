@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6776,6 +6776,34 @@ contrary to growth at scale p for sufficiently large r.
 
 This eliminates these two families under the stated bounds.
 The general first decrease need not have bounded quotients.
+
+### Forcing and locating a failure of the original rounding inequality
+
+Write X = a(z), Y = a(z−1), G and T as in the original test.
+For r = p or q let U = Q_r(z−1), K = M(rz)/X and D = lcm(G,K).
+Put R = (⌊U/D⌋+1)D−K. By [Grid](A211384Track22Grid.lean), the
+rounded quotient at a proposed bound B > 0 is at most U exactly when
+a(rz−1) < RB. If both sides satisfy this cutoff and TX ≤ GY, the
+original test fails. The strictness comes from the term G a(pq).
+
+* [Room](A211384Track22Room.lean) gives failure at z for every
+  positive divisor if T M(z) ≤ (G−T)Y and each interior increase
+  a(rz−1)−a(r(z−1)) is strictly less than R(Y+2)−UY.
+* [Space](A211384Track22Space.lean) applies the cutoff at
+  B = a(i−1)+2+(z−i) for any 1 < i ≤ z. For prime z ≥ 5 the
+  preceding even index i = z−1 uses B = a(z−2)+3 and
+  T ≤ (G−T)Y. These are sufficient conditions. Establishing them
+  or finding another witness in every case remains open.
+* [EvenSteps](A211384Track22EvenSteps.lean) shows a failed test
+  for d = 1 forces i = z or i = z−1 even with a(z) = a(i)+1.
+  The argument uses the increase of at least three between consecutive
+  even indices. For any divisor d of a(i), failure requires
+  d > ⌊z/2⌋−⌊i/2⌋.
+* [Distance](A211384Track22Distance.lean) and
+  [Local](A211384Track22Local.lean) strengthen this for every m > 1.
+  If the interval [i−1,z] contains consecutive multiples of m, then
+  d+m > a(m). In particular if d ≤ a(m) and 2m ≤ a(m), failure
+  requires z−i+2 < 4m.
 
 ### Large jumps through five million
 
