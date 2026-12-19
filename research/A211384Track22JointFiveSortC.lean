@@ -1,0 +1,199 @@
+import A211384Track22JointFiveSortB
+
+/-!
+# Interleavings starting with a disjoint top interval
+-/
+namespace A211384Rounding
+
+variable {x y z i j d b c k m p q u v t r n w : Nat}
+
+variable {A B C D E H : Nat}
+
+theorem FiveLedger.order9 (h : FiveLedger A H p B C D E k)
+    (h₀ : (B/p)≤B ∧ C≤(B/p) ∧ D≤C ∧ E≤D ∧ (C/p)≤E ∧ (D/p)≤(C/p) ∧ (E/p)≤(D/p)) :
+    FiveCharge A H (fiveSum p B C D E) (9995*k) 32 := by
+  obtain ⟨_,_,_,_,_,_,_⟩ := h₀
+  obtain ⟨_,_,_,_⟩ := h.top
+  obtain ⟨_,_,_⟩ := h.bot
+  have hs := h.large
+  have hB := Nat.div_le_self B p
+  have hC := Nat.div_le_self C p
+  have hD := Nat.div_le_self D p
+  have hE := Nat.div_le_self E p
+  obtain ⟨f0,g0,b0⟩ := h.segment 1 0 (B/p) B (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f2,g2,b2⟩ := h.segment 2 1 D C (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f3,g3,b3⟩ := h.segment 3 1 E D (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f4,g4,b4⟩ := h.segment 4 1 (C/p) E (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f5,g5,b5⟩ := h.segment 4 2 (D/p) (C/p) (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f6,g6,b6⟩ := h.segment 4 3 (E/p) (D/p) (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  have hl0 := five_log_mono (by omega : 0<(B/p)) (by omega : (B/p)≤B)
+  have hl2 := five_log_mono (by omega : 0<D) (by omega : D≤C)
+  have hl3 := five_log_mono (by omega : 0<E) (by omega : E≤D)
+  have hl4 := five_log_mono (by omega : 0<(C/p)) (by omega : (C/p)≤E)
+  have hl5 := five_log_mono (by omega : 0<(D/p)) (by omega : (D/p)≤(C/p))
+  have hl6 := five_log_mono (by omega : 0<(E/p)) (by omega : (E/p)≤(D/p))
+  apply h.finish g0
+    ((g4.chain g3).chain g2)
+    ((g5.chain g4).chain g3)
+    ((g6.chain g5).chain g4) (by decide)
+  unfold fiveLimit fiveWeight
+  by_cases hp : p%3=1 <;>
+    simp only [fiveBudget,hp,if_true,if_false,Nat.reduceSub] at b0 b2 b3 b4 b5 b6 ⊢ <;>
+    omega
+
+
+theorem FiveLedger.order10 (h : FiveLedger A H p B C D E k)
+    (h₀ : (B/p)≤B ∧ C≤(B/p) ∧ D≤C ∧ (C/p)≤D ∧ E≤(C/p) ∧ (D/p)≤E ∧ (E/p)≤(D/p)) :
+    FiveCharge A H (fiveSum p B C D E) (9995*k) 32 := by
+  obtain ⟨_,_,_,_,_,_,_⟩ := h₀
+  obtain ⟨_,_,_,_⟩ := h.top
+  obtain ⟨_,_,_⟩ := h.bot
+  have hs := h.large
+  have hB := Nat.div_le_self B p
+  have hC := Nat.div_le_self C p
+  have hD := Nat.div_le_self D p
+  have hE := Nat.div_le_self E p
+  obtain ⟨f0,g0,b0⟩ := h.segment 1 0 (B/p) B (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f2,g2,b2⟩ := h.segment 2 1 D C (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f3,g3,b3⟩ := h.segment 3 1 (C/p) D (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f4,g4,b4⟩ := h.segment 3 2 E (C/p) (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f5,g5,b5⟩ := h.segment 4 2 (D/p) E (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f6,g6,b6⟩ := h.segment 4 3 (E/p) (D/p) (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  have hl0 := five_log_mono (by omega : 0<(B/p)) (by omega : (B/p)≤B)
+  have hl2 := five_log_mono (by omega : 0<D) (by omega : D≤C)
+  have hl3 := five_log_mono (by omega : 0<(C/p)) (by omega : (C/p)≤D)
+  have hl4 := five_log_mono (by omega : 0<E) (by omega : E≤(C/p))
+  have hl5 := five_log_mono (by omega : 0<(D/p)) (by omega : (D/p)≤E)
+  have hl6 := five_log_mono (by omega : 0<(E/p)) (by omega : (E/p)≤(D/p))
+  apply h.finish g0
+    (g3.chain g2)
+    ((g5.chain g4).chain g3)
+    (g6.chain g5) (by decide)
+  unfold fiveLimit fiveWeight
+  by_cases hp : p%3=1 <;>
+    simp only [fiveBudget,hp,if_true,if_false,Nat.reduceSub] at b0 b2 b3 b4 b5 b6 ⊢ <;>
+    omega
+
+
+theorem FiveLedger.order11 (h : FiveLedger A H p B C D E k)
+    (h₀ : (B/p)≤B ∧ C≤(B/p) ∧ D≤C ∧ (C/p)≤D ∧ (D/p)≤(C/p) ∧ E≤(D/p) ∧ (E/p)≤E) :
+    FiveCharge A H (fiveSum p B C D E) (9995*k) 32 := by
+  obtain ⟨_,_,_,_,_,_,_⟩ := h₀
+  obtain ⟨_,_,_,_⟩ := h.top
+  obtain ⟨_,_,_⟩ := h.bot
+  have hs := h.large
+  have hB := Nat.div_le_self B p
+  have hC := Nat.div_le_self C p
+  have hD := Nat.div_le_self D p
+  have hE := Nat.div_le_self E p
+  obtain ⟨f0,g0,b0⟩ := h.segment 1 0 (B/p) B (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f2,g2,b2⟩ := h.segment 2 1 D C (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f3,g3,b3⟩ := h.segment 3 1 (C/p) D (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f4,g4,b4⟩ := h.segment 3 2 (D/p) (C/p) (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f6,g6,b6⟩ := h.segment 4 3 (E/p) E (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  have hl0 := five_log_mono (by omega : 0<(B/p)) (by omega : (B/p)≤B)
+  have hl2 := five_log_mono (by omega : 0<D) (by omega : D≤C)
+  have hl3 := five_log_mono (by omega : 0<(C/p)) (by omega : (C/p)≤D)
+  have hl4 := five_log_mono (by omega : 0<(D/p)) (by omega : (D/p)≤(C/p))
+  have hl6 := five_log_mono (by omega : 0<(E/p)) (by omega : (E/p)≤E)
+  apply h.finish g0
+    (g3.chain g2)
+    (g4.chain g3)
+    g6 (by decide)
+  unfold fiveLimit fiveWeight
+  by_cases hp : p%3=1 <;>
+    simp only [fiveBudget,hp,if_true,if_false,Nat.reduceSub] at b0 b2 b3 b4 b6 ⊢ <;>
+    omega
+
+
+theorem FiveLedger.order12 (h : FiveLedger A H p B C D E k)
+    (h₀ : (B/p)≤B ∧ C≤(B/p) ∧ (C/p)≤C ∧ D≤(C/p) ∧ E≤D ∧ (D/p)≤E ∧ (E/p)≤(D/p)) :
+    FiveCharge A H (fiveSum p B C D E) (9995*k) 32 := by
+  obtain ⟨_,_,_,_,_,_,_⟩ := h₀
+  obtain ⟨_,_,_,_⟩ := h.top
+  obtain ⟨_,_,_⟩ := h.bot
+  have hs := h.large
+  have hB := Nat.div_le_self B p
+  have hC := Nat.div_le_self C p
+  have hD := Nat.div_le_self D p
+  have hE := Nat.div_le_self E p
+  obtain ⟨f0,g0,b0⟩ := h.segment 1 0 (B/p) B (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f2,g2,b2⟩ := h.segment 2 1 (C/p) C (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f4,g4,b4⟩ := h.segment 3 2 E D (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f5,g5,b5⟩ := h.segment 4 2 (D/p) E (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f6,g6,b6⟩ := h.segment 4 3 (E/p) (D/p) (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  have hl0 := five_log_mono (by omega : 0<(B/p)) (by omega : (B/p)≤B)
+  have hl2 := five_log_mono (by omega : 0<(C/p)) (by omega : (C/p)≤C)
+  have hl4 := five_log_mono (by omega : 0<E) (by omega : E≤D)
+  have hl5 := five_log_mono (by omega : 0<(D/p)) (by omega : (D/p)≤E)
+  have hl6 := five_log_mono (by omega : 0<(E/p)) (by omega : (E/p)≤(D/p))
+  apply h.finish g0
+    g2
+    (g5.chain g4)
+    (g6.chain g5) (by decide)
+  unfold fiveLimit fiveWeight
+  by_cases hp : p%3=1 <;>
+    simp only [fiveBudget,hp,if_true,if_false,Nat.reduceSub] at b0 b2 b4 b5 b6 ⊢ <;>
+    omega
+
+
+theorem FiveLedger.order13 (h : FiveLedger A H p B C D E k)
+    (h₀ : (B/p)≤B ∧ C≤(B/p) ∧ (C/p)≤C ∧ D≤(C/p) ∧ (D/p)≤D ∧ E≤(D/p) ∧ (E/p)≤E) :
+    FiveCharge A H (fiveSum p B C D E) (9995*k) 32 := by
+  obtain ⟨_,_,_,_,_,_,_⟩ := h₀
+  obtain ⟨_,_,_,_⟩ := h.top
+  obtain ⟨_,_,_⟩ := h.bot
+  have hs := h.large
+  have hB := Nat.div_le_self B p
+  have hC := Nat.div_le_self C p
+  have hD := Nat.div_le_self D p
+  have hE := Nat.div_le_self E p
+  obtain ⟨f0,g0,b0⟩ := h.segment 1 0 (B/p) B (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f2,g2,b2⟩ := h.segment 2 1 (C/p) C (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f4,g4,b4⟩ := h.segment 3 2 (D/p) D (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  obtain ⟨f6,g6,b6⟩ := h.segment 4 3 (E/p) E (by omega) (by omega) (by omega)
+    (by unfold FiveTop;omega) (by unfold FiveTop;omega) (by decide) (by decide)
+  have hl0 := five_log_mono (by omega : 0<(B/p)) (by omega : (B/p)≤B)
+  have hl2 := five_log_mono (by omega : 0<(C/p)) (by omega : (C/p)≤C)
+  have hl4 := five_log_mono (by omega : 0<(D/p)) (by omega : (D/p)≤D)
+  have hl6 := five_log_mono (by omega : 0<(E/p)) (by omega : (E/p)≤E)
+  apply h.finish g0
+    g2
+    g4
+    g6 (by decide)
+  unfold fiveLimit fiveWeight
+  by_cases hp : p%3=1 <;>
+    simp only [fiveBudget,hp,if_true,if_false,Nat.reduceSub] at b0 b2 b4 b6 ⊢ <;>
+    omega
+
+end A211384Rounding
+#print axioms A211384Rounding.FiveLedger.order9
+#print axioms A211384Rounding.FiveLedger.order10
+#print axioms A211384Rounding.FiveLedger.order11
+#print axioms A211384Rounding.FiveLedger.order12
+#print axioms A211384Rounding.FiveLedger.order13

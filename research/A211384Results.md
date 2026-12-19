@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple Bend BendCost BendBase BendSingle BendShare BendFail BendEven OffsetK OffsetKRatio OffsetKRise OffsetKStrict OffsetKSemi OffsetKBoth OffsetKWitness OffsetKTriple OffsetKSplit OffsetKLoss OffsetKFlat OffsetKCap OffsetKOdd OffsetKCommon OffsetKReset OffsetKDescend OffsetKTransfer OffsetKAlternative OffsetKSmaller OffsetKPowers OffsetKBound OffsetKLeast BendReset BendPower BendSquare BendJoint BendFactor BendLarge EvenLowSquare EvenLowBalance EvenLowGap EvenLowBound EvenLowReset BendSide BendBoth BendLocal BendMeet BendEscape BendDivide BendCarry BendSplit FourOddStart FourOddMiddle FourOddCenters FourOddPack FourOddCount FourOddCost FourOddReserve FourOddCancel FourOddDivide FourOddRatio FourOddRatioTwo FourOddBuild FourOddLeast FourOddRepeat FourOddTwoCosts FourOddTwoLeast PrimeOrigin PrimeSide PrimeRoute PrimeEdge PrimeTouch PrimeChain PrimeGrid PrimeMany DebtBack DebtRatio DebtBoth DebtAll DebtPitch DebtStep DebtSquare DebtCross DebtFail TopScale TopCharge TopSharp TopCubic TopBottom TopSide JointHalf JointBounds JointProject JointBands JointSemi JointSpacing JointFamily EdgeTop EdgeLine EdgeCases EdgeCap EdgeWitness EdgeTriple SourcePair SourceReduce SourceDiagonal SourceSquare SourceUse JointEndpoint JointThree JointThreeAll JointFive JointFiveGap JointFiveAll JointOdd JointCeiling JointTail JointTailFlat JointTailLength JointTailPair JointTailFiveGap JointTailFive JointTailOdd RowPrime RowScale RowCoprime OffsetLFlat FourOddClosePlace FourOddClose FourOddAway FourOddSeparate FourOddInherit FourOddSecond FourOddPlan FourOddPair FourOddDyadic FourOddTiny FourOddSpan FourOddBoth FourOddFar FourOddLast FourOddThird FourOddReduce FourOddResult FourOddStretch FourOddSquarefree FourOddMiddleGap FourOddWide FourOddSupport FourOddAllThree FourOddDistinct JointTailUniform JointTailEvery JointTailSemi JointTailShrink JointTailLimit JointTailStraight JointTailDirect JointTailHead JointTailWidth JointTailRange JointTailClose JointTailReset OffsetLLift OffsetLPrice OffsetLRough OffsetLTogether OffsetLOrbit OffsetLPadding OffsetLOrder OffsetLEnvelope OffsetLSpread OffsetLExponent SharePrice ShareCross JointTailScale JointTailSorted JointTailTriple JointTailTripleAll JointTailFiveSpace JointTailFiveLinks JointTailAll OffsetLPriceStep OffsetLTelescope OffsetLTailGap OffsetLTail OffsetLAtPrime OffsetLShort OffsetLCeiling OffsetLCeilStep OffsetLCeilTail SmallList SmallProduct ResidueTree ListCap MaximalProduct ListBack FourListCosts FourListUpper FourListCenters FourListThird FourListLeast FiveOnly FiveRules FiveSeparation FiveRel FiveGaps FiveMixed OffsetLMersenneMod OffsetLMersenneLength OffsetLMersenneGap OffsetLMersennePrime OffsetLMersennePower OffsetLMersenneFermat OffsetLMersenneOrder OffsetLMersenneBlock OffsetLMersenneClash OffsetLMersenneBound JointFiveLayout FiveAnchor FivePlaceGap FiveExpand FivePick FiveNine FiveCertificate FiveLayoutProof OffsetLPeriodic OffsetLPeriodicChain OffsetLPeriodicBound OffsetLPeriodicSmooth PrimeScale FourBoundAdjust FourBoundPlace FourBoundRanges FourBoundSquare FourBoundFirst FourBoundPair FourBoundTriple FourBoundCases FourBoundSpace FourBoundSeven FourBoundThird FourBoundLast FourBoundResult OffsetLPeriodicRough OffsetLPeriodicFive OffsetLPeriodicResidual OffsetLPeriodicAny FourBoundElevenPlace FourBoundElevenSquare FourBoundMod FourBoundElevenSpace FourBoundElevenThird FourBoundElevenLast FourBoundElevenResult OffsetLEvenSpread OffsetLEvenSeparate OffsetLEvenTop OffsetLEvenCount OffsetLEvenSize EvenFiveClash OffsetLEvenTriple OffsetLEvenPair OffsetLEvenJump
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple Bend BendCost BendBase BendSingle BendShare BendFail BendEven OffsetK OffsetKRatio OffsetKRise OffsetKStrict OffsetKSemi OffsetKBoth OffsetKWitness OffsetKTriple OffsetKSplit OffsetKLoss OffsetKFlat OffsetKCap OffsetKOdd OffsetKCommon OffsetKReset OffsetKDescend OffsetKTransfer OffsetKAlternative OffsetKSmaller OffsetKPowers OffsetKBound OffsetKLeast BendReset BendPower BendSquare BendJoint BendFactor BendLarge EvenLowSquare EvenLowBalance EvenLowGap EvenLowBound EvenLowReset BendSide BendBoth BendLocal BendMeet BendEscape BendDivide BendCarry BendSplit FourOddStart FourOddMiddle FourOddCenters FourOddPack FourOddCount FourOddCost FourOddReserve FourOddCancel FourOddDivide FourOddRatio FourOddRatioTwo FourOddBuild FourOddLeast FourOddRepeat FourOddTwoCosts FourOddTwoLeast PrimeOrigin PrimeSide PrimeRoute PrimeEdge PrimeTouch PrimeChain PrimeGrid PrimeMany DebtBack DebtRatio DebtBoth DebtAll DebtPitch DebtStep DebtSquare DebtCross DebtFail TopScale TopCharge TopSharp TopCubic TopBottom TopSide JointHalf JointBounds JointProject JointBands JointSemi JointSpacing JointFamily EdgeTop EdgeLine EdgeCases EdgeCap EdgeWitness EdgeTriple SourcePair SourceReduce SourceDiagonal SourceSquare SourceUse JointEndpoint JointThree JointThreeAll JointFive JointFiveGap JointFiveAll JointOdd JointCeiling JointTail JointTailFlat JointTailLength JointTailPair JointTailFiveGap JointTailFive JointTailOdd RowPrime RowScale RowCoprime OffsetLFlat FourOddClosePlace FourOddClose FourOddAway FourOddSeparate FourOddInherit FourOddSecond FourOddPlan FourOddPair FourOddDyadic FourOddTiny FourOddSpan FourOddBoth FourOddFar FourOddLast FourOddThird FourOddReduce FourOddResult FourOddStretch FourOddSquarefree FourOddMiddleGap FourOddWide FourOddSupport FourOddAllThree FourOddDistinct JointTailUniform JointTailEvery JointTailSemi JointTailShrink JointTailLimit JointTailStraight JointTailDirect JointTailHead JointTailWidth JointTailRange JointTailClose JointTailReset OffsetLLift OffsetLPrice OffsetLRough OffsetLTogether OffsetLOrbit OffsetLPadding OffsetLOrder OffsetLEnvelope OffsetLSpread OffsetLExponent SharePrice ShareCross JointTailScale JointTailSorted JointTailTriple JointTailTripleAll JointTailFiveSpace JointTailFiveLinks JointTailAll OffsetLPriceStep OffsetLTelescope OffsetLTailGap OffsetLTail OffsetLAtPrime OffsetLShort OffsetLCeiling OffsetLCeilStep OffsetLCeilTail SmallList SmallProduct ResidueTree ListCap MaximalProduct ListBack FourListCosts FourListUpper FourListCenters FourListThird FourListLeast FiveOnly FiveRules FiveSeparation FiveRel FiveGaps FiveMixed OffsetLMersenneMod OffsetLMersenneLength OffsetLMersenneGap OffsetLMersennePrime OffsetLMersennePower OffsetLMersenneFermat OffsetLMersenneOrder OffsetLMersenneBlock OffsetLMersenneClash OffsetLMersenneBound JointFiveLayout FiveAnchor FivePlaceGap FiveExpand FivePick FiveNine FiveCertificate FiveLayoutProof OffsetLPeriodic OffsetLPeriodicChain OffsetLPeriodicBound OffsetLPeriodicSmooth PrimeScale FourBoundAdjust FourBoundPlace FourBoundRanges FourBoundSquare FourBoundFirst FourBoundPair FourBoundTriple FourBoundCases FourBoundSpace FourBoundSeven FourBoundThird FourBoundLast FourBoundResult OffsetLPeriodicRough OffsetLPeriodicFive OffsetLPeriodicResidual OffsetLPeriodicAny FourBoundElevenPlace FourBoundElevenSquare FourBoundMod FourBoundElevenSpace FourBoundElevenThird FourBoundElevenLast FourBoundElevenResult OffsetLEvenSpread OffsetLEvenSeparate OffsetLEvenTop OffsetLEvenCount OffsetLEvenSize EvenFiveClash OffsetLEvenTriple OffsetLEvenPair OffsetLEvenJump JointFivePlace JointFiveRange JointFivePack JointFiveBill JointFiveSegment JointFiveCount JointFiveRates JointFiveLedger JointFiveSortA JointFiveSortB JointFiveSortC JointFiveBound LayoutInsert LayoutRoom LayoutMax LayoutUpper LayoutCombine LayoutLimit LayoutPower LayoutComplete
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -7994,6 +7994,58 @@ After FiniteSeven and the core modules, run
 
 ```sh
 f=A211384Track22FiniteEven
+lean --root="$src" -o "$f.olean" "$src/$f.lean"
+```
+
+### Eliminating all five large primes
+
+[FiniteLayout](A211384Track22FiniteLayout.lean) gives the following
+consequences in Lean 4.33.1, allowing equality in prior comparisons.
+
+* Fix b and c. For a sufficiently large threshold t, every odd
+  y > 1 with 2y < n, Prior n, Q₂(y) ≤ b and all prime factors
+  at least t satisfies **a(y) > c M(y)**.
+* Fix b. Every low odd index contains at most **four** sufficiently
+  large prime factors, counting repetitions. The previous five-factor
+  equality would give a product Y of five such factors with
+  a(Y) ≤ b M(Y) and Q₂(Y) ≤ b, which the first result excludes.
+* The exponent of **every** prime in **every** positive low index
+  is bounded solely in terms of b. The shifted product with five
+  large factors from FiniteSeven is now impossible.
+* At a Peak with p = 2 and z odd, Q₂(z) ≤ b, it suffices that every
+  prime factor of **z** exceeds the threshold for b. Under the
+  shared bound at Y+2, the test fails at z for every positive divisor,
+  giving Earlier (2qz) for composite z. There is no lower bound on q
+  beyond primality. The shared bound and dependence on b remain.
+
+Here is the final comparison for y = pqrsu with all factors large.
+Use A through E as in the simultaneous spacing result and write H
+for the maximum of Q₂(d) over 2 ≤ d ≤ A. Increase b to include c.
+Let F be the product of the four Q_p quotients at B/p through E/p.
+Then Q_p(A) ≤ bF by [LayoutUpper](A211384Track22LayoutUpper.lean).
+Choose k ≥ 100000 with
+
+    2^(10000k+100) ≤ p < 2^(10000(k+1)+100).
+
+[JointFiveBound](A211384Track22JointFiveBound.lean) handles all 14
+orders of the four starting and ending indices. Each uses the
+available low intervals above the respective indices to bound F by
+
+    R (b^12 H)^(9995k),
+
+where R is a product of at most 32 quotients with multiplier
+2^11000+1 at indices in [2,A]. The same R can be inserted into the
+lower bound R H^(9996k) ≤ Q_p(A) by
+[LayoutInsert](A211384Track22LayoutInsert.lean) and
+[LayoutRoom](A211384Track22LayoutRoom.lean). Cancelling yields
+H ≤ b^120000, impossible for large A by tripling growth.
+[LayoutComplete](A211384Track22LayoutComplete.lean) supplies the cost
+estimate to the general comparison.
+
+After FiniteEven, FiniteFiveOnly and the core modules, run
+
+```sh
+f=A211384Track22FiniteLayout
 lean --root="$src" -o "$f.olean" "$src/$f.lean"
 ```
 
