@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6629,6 +6629,36 @@ x−3 through x satisfies
 
 The three factors count multiplicity. The threshold depends only on
 t and b. This leaves the case of more complicated moduli open.
+
+### Repeated odd prime factors at low doubling quotients
+
+Assume Q₃ tends to infinity. Fix b and let x be odd with
+Q₂(x) ≤ b, 2x < n and no decrease below n. The following bounds
+are uniform in x and n.
+
+* [Cubes](A211384Track22Cubes.lean) proves that every sufficiently
+  large prime p with p² dividing x is 7 modulo 12.
+* [High](A211384Track22High.lean) bounds the **whole prime power**
+  p^k in terms of b whenever k ≥ 3 and p^k divides x.
+
+Every divisor of x greater than one inherits the doubling bound.
+At a prime power p^j with j ≥ 2 the modulus is a(p^(j−1)).
+[PowerBack](A211384Track22PowerBack.lean) transfers the doubling
+bound to p^j−1 as soon as Q₃(p^(j−1)) > b.
+[Neighbor](A211384Track22Neighbor.lean) gives a contradiction for
+sufficiently large p using the spacing of low quotients.
+
+For p ≡ 1 modulo 4 divide p²−1 by the odd integer (p+1)/2 to get
+2(p−1). For p ≡ 11 modulo 12 divide it by 3(p−1)/2 to get 2(p+1)/3.
+Both indices are close enough to p. For p ≡ 7 modulo 12 and p³
+dividing x, [Split](A211384Track22Split.lean) instead divides p³−1
+by 3(p−1)/2, giving 2(p²+p+1)/3 close to p².
+
+For k ≥ 4 take the largest multiple j of four at most k.
+[Four](A211384Track22Four.lean) obtains two low indices near
+p^j/3 and p^j/5 from divisors of p^j−1, using p^(j−1) directly
+when p equals the denominator. This bounds a tripling quotient and
+hence p^(j−1). Finally k ≤ 3(j−1).
 
 ### Large jumps through five million
 
