@@ -1,4 +1,4 @@
-import A211384Track22SixtyFour
+import A211384Track22Successor
 import A211384Super
 
 /-!
@@ -40,8 +40,33 @@ theorem eventual_power_bound (b : ℕ) :
       2*x<n → Q 2 x≤b → p^k<t :=
   triple_growth.power_bound b
 
+theorem above_two : AboveTwo := by
+  intro b u v hv hu
+  obtain ⟨t,ht⟩ := Filter.eventually_atTop.1 (SuperGrowth.above_two b u v hv hu)
+  refine ⟨t,?_⟩
+  intro x y hx hy
+  rw [super_a_eq,super_a_eq]
+  exact ht x hx y hy
+
+theorem eventual_near_distinct (b : ℕ) :
+    ∃ t, ∀ n x, Prior n → t≤x → 2*x<n → Q 2 x≤b →
+      ∃ y, x-4<y ∧ y≤x ∧ Q 2 y≤b ∧ b<Q 2 (y-1) ∧ a y≤b*modulus y ∧
+        ThreeDistinct y :=
+  above_two.near_distinct b
+
+theorem eventual_successor (b c : ℕ) :
+    ∃ t, ∀ n x p, Prior n → t≤p → IsPrime p → ¬2∣x → p^2∣x →
+      2*x<n → Q 2 x≤b →
+      p%192=127 ∧ Q 2 (2*(p+1))≤b ∧ Q 2 (6*(p+1))≤b ∧
+      c*a (2*p+1)<a (2*(p+1)) ∧ a (2*(p+1))=modulus (2*(p+1)) ∧
+      ∃ r s, IsPrime r ∧ IsPrime s ∧ r≠2 ∧ s≠2 ∧ r≠s ∧ r∣p+1 ∧ s∣p+1 :=
+  above_two.successor b c
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
 #print axioms A211384Rounding.eventual_square_class
 #print axioms A211384Rounding.eventual_power_bound
+#print axioms A211384Rounding.above_two
+#print axioms A211384Rounding.eventual_near_distinct
+#print axioms A211384Rounding.eventual_successor

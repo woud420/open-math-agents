@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6691,6 +6691,53 @@ build on LEAN_PATH, keeping src set to the research directory.
 lean --root="$src" -o A211384Super.olean "$src/A211384Super.lean"
 lean --root="$src" -o A211384Track22SuperBridge.olean "$src/A211384Track22SuperBridge.lean"
 ```
+
+### Three distinct prime divisors at every sufficiently large low jump
+
+For each fixed b, assume 2x < n, no decrease below n and Q₂(x) ≤ b.
+For all sufficiently large x there is some y in x−3 through x with
+
+    Q₂(y) ≤ b < Q₂(y−1),   a(y) ≤ b M(y),
+
+and **at least three distinct prime divisors**. This also holds at
+y = x if the bound a(x) ≤ b M(x) is given, with the assertion about
+Q₂(y−1) omitted. No prior lower bound on Q₂ is needed.
+See [Distinct](A211384Track22Distinct.lean) and
+[SuperBridge](A211384Track22SuperBridge.lean).
+
+For y = pqz with only two distinct primes p < q, the two terms
+at pz and qz suffice to form M(y). Both are divisible by a(z).
+[Cost](A211384Track22Cost.lean) gives
+
+    a(2y)a(z) ≤ b² a(pz)a(qz).
+
+* When both primes are odd, [Flank](A211384Track22Flank.lean)
+  chooses s odd and k with 2s ≥ 3p, 2k ≥ q and sk ≤ pq,
+  exchanging the primes if needed. The prior product bound at
+  base 2z, with Q₂(z) ≤ max(b,3), bounds Q₃(pz).
+  [OddCost](A211384Track22OddCost.lean) then bounds qz too.
+* At p = 2 put t = ⌈qz/3⌉. For qz ≥ 9, applying the product
+  bound with both multipliers three at t yields
+  a(qz)a(z) ≤ b² a(2z)a(t). For q ≥ 7 and z ≥ 20,
+  [Third](A211384Track22Third.lean) gives a((q−2)z) ≤ b⁴ a(t),
+  using odd multipliers 2q−1 and q−2. The ratio of indices
+  is at least 25/12. For q = 5 take v = ⌈5z/6⌉ and use
+  a(2v)a(5v) ≤ a(10v)a(v) to get a(5v) ≤ b⁴ a(2z).
+  For q = 3 one gets a(5z) ≤ b⁴ a(2z) directly.
+  [FiveCost](A211384Track22FiveCost.lean) and
+  [EvenCost](A211384Track22EvenCost.lean) apply growth above two.
+  Small z is handled separately by tripling at qz.
+* [BoundPair](A211384Track22BoundPair.lean) combines these bounds
+  and treats powers of a single prime using their exact modulus.
+
+In the square case above, [DoubleStep](A211384Track22DoubleStep.lean)
+uses 3 dividing 2p+1 to show that for any fixed c, sufficiently large
+p has c a(2p+1) < a(2p+2). Otherwise division by three would give
+a low quotient too close to p. Since Q₂(2p+2) ≤ b, the result above
+shows that **p+1 has two distinct odd prime factors**, and that
+a(2p+2) = M(2p+2). See [Successor](A211384Track22Successor.lean).
+These thresholds are existential. The results leave open jumps at
+indices with three or more distinct prime factors.
 
 ### Large jumps through five million
 
