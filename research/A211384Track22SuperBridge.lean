@@ -1,6 +1,7 @@
 import A211384Track22BoundedPart
 import A211384Track22RectCost
 import A211384Track22EvenLowReset
+import A211384Track22FourOddTwoLeast
 import A211384Super
 
 /-!
@@ -211,6 +212,18 @@ theorem eventual_even_low_reset (b c d : ℕ) :
       q%3=1 ∧ q%5≠3 ∧ OddReset b d (2*q-1) :=
   above_two.even_low_reset b c d
 
+theorem eventual_four_odd_least (b c : ℕ) :
+    ∃ w, ∀ n p q r s, Prior n → IsPrime p → IsPrime q → IsPrime r → IsPrime s →
+      p<q → q<r → r<s → 2*(p*(q*(r*s)))<n → Q 2 (p*(q*(r*s)))≤b →
+      a (p*(q*(r*s)))≤c*modulus (p*(q*(r*s))) → p<w :=
+  above_two.four_odd_least b c
+
+theorem eventual_three_support_least (b c : ℕ) :
+    ∃ w, ∀ n p q r x, Prior n → IsPrime p → IsPrime q → IsPrime r →
+      p<q → q<r → 0<x → FoSupported p q r x → 2*(p*(q*(r*x)))<n →
+      Q 2 (p*(q*(r*x)))≤b → a (p*(q*(r*x)))≤c*modulus (p*(q*(r*x))) → p<w :=
+  above_two.fo_three_least b c
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -246,3 +259,5 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_odd_pqr_bound
 #print axioms A211384Rounding.eventual_odd_pqr_predecessor
 #print axioms A211384Rounding.eventual_even_low_reset
+#print axioms A211384Rounding.eventual_four_odd_least
+#print axioms A211384Rounding.eventual_three_support_least
