@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6947,6 +6947,57 @@ large products the following hold.
 
 The earlier equalities alone do not imply a unit step. The case of
 unbounded bases also remains open.
+
+### A uniform bound on prime factor count at odd indices
+
+Fix b and suppose 1 < x, x odd, 2x < n, Prior n and Q₂(x) ≤ b.
+There exist thresholds t,w depending only on b such that
+
+    x = m d ∏ p,      m ≤ w,
+
+where all prime factors of m are below t, the product has at most
+**39 distinct primes** at least t, and d is 1 or one of those primes.
+[BoundedPart](A211384Track22BoundedPart.lean) and
+[SuperBridge](A211384Track22SuperBridge.lean) give this result and a
+uniform bound counting multiplicities. No jump assumption is required.
+
+Here is the key obstruction. Let p < q < r < s be large prime divisors
+of x. Suppose four more prime divisors i,j,k,l satisfy
+
+    10p ≤ i,   3i ≤ j,   20j ≤ k,   3k ≤ l,   6l ≤ q.
+
+Then Y = pqrs cannot be 1 modulo 15.
+
+1. Otherwise a(Y) ≤ b M(Y). Indeed a larger value would force Q₂(Y−1)
+   ≤ b, contradicting spacing after division by 3 and 5.
+2. Put D = max Q₂(z) for 2 ≤ z ≤ prs. Apply
+   [TwoCenters](A211384Track22TwoCenters.lean) at irs and jrs,
+   then krs and lrs, to get D⁴ ≤ b⁶ Q₂(2lrs). Each application
+   transfers a tripling interval across a bounded doubling interval.
+3. Write h = floor(log₂ p) ≥ 4, U = qrs. Transfer Q₂(2lrs) to h
+   disjoint doubling intervals inside [U,2Y]. The three other
+   deletions give the second bound by dyadic chaining up to p.
+
+       Q₂(2lrs)^h ≤ b Q_p(U),     Q_p(U) ≤ b D^(3(h+1)).
+
+   Thus D^(h−3) ≤ b^(6h+2), implying D ≤ b²⁶. Tripling growth rules
+   this out for sufficiently large prs. See
+   [DyadicGap](A211384Track22DyadicGap.lean) and
+   [FourPlace](A211384Track22FourPlace.lean).
+4. With at least three large primes, each successive one exceeds twice
+   the preceding one. Multiply both by a third prime before using
+   spacing. Given 19 primes in one residue class, take positions
+   1, 5, 7, 12, 14, 17, 18 and 19. They have the required separations
+   and Y is 1 modulo 15.
+5. No large prime or product of two such primes dividing x can be
+   1 modulo 15, by step 1 and the bound for two distinct prime factors.
+   The classes 4,11,14 give at most one each. The pairs {2,8} and
+   {7,13} each give at most 18 since inverse classes cannot coexist.
+   Thus the count is at most 39. Two large repeated primes would
+   have squares 4 modulo 15 and the product of the squares would
+   again be impossible. The earlier prime power bound controls m.
+
+Even x and unbounded b are outside this conclusion.
 
 ### Large jumps through five million
 

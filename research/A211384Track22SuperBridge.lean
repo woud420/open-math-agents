@@ -1,4 +1,4 @@
-import A211384Track22SharedPeak
+import A211384Track22BoundedPart
 import A211384Super
 
 /-!
@@ -137,6 +137,21 @@ theorem eventual_reduce_drop (k t : ℕ) :
         (p*q*z<w ∨ k<z ∨ (p=2 ∧ Shared (p*q*z) t (a (2*k)))) :=
   above_two.reduce_drop k t
 
+theorem eventual_thirty_nine (b : ℕ) :
+    ∃ t, ∀ n x l, OddBand n b x → LargeFactors x t l → l.length≤39 :=
+  above_two.thirty_nine b
+
+theorem eventual_short_part (b : ℕ) :
+    ∃ t w, ∀ n x, OddBand n b x → ShortPart x t w :=
+  above_two.short_part b
+
+theorem bounded_odd_factors (b : ℕ) :
+    ∃ w, ∀ n x, Prior n → 1<x → 2*x<n → ¬2∣x → Q 2 x≤b →
+      ∃ l : List ℕ, (∀ p∈l, IsPrime p) ∧ l.prod=x ∧ l.length≤w := by
+  obtain ⟨_,w,hw⟩ := eventual_short_part b
+  exact ⟨w+39,fun n x h hx hn ho hc =>
+    (hw n x ⟨h,⟨hx,hn,hc⟩,ho⟩).bound (by omega)⟩
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -159,3 +174,6 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_three_large
 #print axioms A211384Rounding.eventual_shared
 #print axioms A211384Rounding.eventual_reduce_drop
+#print axioms A211384Rounding.eventual_thirty_nine
+#print axioms A211384Rounding.eventual_short_part
+#print axioms A211384Rounding.bounded_odd_factors
