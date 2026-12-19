@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -7035,6 +7035,43 @@ cases [TriCancel](A211384Track22TriCancel.lean) gives DE ≤ B²⁵⁰,
 contradicting tripling growth for sufficiently large p.
 
 This leaves bounded least primes and additional prime factors open.
+
+### A first comparison in a bounded range of ratios
+
+Consider the stronger comparison a(x)a(y) ≤ a(w)a(z) for
+z ≥ 2, x ≥ 2z, y ≥ 3z and xy ≤ wz. Write RectBefore n if
+these comparisons hold for w < n. Any decrease below n yields
+a failure of this comparison, with x = pz and y = qz in one
+order. The converse has not been shown.
+
+[FirstRect](A211384Track22FirstRect.lean) gives a first failure
+with x ≤ y, x < 4z, y < 9z, and y < 4z if x ≥ 3z. In particular
+
+    (w−1)z < xy ≤ wz,    6z ≤ w ≤ 27z.
+
+To see this, choose w least. If x ≥ 4z then the comparison
+at (2z,y,z,2y) holds, so (x,2y,2z,w) must fail. Similarly
+use the reversed order if x ≥ 3z and y ≥ 4z, and use
+(x,3z,z,3x) if y ≥ 9z. The base increases at each reduction.
+[RectRatio](A211384Track22RectRatio.lean) gives Q₂(u)² ≥ Q₃(t)
+whenever t ≥ 2, 6t ≤ u and 2u < w. Thus every fixed upper
+bound on Q₂(u) bounds u in this range.
+
+[RectStep](A211384Track22RectStep.lean) gives the strict inequalities
+
+    a(w)a(x−1) < a(w−3)a(x)    if 2z < x,
+    a(w)a(y−1) < a(w−2)a(y)    if 3z < y.
+
+Assume z ≥ 3. Put v = max(2(z−1),x−4).
+[RectBack](A211384Track22RectBack.lean) proves v(y−3) ≤ (w−6)(z−1).
+If 1 < i ≤ z, d divides a(i) and the step at i exceeds one, then
+for B = proposal a i d z, [RectCost](A211384Track22RectCost.lean) gives
+
+    (a(v)a(y−3) + 8a(z−1))B < a(x)a(y)a(z−1).
+
+The 8 comes from two increases between multiples of 2 plus the
+remaining two steps. Failure gives a unit step at i. Like the
+original rounding test, this does not yet force such a failure.
 
 ### Large jumps through five million
 

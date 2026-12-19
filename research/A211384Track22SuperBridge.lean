@@ -1,5 +1,5 @@
 import A211384Track22BoundedPart
-import A211384Track22TriBound
+import A211384Track22RectCost
 import A211384Super
 
 /-!
@@ -164,6 +164,10 @@ theorem eventual_tri_predecessor (b : ℕ) :
       Q 2 (p*(q*r)-1)≤Q 2 (p*(q*r)) :=
   above_two.tri_predecessor b
 
+theorem eventual_rect_floor (b : ℕ) :
+    ∃ w, ∀ n y, RectBefore n → w≤y → 2*y<n → b<Q 2 y :=
+  triple_growth.rect_floor b
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -191,3 +195,4 @@ end A211384Rounding
 #print axioms A211384Rounding.bounded_odd_factors
 #print axioms A211384Rounding.eventual_tri_bound
 #print axioms A211384Rounding.eventual_tri_predecessor
+#print axioms A211384Rounding.eventual_rect_floor
