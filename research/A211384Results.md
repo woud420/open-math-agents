@@ -6447,6 +6447,52 @@ qz > 5,000,000 and the inequality for every eligible i and d.
 Theorem decrease_last_descent specializes to the composite z or,
 for prime z, its predecessor. Forcing a failure is still open.
 
+### Which earlier composites can fail the rounding inequality?
+
+[Crossing](A211384Track22Crossing.lean) uses only the drop at z and
+the weak reverse inequality at z−1, for p,q > 1 and z ≥ 3.
+[Array](A211384Track22Array.lean) starts with the two array definitions
+in the OMA statement, spelling ℕ as Nat. It derives the recurrence
+without importing the conjecture. In these modules C is M(pqz) divided
+by lcm(a(pz),a(qz)), where M denotes the greedy modulus.
+
+* [Growth](A211384Track22Growth.lean) proves that at every unit step
+  i > 1 we have a(mi) ≥ (m+1)a(i) for every m > 1.
+* Crossing.witness shows any failed test at i ≤ z with d dividing a(i)
+  forces z < 2i, a unit step at i, and a(z)−a(i)−(z−i) < d.
+  Crossing.full_iff and [Last](A211384Track22Last.lean) reduce the search
+  to the last eligible composite unit step with d = a(i). Its proposed
+  bound is 2a(i)+(z−i).
+* [Crossing.reset](A211384Track22Cut.lean) shows all tests pass when
+  a(pz) = M(pz) and a(qz) = M(qz). More generally, if G > 8H,
+  [Crossing.detect](A211384Track22Detect.lean) shows failure requires
+  Q_p(z) = lcm(G,K) > K on at least one side, with K = M(pz)/a(z)
+  on the p side and the analogous formula on the q side.
+* [Exact](A211384Track22Exact.lean) replaces the lower estimate of
+  a(pqz) by its actual value and T by H. For B ≥ a(z) this comparison
+  holds exactly when (Q_p(z)−K)B ≤ a(pz−1) and the q inequality holds.
+  At i = z some divisor fails exactly when z is a unit step and at
+  least one side exceeds its modulus. This equivalence holds even
+  without a decrease.
+
+These restrictions do not yet force a failed test at a first decrease.
+The modules build with Lean 4.33.1 using only the core library.
+Starting in the research directory, run
+
+```sh
+src="$PWD"
+out=$(mktemp -d)
+(
+  cd "$out" || exit 1
+  export LEAN_PATH="$PWD"
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact
+  do
+    f=A211384Track22$suffix
+    lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+  done
+)
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
