@@ -1,0 +1,119 @@
+import A211384Track22JointFixedHighPlan
+
+/-!
+# Paying for all sufficiently large deletions at 71
+-/
+namespace A211384Rounding
+
+variable {x y z i j d b c k m p q u v t r n w : Nat}
+
+theorem high_square (hp : 0<b) (ha : 0<y) (he : y^8≤b^45*t^3) :
+    y^2≤b^40*t := by
+  apply (Nat.pow_le_pow_iff_left (by decide : 3≠0)).mp
+  rw [←Nat.pow_mul,Nat.mul_pow,←Nat.pow_mul]
+  exact Nat.le_trans (Nat.pow_le_pow_right ha (by decide)) (Nat.le_trans he
+    (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hp (by decide))))
+
+theorem high_seal_one (hp : 0<b) (ha : 0<z)
+    (he : y^3≤b^10*z^2) (hf : z^8≤b^45*t^3) :
+    y^2*z≤b^40*t := by
+  apply (Nat.pow_le_pow_iff_left (by decide : 3≠0)).mp
+  rw [Nat.mul_pow,←Nat.pow_mul,show 2*3=3*2 by decide,Nat.pow_mul y,
+    Nat.mul_pow (b^40),←Nat.pow_mul b]
+  apply Nat.le_trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_left he 2))
+  rw [Nat.mul_pow,←Nat.pow_mul,←Nat.pow_mul, Nat.mul_assoc,←Nat.pow_add]
+  apply Nat.le_trans (Nat.mul_le_mul_left _
+    (Nat.le_trans (Nat.pow_le_pow_right ha (by decide)) hf))
+  rw [←Nat.mul_assoc,←Nat.pow_add]
+  exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hp (by decide))
+
+set_option exponentiation.threshold 1000 in
+theorem high_seal_two (hp : 0<b) (ha : 0<t)
+    (he : y^3≤b^10*z^2) (hf : z^3≤b^10*t^2) (hg : t^8≤b^45*u^3) :
+    y^2*z*t≤b^40*u := by
+  apply (Nat.pow_le_pow_iff_left (by decide : 9≠0)).mp
+  rw [Nat.mul_pow,Nat.mul_pow,←Nat.pow_mul,show 2*9=3*6 by decide,Nat.pow_mul y,
+    Nat.mul_pow (b^40),←Nat.pow_mul b]
+  apply Nat.le_trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
+    (Nat.pow_le_pow_left he 6)))
+  rw [Nat.mul_pow,←Nat.pow_mul,←Nat.pow_mul, Nat.mul_assoc _ _ (z^9),←Nat.pow_add,
+    show 2*6+9=3*7 by decide,Nat.pow_mul z]
+  apply Nat.le_trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _
+    (Nat.pow_le_pow_left hf 7)))
+  rw [Nat.mul_pow,←Nat.pow_mul b,←Nat.pow_mul t,←Nat.mul_assoc,←Nat.pow_add,
+    Nat.mul_assoc,←Nat.pow_add]
+  apply Nat.le_trans (Nat.mul_le_mul_left _ (Nat.le_trans
+    (Nat.pow_le_pow_right ha (by decide : 2*7+9≤8*3))
+    (by rw [Nat.pow_mul];exact Nat.pow_le_pow_left hg 3 : t^(8*3)≤(b^45*u^3)^3)))
+  rw [Nat.mul_pow,←Nat.pow_mul b,←Nat.pow_mul u,←Nat.mul_assoc,←Nat.pow_add]
+  exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hp (by decide))
+
+theorem RangeTrial.high_chain (f : RangeTrial n b p x w) (g : HighPlan p)
+    {d y : Nat} {l : List Nat} (hd : FixedEntry p x w d) (hdy : d<y)
+    (ho : (y::l).Pairwise (· < ·)) (hl : ∀ j∈y::l, FixedEntry p x w j) :
+    Q p y*fee p (y::l)≤(b^40)^(l.length+1)*Q p x := by
+  obtain ⟨hy,hl'⟩ := List.forall_mem_cons.mp hl
+  have hv : 0<b^40 := Nat.pow_pos f.posb
+  have hp : 0<p := Nat.lt_trans Nat.zero_lt_one f.prime.large
+  have hq := q_pos hp (Nat.pos_of_dvd_of_pos hy.1.dvd f.pos)
+  rw [fee_cons,←Nat.mul_assoc,←Nat.pow_two]
+  match l with
+  | [] =>
+    rw [fee_nil,Nat.mul_one,List.length_nil,Nat.pow_one]
+    exact high_square f.posb hq (f.high_wide g hy (.inr rfl) (f.top hy))
+  | z::l =>
+    obtain ⟨hi,hj⟩ := List.pairwise_cons.mp ho
+    obtain ⟨hz,hl''⟩ := List.forall_mem_cons.mp hl'
+    have hq' := q_pos hp (Nat.pos_of_dvd_of_pos hz.1.dvd f.pos)
+    have hyz := hi _ (.head _)
+    obtain ⟨_,hw|hf⟩ := f.class_two hy hz hyz
+    · have hs := high_square f.posb hq (f.high_wide g hy (.inl hz) hw)
+      have ht := f.high_chain g hy hyz hj hl'
+      rw [List.length_cons,Nat.pow_succ' (m:=b^40),Nat.mul_assoc (b^40)]
+      apply Nat.le_trans (Nat.mul_le_mul_right _ hs)
+      rw [Nat.mul_assoc]
+      exact Nat.mul_le_mul_left _ ht
+    have hs := f.high_short g hy hz hyz hf
+    rw [fee_cons,←Nat.mul_assoc]
+    match l with
+    | [] =>
+      rw [fee_nil,Nat.mul_one]
+      exact Nat.le_trans (high_seal_one f.posb hq' hs (f.high_wide g hz (.inr rfl) (f.top hz)))
+        (Nat.mul_le_mul_right _ (Nat.le_self_pow (by simp) _))
+    | t::l =>
+      obtain ⟨hi',hj'⟩ := List.pairwise_cons.mp hj
+      obtain ⟨ht,hl'''⟩ := List.forall_mem_cons.mp hl''
+      have hzt := hi' _ (.head _)
+      obtain ⟨_,hw|hf'⟩ := f.class_two hz ht hzt
+      · have ht' := f.high_chain g hz hzt hj' hl''
+        apply Nat.le_trans (Nat.mul_le_mul_right _
+          (high_seal_one f.posb hq' hs (f.high_wide g hz (.inl ht) hw)))
+        rw [Nat.mul_assoc]
+        apply Nat.le_trans (Nat.mul_le_mul_left _ ht')
+        rw [←Nat.mul_assoc,←Nat.pow_succ']
+        exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hv (by simp))
+      have hs' := f.high_short g hz ht hzt hf'
+      rw [fee_cons,←Nat.mul_assoc]
+      match l with
+      | [] =>
+        rw [fee_nil,Nat.mul_one]
+        exact Nat.le_trans (high_seal_two f.posb (q_pos hp (Nat.pos_of_dvd_of_pos ht.1.dvd f.pos)) hs hs' (f.high_wide g ht (.inr rfl) (f.top ht)))
+          (Nat.mul_le_mul_right _ (Nat.le_self_pow (by simp) _))
+      | u::l =>
+        obtain ⟨hi'',hj''⟩ := List.pairwise_cons.mp hj'
+        have hu := hl''' _ (.head _)
+        have htu := hi'' _ (.head _)
+        have hw := f.outer hd hy hz ht hu hdy hyz hzt htu hf hf'
+        have ht' := f.high_chain g ht htu hj'' hl'''
+        apply Nat.le_trans (Nat.mul_le_mul_right _
+          (high_seal_two f.posb (q_pos hp (Nat.pos_of_dvd_of_pos ht.1.dvd f.pos)) hs hs' (f.high_wide g ht (.inl hu) hw)))
+        rw [Nat.mul_assoc]
+        apply Nat.le_trans (Nat.mul_le_mul_left _ ht')
+        rw [←Nat.mul_assoc,←Nat.pow_succ']
+        exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hv (by simp))
+termination_by l.length
+
+end A211384Rounding
+#print axioms A211384Rounding.high_seal_one
+#print axioms A211384Rounding.high_seal_two
+#print axioms A211384Rounding.RangeTrial.high_chain
