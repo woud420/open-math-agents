@@ -1,4 +1,4 @@
-import A211384Track22OffsetLNineResidue
+import A211384Track22OffsetLNineFar
 
 /-!
 # Charging the remaining deletions at primes congruent to one
@@ -26,8 +26,6 @@ theorem NineTrial.transfer (f : NineTrial n b p x w) (g : NinePlan p k)
     (hu : 2*z+100≤p*y) : Q p y^2 * Q p z≤b^k*Q p t := by
   have hq := f.lo
   have hx := lt_index (by omega : 1<p) f.pos
-  have hv := f.terminate hd hy hz ht hi hj hk hu
-  have hw := f.after hd hy hz ht hi hj hk hu
   have he := (hy.room f.large).1
   have hn := (hz.room f.large).2
   have := Nat.le_mul_of_pos_left z (by omega : 0<p)
@@ -37,6 +35,12 @@ theorem NineTrial.transfer (f : NineTrial n b p x w) (g : NinePlan p k)
   obtain ⟨h₃,h₄,_⟩ := f.pair hz
   obtain ⟨h₅,h₆,h₇⟩ := f.band_pair hl (by omega)
   have h₈ := (f.split hy hz hj).1
+  by_cases he' : z≤6*y ∨ p*y≤6*z
+  case neg =>
+    exact g.medium f.before he (by omega) (by omega)
+      (f.far hd hy hz ht hi hj hk hu) h₇ h₁ h₂ h₃ h₄ h₅ h₆
+  have hv := f.terminate hd hy hz ht hi hj hk hu he'
+  have hw := f.after hd hy hz ht hi hj hk hu he'
   have h₁₀ := f.third (Nat.dvd_mul_left_of_dvd hl p) (by omega) (by omega) hw
   exact g.short f.before he h₈ hu (by omega) h₇ h₁ h₂ h₃ h₄ h₁₀ h₅ h₆
 

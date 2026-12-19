@@ -10,7 +10,7 @@ variable {x y z i j d b c k m p q u v t r n w : Nat}
 theorem NineTrial.after (f : NineTrial n b p x w)
     (hd : FixedEntry p x w d) (hy : FixedEntry p x w y) (hz : FixedEntry p x w z)
     (ht : FixedEntry p x w t ∨ t=x) (hi : d<y) (hj : y<z) (hk : z<t)
-    (hu : 2*z+100≤p*y) : t%3=1 := by
+    (hu : 2*z+100≤p*y) (hbnd : z≤6*y ∨ p*y≤6*z) : t%3=1 := by
   have hr := f.one
   rw [Nat.mul_mod,f.res,Nat.one_mul,Nat.mod_mod] at hr
   rcases ht with ht|rfl
@@ -20,7 +20,7 @@ theorem NineTrial.after (f : NineTrial n b p x w)
   have hm := f.scale hs' hr' (fixed_cmp f.pos ha hb (by omega)) hy hz
     (hy.1.divides_other hs' hb (by omega) f.pos) (hz.1.divides_other hs' hb (by omega) f.pos)
     (hy.1.divides_other hr' ha (by omega) f.pos) (hz.1.divides_other hr' ha (by omega) f.pos)
-    hj hu
+    hj (by omega)
   rw [hb,Nat.mul_mod,hm,Nat.one_mul,Nat.mod_mod] at hr
   exact hr
 
@@ -48,45 +48,52 @@ theorem NineTrial.one_gap (f : NineTrial n b p x w)
     hu' hk he
   omega
 
-theorem NineTrial.terminate (f : NineTrial n b p x w)
+
+theorem NineTrial.between (f : NineTrial n b p x w)
     (hd : FixedEntry p x w d) (hy : FixedEntry p x w y) (hz : FixedEntry p x w z)
-    (ht : FixedEntry p x w t ∨ t=x) (hi : d<y) (hj : y<z) (hk : z<t)
-    (hu : 2*z+100≤p*y) : 6*(p*z)<t := by
-  have hr := f.after hd hy hz ht hi hj hk hu
-  have hp := f.lo
-  have hh := f.hi
-  by_cases he : p*z<t
-  · exact f.one_gap hz ht he hr
-  exfalso
-  rcases ht with ht|rfl
-  case inr => have := f.top hz;omega
-  obtain ⟨_,hh₁,hh₂,hh₃⟩ := f.split hz ht hk
-  have hv := Nat.mul_le_mul_right z hh
-  have ht' : 6*z+100≤t := hh₂.resolve_right (by omega)
-  have ht'' := hh₁.resolve_left (by omega)
-  have hy' := (f.split hy hz hj).1
-  have hz' : y%3=1 := by
-    obtain ⟨r,hr',_,ha⟩ := hd.1
-    obtain ⟨s,hs',_,hb⟩ := hy.1
-    have hm := f.scale hs' hr' (fixed_cmp f.pos ha hb hi) hz ht
-      (hz.1.divides_other hs' hb (by omega) f.pos) (ht.1.divides_other hs' hb (by omega) f.pos)
-      (hz.1.divides_other hr' ha (by omega) f.pos) (ht.1.divides_other hr' ha (by omega) f.pos)
-      hk ht''
-    have hr := f.one
-    rw [Nat.mul_mod,f.res,Nat.one_mul,Nat.mod_mod,hb,Nat.mul_mod,hm,Nat.one_mul,Nat.mod_mod] at hr
-    exact hr
-  have h₀ := (f.split hy hz hj).2.2
-  have := Nat.mul_le_mul_right y hh
-  have hl : z≤6*y := by have := h₀.2;omega
-  have h₁ := Nat.mul_le_mul_left p hl
-  rw [Nat.mul_left_comm] at h₁
-  by_cases hu' : p*y<t
-  · have := f.one_gap hy (.inl ht) hu' hr
-    omega
-  obtain ⟨_,h₂,_,h₃⟩ := f.split hy ht (by omega)
-  omega
+    (ht : FixedEntry p x w t) (hi : d<y) (hj : y<z) (hk : z<t)
+    (hu : 2*t+100≤p*y) (hb : p*y≤6*t) : z%3=1 := by
+  obtain ⟨r,hr',_,ha⟩ := hd.1
+  obtain ⟨s,hs',_,hb'⟩ := hz.1
+  have hm := f.scale hs' hr' (fixed_cmp f.pos ha hb' (by omega)) hy ht
+    (hy.1.divides_other hs' hb' (by omega) f.pos) (ht.1.divides_other hs' hb' (by omega) f.pos)
+    (hy.1.divides_other hr' ha (by omega) f.pos) (ht.1.divides_other hr' ha (by omega) f.pos)
+    (by omega) (.inr ⟨hu,hb⟩)
+  have hr := f.one
+  rw [Nat.mul_mod,f.res,Nat.one_mul,Nat.mod_mod,hb',Nat.mul_mod,hm,Nat.one_mul,Nat.mod_mod] at hr
+  exact hr
+
+theorem NineTrial.before_pair (f : NineTrial n b p x w)
+    (hd : FixedEntry p x w d) (hy : FixedEntry p x w y) (hz : FixedEntry p x w z)
+    (ht : FixedEntry p x w t) (hi : d<y) (hj : y<z) (hk : z<t)
+    (hu : 2*t+100≤p*z) (hb : t≤6*z ∨ p*z≤6*t) : y%3=1 := by
+  obtain ⟨r,hr',_,ha⟩ := hd.1
+  obtain ⟨s,hs',_,hb'⟩ := hy.1
+  have hm := f.scale hs' hr' (fixed_cmp f.pos ha hb' hi) hz ht
+    (hz.1.divides_other hs' hb' (by omega) f.pos) (ht.1.divides_other hs' hb' (by omega) f.pos)
+    (hz.1.divides_other hr' ha (by omega) f.pos) (ht.1.divides_other hr' ha (by omega) f.pos)
+    hk (by omega)
+  have hr := f.one
+  rw [Nat.mul_mod,f.res,Nat.one_mul,Nat.mod_mod,hb',Nat.mul_mod,hm,Nat.one_mul,Nat.mod_mod] at hr
+  exact hr
+
+theorem NineTrial.between_outer (f : NineTrial n b p x w)
+    (hd : FixedEntry p x w d) (hy : FixedEntry p x w y) (hz : FixedEntry p x w z)
+    (ht : FixedEntry p x w t) (hi : d<y) (hj : y<z) (hk : z<t)
+    (hu : p*y<t) (hb : t≤6*(p*y)) : z%3=1 := by
+  obtain ⟨r,hr',_,ha⟩ := hd.1
+  obtain ⟨s,hs',_,hb'⟩ := hz.1
+  have hm := f.outer_scale hs' hr' (fixed_cmp f.pos ha hb' (by omega)) hy ht
+    (hy.1.divides_other hs' hb' (by omega) f.pos) (ht.1.divides_other hs' hb' (by omega) f.pos)
+    (hy.1.divides_other hr' ha (by omega) f.pos) (ht.1.divides_other hr' ha (by omega) f.pos)
+    (by omega) hu hb
+  have hr := f.one
+  rw [Nat.mul_mod,f.res,Nat.one_mul,Nat.mod_mod,hb',Nat.mul_mod,hm,Nat.one_mul,Nat.mod_mod] at hr
+  exact hr
 
 end A211384Rounding
+#print axioms A211384Rounding.NineTrial.between_outer
 #print axioms A211384Rounding.NineTrial.after
 #print axioms A211384Rounding.NineTrial.one_gap
-#print axioms A211384Rounding.NineTrial.terminate
+#print axioms A211384Rounding.NineTrial.between
+#print axioms A211384Rounding.NineTrial.before_pair

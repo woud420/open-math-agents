@@ -10,13 +10,17 @@ variable {x y z i j d b c k m p q u v t r n w s l : Nat}
 structure NinePlan (p k : Nat) : Prop where
   prime : IsPrime p
   lower : 19≤p
-  upper : p≤35
+  upper : p≤71
   residue : p%3=1
   square : ∀ {n x t b}, Prior n → 10000≤x → 2*(p*x)+100≤t → 2*(p*t)<n →
     Q 2 x≤b → Q 2 (p*x)≤b → Q 2 t≤b → Q 2 (p*t)≤b → Q p x^2≤b^k*Q p t
   short : ∀ {n y z t b}, Prior n → 10000≤y → 2*y+100≤z → 2*z+100≤p*y →
-    6*(p*z)≤t → 2*(p*t)<n → Q 2 y≤b → Q 2 (p*y)≤b → Q 2 z≤b → Q 2 (p*z)≤b →
+    6*(p*z)+100≤t → 2*(p*t)<n → Q 2 y≤b → Q 2 (p*y)≤b → Q 2 z≤b → Q 2 (p*z)≤b →
     Q 2 ((t-1)/3)≤b → Q 2 t≤b → Q 2 (p*t)≤b → Q p y^2*Q p z≤b^k*Q p t
+
+  medium : ∀ {n y z t b}, Prior n → 10000≤y → 6*y≤z → 6*z≤p*y →
+    2*(p*z)+100≤t → 2*(p*t)<n → Q 2 y≤b → Q 2 (p*y)≤b → Q 2 z≤b → Q 2 (p*z)≤b →
+    Q 2 t≤b → Q 2 (p*t)≤b → Q p y^2*Q p z≤b^k*Q p t
 
 theorem nineteenPrime : IsPrime 19 := by
   refine ⟨by decide,?_⟩
@@ -26,19 +30,21 @@ theorem nineteenPrime : IsPrime 19 := by
   interval_cases d <;> decide
 
 theorem off_nine_plan : NinePlan 19 13 := by
-  refine ⟨nineteenPrime,by decide,by decide,by decide,?_,?_⟩
+  refine ⟨nineteenPrime,by decide,by decide,by decide,?_,?_,?_⟩
   · intro n x t b h hx ht hn hc hf hh hg
     have hl' : OffFivePlan 19 0 3 := ⟨.inl rfl,by decide,by decide,by omega,by omega⟩
     exact Nat.le_trans (h.off_five_square (by decide) hl' hx ht hn hc hf hh hg)
       (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right
         (Nat.lt_of_lt_of_le (q_pos (by decide) (by omega)) hc) (by decide)))
-  intro n y z t b h hy hz _ ht hn hf _ hg hi hu hj hk
-  exact h.off_nine_near hy hz (by omega : 114*z≤t) (by omega) hf hg hi hu hj hk
+  · intro n y z t b h hy hz _ ht hn hf _ hg hi hu hj hk
+    exact h.off_nine_near hy hz (by omega : 114*z≤t) (by omega) hf hg hi hu hj hk
+  intro n y z t b h hy hz hu
+  omega
 
 structure NineTrial (n b p x w : Nat) extends SpreadTrial n b (p*x) w 0 where
   prime : IsPrime p
   lo : 19≤p
-  hi : p≤35
+  hi : p≤71
   res : p%3=1
   first : ∀ q, Factor (p*x) q → p≤q
   spare : ∀ i j, ∃ s, Factor x s ∧ s≠p ∧ s≠i ∧ s≠j
