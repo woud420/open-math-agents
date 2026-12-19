@@ -1,6 +1,6 @@
 import A211384Track22BoundedPart
 import A211384Track22RectCost
-import A211384Track22FixSeventeenQR
+import A211384Track22FixTriple
 import A211384Super
 
 /-!
@@ -193,6 +193,18 @@ theorem eventual_no_large_seventeen (b c : ℕ) :
       a (17*(q*r))≤c*modulus (17*(q*r)) → r<w :=
   above_two.no_large_seventeen b c
 
+theorem eventual_odd_pqr_bound (b c : ℕ) :
+    ∃ w, ∀ n p q r, Prior n → IsPrime p → IsPrime q → IsPrime r →
+      3≤p → 3≤q → 3≤r → w≤p*(q*r) → 2*(p*(q*r))<n →
+      Q 2 (p*(q*r))≤b → c*modulus (p*(q*r))<a (p*(q*r)) :=
+  above_two.odd_pqr_bound b c
+
+theorem eventual_odd_pqr_predecessor (b : ℕ) :
+    ∃ w, ∀ n p q r, Prior n → IsPrime p → IsPrime q → IsPrime r →
+      3≤p → 3≤q → 3≤r → w≤p*(q*r) → 2*(p*(q*r))<n →
+      Q 2 (p*(q*r))≤b → Q 2 (p*(q*r)-1)≤Q 2 (p*(q*r)) :=
+  above_two.odd_pqr_predecessor b
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -225,3 +237,5 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_fix_small
 #print axioms A211384Rounding.eventual_no_large_thirteen
 #print axioms A211384Rounding.eventual_no_large_seventeen
+#print axioms A211384Rounding.eventual_odd_pqr_bound
+#print axioms A211384Rounding.eventual_odd_pqr_predecessor

@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -7120,6 +7120,43 @@ and the reverse inequality with q,r exchanged. The two ranges
 3q ≤ r and 2q+3 ≤ r ≤ 3q give a(34r) ≤ B⁸ a(16r) and Q₃(q) ≤ B¹⁰,
 respectively. Hence [FixSeventeenQR](A211384Track22FixSeventeenQR.lean)
 bounds r uniformly under the same hypotheses as at 11 and 13.
+
+### Bounded doubling quotients for all products of three odd primes
+
+For every fixed b,c, all sufficiently large Y = pqr with p,q,r
+**any odd primes**, allowing repetitions, satisfy
+
+    Prior n, 2Y < n, Q₂(Y) ≤ b  ⇒  c M(Y) < a(Y).
+
+In particular Q₂(Y−1) ≤ Q₂(Y) for large such Y. This follows from
+[FixTriple](A211384Track22FixTriple.lean) and [SuperBridge](A211384Track22SuperBridge.lean).
+Products with at most two distinct prime factors were covered above.
+For distinct p < q < r use the cases through 13 above and
+[FixAllQR](A211384Track22FixAllQR.lean) for p ≥ 17.
+
+Here is the main comparison, assuming a(Y) ≤ c M(Y). Set B = b+c.
+By [TriBound](A211384Track22TriBound.lean), p is bounded. By
+[FixSmall](A211384Track22FixSmall.lean) it suffices to handle q ≥ 1000p².
+Choose k and 3 ≤ m ≤ 5 so that
+
+    5·2^k ≤ p ≤ 2m·2^k,    3m·2^k < 2p.
+
+[FixAllSquare](A211384Track22FixAllSquare.lean) proves
+Q_p(r) ≤ B^(2k+5) Q_p(q). The proof covers the p-fold interval
+by doubling intervals and one final m-fold interval. With U = qr,
+[FixLast](A211384Track22FixLast.lean) transfers two copies of the
+last quotient across the low quotient at U. [FixPack](A211384Track22FixPack.lean)
+and [FixFit](A211384Track22FixFit.lean) fit the remaining doubled
+comparisons below 2pU. Then apply Q_p(U) ≤ B Q_p(q) Q_p(r).
+
+* For 2q+3 ≤ r ≤ 3q, [FixAllClose](A211384Track22FixAllClose.lean)
+  gives Q₃(q) ≤ B^(2k+9).
+* For 3q ≤ r, [FixAllAway](A211384Track22FixAllAway.lean) gives
+  a(2pr) ≤ B^(2k+7) a(z) with r ≤ z and 51z ≤ 50pr.
+
+Spacing and the predecessor test cover the smaller r. Growth at
+scales above two finishes the argument since k is bounded.
+No conclusion about unbounded Q₂ or the full descent follows yet.
 
 ### Large jumps through five million
 
