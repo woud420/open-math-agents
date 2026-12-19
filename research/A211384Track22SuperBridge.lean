@@ -1,4 +1,4 @@
-import A211384Track22FiveAll
+import A211384Track22SevenQR
 import A211384Super
 
 /-!
@@ -100,6 +100,23 @@ theorem eventual_odd_small_back (b : ℕ) :
       Q 2 (y-1)≤Q 2 y :=
   above_two.odd_small_back b
 
+theorem eventual_small_classes (b : ℕ) :
+    ∃ w, ∀ n x, Prior n → w≤x → 2*x<n → ¬2∣x → Q 2 x≤b →
+      (3∣x → ¬5∣x ∧ ¬5∣x-1) ∧
+      (5∣x → x%3=2 ∧ ¬7∣x ∧ ¬7∣x-1 ∧ ¬9∣x-1) :=
+  above_two.small_classes b
+
+theorem eventual_five_divisors (b : ℕ) :
+    ∃ w, ∀ n x, Prior n → w≤x → 2*(5*x)<n → ¬2∣x → Q 2 (5*x)≤b →
+      ∀ d, d∣x → d%3=1 :=
+  above_two.five_divisors b
+
+theorem eventual_no_large_seven (b : ℕ) :
+    ∃ w, ∀ n q r, Prior n → IsPrime q → IsPrime r → 7<q → q<r →
+      2*(7*(q*r))<n → Q 2 (7*(q*r))≤b →
+      a (7*(q*r))≤b*modulus (7*(q*r)) → r<w :=
+  above_two.no_large_seven b
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -115,3 +132,6 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_near_restricted
 #print axioms A211384Rounding.eventual_odd_small
 #print axioms A211384Rounding.eventual_odd_small_back
+#print axioms A211384Rounding.eventual_small_classes
+#print axioms A211384Rounding.eventual_five_divisors
+#print axioms A211384Rounding.eventual_no_large_seven

@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6866,6 +6866,43 @@ has three prime factors. This gives 5q < 2r for large qt in
 [FiveRatio](A211384Track22FiveRatio.lean). Now rt is either within
 three of 5qt or greater than 10qt, and both placements suffice in
 [FiveLinks](A211384Track22FiveLinks.lean).
+
+### Residues and jumps at 7qr
+
+Fix b and assume Prior n and 2y < n. For all sufficiently large odd
+y with Q₂(y) ≤ b, [Residues](A211384Track22Residues.lean) shows
+
+* if 3 divides y, then 5 divides neither y nor y−1,
+* if y = 5x, then every divisor of x is 1 modulo 3, and 7 divides
+  neither y nor y−1.
+
+Indeed a low predecessor is available in both cases. Distinct fixed
+odd divisors p < q < 2p of y or its predecessor would give two
+low quotients within the forbidden spacing range. At y = 5x this
+forces x ≡ 1 modulo 3. The same applies to each sufficiently large
+divisor d of x. If d is small then its complementary divisor is
+large, which gives the same congruence.
+
+[SevenQR](A211384Track22SevenQR.lean) excludes every sufficiently
+large jump at y = 7qr with primes 7 < q < r, Q₂(y) ≤ b and
+a(y) ≤ b M(y). Write F = Q₇ and U = qr.
+
+1. [SevenBound](A211384Track22SevenBound.lean) disposes of bounded q.
+   Three disjoint copies of each of two doubling quotients give
+   F(r)³ ≤ b⁵ F(U)². The modulus gives F(U) ≤ b F(q) F(r), so F(r)
+   and then r are bounded.
+2. If q ≥ 320, [GainSeven](A211384Track22GainSeven.lean) gives
+   Q₂(d)⁴ ≤ b² F(U) for 1 < d ≤ 4r. Two doubling intervals
+   straddling U first give a tripling bound. Scaling it by three
+   leaves room for a doubling interval on either side. This gives
+   F(r) ≤ b⁵ F(q) and Q₂(2r)² ≤ b⁴ F(q).
+3. Spacing forces r ≥ 2q+3. If 2r ≤ 7q, two more doubling intervals
+   after 7q give a(r)F(q) ≤ b³ F(r)a(q).
+   [SevenNear](A211384Track22SevenNear.lean) combines the bounds to
+   obtain F(q) ≤ b²². If 7q < 2r, spacing forces r close to 7q or
+   r ≥ 14q. In both cases [SevenAway](A211384Track22SevenAway.lean)
+   transfers a fourfold quotient into [r,6r], giving
+   a(14r) ≤ b⁷ a(6r). Growth above dilation two bounds r.
 
 ### Large jumps through five million
 
