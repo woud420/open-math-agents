@@ -1,6 +1,6 @@
 import A211384Track22BoundedPart
 import A211384Track22RectCost
-import A211384Track22FixTriple
+import A211384Track22EvenLowReset
 import A211384Super
 
 /-!
@@ -205,6 +205,12 @@ theorem eventual_odd_pqr_predecessor (b : ℕ) :
       Q 2 (p*(q*r))≤b → Q 2 (p*(q*r)-1)≤Q 2 (p*(q*r)) :=
   above_two.odd_pqr_predecessor b
 
+theorem eventual_even_low_reset (b c d : ℕ) :
+    ∃ w, ∀ n p q, Prior n → IsPrime p → IsPrime q → 3≤p → p<q → w≤q →
+      2*(2*(p*q))<n → Q 2 (2*(p*q))≤b → a (2*(p*q))≤c*modulus (2*(p*q)) →
+      q%3=1 ∧ q%5≠3 ∧ OddReset b d (2*q-1) :=
+  above_two.even_low_reset b c d
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -239,3 +245,4 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_no_large_seventeen
 #print axioms A211384Rounding.eventual_odd_pqr_bound
 #print axioms A211384Rounding.eventual_odd_pqr_predecessor
+#print axioms A211384Rounding.eventual_even_low_reset
