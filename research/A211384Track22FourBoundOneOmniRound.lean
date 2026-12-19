@@ -8,11 +8,13 @@ namespace A211384Rounding
 
 variable {x y z i j d b c k m p q u v t r n w s A L B : Nat} {l : List Nat}
 
-structure SingleOmni (n b p A t : Nat) extends SingleDual n b p A t where
+structure SingleInter (n b p A t : Nat) extends SingleBaseTwo n b p A t where
+  later : ∀ d z y, Removed p A d → Removed p A z → Removed p A y → d<z → z<y →
+    (p*z)%3=1 ∨ (p*y)%3=1
   far : ∀ d z y, Removed p A d → Removed p A z → Removed p A y → t≤d → d<z → z<y →
     (p*z)%3≠1 → 6*(p*y)≤A
 
-theorem SpreadTrial.omni_far (f : SpreadTrial n b (p*A) w 0) (h : SingleDual n b p A t)
+theorem SpreadTrial.omni_far (f : SpreadTrial n b (p*A) w 0) (h : SingleBaseTwo n b p A t)
     (hd : Removed p A d) (hz : Removed p A z) (hy : Removed p A y)
     (ht : 4*w*w≤t) (hh : t≤d) (hl : d<z) (hl' : z<y)
     (he : (p*z)%3≠1) : 6*(p*y)≤A := by
@@ -60,7 +62,7 @@ theorem SpreadTrial.omni_far (f : SpreadTrial n b (p*A) w 0) (h : SingleDual n b
   exact Nat.mul_le_mul_right _ (Nat.le_of_lt this)
 
 
-theorem SingleOmni.extra (f : SingleOmni n b p A t)
+theorem SingleInter.extra (f : SingleInter n b p A t)
     (hd : Removed p A d) (hz : Removed p A z) (hy : Removed p A y)
     (h₁ : d<z) (h₂ : z<y) (hp : 41≤p) (ht : t≤d) (hi : 0<i) (hl : i*(p*d)≤2*(p*z)) :
     2*(p*z+i+2)≤(p*y-1)/3 := by
@@ -100,7 +102,7 @@ theorem SingleOmni.extra (f : SingleOmni n b p A t)
   have := Nat.le_of_mul_le_mul_left h₁₀ (by omega)
   omega
 
-theorem SingleOmni.close (f : SingleOmni n b p A t)
+theorem SingleInter.close (f : SingleInter n b p A t)
     (hd : Removed p A d) (hz : Removed p A z) (hy : Removed p A y)
     (h₁ : d<z) (h₂ : z<y) (hp : 41≤p) (ht : t≤d)
     (he : (p*d)%3=1) (hf : (p*y)%3=1) :
@@ -119,7 +121,7 @@ theorem SingleOmni.close (f : SingleOmni n b p A t)
     (f.third hy (by omega) hf) hg (by omega)
     (fun _ hi hl=>f.extra hd hz hy h₁ h₂ hp ht hi hl)
 
-theorem SingleOmni.end_range (f : SingleOmni n b p A t)
+theorem SingleInter.end_range (f : SingleInter n b p A t)
     (hd : Removed p A d) (hz : Removed p A z) (hl : d<z)
     (ht : t≤d) (he : (p*d)%3=1) :
     halfQ (p*d)^2≤b^4*Q 2 (3*A/5) := by
@@ -146,8 +148,12 @@ theorem SingleOmni.end_range (f : SingleOmni n b p A t)
       omega)
   exact h₄
 
+
+structure SingleOmni (n b p A t : Nat) extends SingleInter n b p A t where
+  once : ∀ d y, Removed p A d → Removed p A y → d<y → (p*d)%3=1 ∨ (p*y)%3=1
+
 end A211384Rounding
 #print axioms A211384Rounding.SpreadTrial.omni_far
-#print axioms A211384Rounding.SingleOmni.extra
-#print axioms A211384Rounding.SingleOmni.close
-#print axioms A211384Rounding.SingleOmni.end_range
+#print axioms A211384Rounding.SingleInter.extra
+#print axioms A211384Rounding.SingleInter.close
+#print axioms A211384Rounding.SingleInter.end_range

@@ -31,7 +31,7 @@ theorem omni_mix {X Y Z H : Nat} (g : OmniRate p k j m)
   rw [←Nat.mul_assoc,←Nat.pow_add,show k+1+(m-2*(k+1))=m-(k+1) by omega]
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hb (by omega))
 
-theorem SingleOmni.flex_last (f : SingleOmni n b p A t) (g : TwinRate p k)
+theorem SingleInter.flex_last (f : SingleInter n b p A t) (g : TwinRate p k)
     (hd : Removed p A d) (ht : t≤d) (hc : (p*d)%3=1) :
     halfQ (p*d)^(2*(k+1))≤b^(2*(k+1)+1)*Q p A := by
   rcases g.floor with he|he
@@ -57,7 +57,7 @@ theorem SingleOmni.flex_last (f : SingleOmni n b p A t) (g : TwinRate p k)
   exact Nat.le_trans h₆ (Nat.mul_le_mul_left _ h₇)
 
 
-theorem SingleOmni.short (f : SingleOmni n b p A t) (g : OmniRate p k j m)
+theorem SingleInter.short (f : SingleInter n b p A t) (g : OmniRate p k j m)
     (hd : Removed p A d) (ht : t≤d) :
     halfQ (p*d)*Q p d≤b^(2*m+2)*Q p A := by
   have h₀ := g.baseRoom
@@ -71,7 +71,7 @@ theorem SingleOmni.short (f : SingleOmni n b p A t) (g : OmniRate p k j m)
   rw [Nat.pow_succ b (2*m+1),Nat.mul_assoc]
   exact Nat.mul_le_mul_left _ (f.top_bill h₃ (by have := hd.lt f.pos;omega))
 
-theorem SingleOmni.payment (f : SingleOmni n b p A t) (g : OmniRate p k j m)
+theorem SingleInter.payment (f : SingleInter n b p A t) (g : OmniRate p k j m)
     (hd : Removed p A d) (hz : Removed p A z) (hl : d<z)
     (ht : t≤d) (he : (p*d)%3=1) :
     halfQ (p*d)^(2*(k+1))*Q p z≤b^(14*m)*Q p A := by
@@ -88,6 +88,6 @@ theorem SingleOmni.payment (f : SingleOmni n b p A t) (g : OmniRate p k j m)
 
 end A211384Rounding
 #print axioms A211384Rounding.omni_mix
-#print axioms A211384Rounding.SingleOmni.flex_last
-#print axioms A211384Rounding.SingleOmni.short
-#print axioms A211384Rounding.SingleOmni.payment
+#print axioms A211384Rounding.SingleInter.flex_last
+#print axioms A211384Rounding.SingleInter.short
+#print axioms A211384Rounding.SingleInter.payment

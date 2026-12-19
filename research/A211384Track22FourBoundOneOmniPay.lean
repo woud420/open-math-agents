@@ -7,7 +7,7 @@ namespace A211384Rounding
 
 variable {x y z i j d b c k m p q u v t r n w s A L B : Nat} {l : List Nat}
 
-theorem SingleOmni.bill (f : SingleOmni n b p A t) (g : OmniRate p k j m)
+theorem SingleInter.bill (f : SingleInter n b p A t) (g : OmniRate p k j m)
     (hd : Removed p A d) (ht : t≤d) :
     Q p d≤b^(2*m)*halfQ (p*d)^(j+1) ∧
     ((p*d)%3=1 → Q p d≤b^(2*m)*halfQ (p*d)^(k+1)) := by
@@ -29,7 +29,7 @@ theorem SingleOmni.bill (f : SingleOmni n b p A t) (g : OmniRate p k j m)
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hb (by omega))
 
 
-theorem SingleOmni.last_bill (f : SingleOmni n b p A t) (g : OmniRate p k j m)
+theorem SingleInter.last_bill (f : SingleInter n b p A t) (g : OmniRate p k j m)
     (hd : Removed p A d) (ht : t≤d) : Q p d≤b^(2*m)*halfQ A^(k+1) := by
   have h₀ := f.lo
   have h₁ := f.large
@@ -46,7 +46,7 @@ theorem SingleOmni.last_bill (f : SingleOmni n b p A t) (g : OmniRate p k j m)
   apply Nat.le_trans (Nat.le_of_mul_le_mul_right hh (positive (by omega)))
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hb (by omega))
 
-theorem SingleOmni.top_bill (f : SingleOmni n b p A t) (fit : 2^m<p) (ht : t≤A) :
+theorem SingleInter.top_bill (f : SingleInter n b p A t) (fit : 2^m<p) (ht : t≤A) :
     halfQ A^m≤b*Q p A := by
   have h₀ := f.bound
   have h₁ := f.large
@@ -59,7 +59,7 @@ theorem SingleOmni.top_bill (f : SingleOmni n b p A t) (fit : 2^m<p) (ht : t≤A
   rwa [Nat.mul_assoc,quot]
 
 
-theorem SingleOmni.end_bill (f : SingleOmni n b p A t) (g : OmniRate p k j m)
+theorem SingleInter.end_bill (f : SingleInter n b p A t) (g : OmniRate p k j m)
     (hz : Removed p A z) (ht : t≤z) : halfQ A^(k+1)*Q p z≤b^(2*m+1)*Q p A := by
   have h₀ := f.lo
   have h₁ := f.large
@@ -92,7 +92,7 @@ theorem SingleOmni.end_bill (f : SingleOmni n b p A t) (g : OmniRate p k j m)
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hb (by omega))
 
 end A211384Rounding
-#print axioms A211384Rounding.SingleOmni.bill
-#print axioms A211384Rounding.SingleOmni.last_bill
-#print axioms A211384Rounding.SingleOmni.top_bill
-#print axioms A211384Rounding.SingleOmni.end_bill
+#print axioms A211384Rounding.SingleInter.bill
+#print axioms A211384Rounding.SingleInter.last_bill
+#print axioms A211384Rounding.SingleInter.top_bill
+#print axioms A211384Rounding.SingleInter.end_bill

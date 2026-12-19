@@ -7,7 +7,7 @@ namespace A211384Rounding
 
 variable {x y z i j d b c k m p q u v t r n w s A L B : Nat} {l : List Nat}
 
-theorem SingleOmni.normal (f : SingleOmni n b p A t) (g : OmniRate p k j m)
+theorem SingleInter.normal (f : SingleInter n b p A t) (g : OmniRate p k j m)
     (ht : t≤d) (ho : (d::l).Pairwise (· < ·)) (hl : ∀ i∈d::l, Removed p A i)
     (he : ∀ i∈l, (p*i)%3=1) (he₀ : (p*d)%3=1 ∨ l≠[]) (hL : 2*(k+1)≤L) (hL' : L≤m)
     (hr : ∀ i∈d::l, (p*i)%3=1 → halfQ (p*i)^L≤b^(14*m)*Q p A) :
@@ -49,7 +49,7 @@ theorem SingleOmni.normal (f : SingleOmni n b p A t) (g : OmniRate p k j m)
     rw [Nat.mul_assoc]
     exact Nat.mul_le_mul (Nat.pow_le_pow_right hb (by omega)) h₆
 
-theorem SingleOmni.terminal (f : SingleOmni n b p A t) (g : OmniRate p k j m)
+theorem SingleInter.terminal (f : SingleInter n b p A t) (g : OmniRate p k j m)
     (ht : t≤d) (ho : (d::l).Pairwise (· < ·)) (hl : ∀ i∈d::l, Removed p A i)
     (he : (p*d)%3=1) :
     halfQ (p*d)^(2*(k+1))*fee p l ≤ (b^(14*m))^(l.length+1)*Q p A := by
@@ -84,7 +84,7 @@ theorem SingleOmni.terminal (f : SingleOmni n b p A t) (g : OmniRate p k j m)
       rw [Nat.mul_assoc]
       exact Nat.mul_le_mul (Nat.pow_le_pow_right hb (by omega)) h₇
     have hf : ∀ y∈l, (p*y)%3=1 := fun y hy =>
-      (f.once _ _ hz' (hz _ (List.mem_cons_of_mem _ hy)) ((List.pairwise_cons.mp hr).1 y hy)).resolve_left he'
+      (f.later _ _ _ hd hz' (hz _ (List.mem_cons_of_mem _ hy)) hv ((List.pairwise_cons.mp hr).1 y hy)).resolve_left he'
     cases l with
     | nil =>
       rw [fee_cons,fee_nil,Nat.mul_one,List.length_cons,List.length_nil,←Nat.pow_mul]
@@ -119,5 +119,5 @@ theorem SingleOmni.terminal (f : SingleOmni n b p A t) (g : OmniRate p k j m)
       exact Nat.mul_le_mul (Nat.pow_le_pow_right hb (by omega)) h₁₂
 
 end A211384Rounding
-#print axioms A211384Rounding.SingleOmni.normal
-#print axioms A211384Rounding.SingleOmni.terminal
+#print axioms A211384Rounding.SingleInter.normal
+#print axioms A211384Rounding.SingleInter.terminal

@@ -54,7 +54,7 @@ theorem AboveTwo.solo_color_step (hg : AboveTwo) (b c : Nat) :
       fun q hq=>Nat.le_trans (by omega) (hf q hq),by intros;omega⟩
   have h₃ : SingleSolo n b p A w := by
     refine ⟨h₀,h₂,by unfold w;omega,by unfold w;omega,h₅,?_⟩
-    rintro d y ⟨a₁,ha',h₈,h₉⟩ ⟨q,hq,h₁₀,h₁₁⟩ hl
+    rintro _ d y _ ⟨a₁,ha',h₈,h₉⟩ ⟨q,hq,h₁₀,h₁₁⟩ _ hl
     have ha'' : Factor (p*A) a₁ := ⟨ha',Nat.dvd_mul_left_of_dvd ⟨d,h₉⟩ p⟩
     have hq' : Factor (p*A) q := ⟨hq,Nat.dvd_mul_left_of_dvd ⟨y,h₁₁⟩ p⟩
     have hv := hf q hq'

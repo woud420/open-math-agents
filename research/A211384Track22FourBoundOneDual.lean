@@ -7,15 +7,17 @@ namespace A211384Rounding
 
 variable {x y z i j d b c k m p q u v t r n w s A L B : Nat} {l : List Nat}
 
-structure SingleDual (n b p A t : Nat) extends SingleSet n b p A where
+structure SingleBaseTwo (n b p A t : Nat) extends SingleSet n b p A where
   trial : SpreadTrial n b (p*A) (t/2) 0
   large : 100000≤t
   bound : p≤t
   res : p%3=2
+
+structure SingleDual (n b p A t : Nat) extends SingleBaseTwo n b p A t where
   once : ∀ d y, Removed p A d → Removed p A y → d<y → (p*d)%3=1 ∨ (p*y)%3=1
 
 
-theorem SingleDual.space (f : SingleDual n b p A t)
+theorem SingleBaseTwo.space (f : SingleBaseTwo n b p A t)
     (hd : Removed p A d) (hy : Removed p A y) (hl : d<y) (ht : t≤d) : 6*d<y := by
   have hp := f.lo
   obtain ⟨q,r,u,hq,hr,hq',hr',hu,he,hf,hg⟩ := hd.common hy f.pos hl
@@ -43,7 +45,7 @@ theorem SingleDual.space (f : SingleDual n b p A t)
   rw [Nat.mul_mod,f.res,hs] at ht'
   omega
 
-theorem SingleDual.third (f : SingleDual n b p A t)
+theorem SingleBaseTwo.third (f : SingleBaseTwo n b p A t)
     (hy : Removed p A y) (ht : t≤y) (he : (p*y)%3=1) :
     Q 2 ((p*y-1)/3)≤b := by
   have h₀ := f.lo
@@ -51,7 +53,7 @@ theorem SingleDual.third (f : SingleDual n b p A t)
   exact f.trial.third (Nat.mul_dvd_mul_left p hy.dvd) (by omega)
     (Nat.mul_lt_mul_of_pos_left (hy.lt f.pos) (by omega)) he
 
-theorem SingleDual.step (f : SingleDual n b p A t)
+theorem SingleBaseTwo.step (f : SingleBaseTwo n b p A t)
     (hd : Removed p A d) (hy : Removed p A y) (hl : d<y) (ht : t≤d) (he : (p*y)%3=1) :
     halfQ (p*d)^2≤b^2*halfQ (p*y) := by
   have h₀ := f.lo
@@ -64,6 +66,6 @@ theorem SingleDual.step (f : SingleDual n b p A t)
     (f.third hy (by omega) he) hc
 
 end A211384Rounding
-#print axioms A211384Rounding.SingleDual.space
-#print axioms A211384Rounding.SingleDual.third
-#print axioms A211384Rounding.SingleDual.step
+#print axioms A211384Rounding.SingleBaseTwo.space
+#print axioms A211384Rounding.SingleBaseTwo.third
+#print axioms A211384Rounding.SingleBaseTwo.step

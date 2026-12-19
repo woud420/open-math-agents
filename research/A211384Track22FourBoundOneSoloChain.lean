@@ -54,7 +54,7 @@ theorem SingleSolo.advance (f : SingleSolo n b p A t) (g : SoloRate p k j m)
     exact solo_pay ha hb (Nat.le_trans hv (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hb
       (by omega : 2*(k+1)≤2*m)))) hc h₂
   rintro ⟨z,hz,hu⟩
-  exact (hu ((f.once y z hy (hh z hz) ((List.pairwise_cons.mp ho).1 z hz)).resolve_left he)).elim
+  exact (hu ((f.later d y z hd hy (hh z hz) hl ((List.pairwise_cons.mp ho).1 z hz)).resolve_left he)).elim
 
 theorem SingleSolo.chain (f : SingleSolo n b p A t) (g : SoloRate p k j m)
     (ht : t≤d) (ho : (d::l).Pairwise (· < ·)) (hl : ∀ i∈d::l, Removed p A i)
@@ -82,8 +82,8 @@ theorem SingleSolo.chain (f : SingleSolo n b p A t) (g : SoloRate p k j m)
     exact Nat.mul_le_mul_left _ hh
 
 theorem SingleSolo.start (f : SingleSolo n b p A t) (g : SoloRate p k j m)
-    (hd : Removed p A d) (ht : t≤d) (ho : (d::l).Pairwise (· < ·))
-    (hl : ∀ i∈l, Removed p A i) :
+    (hd : Removed p A d) (ht : t≤d) (_ho : (d::l).Pairwise (· < ·))
+    (_hl : ∀ i∈l, Removed p A i) :
     SoloCarry p b k m d (halfQ (p*d)) l := by
   have h₀ := f.lo
   have h₁ := f.large
@@ -95,13 +95,12 @@ theorem SingleSolo.start (f : SingleSolo n b p A t) (g : SoloRate p k j m)
   have he : halfQ (p*d)≤b^(2*m)*halfQ (p*d)^1 := by
     rw [Nat.pow_one]
     exact Nat.le_mul_of_pos_left _ (Nat.pow_pos hb)
-  obtain ⟨hc,hf⟩ := f.bill g hd ht
+  obtain ⟨hc,_⟩ := f.bill g hd ht
   unfold SoloCarry
   rw [show 4*m=2*m+2*m by omega]
   refine ⟨solo_pay ha hb he hc (by omega),?_⟩
-  rintro ⟨y,hy,hv⟩
-  have hh := (f.once d y hd (hl y hy) ((List.pairwise_cons.mp ho).1 y hy)).resolve_right hv
-  exact solo_pay ha hb he (hf hh) (by omega)
+  have := g.smallGap
+  exact fun _=>solo_pay ha hb he hc (by omega)
 
 end A211384Rounding
 #print axioms A211384Rounding.solo_power

@@ -46,7 +46,7 @@ theorem Prior.omni_finish (h : Prior n)
   rw [Nat.mul_assoc,Nat.pow_succ b (3*m),Nat.mul_assoc _ (Q p A),quot,Nat.mul_assoc _ b]
   exact Nat.mul_le_mul (Nat.pow_le_pow_right hb (by omega)) h₆
 
-theorem SingleOmni.distant (f : SingleOmni n b p A t) (g : OmniRate p k j m)
+theorem SingleInter.distant (f : SingleInter n b p A t) (g : OmniRate p k j m)
     (hy : Removed p A y) (ht : t≤y) (he : (p*y)%3=1) (hs : 6*(p*y)≤A) :
     halfQ (p*y)^m≤b^(3*m+1)*Q p A := by
   have hp := g.lower
@@ -69,9 +69,27 @@ theorem SingleOmni.distant (f : SingleOmni n b p A t) (g : OmniRate p k j m)
       rw [h.2] at this
       omega
     omega
-  exact f.before.omni_finish (by omega) hs hm g.fit h₃ f.low.2.2 hb
-    (hh (17*A/25) (by omega) (by omega))
+  have h₉ := hh (17*A/25) (by omega) (by omega)
+  rcases g.fit with hv|⟨he',hv⟩
+  · exact f.before.omni_finish (by omega) hs hm hv h₃ f.low.2.2 hb h₉
+  have h₁₀ := Nat.mul_le_mul_right A hv
+  rw [Nat.mul_assoc,Nat.mul_assoc] at h₁₀
+  have h₁₁ := Nat.mul_le_mul_left (3^(m/2)) (by omega : 25*(17*A/25)≤17*A)
+  rw [Nat.mul_left_comm _ 25,Nat.mul_left_comm _ 17] at h₁₁
+  have hp' : 3^(m/2)*(2*(17*A/25))≤2*(p*A) := by rw [Nat.mul_left_comm];omega
+  have hn := f.before.tri_repeat (by decide : 0<3) (by decide) (by omega : 1<17*A/25)
+    (by decide : 0<2) (Nat.lt_of_le_of_lt hp' h₃)
+  have hc := Nat.mul_le_mul_right (a (p*A)) f.low.2.2
+  rw [quot] at hc
+  have hh' := Nat.pow_le_pow_left h₉ (m/2)
+  rw [Nat.mul_pow,←Nat.pow_mul,←Nat.pow_mul,show 2*(m/2)=m by omega] at hh'
+  apply Nat.le_trans hh'
+  apply Nat.le_of_mul_le_mul_right _ (positive f.pos)
+  rw [Nat.mul_assoc,Nat.pow_succ b (3*m),Nat.mul_assoc _ (Q p A),quot,Nat.mul_assoc _ b]
+  apply Nat.mul_le_mul (Nat.pow_le_pow_right hb (by omega))
+  exact Nat.le_trans (Nat.mul_le_mul_left _ (term_mono (by omega : A≤2*(17*A/25))))
+    (Nat.le_trans hn (Nat.le_trans (term_mono hp') hc))
 
 end A211384Rounding
 #print axioms A211384Rounding.Prior.omni_finish
-#print axioms A211384Rounding.SingleOmni.distant
+#print axioms A211384Rounding.SingleInter.distant

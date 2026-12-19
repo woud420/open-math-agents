@@ -13,7 +13,7 @@ structure OmniRate (p k j m : Nat) extends TwinRate p k where
   big : k≤j ∧ j+1≤2*k+1
   three : p≤4*3^j
   pay : 3*(k+1)+(j+1)≤2*m
-  fit : 7*3^(m/2)≤5*p
+  fit : 7*3^(m/2)≤5*p ∨ (m%2=0 ∧ 7*3^(m/2)≤10*p)
   baseRoom : 2*4^k<p
   endgame : 2^(2*(k+1))<p ∨ 5*p<240*5^(k-2) ∨ (p≤70*5^(k-2) ∧ 3*4^k<p)
 
@@ -86,7 +86,8 @@ theorem omni_rate (hp : IsPrime p) (hh : 31≤p) (hr : p%3=2) :
     (Nat.le_trans (Nat.pow_le_pow_of_le (by decide) hi.2.2) (twin_floor hi.1))
   refine ⟨k,2*k-1,2*((5*k+4)/4)+1,⟨by omega,.inl hf,hs⟩,h₁,by omega,by omega,
     Nat.le_trans hs (omni_cube (by omega)),by omega,?_,?_,.inl hf⟩
-  · rw [show (2*((5*k+4)/4)+1)/2=(5*k+4)/4 by omega]
+  · left
+    rw [show (2*((5*k+4)/4)+1)/2=(5*k+4)/4 by omega]
     exact Nat.le_trans (omni_floor hi.1) (Nat.mul_le_mul_left _ he)
   rw [Nat.pow_mul] at hf
   change 4^(k+1)<p at hf

@@ -66,7 +66,7 @@ theorem SingleDual.close (f : SingleDual n b p A t)
     (f.third hy (by omega) hf) hg (by omega)
     (fun _ hi hl=>f.extra hd hz hy h₁ h₂ hp ht hi hl)
 
-theorem SingleDual.end_pair (f : SingleDual n b p A t)
+theorem SingleBaseTwo.end_pair (f : SingleBaseTwo n b p A t)
     (hd : Removed p A d) (hz : Removed p A z) (hl : d<z)
     (ht : t≤d) (he : (p*d)%3=1) :
     halfQ (p*d)^2≤b^5*halfQ A := by
@@ -100,4 +100,4 @@ theorem SingleDual.end_pair (f : SingleDual n b p A t)
 end A211384Rounding
 #print axioms A211384Rounding.SingleDual.extra
 #print axioms A211384Rounding.SingleDual.close
-#print axioms A211384Rounding.SingleDual.end_pair
+#print axioms A211384Rounding.SingleBaseTwo.end_pair

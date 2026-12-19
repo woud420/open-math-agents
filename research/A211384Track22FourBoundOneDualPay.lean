@@ -46,7 +46,7 @@ theorem SingleDual.last_bill (f : SingleDual n b p A t) (g : DualRate p k j m)
   apply Nat.le_trans (Nat.le_of_mul_le_mul_right hh (positive (by omega)))
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hb (by omega))
 
-theorem SingleDual.final (f : SingleDual n b p A t) (hd : Removed p A d)
+theorem SingleBaseTwo.final (f : SingleBaseTwo n b p A t) (hd : Removed p A d)
     (ht : t≤d) : halfQ (p*d)≤b*halfQ A := by
   have h₀ := f.lo
   have h₁ := f.large
@@ -72,5 +72,5 @@ theorem SingleDual.top_bill (f : SingleDual n b p A t) (g : DualRate p k j m) (h
 end A211384Rounding
 #print axioms A211384Rounding.SingleDual.bill
 #print axioms A211384Rounding.SingleDual.last_bill
-#print axioms A211384Rounding.SingleDual.final
+#print axioms A211384Rounding.SingleBaseTwo.final
 #print axioms A211384Rounding.SingleDual.top_bill

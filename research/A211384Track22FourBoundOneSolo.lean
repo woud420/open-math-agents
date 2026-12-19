@@ -12,7 +12,8 @@ structure SingleSolo (n b p A t : Nat) extends SingleSet n b p A where
   large : 10000≤t
   bound : p≤t
   res : p%3=1
-  once : ∀ d y, Removed p A d → Removed p A y → d<y → (p*d)%3=1 ∨ (p*y)%3=1
+  later : ∀ d z y, Removed p A d → Removed p A z → Removed p A y → d<z → z<y →
+    (p*z)%3=1 ∨ (p*y)%3=1
 
 theorem SingleSolo.step (f : SingleSolo n b p A t)
     (hd : Removed p A d) (hy : Removed p A y) (hl : d<y) (ht : t≤d) (he : (p*y)%3=1) :
