@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6659,6 +6659,38 @@ For k ≥ 4 take the largest multiple j of four at most k.
 p^j/3 and p^j/5 from divisors of p^j−1, using p^(j−1) directly
 when p equals the denominator. This bounds a tripling quotient and
 hence p^(j−1). Finally k ≤ 3(j−1).
+
+### The remaining prime square class and the tripling theorem
+
+For the same odd x, every sufficiently large p with p² dividing x
+must satisfy **p ≡ 127 modulo 192**. Write p+1 = ku with k the
+exact power of two and u odd. As p ≡ 7 modulo 12, both (p−1)/2 and
+(p−1)/6 are odd, and the three indices
+
+    2(p+1),   6(p+1),   k(p−1)/3
+
+inherit the bound from p²−1 by deleting odd factors. [Sixteen](A211384Track22Sixteen.lean)
+compares the third with p or the first to exclude k = 4 and 8.
+[SixtyFour](A211384Track22SixtyFour.lean) compares it with the second
+to exclude k = 16 and 32. This gives 64 dividing p+1, as claimed.
+
+[SuperBridge](A211384Track22SuperBridge.lean) supplies the tripling
+growth hypothesis in all these applications. It proves equality of
+the two array definitions by induction, then applies
+[SuperGrowth.above_two](A211384Super.lean) at scale three.
+Theorems eventual_three_factors, eventual_square_class and
+eventual_power_bound require no additional growth assumption.
+They still require the stated prior comparisons and quotient bounds.
+
+To build this optional bridge, use Lean and Mathlib 4.36.0 instead
+of 4.33.1 for the core loop above. Run these two commands in the
+same output directory with both that directory and the Mathlib
+build on LEAN_PATH, keeping src set to the research directory.
+
+```sh
+lean --root="$src" -o A211384Super.olean "$src/A211384Super.lean"
+lean --root="$src" -o A211384Track22SuperBridge.olean "$src/A211384Track22SuperBridge.lean"
+```
 
 ### Large jumps through five million
 

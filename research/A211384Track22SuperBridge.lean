@@ -1,0 +1,47 @@
+import A211384Track22SixtyFour
+import A211384Super
+
+/-!
+# Tripling growth from the standalone Lean 4.36.0 proof
+-/
+namespace A211384Rounding
+
+theorem super_terms_eq (s : ℕ) : terms s=OMA.S_oeis_a211384.terms s := by
+  induction s with
+  | zero => rfl
+  | succ s ih => rw [terms,OMA.S_oeis_a211384.terms,ih]
+
+theorem super_a_eq (n : ℕ) : a n=OMA.S_oeis_a211384.a n := by
+  rw [a,OMA.S_oeis_a211384.a,super_terms_eq]
+
+theorem triple_growth : TripleGrowth := by
+  intro b
+  obtain ⟨t,ht⟩ := Filter.eventually_atTop.1
+    (SuperGrowth.above_two b 3 1 (by decide) (by decide))
+  refine ⟨t,?_⟩
+  intro y hy
+  have hh := ht y hy (3*y) (by omega)
+  rw [←super_a_eq,←super_a_eq,←quot 3 y] at hh
+  exact Nat.lt_of_mul_lt_mul_right hh
+
+theorem eventual_three_factors {t b : ℕ} (ht : 2≤t) (hk : 11≤b) :
+    ∃ w, ∀ n x, Prior n → Lower n 2 t b → w≤x → 2*x<n → Q 2 x≤b →
+      ∃ y, x-4<y ∧ y≤x ∧ Q 2 y=b ∧ b<Q 2 (y-1) ∧
+        a y≤b*modulus y ∧ ∃ p q r, 1<p ∧ 1<q ∧ 1<r ∧ y=p*(q*r) :=
+  triple_growth.triple ht hk
+
+theorem eventual_square_class (b : ℕ) :
+    ∃ t, ∀ n x p, Prior n → t≤p → IsPrime p → ¬2∣x → p^2∣x →
+      2*x<n → Q 2 x≤b → p%192=127 :=
+  triple_growth.square_sixtyfour b
+
+theorem eventual_power_bound (b : ℕ) :
+    ∃ t, ∀ n x p k, Prior n → IsPrime p → 3≤k → ¬2∣x → p^k∣x →
+      2*x<n → Q 2 x≤b → p^k<t :=
+  triple_growth.power_bound b
+
+end A211384Rounding
+#print axioms A211384Rounding.triple_growth
+#print axioms A211384Rounding.eventual_three_factors
+#print axioms A211384Rounding.eventual_square_class
+#print axioms A211384Rounding.eventual_power_bound
