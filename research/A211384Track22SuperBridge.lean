@@ -1,6 +1,6 @@
 import A211384Track22BoundedPart
 import A211384Track22RectCost
-import A211384Track22FixThirteenQR
+import A211384Track22FixSeventeenQR
 import A211384Super
 
 /-!
@@ -187,6 +187,12 @@ theorem eventual_no_large_thirteen (b c : ℕ) :
       a (13*(q*r))≤c*modulus (13*(q*r)) → r<w :=
   above_two.no_large_thirteen b c
 
+theorem eventual_no_large_seventeen (b c : ℕ) :
+    ∃ w, ∀ n q r, Prior n → IsPrime q → IsPrime r → 17<q → q<r →
+      2*(17*(q*r))<n → Q 2 (17*(q*r))≤b →
+      a (17*(q*r))≤c*modulus (17*(q*r)) → r<w :=
+  above_two.no_large_seventeen b c
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -218,3 +224,4 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_no_large_eleven
 #print axioms A211384Rounding.eventual_fix_small
 #print axioms A211384Rounding.eventual_no_large_thirteen
+#print axioms A211384Rounding.eventual_no_large_seventeen

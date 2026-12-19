@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -7110,6 +7110,16 @@ and the predecessor test give 2q+3 ≤ r.
   [FixThirteenClose](A211384Track22FixThirteenClose.lean)
   gives Q₃(q) ≤ B¹⁰. As before, growth at scales above two
   excludes both inequalities once q is large.
+
+### Low doubling quotients at 17qr
+
+For p = 17, [FixSeventeenSquare](A211384Track22FixSeventeenSquare.lean)
+gives Q₁₇(x)² ≤ B⁵ Q₁₇(qr) for x = q,r and q ≥ 10000.
+Combining this with the modulus bound gives both Q₁₇(r) ≤ B⁶ Q₁₇(q)
+and the reverse inequality with q,r exchanged. The two ranges
+3q ≤ r and 2q+3 ≤ r ≤ 3q give a(34r) ≤ B⁸ a(16r) and Q₃(q) ≤ B¹⁰,
+respectively. Hence [FixSeventeenQR](A211384Track22FixSeventeenQR.lean)
+bounds r uniformly under the same hypotheses as at 11 and 13.
 
 ### Large jumps through five million
 
