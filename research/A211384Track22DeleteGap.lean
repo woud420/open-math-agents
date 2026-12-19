@@ -8,7 +8,7 @@ namespace A211384Rounding
 variable {x y z i j d b c k m p q u v t r n w : Nat}
 
 
-theorem Removed.separation (h : Removed x d) (h' : Removed x y) (hx : 0<x) (ho : ¬2∣x) (hl : d<y) :
+theorem Removed.separation (h : Removed 3 x d) (h' : Removed 3 x y) (hx : 0<x) (ho : ¬2∣x) (hl : d<y) :
     (IsPrime d ∧ IsPrime y) ∨ 3*d+4≤y ∨ y+4≤3*d := by
   obtain ⟨r,s,t,hpr,hs,_,_,ht,h₁,h₂,_⟩ := h.common h' hx hl
   by_cases he : t=1
@@ -36,7 +36,7 @@ theorem Removed.separation (h : Removed x d) (h' : Removed x y) (hx : 0<x) (ho :
   omega
 
 theorem AboveTwo.deleted_square (hg : AboveTwo) (b : Nat) :
-    ∃ w, ∀ n x d y, LowThree n b x → Removed x d → Removed x y → w≤d → d<y →
+    ∃ w, ∀ n x d y, LowThree n b x → Removed 3 x d → Removed 3 x y → w≤d → d<y →
       Q 3 d*Q 3 d≤b^5*Q 3 y := by
   obtain ⟨u,hu⟩ := hg.near_tripling b
   obtain ⟨v,hv⟩ := hg.triples.isolated b

@@ -10,17 +10,17 @@ variable {x y z i j d b c k m p q u v t r n w : Nat}
 
 variable {l : List Nat}
 
-def Supports (x d : Nat) (l : List Nat) := ∀ t∈l, ∃ r, IsPrime r ∧ r≠3 ∧ x=r*t ∧ r∣d
+def Supports (p x d : Nat) (l : List Nat) := ∀ t∈l, ∃ r, IsPrime r ∧ r≠p ∧ x=r*t ∧ r∣d
 
 theorem supports_tail (hx : 0<x) (ho : (d::l).Pairwise (· < ·))
-    (hl : ∀ y∈d::l, Removed x y) : Supports x d l := by
+    (hl : ∀ y∈d::l, Removed p x y) : Supports p x d l := by
   intro t ht
   obtain ⟨r,hr,hn,he⟩ := hl t (.tail _ ht)
   have hh := (List.pairwise_cons.mp ho).1 t ht
   exact ⟨r,hr,hn,he,(hl d (.head _)).divides_other hr he (by omega) hx⟩
 
-theorem Supports.peel (h : Supports x d (t::l)) (ho : (t::l).Pairwise (· < ·))
-    (hd : 0<d) : ∃ r e, IsPrime r ∧ r≠3 ∧ d=r*e ∧ 0<e ∧ e<d ∧ Supports x e l := by
+theorem Supports.peel (h : Supports p x d (t::l)) (ho : (t::l).Pairwise (· < ·))
+    (hd : 0<d) : ∃ r e, IsPrime r ∧ r≠p ∧ d=r*e ∧ 0<e ∧ e<d ∧ Supports p x e l := by
   obtain ⟨r,hr,hn,he,e,hh⟩ := h t (.head _)
   subst d
   have hp := Nat.pos_of_mul_pos_left hd
@@ -36,7 +36,7 @@ theorem Supports.peel (h : Supports x d (t::l)) (ho : (t::l).Pairwise (· < ·))
     omega
   exact ⟨s,hs,hn',he',(hs.coprime_of_not_dvd hg).dvd_of_dvd_mul_left hh'⟩
 
-theorem Supports.length (h : Supports x d l) (ho : l.Pairwise (· < ·))
+theorem Supports.length (h : Supports p x d l) (ho : l.Pairwise (· < ·))
     (hd : 0<d) : l.length<d := by
   induction l generalizing d with
   | nil => exact hd
@@ -48,7 +48,7 @@ theorem Supports.length (h : Supports x d l) (ho : l.Pairwise (· < ·))
 
 theorem LowThree.step (h : LowThree n b (r*d)) (hr : IsPrime r)
     (hn : r≠3) (hd : 5≤d) : Q 3 d*Q 3 d≤b^5*Q 3 (r*d) := by
-  have ht : Removed (r*d) d := ⟨r,hr,hn,rfl⟩
+  have ht : Removed 3 (r*d) d := ⟨r,hr,hn,rfl⟩
   exact h.wide ht.dvd (Nat.dvd_refl _) hd (ht.top h.odd)
 
 end A211384Rounding

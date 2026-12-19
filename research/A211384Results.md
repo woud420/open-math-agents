@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6845,6 +6845,27 @@ Deleting 3 itself gives x, so this works even if 3 divides x.
 
 The threshold depends on the fixed quotient bounds. This argument
 does not exclude unbounded doubling quotients at a first decrease.
+
+### Extending the bound to all odd multiples of five
+
+[FiveAll](A211384Track22FiveAll.lean) and SuperBridge extend both
+conclusions to odd y divisible by **three or five**. The common
+theorem AboveTwo.deletion_size takes a prime p ≥ 3 and an upper
+bound D in the square inequalities on the ordered list, together
+with the individual deletion bounds at every divisor.
+
+For the new case write y = 5x with 3 ∤ x. The main issue is the
+possibility of prime divisors 7 ≤ q < r of x with 2q < r ≤ 5q/2.
+Write x = qrt. If q is sufficiently large then spacing at the primes
+and their multiples by 5 rules this out. If q is bounded and qt is
+large, [Smooth](A211384Track22Smooth.lean) gives an arbitrarily
+large prime s dividing t, using the bound on powers of exponent
+at least three. Apply spacing at qs, rs, 5qs, 5rs instead. The
+earlier bound at 5rs gives a low predecessor even though 5rs
+has three prime factors. This gives 5q < 2r for large qt in
+[FiveRatio](A211384Track22FiveRatio.lean). Now rt is either within
+three of 5qt or greater than 10qt, and both placements suffice in
+[FiveLinks](A211384Track22FiveLinks.lean).
 
 ### Large jumps through five million
 

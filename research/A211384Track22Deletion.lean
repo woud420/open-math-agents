@@ -8,19 +8,19 @@ namespace A211384Rounding
 variable {x y z i j d b c k m p q u v t r n w : Nat}
 
 
-def Removed (x d : Nat) := ∃ r, IsPrime r ∧ r≠3 ∧ x=r*d
+def Removed (p x d : Nat) := ∃ r, IsPrime r ∧ r≠p ∧ x=r*d
 
-theorem Removed.dvd (h : Removed x d) : d∣x := by
+theorem Removed.dvd (h : Removed p x d) : d∣x := by
   obtain ⟨r,_,_,he⟩ := h
   rw [he]
   exact Nat.dvd_mul_left ..
 
-theorem Removed.lt (h : Removed x d) (hx : 0<x) : d<x := by
+theorem Removed.lt (h : Removed p x d) (hx : 0<x) : d<x := by
   obtain ⟨r,hr,_,he⟩ := h
   subst x
   exact lt_index hr.large (Nat.pos_of_mul_pos_left hx)
 
-theorem Removed.divides_other (h : Removed x d) (hp : IsPrime p)
+theorem Removed.divides_other (h : Removed b x d) (hp : IsPrime p)
     (he : x=p*y) (hne : d≠y) (hx : 0<x) : p∣d := by
   obtain ⟨q,hq,_,hd⟩ := h
   have hn : ¬p∣q := by
@@ -31,8 +31,8 @@ theorem Removed.divides_other (h : Removed x d) (hp : IsPrime p)
       (hd.symm.trans he))
   exact (hp.coprime_of_not_dvd hn).dvd_of_dvd_mul_left ⟨y,hd.symm.trans he⟩
 
-theorem Removed.common (h : Removed x d) (h' : Removed x y) (hx : 0<x) (hl : d<y) :
-    ∃ r s t, IsPrime r ∧ IsPrime s ∧ r≠3 ∧ s≠3 ∧ 0<t ∧
+theorem Removed.common (h : Removed p x d) (h' : Removed p x y) (hx : 0<x) (hl : d<y) :
+    ∃ r s t, IsPrime r ∧ IsPrime s ∧ r≠p ∧ s≠p ∧ 0<t ∧
       d=r*t ∧ y=s*t ∧ x=d*s := by
   obtain ⟨r,hr,hm,he⟩ := h'
   obtain ⟨t,ht⟩ := h.divides_other hr he (by omega) hx
@@ -43,7 +43,7 @@ theorem Removed.common (h : Removed x d) (h' : Removed x y) (hx : 0<x) (hl : d<y
   rw [ht,Nat.mul_left_comm s r] at hd
   exact Nat.mul_left_cancel (by have := hr.large;omega : 0<r) (he.symm.trans hd)
 
-theorem Removed.top (h : Removed x d) (hx : ¬2∣x) :
+theorem Removed.top (h : Removed 3 x d) (hx : ¬2∣x) :
     6*d≤x ∨ x=5*d := by
   obtain ⟨r,hr,hn,he⟩ := h
   have hh := hr.large

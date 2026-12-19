@@ -10,11 +10,11 @@ variable {x y z i j d b c k m p q u v t r n w : Nat}
 
 variable {l : List Nat} {D : Nat}
 
-def Links (x D : Nat) := ∀ d y, Removed x d → (Removed x y ∨ y=x) → d<y →
-  Q 3 d*Q 3 d≤D*Q 3 y
+def Links (p x D : Nat) := ∀ d y, Removed p x d → (Removed p x y ∨ y=x) → d<y →
+  Q p d*Q p d≤D*Q p y
 
 theorem AboveTwo.links (hg : AboveTwo) (b : Nat) :
-    ∃ D, 1≤D ∧ b^5≤D ∧ ∀ n x, LowThree n b x → Links x D := by
+    ∃ D, 1≤D ∧ b^5≤D ∧ ∀ n x, LowThree n b x → Links 3 x D := by
   obtain ⟨w,hw⟩ := hg.deleted_square b
   let c := a (3*(w+5))
   refine ⟨1+b^5+c*c,by omega,by omega,?_⟩
@@ -32,9 +32,9 @@ theorem AboveTwo.links (hg : AboveTwo) (b : Nat) :
   · exact hw n x d y h hd hy (by omega) hl
   exact h.wide hd.dvd (Nat.dvd_refl _) (by omega) (hd.top h.odd)
 
-theorem link_chain (hc : Links x D) (hx : 0<x)
-    (ho : (d::l).Pairwise (· < ·)) (hl : ∀ y∈d::l, Removed x y) :
-    Q 3 d*fee (d::l)≤D^(l.length+1)*Q 3 x := by
+theorem link_chain (hc : Links p x D) (hx : 0<x)
+    (ho : (d::l).Pairwise (· < ·)) (hl : ∀ y∈d::l, Removed p x y) :
+    Q p d*fee p (d::l)≤D^(l.length+1)*Q p x := by
   induction l generalizing d with
   | nil =>
     have hd := hl d (by simp)
@@ -50,10 +50,10 @@ theorem link_chain (hc : Links x D) (hx : 0<x)
     rw [Nat.mul_assoc]
     exact Nat.mul_le_mul_left _ hh
 
-theorem head_cost (hc : Links x D) (hx : 0<x)
-    (ho : (d::l).Pairwise (· < ·)) (hl : ∀ y∈d::l, Removed x y)
-    (hm : Q 3 x≤b*fee (d::l)) : Q 3 d≤b*D^(l.length+1) := by
-  apply Nat.le_of_mul_le_mul_right _ (fee_pos hx hl)
+theorem head_cost (hp : 0<p) (hc : Links p x D) (hx : 0<x)
+    (ho : (d::l).Pairwise (· < ·)) (hl : ∀ y∈d::l, Removed p x y)
+    (hm : Q p x≤b*fee p (d::l)) : Q p d≤b*D^(l.length+1) := by
+  apply Nat.le_of_mul_le_mul_right _ (fee_pos hp hx hl)
   rw [Nat.mul_comm b,Nat.mul_assoc]
   exact Nat.le_trans (link_chain hc hx ho hl) (Nat.mul_le_mul_left _ hm)
 

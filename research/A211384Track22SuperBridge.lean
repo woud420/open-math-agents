@@ -1,4 +1,4 @@
-import A211384Track22OddTriple
+import A211384Track22FiveAll
 import A211384Super
 
 /-!
@@ -90,6 +90,16 @@ theorem eventual_near_restricted (b : ℕ) :
         ThreeDistinct y ∧ (2∣y ∨ ¬3∣y) :=
   above_two.near_restricted b
 
+theorem eventual_odd_small (b c : ℕ) :
+    ∃ w, ∀ n y, Prior n → w≤y → 2*y<n → ¬2∣y → (3∣y ∨ 5∣y) → Q 2 y≤b →
+      c*modulus y<a y :=
+  above_two.odd_small b c
+
+theorem eventual_odd_small_back (b : ℕ) :
+    ∃ w, ∀ n y, Prior n → w≤y → 2*y<n → ¬2∣y → (3∣y ∨ 5∣y) → Q 2 y≤b →
+      Q 2 (y-1)≤Q 2 y :=
+  above_two.odd_small_back b
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -103,3 +113,5 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_odd_triple_bound
 #print axioms A211384Rounding.eventual_odd_predecessor
 #print axioms A211384Rounding.eventual_near_restricted
+#print axioms A211384Rounding.eventual_odd_small
+#print axioms A211384Rounding.eventual_odd_small_back
