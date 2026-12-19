@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6903,6 +6903,50 @@ a(y) ≤ b M(y). Write F = Q₇ and U = qr.
    r ≥ 14q. In both cases [SevenAway](A211384Track22SevenAway.lean)
    transfers a fourfold quotient into [r,6r], giving
    a(14r) ≤ b⁷ a(6r). Growth above dilation two bounds r.
+
+### Fixed bases and simultaneous quotient equalities
+
+Given any decrease below n, [WeakChoice](A211384Track22WeakChoice.lean)
+selects the first nonincrease after product 12 with the largest predicted
+term. Order the primes p ≤ q. For every k, if its base z ≤ k then
+
+    qz < weakCap(k),   pqz < weakCap(k)².
+
+[WeakFinite](A211384Track22WeakFinite.lean) defines the bound explicitly.
+For p ≤ 32 use the earlier strict lower bounds and compare each prime
+deletion of qz with z. For p,q ≥ 32 choose multipliers u,v at base 16z
+covering pz and qz, with u odd and 4uv(16z) ≤ pqz. The earlier product
+comparison gives Q₃(uv(16z)) ≤ Q₁₆(z). The bound is large even for small k.
+
+Now allow earlier equalities. For any fixed k,t consider a first strict
+decrease with the largest predicted term and z ≤ k. At all sufficiently
+large products the following hold.
+
+* [OddFinite](A211384Track22OddFinite.lean) forces p = 2. For p ≥ 3
+  use tripling growth, directly for p ≤ 32 and after the same reduction
+  to base 16z otherwise.
+* [FlatJump](A211384Track22FlatJump.lean) and
+  [SharedPeak](A211384Track22SharedPeak.lean) force an earlier y with
+  2y < pqz and a threshold u ≥ max(t,2). Put c = Q₂(y). Then
+
+      c ≤ a(2k),   c < Q₂(y−1),   a(y) ≤ c M(y).
+
+  At least three distinct primes r divide y with y/r ≥ u. **Every**
+  odd divisor s of y with y/s ≥ u gives Q₂(y/s) = c. Thus at least
+  two different odd prime deletions give exact equality at the same
+  product. If y is odd, neither 3 nor 5 divides it.
+* [ThirdLarge](A211384Track22ThirdLarge.lean) absorbs the terms of
+  small cofactors into a fixed product. If only two primes p,q have
+  large cofactors at y = pqx, then M(y) divides that product times
+  Q_p(x)a(qx), contradicting the earlier pair bound for large y.
+  [LowFloor](A211384Track22LowFloor.lean) chooses the threshold u so
+  that Q₂ ≥ c from u onward below the first decrease, with a witness
+  sufficiently far beyond u to apply this argument. The threshold can
+  depend on the witness. The bound on the first product is uniform
+  in k,t.
+
+The earlier equalities alone do not imply a unit step. The case of
+unbounded bases also remains open.
 
 ### Large jumps through five million
 

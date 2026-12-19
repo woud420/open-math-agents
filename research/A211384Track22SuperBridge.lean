@@ -1,4 +1,4 @@
-import A211384Track22SevenQR
+import A211384Track22SharedPeak
 import A211384Super
 
 /-!
@@ -117,6 +117,26 @@ theorem eventual_no_large_seven (b : ℕ) :
       a (7*(q*r))≤b*modulus (7*(q*r)) → r<w :=
   above_two.no_large_seven b
 
+theorem eventual_odd_finite (k : ℕ) :
+    ∃ w, ∀ p q z, Prior (p*q*z) → 3≤p → p≤q → 1<z → z≤k →
+      Q p (q*z)≤Q p z → p*q*z<w :=
+  triple_growth.odd_finite k
+
+theorem eventual_three_large (b t : ℕ) :
+    ∃ w, ∀ n y, Prior n → w≤y → 2*y<n → Q 2 y≤b → a y≤b*modulus y →
+      ThreeLarge y t :=
+  above_two.three_large b t
+
+theorem eventual_shared (b t : ℕ) :
+    ∃ w, ∀ n x, Prior n → w≤x → 2*x<n → Q 2 x≤b → Shared n t b :=
+  above_two.shared b t
+
+theorem eventual_reduce_drop (k t : ℕ) :
+    ∃ w, ∀ n, ¬Prior n →
+      ∃ p q z, Peak p q z ∧ p≤q ∧ p*q*z<n ∧
+        (p*q*z<w ∨ k<z ∨ (p=2 ∧ Shared (p*q*z) t (a (2*k)))) :=
+  above_two.reduce_drop k t
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -135,3 +155,7 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_small_classes
 #print axioms A211384Rounding.eventual_five_divisors
 #print axioms A211384Rounding.eventual_no_large_seven
+#print axioms A211384Rounding.eventual_odd_finite
+#print axioms A211384Rounding.eventual_three_large
+#print axioms A211384Rounding.eventual_shared
+#print axioms A211384Rounding.eventual_reduce_drop
