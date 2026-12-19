@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6565,6 +6565,44 @@ in that notation. To check this file, put the core outputs above
 and the OMA build with Mathlib on LEAN_PATH. The proof uses neither
 the conjecture nor any axiom beyond propext, Classical.choice and
 Quot.sound.
+
+### Uniform quotient bounds and nearby jumps
+
+Suppose every admissible comparison with product strictly between
+12 and n is a strict increase. For each b, [Uniform](A211384Track22Uniform.lean)
+gives an explicit T(b) such that **Q_p(x) ≥ b for every prime p**
+once x ≥ T(b) and px < n. The threshold is very large.
+
+* At odd p, [Raise](A211384Track22Raise.lean) and [Odd](A211384Track22Odd.lean)
+  improve a lower bound of b from t onward to b+1 from t²+1 onward
+  if t ≥ 4 and b ≤ t². Delete the smallest prime at a composite base.
+  A prime step inherits the bound from the preceding even index.
+* At p = 2, if Q₂(x) ≤ b and the bound b already holds from t onward,
+  every odd prime deletion of x leaves a cofactor below t.
+  [Small](A211384Track22Small.lean) bounds M(x) by the product of
+  a(⌊x/2⌋) and the first t terms. [Back](A211384Track22Back.lean)
+  uses the tripling bound at the half index to force low quotients
+  at x−1 and x−2 too. One of these three indices is a multiple of
+  three, contradicting the cofactor bound.
+
+Under the weaker hypothesis of no decrease below n,
+[Spacing](A211384Track22Spacing.lean) proves that if 40 ≤ x,
+x+4 ≤ y ≤ 2x and 2y < n, then
+
+    Q₃(⌈x/5⌉) ≤ (Q₂(x)Q₂(y))².
+
+Indeed all intermediate doubling quotients are at most Q₂(x)Q₂(y).
+Divide two intermediate multiples by three and five and use the
+prior comparisons. [Near](A211384Track22Near.lean) and
+[NearFactor](A211384Track22NearFactor.lean) show that if 2x < n,
+x ≥ max(44,b+4), Q₂(x) ≤ b and Q₃(⌊x/5⌋) > b⁴, there is a composite
+y among x−3 through x with
+
+    Q₂(y) ≤ b < Q₂(y−1),   a(y) < (b+1)(a(y)−a(y−1)),   a(y) ≤ b M(y).
+
+With the additional tripling bound at the half indices in Prior.near_factor,
+one can require an odd prime deletion of y with cofactor at least t.
+A large jump at y still needs to be related to a composite unit step.
 
 ### Large jumps through five million
 
