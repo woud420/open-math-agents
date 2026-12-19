@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple Bend BendCost BendBase BendSingle BendShare BendFail BendEven OffsetK OffsetKRatio OffsetKRise OffsetKStrict OffsetKSemi OffsetKBoth OffsetKWitness OffsetKTriple OffsetKSplit OffsetKLoss OffsetKFlat OffsetKCap OffsetKOdd OffsetKCommon OffsetKReset OffsetKDescend OffsetKTransfer OffsetKAlternative OffsetKSmaller OffsetKPowers OffsetKBound OffsetKLeast BendReset BendPower BendSquare BendJoint BendFactor BendLarge EvenLowSquare EvenLowBalance EvenLowGap EvenLowBound EvenLowReset BendSide BendBoth BendLocal BendMeet BendEscape BendDivide BendCarry BendSplit FourOddStart FourOddMiddle FourOddCenters FourOddPack FourOddCount FourOddCost FourOddReserve FourOddCancel FourOddDivide FourOddRatio FourOddRatioTwo FourOddBuild FourOddLeast FourOddRepeat FourOddTwoCosts FourOddTwoLeast PrimeOrigin PrimeSide PrimeRoute PrimeEdge PrimeTouch PrimeChain PrimeGrid PrimeMany DebtBack DebtRatio DebtBoth DebtAll DebtPitch DebtStep DebtSquare DebtCross DebtFail
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple Bend BendCost BendBase BendSingle BendShare BendFail BendEven OffsetK OffsetKRatio OffsetKRise OffsetKStrict OffsetKSemi OffsetKBoth OffsetKWitness OffsetKTriple OffsetKSplit OffsetKLoss OffsetKFlat OffsetKCap OffsetKOdd OffsetKCommon OffsetKReset OffsetKDescend OffsetKTransfer OffsetKAlternative OffsetKSmaller OffsetKPowers OffsetKBound OffsetKLeast BendReset BendPower BendSquare BendJoint BendFactor BendLarge EvenLowSquare EvenLowBalance EvenLowGap EvenLowBound EvenLowReset BendSide BendBoth BendLocal BendMeet BendEscape BendDivide BendCarry BendSplit FourOddStart FourOddMiddle FourOddCenters FourOddPack FourOddCount FourOddCost FourOddReserve FourOddCancel FourOddDivide FourOddRatio FourOddRatioTwo FourOddBuild FourOddLeast FourOddRepeat FourOddTwoCosts FourOddTwoLeast PrimeOrigin PrimeSide PrimeRoute PrimeEdge PrimeTouch PrimeChain PrimeGrid PrimeMany DebtBack DebtRatio DebtBoth DebtAll DebtPitch DebtStep DebtSquare DebtCross DebtFail TopScale TopCharge TopSharp TopCubic TopBottom TopSide JointHalf JointBounds JointProject JointBands JointSemi JointSpacing JointFamily
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -7392,6 +7392,42 @@ prime power would survive in an entry on one of these lists, by
 [DebtCross](A211384Track22DebtCross.lean). This contradicts the
 greedy multiplier being at least b. The size hypothesis on b
 and the shared bound are both still needed in this argument.
+
+### Bounds depending on the number of available multiples
+
+At a first decrease put m = a(pqz)/M(pqz) and j = ⌊(G−1)/C⌋.
+Here T = jC and 1 ≤ m ≤ j. Assume the shared bound at Y+2
+and a passing test at z for d = 1. Then
+
+    4(j+1)³ a(z−1) < m a(z),      (j+1)² a(pz−1) < m a(pz).
+
+The second bound holds for q too. With d = G−jC, use 0 < d ≤ C
+to obtain (j+1)³d²C ≤ G³ and (j+1)²dC ≤ G². Use H = mC
+in the lower bound from the previous comparison. See
+[TopCubic](A211384Track22TopCubic.lean) and
+[TopSide](A211384Track22TopSide.lean). Consequently, under the
+shared bound, the original test fails at z for every positive
+divisor if j M(z) ≤ (4(j+1)³−j)a(z−1) by
+[TopBottom](A211384Track22TopBottom.lean).
+
+At a Peak with a passing test and the shared bound, a(z) > 32a(z−1)
+and 2Q_p(z) < Q_p(z−1) for each side. For p < q one must have
+pz < q(z−1). For odd p and any r dividing z, q < pr implies
+prz > qz+pr. See [JointBounds](A211384Track22JointBounds.lean)
+and [JointBands](A211384Track22JointBands.lean). For z = rx
+with r > 1 and x prime, qx cannot be one above a positive
+multiple d of z−1 if p is odd or both r,d are odd. Indeed the
+step at qx would more than double, impossible at a semiprime
+by [JointSemi](A211384Track22JointSemi.lean).
+
+Independently of the shared bound and test, for bounded z having
+odd divisors r < s ≤ 2r, the product at a Peak is bounded.
+This includes all multiples of 15 in that range. See
+[JointFamily](A211384Track22JointFamily.lean) and
+[SuperBridge](A211384Track22SuperBridge.lean). The binary case
+uses the low quotients at qz/r and qz/s, which are separated
+by at least q but within a factor of two. The unbounded base
+case remains open.
 
 ### Large jumps through five million
 

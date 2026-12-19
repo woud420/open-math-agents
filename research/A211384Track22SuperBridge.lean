@@ -2,6 +2,7 @@ import A211384Track22BoundedPart
 import A211384Track22RectCost
 import A211384Track22EvenLowReset
 import A211384Track22FourOddTwoLeast
+import A211384Track22JointFamily
 import A211384Super
 
 /-!
@@ -224,6 +225,14 @@ theorem eventual_three_support_least (b c : ℕ) :
       Q 2 (p*(q*(r*x)))≤b → a (p*(q*(r*x)))≤c*modulus (p*(q*(r*x))) → p<w :=
   above_two.fo_three_least b c
 
+theorem bounded_peak_nonsparse (k : ℕ) :
+    ∃ w, ∀ p q z, Peak p q z → z≤k → ¬JointSparse z → p*q*z<w :=
+  triple_growth.joint_family k
+
+theorem bounded_peak_fifteen (k : ℕ) :
+    ∃ w, ∀ p q z, Peak p q z → z≤k → 15∣z → p*q*z<w :=
+  triple_growth.joint_fifteen k
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -261,3 +270,5 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_even_low_reset
 #print axioms A211384Rounding.eventual_four_odd_least
 #print axioms A211384Rounding.eventual_three_support_least
+#print axioms A211384Rounding.bounded_peak_nonsparse
+#print axioms A211384Rounding.bounded_peak_fifteen
