@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple Bend BendCost BendBase BendSingle BendShare BendFail BendEven OffsetK OffsetKRatio OffsetKRise OffsetKStrict OffsetKSemi OffsetKBoth OffsetKWitness OffsetKTriple OffsetKSplit OffsetKLoss OffsetKFlat OffsetKCap OffsetKOdd OffsetKCommon OffsetKReset OffsetKDescend OffsetKTransfer OffsetKAlternative OffsetKSmaller OffsetKPowers OffsetKBound OffsetKLeast BendReset BendPower BendSquare BendJoint BendFactor BendLarge EvenLowSquare EvenLowBalance EvenLowGap EvenLowBound EvenLowReset BendSide BendBoth BendLocal BendMeet BendEscape BendDivide BendCarry BendSplit FourOddStart FourOddMiddle FourOddCenters FourOddPack FourOddCount FourOddCost FourOddReserve FourOddCancel FourOddDivide FourOddRatio FourOddRatioTwo FourOddBuild FourOddLeast FourOddRepeat FourOddTwoCosts FourOddTwoLeast PrimeOrigin PrimeSide PrimeRoute PrimeEdge PrimeTouch PrimeChain PrimeGrid PrimeMany
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple Bend BendCost BendBase BendSingle BendShare BendFail BendEven OffsetK OffsetKRatio OffsetKRise OffsetKStrict OffsetKSemi OffsetKBoth OffsetKWitness OffsetKTriple OffsetKSplit OffsetKLoss OffsetKFlat OffsetKCap OffsetKOdd OffsetKCommon OffsetKReset OffsetKDescend OffsetKTransfer OffsetKAlternative OffsetKSmaller OffsetKPowers OffsetKBound OffsetKLeast BendReset BendPower BendSquare BendJoint BendFactor BendLarge EvenLowSquare EvenLowBalance EvenLowGap EvenLowBound EvenLowReset BendSide BendBoth BendLocal BendMeet BendEscape BendDivide BendCarry BendSplit FourOddStart FourOddMiddle FourOddCenters FourOddPack FourOddCount FourOddCost FourOddReserve FourOddCancel FourOddDivide FourOddRatio FourOddRatioTwo FourOddBuild FourOddLeast FourOddRepeat FourOddTwoCosts FourOddTwoLeast PrimeOrigin PrimeSide PrimeRoute PrimeEdge PrimeTouch PrimeChain PrimeGrid PrimeMany DebtBack DebtRatio DebtBoth DebtAll DebtPitch DebtStep DebtSquare DebtCross DebtFail
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -7361,6 +7361,37 @@ for every choice of primes r dividing u and s dividing v. The first
 two assertions allow composite divisors > 1 as well. If t occurred
 earlier, the earlier ratio carrying it is strictly above one by
 minimality. Neither alternative yet implies an earlier unit step.
+
+### A sufficient condition from denominators below the first decrease
+
+With n = pqz let R(p,q,z) be the reduced denominator of
+a(z)M(n)/(a(pz)a(qz)). This uses only terms below n. By
+[DebtPitch](A211384Track22DebtPitch.lean), if Q_p(qz) < Q_p(z)
+then a(n)/M(n) < R(p,q,z). This condition is necessary only.
+The actual denominator D(p,q,z) equals R divided by its gcd with
+a(n)/M(n).
+
+Take a Peak with z ≥ 3 and the shared bound at Y+2. Let b be a
+positive common multiple of the following numbers.
+
+* D(p,q,x) for z = rx, r prime outside {p,q}.
+* D(p,q,sw) D(r,p,qw) R(r,s,pqw) for z = rsw with distinct
+  primes r,s satisfying r ≠ p and s ≠ q.
+
+If p = q the first list alone suffices. Whenever
+
+    (b−1)M(n) ≤ a(n−1),
+
+the original test fails at i = z for **every** positive divisor,
+forcing a unit step at z. See [DebtSquare](A211384Track22DebtSquare.lean)
+and [DebtFail](A211384Track22DebtFail.lean). The proof allows all
+prime repetitions in the earlier denominators. If the test passes,
+both sides equal their moduli, so R divides b. Indeed any missing
+prime power would survive in an entry on one of these lists, by
+[DebtStep](A211384Track22DebtStep.lean) and
+[DebtCross](A211384Track22DebtCross.lean). This contradicts the
+greedy multiplier being at least b. The size hypothesis on b
+and the shared bound are both still needed in this argument.
 
 ### Large jumps through five million
 
