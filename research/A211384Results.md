@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple Bend BendCost BendBase BendSingle BendShare BendFail BendEven
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -7157,6 +7157,40 @@ comparisons below 2pU. Then apply Q_p(U) ≤ B Q_p(q) Q_p(r).
 Spacing and the predecessor test cover the smaller r. Growth at
 scales above two finishes the argument since k is bounded.
 No conclusion about unbounded Q₂ or the full descent follows yet.
+
+### A single combined threshold for the original rounding test
+
+At a first decrease put X = a(z), Y = a(z−1) and write P = a(p(z−1)),
+R = a(q(z−1)), U = a(pz−1), V = a(qz−1), K = M(pz)/X, D = M(qz)/X.
+Let L denote the left side of the original rounding inequality, and set
+
+    F(t) = T(U+Kt)(V+Dt).
+
+[Bend](A211384Track22Bend.lean) and [BendCost](A211384Track22BendCost.lean)
+show that F(t)/t is bounded on any positive interval by its endpoint
+values, by comparing KDXt with UV. The original test at X gives
+LX ≤ F(X). Put B = proposal a i d z and C = Y+M(z). Then
+
+* If F(B) < LB and F(C) < LC, the original test fails at B,
+  so i is a unit step when 1 < i ≤ z and d divides a(i).
+  See [BendBase](A211384Track22BendBase.lean).
+* If both side terms exceed their greedy moduli, **F(B) < LB alone
+  suffices**. Indeed KX ≤ U and DX ≤ V, so for B ≤ X the lower
+  endpoint alone bounds F(X)/X. See [BendSingle](A211384Track22BendSingle.lean).
+
+[BendShare](A211384Track22BendShare.lean) gives a simpler sufficient
+condition at t ≥ Y, writing E(t) = U−P+Kt and J(t) = V−R+Dt.
+
+    E(t)/P + J(t)/R ≤ (G−T)/G.
+
+This allows either interior increase to consume most of the available
+difference. With both side terms above their moduli, the condition
+at t = Y+2 forces a failed test at z **for every positive d**.
+[BendFail](A211384Track22BendFail.lean) gives the same conclusion
+without the modulus hypothesis if the condition holds at both Y+2
+and C. For a prime base z ≥ 5, [BendEven](A211384Track22BendEven.lean)
+gives a test at z−1 with t = a(z−2)+3, replacing the right side
+by 1−T Y X/(G t²). These upper bounds remain hypotheses.
 
 ### Large jumps through five million
 
