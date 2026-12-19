@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6524,6 +6524,47 @@ either z or px, so a reset at pz gives the divisibility hypothesis
 above. The analogous reset at qz would give V dividing Q_q(x).
 For these bases the sharpened test fails at the base exactly when
 the step there is one. The existence of a unit step remains open.
+
+### Prime power quotients and earlier equalities
+
+[Attain](A211384Track22Attain.lean) shows that if K = M(pz)/a(z)
+is a prime power, a single prime deletion z = rx, r ≠ p, supplies K
+as D(Q_p(x),Q_r(x)). At a Peak with composite z and a(pz) = M(pz),
+if U = Q_p(z) is a prime power this forces
+
+    Q_p(x) = Q_p(qx) = Q_p(rx) = U.
+
+[Change](A211384Track22Change.lean) obtains another Peak at p,r,qx
+and proves V does not divide Q_q(x). Hence a reset is impossible for
+p = q under these hypotheses. [Visible](A211384Track22Visible.lean)
+then proves that for p = q and prime power U the original comparison
+fails at the composite base precisely when the step there is one.
+The same equivalence holds if U divides V and the p side exceeds
+its modulus.
+
+[Weak](A211384Track22Weak.lean) extracts a first nonincrease after
+product 12 from any decrease. This selection allows equality at the
+top. Product 12 itself has Q₂(6) = Q₂(2). Its nontrivial common
+factor suffices for the strict bound in
+[Strict](A211384Track22Strict.lean). At a first nonincrease
+with composite base z, either side with a prime power quotient
+exceeds its own modulus. [WeakSide](A211384Track22WeakSide.lean)
+gives the same conclusion on the p side when z = rx and all prime
+divisors of z belong to {p,r}. In particular **both** sides strictly
+exceed their moduli when z is a prime power of exponent at least two.
+[WeakCut](A211384Track22WeakCut.lean) gives an exact test in the pure
+power case p = q and z = p^k ≥ 3. The nonincrease holds precisely
+when a(p²z−1) < Q_p(z)²a(z). These results leave open whether
+a nonincrease after product 12 is possible.
+
+The optional [Bridge](A211384Track22Bridge.lean) also imports the
+OMA statement. It proves agreement at every index and identifies
+the decrease predicate in the statement's notation. A failed
+comparison at any eligible composite gives a smaller counterexample
+in that notation. To check this file, put the core outputs above
+and the OMA build with Mathlib on LEAN_PATH. The proof uses neither
+the conjecture nor any axiom beyond propext, Classical.choice and
+Quot.sound.
 
 ### Large jumps through five million
 
