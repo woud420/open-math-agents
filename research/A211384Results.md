@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6603,6 +6603,32 @@ y among x−3 through x with
 With the additional tripling bound at the half indices in Prior.near_factor,
 one can require an odd prime deletion of y with cofactor at least t.
 A large jump at y still needs to be related to a composite unit step.
+
+### At least three factors at a nearby jump
+
+[Row](A211384Track22Row.lean) extends the weak comparisons below n
+to arbitrary positive multipliers u,v with at least one odd. If
+x > 1 and uvx < n then
+
+    a(ux)a(vx) ≤ a(uvx)a(x).
+
+Suppose b ≥ 11 is a lower bound on Q₂(x) when x ≥ t and 2x < n.
+For odd primes t < p ≤ q and pq < n, [Offset](A211384Track22Offset.lean)
+uses x = 4 and multipliers (p−1)/2 and (q±1)/2, choosing the latter
+odd. This gives b²a(p−1)a(q−1) < 6a(pq).
+[Semi](A211384Track22Semi.lean) concludes b M(pq) < a(pq).
+
+[Three](A211384Track22Three.lean) treats p ≤ t by a separate
+tripling estimate. Assume tripling quotients eventually exceed each
+fixed bound. For fixed t ≥ 2 and b ≥ 11, [Eventual](A211384Track22Eventual.lean)
+proves that at all sufficiently large x with Q₂(x) = b and 2x < n
+under the weak comparisons and the lower bound above, some y from
+x−3 through x satisfies
+
+    Q₂(y) = b < Q₂(y−1),   a(y) ≤ b M(y),   y = pqr with p,q,r > 1.
+
+The three factors count multiplicity. The threshold depends only on
+t and b. This leaves the case of more complicated moduli open.
 
 ### Large jumps through five million
 
