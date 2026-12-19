@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6998,6 +6998,43 @@ Then Y = pqrs cannot be 1 modulo 15.
    again be impossible. The earlier prime power bound controls m.
 
 Even x and unbounded b are outside this conclusion.
+
+### A bound for the least prime at all squarefree triples
+
+Let p < q < r be primes, Y = pqr, and assume Prior n, 2Y < n,
+Q₂(Y) ≤ b and a(Y) ≤ c M(Y). [TriBound](A211384Track22TriBound.lean)
+bounds **p by a function of b,c only**. Thus for sufficiently large
+p even without the last assumption, Q₂(Y−1) ≤ Q₂(Y).
+
+Write B = b+c, S = pq, T = pr and U = qr. The three pairs are low
+by odd deletion and spacing gives 2S < T and 2T < U for large p.
+Two of the primes agree modulo 3, so some pair H is 1 modulo 3.
+The low predecessor of H gives another low index (H−1)/3.
+
+Let D,E be the maxima of Q₂ starting at index 2 through
+min(⌊S/10000⌋,⌊T/100000⌋) and ⌊T/100000⌋ respectively.
+[TriPrime](A211384Track22TriPrime.lean) uses the four low indices
+to give one of the following at source indices z,w ≤ U.
+
+1. (DE)² ≤ B⁵ Q₃(z).
+2. D⁴ ≤ B⁵ Q₃(z) and E⁴ ≤ B³ Q₅(w).
+3. (DE)¹² ≤ B³⁰ Q₅(z)⁵.
+
+The last case handles H = S, T > 10S, U < 2.1T. Two odd multiples
+of indices from [0.51S,0.65S] give disjoint intervals in [T,2U].
+The gap U−2T ≥ r absorbs rounding. Place extra copies of E just
+before T and after 2U.
+
+Take t ≥ 300 with 56t+40 ≤ floor(log₂ p) ≤ 56t+96. Bound Q_p(U)
+by B Q_p(q) Q_p(r). Dyadic chaining bounds the last two factors
+together by (DE)^(56t+96) times two quotients at scale 300001.
+[TriTransfer](A211384Track22TriTransfer.lean) fits both quotients
+inside [U,600002²U]. The rest of [U,pU] admits 35t copies of Q₃(z)
+or 24t copies of Q₅(w). The endpoint factors cancel. In all three
+cases [TriCancel](A211384Track22TriCancel.lean) gives DE ≤ B²⁵⁰,
+contradicting tripling growth for sufficiently large p.
+
+This leaves bounded least primes and additional prime factors open.
 
 ### Large jumps through five million
 

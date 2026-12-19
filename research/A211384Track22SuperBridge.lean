@@ -1,4 +1,5 @@
 import A211384Track22BoundedPart
+import A211384Track22TriBound
 import A211384Super
 
 /-!
@@ -152,6 +153,17 @@ theorem bounded_odd_factors (b : ℕ) :
   exact ⟨w+39,fun n x h hx hn ho hc =>
     (hw n x ⟨h,⟨hx,hn,hc⟩,ho⟩).bound (by omega)⟩
 
+theorem eventual_tri_bound (b c : ℕ) :
+    ∃ w, ∀ n p q r, Prior n → IsPrime p → IsPrime q → IsPrime r → p<q → q<r →
+      2*(p*(q*r))<n → Q 2 (p*(q*r))≤b → a (p*(q*r))≤c*modulus (p*(q*r)) → p<w :=
+  above_two.tri_bound b c
+
+theorem eventual_tri_predecessor (b : ℕ) :
+    ∃ w, ∀ n p q r, Prior n → IsPrime p → IsPrime q → IsPrime r → w≤p →
+      p<q → q<r → 2*(p*(q*r))<n → Q 2 (p*(q*r))≤b →
+      Q 2 (p*(q*r)-1)≤Q 2 (p*(q*r)) :=
+  above_two.tri_predecessor b
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -177,3 +189,5 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_thirty_nine
 #print axioms A211384Rounding.eventual_short_part
 #print axioms A211384Rounding.bounded_odd_factors
+#print axioms A211384Rounding.eventual_tri_bound
+#print axioms A211384Rounding.eventual_tri_predecessor
