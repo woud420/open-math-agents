@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6738,6 +6738,44 @@ shows that **p+1 has two distinct odd prime factors**, and that
 a(2p+2) = M(2p+2). See [Successor](A211384Track22Successor.lean).
 These thresholds are existential. The results leave open jumps at
 indices with three or more distinct prime factors.
+
+### Excluding the families 3qr and 5qr from large low jumps
+
+Take distinct primes p < q < r with p = 3 or 5 and put y = pqr.
+For fixed b, **r is bounded** whenever 2y < n, no decrease occurs
+below n, Q₂(y) ≤ b and a(y) ≤ b M(y). See eventual_three_qr and
+eventual_five_qr in [SuperBridge](A211384Track22SuperBridge.lean).
+The bound allows q to grow with r.
+
+Write F(x) = Q_p(x). [TripleCost](A211384Track22TripleCost.lean)
+uses M(y) dividing F(q)F(r)a(qr) to get F(qr) ≤ b F(q)F(r).
+Odd deletions give low doubling quotients at q, r, pq and pr.
+The two interval arguments yield, for d = b⁵ or b³ respectively,
+
+    F(r)² ≤ d F(qr),     F(q)² ≤ d F(r).
+
+The first holds for all sufficiently large r. The second needs q
+sufficiently large. If q is bounded, F(q) is bounded directly.
+Consequently F(r) ≤ db F(q), forcing both quotients to be bounded,
+contrary to growth at scale p for sufficiently large r.
+
+* For p = 3, [Placement](A211384Track22Placement.lean) and
+  [Amplify](A211384Track22Amplify.lean) place two disjoint doubling
+  intervals inside [t,6t], for (x,t) equal to (r,qr) or (q,r).
+  Each costs at least F(x)/b² by comparison with an odd multiple of
+  an index near 3x/2. The whole interval costs at most b F(t).
+  [NearTriple](A211384Track22NearTriple.lean) uses spacing to reduce
+  the close cases to r = 3q ± 2. The lower case uses the low quotient
+  at r−1 and the fact that 5 does not divide q for q large.
+* For p = 5, [FiveTransfer](A211384Track22FiveTransfer.lean) uses
+  two consecutive triplings starting at mu, with 5x ≤ 3u, u ≤ 2x,
+  t ≤ mu and 9mu ≤ 10t. [FivePlace](A211384Track22FivePlace.lean)
+  rounds m and u. [FiveSpace](A211384Track22FiveSpace.lean) excludes
+  2q < r ≤ 5q/2 by taking the low predecessor of r or 5r,
+  whichever is one modulo three, and dividing by three.
+
+This eliminates these two families under the stated bounds.
+The general first decrease need not have bounded quotients.
 
 ### Large jumps through five million
 

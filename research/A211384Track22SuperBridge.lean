@@ -1,4 +1,4 @@
-import A211384Track22Successor
+import A211384Track22FiveQR
 import A211384Super
 
 /-!
@@ -62,6 +62,18 @@ theorem eventual_successor (b c : ℕ) :
       ∃ r s, IsPrime r ∧ IsPrime s ∧ r≠2 ∧ s≠2 ∧ r≠s ∧ r∣p+1 ∧ s∣p+1 :=
   above_two.successor b c
 
+theorem eventual_three_qr (b : ℕ) :
+    ∃ w, ∀ n q r, Prior n → IsPrime q → IsPrime r → 5≤q → q<r →
+      2*(3*(q*r))<n → Q 2 (3*(q*r))≤b →
+      a (3*(q*r))≤b*modulus (3*(q*r)) → r<w :=
+  above_two.no_large_three b
+
+theorem eventual_five_qr (b : ℕ) :
+    ∃ w, ∀ n q r, Prior n → IsPrime q → IsPrime r → 7≤q → q<r →
+      2*(5*(q*r))<n → Q 2 (5*(q*r))≤b →
+      a (5*(q*r))≤b*modulus (5*(q*r)) → r<w :=
+  above_two.no_large_five b
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -70,3 +82,5 @@ end A211384Rounding
 #print axioms A211384Rounding.above_two
 #print axioms A211384Rounding.eventual_near_distinct
 #print axioms A211384Rounding.eventual_successor
+#print axioms A211384Rounding.eventual_three_qr
+#print axioms A211384Rounding.eventual_five_qr
