@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple Bend BendCost BendBase BendSingle BendShare BendFail BendEven
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple Bend BendCost BendBase BendSingle BendShare BendFail BendEven OffsetK OffsetKRatio OffsetKRise OffsetKStrict OffsetKSemi OffsetKBoth OffsetKWitness OffsetKTriple OffsetKSplit OffsetKLoss OffsetKFlat OffsetKCap OffsetKOdd OffsetKCommon OffsetKReset OffsetKDescend OffsetKTransfer OffsetKAlternative OffsetKSmaller OffsetKPowers OffsetKBound OffsetKLeast
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -7191,6 +7191,38 @@ without the modulus hypothesis if the condition holds at both Y+2
 and C. For a prime base z ≥ 5, [BendEven](A211384Track22BendEven.lean)
 gives a test at z−1 with t = a(z−2)+3, replacing the right side
 by 1−T Y X/(G t²). These upper bounds remain hypotheses.
+
+### An explicit size bound from indices one above a multiple
+
+Take a first nonincrease after product 12 with 3 ≤ z and p ≤ q.
+[OffsetKLeast](A211384Track22OffsetKLeast.lean) gives
+
+    p³ < 64(2z+1)^(2z).
+
+Indeed p < 4(t−1)t if t = kz+1, k > 1, and t is prime, or k is
+even and t a product of two primes. Otherwise for t = 2z+1 there
+is a prime divisor r with r³ ≤ t. Two of the z+1 powers
+1,r,…,r^z coincide modulo 2z since they occupy odd residues.
+Cancel the smaller power to get r^d ≡ 1 modulo 2z with 1 ≤ d ≤ z.
+The bound applied to that prime power suffices.
+
+For any t = kz+1 with k > 1, 6kt ≤ p and 4kzt ≤ q,
+[OffsetKTransfer](A211384Track22OffsetKTransfer.lean) uses every u > 1
+dividing t. With g = gcd(Q_k(z),Q_u(z)), it gives
+
+    a(kz) < g(a(t)−a(kz)),    a(t) ≤ g M(t).
+
+When k = 2m and one such g is 1, a(t) = M(t) > 2a(kz), and
+t has at least three distinct prime factors. If t has fewer than
+three distinct prime factors then t = rsx with primes r < s,
+1 < x < mz and G(r,s,x) < g for **all** these u. A smaller gcd
+alone does not imply an earlier decrease.
+
+At a first strict decrease with earlier equalities allowed,
+[OffsetKFlat](A211384Track22OffsetKFlat.lean) shows a(t) ≤ a(kz)+a(z)
+forces Q_k(dz) = Q_k(z) for every d dividing ijt for some odd
+i,j > 1. If t is prime then a(t) < G(p,q,z). If 2H ≤ G then
+a(t) = M(t) > 2a(kz). The same bounds on k,p,q,t apply.
 
 ### Large jumps through five million
 
