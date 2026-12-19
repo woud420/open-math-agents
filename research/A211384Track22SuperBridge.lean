@@ -1,4 +1,4 @@
-import A211384Track22FiveQR
+import A211384Track22OddTriple
 import A211384Super
 
 /-!
@@ -74,6 +74,22 @@ theorem eventual_five_qr (b : ℕ) :
       a (5*(q*r))≤b*modulus (5*(q*r)) → r<w :=
   above_two.no_large_five b
 
+theorem eventual_odd_triple_bound (b c : ℕ) :
+    ∃ w, ∀ n y, Prior n → w≤y → 2*y<n → ¬2∣y → 3∣y → Q 2 y≤b →
+      c*modulus y<a y :=
+  above_two.odd_triple_bound b c
+
+theorem eventual_odd_predecessor (b : ℕ) :
+    ∃ w, ∀ n y, Prior n → w≤y → 2*y<n → ¬2∣y → 3∣y → Q 2 y≤b →
+      Q 2 (y-1)≤Q 2 y :=
+  above_two.odd_predecessor b
+
+theorem eventual_near_restricted (b : ℕ) :
+    ∃ w, ∀ n x, Prior n → w≤x → 2*x<n → Q 2 x≤b →
+      ∃ y, x-4<y ∧ y≤x ∧ Q 2 y≤b ∧ b<Q 2 (y-1) ∧ a y≤b*modulus y ∧
+        ThreeDistinct y ∧ (2∣y ∨ ¬3∣y) :=
+  above_two.near_restricted b
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -84,3 +100,6 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_successor
 #print axioms A211384Rounding.eventual_three_qr
 #print axioms A211384Rounding.eventual_five_qr
+#print axioms A211384Rounding.eventual_odd_triple_bound
+#print axioms A211384Rounding.eventual_odd_predecessor
+#print axioms A211384Rounding.eventual_near_restricted

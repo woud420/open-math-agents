@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -6804,6 +6804,47 @@ original test fails. The strictness comes from the term G a(pq).
   If the interval [i−1,z] contains consecutive multiples of m, then
   d+m > a(m). In particular if d ≤ a(m) and 2m ≤ a(m), failure
   requires z−i+2 < 4m.
+
+### Odd multiples of three with arbitrary factorization
+
+For every fixed b,c, at all sufficiently large odd y divisible by 3,
+if 2y < n, Prior n and Q₂(y) ≤ b, then
+
+    c M(y) < a(y),     Q₂(y−1) ≤ Q₂(y).
+
+[OddTriple](A211384Track22OddTriple.lean) and
+[SuperBridge](A211384Track22SuperBridge.lean) give both conclusions
+for the actual sequence, with no bound on the number of factors or
+on the power of 3 in y. The second conclusion follows using c = b+1
+and the greedy bound at y.
+
+Here is the argument for the first conclusion. Increase b to include c.
+Write y = 3x and F(t) = Q₃(t). List the distinct d = x/r in increasing
+order for prime divisors r ≠ 3 of x. [DeletionList](A211384Track22DeletionList.lean)
+shows that a(y) ≤ b M(y) implies F(x) ≤ b ∏ F(d) over this list.
+Deleting 3 itself gives x, so this works even if 3 divides x.
+
+* [DeleteGap](A211384Track22DeleteGap.lean) and
+  [SquareChain](A211384Track22SquareChain.lean) give a constant D
+  depending on b with F(d)² ≤ D F(e) whenever d < e on the list
+  extended by x. When d,e have a common cofactor greater than one,
+  spacing excludes 2d < e ≤ 6d by comparing 3d and e. The case
+  of two primes uses the earlier tripling result. Multiplying the
+  inequalities and cancelling gives F(d₁) ≤ b D^m for a nonempty
+  list of length m.
+* The m−1 other primes all divide d₁. [Supports](A211384Track22Supports.lean)
+  and [Many](A211384Track22Many.lean) remove these primes in turn.
+  Above a fixed threshold, adjoining each one multiplies F by more
+  than D². When m is large enough, retaining half the primes already
+  puts the argument above that threshold and the rest force
+  F(d₁) > b D^m. This bounds m.
+* Tripling growth now bounds d₁. Apply the same product cancellation
+  after absorbing F(d₁) into b to bound d₂, if present. Then x ≤ d₁d₂.
+  [ThreeAll](A211384Track22ThreeAll.lean) also handles zero or one
+  deletion by bounding F(x) directly.
+
+The threshold depends on the fixed quotient bounds. This argument
+does not exclude unbounded doubling quotients at a first decrease.
 
 ### Large jumps through five million
 
