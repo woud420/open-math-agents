@@ -1,5 +1,6 @@
 import A211384Track22BoundedPart
 import A211384Track22RectCost
+import A211384Track22FixElevenQR
 import A211384Super
 
 /-!
@@ -168,6 +169,18 @@ theorem eventual_rect_floor (b : ℕ) :
     ∃ w, ∀ n y, RectBefore n → w≤y → 2*y<n → b<Q 2 y :=
   triple_growth.rect_floor b
 
+theorem eventual_fix_small (b c k : ℕ) :
+    ∃ w, ∀ n p q r, Prior n → IsPrime p → IsPrime q → IsPrime r →
+      11≤p → p<q → q<r → q≤k →
+      2*(p*(q*r))<n → Q 2 (p*(q*r))≤b → a (p*(q*r))≤c*modulus (p*(q*r)) → r<w :=
+  above_two.fix_small b c k
+
+theorem eventual_no_large_eleven (b c : ℕ) :
+    ∃ w, ∀ n q r, Prior n → IsPrime q → IsPrime r → 11<q → q<r →
+      2*(11*(q*r))<n → Q 2 (11*(q*r))≤b →
+      a (11*(q*r))≤c*modulus (11*(q*r)) → r<w :=
+  above_two.no_large_eleven b c
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -196,3 +209,5 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_tri_bound
 #print axioms A211384Rounding.eventual_tri_predecessor
 #print axioms A211384Rounding.eventual_rect_floor
+#print axioms A211384Rounding.eventual_no_large_eleven
+#print axioms A211384Rounding.eventual_fix_small

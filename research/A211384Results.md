@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -7072,6 +7072,28 @@ for B = proposal a i d z, [RectCost](A211384Track22RectCost.lean) gives
 The 8 comes from two increases between multiples of 2 plus the
 remaining two steps. Failure gives a unit step at i. Like the
 original rounding test, this does not yet force such a failure.
+
+### Low doubling quotients at 11qr
+
+Suppose Y = pqr for primes 11 ≤ p < q < r, Prior n, 2Y < n,
+Q₂(Y) ≤ b and a(Y) ≤ c M(Y). Set B = b+c.
+
+* For any k ≥ q, [FixSmall](A211384Track22FixSmall.lean) bounds
+  r in terms of b,c,k. A comparison based at 2r gives a z with
+  qr ≤ z ≤ 3Y/4 and a(2Y) ≤ B³ Q_p(q) a(z). Now bound Q_p(q)
+  by a(k²) and use growth at scale 8/3.
+* At p = 11, [FixElevenQR](A211384Track22FixElevenQR.lean)
+  bounds r in terms of **b,c alone**. For sufficiently large q
+  the spacing and predecessor tests in [FixGap](A211384Track22FixGap.lean)
+  imply either r ≥ 9q or 11q ≤ 4r ≤ 16q. In the first case
+  [FixAway](A211384Track22FixAway.lean) gives
+  a(22r) ≤ B⁸ a(9r). In the second,
+  [FixClose](A211384Track22FixClose.lean) gives Q₃(q) ≤ B⁹
+  using Q₂(d)⁵ ≤ B² Q₂₂(qr) for d ≥ 2 and 1000d ≤ qr.
+  Both contradict growth above dilation two for large q.
+
+This still assumes a fixed upper bound on the doubling quotient
+and a fixed upper bound on the greedy multiplier.
 
 ### Large jumps through five million
 
