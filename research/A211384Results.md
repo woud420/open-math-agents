@@ -6485,13 +6485,45 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
   done
 )
 ```
+
+### Choosing a prime pair at the least decrease
+
+[Select](A211384Track22Select.lean) proves that any decrease below n
+gives a [Peak](A211384Track22Peak.lean) below n. At the least product,
+choose p,q,z maximizing Q_p(z)a(qz), so the ratio of this quantity to
+a(pqz) is also maximal. If z = rx with r prime, x > 1, and p,r are
+not both two, then
+
+    Q_p(x) ≤ Q_p(qx) ≤ Q_p(rx).
+
+The first inequality uses minimality of the product. The second
+uses maximality after exchanging q and r.
+
+Write U = Q_p(z), V = Q_q(z), W = Q_p(qz) and D(u,v) = u/gcd(u,v).
+Suppose U divides D(Q_p(x),Q_r(x)). Then Q_p(x) = Q_p(qx) = U
+and gcd(U,Q_r(x)) = 1. [Opposite](A211384Track22Opposite.lean)
+and [Cover](A211384Track22Cover.lean) show that
+
+    1 < D(U,W) divides D(V,Q_q(x)).
+
+In particular V cannot divide Q_q(x). This uses divisibility of the
+term at pqx into the term at pqrx and cancellation of Q_r(x).
+
+[Power](A211384Track22Power.lean) rules out simultaneous equality
+of both side terms with their greedy moduli at a Peak whenever
+**z is any prime power of exponent at least two**, including powers
+of two. One can take p odd. Every proper divisor of pz divides
+either z or px, so a reset at pz gives the divisibility hypothesis
+above. The analogous reset at qz would give V dividing Q_q(x).
+For these bases the sharpened test fails at the base exactly when
+the step there is one. The existence of a unit step remains open.
 
 ### Large jumps through five million
 
