@@ -6485,7 +6485,7 @@ out=$(mktemp -d)
 (
   cd "$out" || exit 1
   export LEAN_PATH="$PWD"
-  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple Bend BendCost BendBase BendSingle BendShare BendFail BendEven OffsetK OffsetKRatio OffsetKRise OffsetKStrict OffsetKSemi OffsetKBoth OffsetKWitness OffsetKTriple OffsetKSplit OffsetKLoss OffsetKFlat OffsetKCap OffsetKOdd OffsetKCommon OffsetKReset OffsetKDescend OffsetKTransfer OffsetKAlternative OffsetKSmaller OffsetKPowers OffsetKBound OffsetKLeast BendReset BendPower BendSquare BendJoint BendFactor BendLarge EvenLowSquare EvenLowBalance EvenLowGap EvenLowBound EvenLowReset
+  for suffix in Budget Last Window Array Growth Quotients Crossing Cut Half Product Detect Exact Peak Select Residual Opposite Cover Power Missing Attain Change Visible Weak Strict WeakSide WeakCut Raise Odd Small Back Uniform Spacing Near NearFactor Row Offset Semi Three Eventual PowerBack Split Neighbor Cubes Four High Sixteen SixtyFour DoubleStep Cost Six Flank OddCost Third FiveCost EvenCost BoundPair Distinct Successor Transfer Placement Amplify TripleCost NearTriple ThreeQR FiveTransfer FivePlace FiveSpace FiveQR Grid Room Space EvenSteps Distance Local TriplingGap Deletion DeleteGap DeletionList SquareChain Supports Many ThreeAll OddTriple Smooth SpaceFive FiveExtra FiveRatio FiveLinks FiveAll Clash Residues Straddle GainSeven SevenFar SevenTriple SevenSmall SevenBound SevenClose CloseRatio SevenCompare SevenNear SevenAway SevenQR WeakChoice WeakThin WeakBound Compress WeakFinite OddFinite Flat FlatJump ThirdLarge ThreeLarge LowFloor FlatSet SharedPeak TwoCenters Dyadic DyadicGap FourMod FourPlace OddBand FourClash Separated Nineteen Classes ThirtyNine Repeated FactorList BoundedPart TriPlace TriBand TriOdd TriGain TriNarrow TriBracket TriChoice TriFourth TriThird TriPrime TriEnd TriShift TriTransfer TriBudget TriCancel TriBound Rectangle ShortRect FirstRect RectRatio RectStep RectBack RectCost FixHalf FixSmall FixEleven FixBalance FixAway FixGap FixFive FixClose FixElevenQR FixThirteen FixSquare FixThirteenAway FixThirteenClose FixThirteenQR FixSeventeen FixSeventeenSquare FixSeventeenAway FixSeventeenClose FixSeventeenQR FixPlan FixLast FixLane FixPack FixFit FixAllSquare FixAllPlace FixAllClose FixAllAway FixAllQR FixOddQR FixOrder FixTriple Bend BendCost BendBase BendSingle BendShare BendFail BendEven OffsetK OffsetKRatio OffsetKRise OffsetKStrict OffsetKSemi OffsetKBoth OffsetKWitness OffsetKTriple OffsetKSplit OffsetKLoss OffsetKFlat OffsetKCap OffsetKOdd OffsetKCommon OffsetKReset OffsetKDescend OffsetKTransfer OffsetKAlternative OffsetKSmaller OffsetKPowers OffsetKBound OffsetKLeast BendReset BendPower BendSquare BendJoint BendFactor BendLarge EvenLowSquare EvenLowBalance EvenLowGap EvenLowBound EvenLowReset BendSide BendBoth BendLocal BendMeet BendEscape BendDivide BendCarry BendSplit
   do
     f=A211384Track22$suffix
     lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
@@ -7271,6 +7271,33 @@ and use the modulus to bound Q₂(q) by a constant times Q₂(p).
 Spacing gives 5p ≤ 2q. An odd k with 10q ≤ 7kp and kp ≤ 2q
 bounds a(kp) by a constant times a(⌊2q/3⌋), contradicting growth
 at scale 15/7. The low predecessor at 2q then yields the claim.
+
+### What must survive if the test passes under the shared bound
+
+At a Peak with z ≥ 3 and the shared bound at Y+2, suppose even
+the test with i = z and d = 1 passes. In addition to X > 27Y,
+[BendBoth](A211384Track22BendBoth.lean) gives
+
+    a(pz) > 4a(pz−1),     a(qz) > 4a(qz−1).
+
+For composite z, the gcd of H(p,r,z/r) over primes r dividing z
+other than p equals one by [BendMeet](A211384Track22BendMeet.lean).
+Indeed K(p,z) is the lcm of Q_p(x)/G(p,r,x) over z = rx. Each of
+these times H(p,r,x) equals Q_p(z) = K(p,z). The q side is identical.
+
+Write D(z) for Q_p(z)/gcd(Q_p(z),Q_p(qz)), the reduced denominator
+of Q_p(qz)/Q_p(z). For each prime t dividing D(z), there is a prime
+deletion z = rx with r ≠ p, x > 1, t not dividing Q_r(px), and
+
+    t^k G(p,r,x) divides Q_p(x) whenever t^k divides Q_p(z).
+
+[BendSplit](A211384Track22BendSplit.lean) gives either separate
+deletions r ≠ s for p ≠ q or one working on both sides. In the
+common case [BendCarry](A211384Track22BendCarry.lean) gives
+t^k dividing D(x) whenever t^k divides D(z). Indeed D(z) divides
+Q_r(px)Q_r(qx)D(x). This implies Q_p(x) < Q_p(qx) and
+Q_q(x) < Q_q(px) by minimality of the decrease. The reduced
+denominator persists despite a strict increase at the smaller base.
 
 ### Large jumps through five million
 
