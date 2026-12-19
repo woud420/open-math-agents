@@ -9,11 +9,11 @@ namespace A211384Rounding
 
 variable {x y z i j d b c k m p q u v t r n w : Nat}
 
-theorem AboveTwo.many_least (hg : AboveTwo) (b c v : Nat) :
+theorem AboveTwo.many_layout_least (hg : AboveTwo) (b c v : Nat) :
     ∃ w, ∀ n p A, OddBand n b (p*A) → IsPrime p → (∀ q, Factor (p*A) q → p≤q) →
       a (p*A)≤c*modulus (p*A) → w≤p*A →
       (∀ l : List Nat, l.Pairwise (· < ·) →
-        (∀ d, d∈l ↔ Removed p A d ∧ v≤d) → ManyData b p A l.reverse) →
+        (∀ d, d∈l ↔ Removed p A d ∧ v≤d) → ∀ C, b≤C → ∃ m, ManyLayout C p A l.reverse m) →
       p.log2<100000000000 := by
   obtain ⟨t,ht⟩ := hg.large_no_reset b c
   obtain ⟨k,hk⟩ := hg.mixed_length b
@@ -47,11 +47,24 @@ theorem AboveTwo.many_least (hg : AboveTwo) (b c v : Nat) :
     Nat.le_trans h₈ (Nat.mul_le_mul_right _ (by unfold C;omega))
   apply Nat.lt_of_not_ge
   intro hx
-  have hf := (h₇.raise (by unfold C;omega : b≤C)).layout.fee_bound
+  obtain ⟨m,hl'⟩ := h₇ C (by unfold C;omega)
+  have hf := hl'.fee_bound
     h.before h.low.2.1 hd' hx h₉ h₁₀
   exact Nat.not_lt_of_ge (Nat.le_trans hf (Nat.pow_le_pow_right h₉
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_of_le (by decide) (by omega)))))
     (hw _ _ (by omega) hd')
 
+theorem AboveTwo.many_least (hg : AboveTwo) (b c v : Nat) :
+    ∃ w, ∀ n p A, OddBand n b (p*A) → IsPrime p → (∀ q, Factor (p*A) q → p≤q) →
+      a (p*A)≤c*modulus (p*A) → w≤p*A →
+      (∀ l : List Nat, l.Pairwise (· < ·) →
+        (∀ d, d∈l ↔ Removed p A d ∧ v≤d) → ManyData b p A l.reverse) →
+      p.log2<100000000000 := by
+  obtain ⟨w,hw⟩ := hg.many_layout_least b c v
+  refine ⟨w,?_⟩
+  intro n p A h hp hlo hm hA hd
+  exact hw n p A h hp hlo hm hA (fun l ho hl C hc => ⟨p,((hd l ho hl).raise hc).layout⟩)
+
 end A211384Rounding
+#print axioms A211384Rounding.AboveTwo.many_layout_least
 #print axioms A211384Rounding.AboveTwo.many_least

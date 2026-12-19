@@ -17,9 +17,9 @@ theorem SpreadRow.data {A : Nat} {l : List Nat} (f : SpreadRow n b p A w)
   have hr : ∀ i∈l, Removed p A i := fun i hi=>(hl i hi).1
   have h : ∀ i∈manyRows p A l, Live p A i := fun _ hi=>live_rows hr hi
   have ht := f.large
-  refine ⟨f.prime.large,fun i hi=>⟨(hl i hi).2,Nat.le_of_lt (f.less (hr _ hi))⟩,
+  refine ⟨⟨f.prime.large,fun i hi=>⟨(hl i hi).2,Nat.le_of_lt (f.less (hr _ hi))⟩,
     hs.imp (fun he=>Nat.le_of_lt he),f.distinct hs hr,?_,
-    fun i hi j hj he=>(f.space (h _ hi) (h _ hj) he).1,?_,?_,?_,hloss⟩
+    fun i hi j hj he=>(f.space (h _ hi) (h _ hj) he).1,?_,?_,?_⟩,hloss⟩
   · intro i hi
     obtain ⟨h₁,_,h₂⟩ := f.live (h i hi)
     exact (f.part h₂ (by omega)).2.2

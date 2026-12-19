@@ -18,7 +18,7 @@ theorem many_count_head (h : l.Pairwise (fun a b=>b≤a)) (he : l=u'++x::s) (p :
   rw [manyCount,List.filter_append,hf,List.length_append,List.filter_cons]
   simp
 
-theorem ManyLayout.long_head (h : ManyLayout b p A l) (hn : Prior n) (hh : 2*A<n)
+theorem ManyLayout.long_head (h : ManyLayout b p A l m) (hn : Prior n) (hh : 2*A<n)
     (hd : HighAt A d) (hb : 0<b) (hp : 0<p) (hk : p≤2^k)
     (he : l=u'++x::s) (hi : 2*i+2≤u'.length) :
     Q p x^(2^i)≤(manyLarge b (Q 2 d) l.length)^k := by
@@ -29,7 +29,7 @@ theorem ManyLayout.long_head (h : ManyLayout b p A l) (hn : Prior n) (hh : 2*A<n
     (Nat.zero_le _) (by omega)
   have hs : ∃ w, ManyCenters b A (p*x/10) w ∧ 2*i+2≤w.length := by
     rcases ht with ⟨_,w,hw,hj⟩|⟨_,w,hw,hj⟩
-    · have hu : manyLoss p≤2 := by unfold manyLoss;split <;> decide
+    · have hu : manyLoss m≤2 := by unfold manyLoss;split <;> decide
       exact ⟨w,hw,by omega⟩
     exact ⟨w,hw,by omega⟩
   obtain ⟨w,hw,hj⟩ := hs
@@ -46,7 +46,7 @@ theorem many_pair (hx : x^(2^i)≤H^k) (hy : y^(2^i)≤H^k)
   rw [←Nat.pow_add,←Nat.pow_add,show k+(k+2*k)=4*k by omega]
   exact Nat.le_refl _
 
-theorem ManyLayout.long_cost {s u' : List Nat} {i : Nat} (h : ManyLayout b p A l) (hn : Prior n) (hh : 2*A<n)
+theorem ManyLayout.long_cost {s u' : List Nat} {i : Nat} (h : ManyLayout b p A l m) (hn : Prior n) (hh : 2*A<n)
     (hd : HighAt A d) (hb : 0<b) (hp : 0<p) (hk : p≤2^k)
     (he : l=u'++s) (hi : 2*i+2≤u'.length) :
     fee p s^(2^i)≤(manyLarge b (Q 2 d) l.length)^(4*k) := by

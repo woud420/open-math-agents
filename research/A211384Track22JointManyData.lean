@@ -12,7 +12,7 @@ def manyRows (p A : Nat) (l : List Nat) := A::(l.map (p*·) ++ l)
 def ManyWide (s : List Nat) (f : Nat → Prop) :=
   ∀ i∈s, ∀ j∈s, f i → f j → i<j → 9*i≤2*j
 
-structure ManyData (b p A : Nat) (l : List Nat) : Prop where
+structure ManyRowData (b p A : Nat) (l : List Nat) : Prop where
   large : 1<p
   bound : ∀ i∈l, 10^10≤i ∧ p*i≤A
   order : l.Pairwise (fun i j=>j≤i)
@@ -23,6 +23,8 @@ structure ManyData (b p A : Nat) (l : List Nat) : Prop where
   separate : ∀ i∈manyRows p A l, ∀ j∈manyRows p A l, j%3=1 →
     2*i≤(j-1)/3 ∨ 2*((j-1)/3)≤i
   first : p%3=1 → A%3=1
+
+structure ManyData (b p A : Nat) (l : List Nat) : Prop extends ManyRowData b p A l where
   loss : ManyWide (manyRows p A l) (fun _=>True) ∨
     (p%3=1 ∧ ∃ e f, ManyWide (manyRows p A l) (fun i=>i≠e ∧ i≠p*e) ∧
       ∀ i∈manyRows p A l, i≠e → i≠p*e → i≠f → i≠p*f → i%3=1) ∨

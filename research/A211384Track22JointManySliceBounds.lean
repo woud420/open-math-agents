@@ -9,7 +9,7 @@ variable {x y z i j d b c k m p q u v t r n w : Nat}
 
 variable {A : Nat} {l s : List Nat}
 
-theorem ManyData.slice_enough (h : ManyData b p A l) (hx : 10^10≤x)
+theorem ManyRowData.slice_enough (h : ManyRowData b p A l) (hx : 10^10≤x)
     (hc : k≤(manySlice p A l x).length+(manyOnes (manySlice p A l x)).length) :
     FiveEnough b A k x := by
   apply (h.full_space x).enough (by rwa [List.length_append,List.length_map])
@@ -23,7 +23,7 @@ theorem ManyData.slice_enough (h : ManyData b p A l) (hx : 10^10≤x)
   have hh := h.slice_high hj'
   exact ⟨by omega,by omega,h.extra _ ht.1 ho⟩
 
-theorem ManyData.slice_wide (h : ManyData b p A l)
+theorem ManyRowData.slice_wide (h : ManyRowData b p A l)
     {f : Nat → Prop} (hf : ManyWide (manyRows p A l) f)
     (hs : s.Sublist (manySlice p A l x)) (ht : ∀ i∈s, f i) :
     ∃ u, ManyCenters b A (x/10) u ∧ u.length=s.length := by
@@ -66,6 +66,6 @@ theorem many_loss_count (hn : s.Nodup) (z : List Nat) {f : Nat → Bool}
   omega
 
 end A211384Rounding
-#print axioms A211384Rounding.ManyData.slice_enough
-#print axioms A211384Rounding.ManyData.slice_wide
+#print axioms A211384Rounding.ManyRowData.slice_enough
+#print axioms A211384Rounding.ManyRowData.slice_wide
 #print axioms A211384Rounding.many_loss_count

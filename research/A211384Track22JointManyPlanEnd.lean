@@ -31,11 +31,11 @@ theorem ManyAhead.next (h : ManyAhead r s (y::e) x)
   · exact Or.inl (Nat.le_of_eq hu)
   exact Or.inr hu
 
-theorem ManyShort.walk (h : ManyShort b p A l s) (hn : Prior n) (hh : 2*A<n)
-    (hd : HighAt A d) (hb : 0<b) (hi : ManyPlan p A (manyBase b (Q 2 d)) s x f g)
+theorem ManyShort.walk (h : ManyShort b p A l s m) (hn : Prior n) (hh : 2*A<n)
+    (hd : HighAt A d) (hb : 0<b) (hi : ManyPlan p A (manyBase b (Q 2 d)) s x f g m)
     (ht : ManyAhead p s e x) (hs : ManyAhead 1 s e x)
     (he : e.Pairwise (fun a b=>a≤b)) (ha : ∀ y∈e, x≤y ∧ y≤A) :
-    ∃ i j, ManyPlan p A (manyBase b (Q 2 d)) s A i j ∧ j≤g+30*(e.length+1) := by
+    ∃ i j, ManyPlan p A (manyBase b (Q 2 d)) s A i j m ∧ j≤g+30*(e.length+1) := by
   induction e generalizing x f g with
   | nil => exact h.step hn hh hd hb hi (ht.finish A) (hs.finish A) hi.high (Nat.le_refl _)
   | cons y e ih =>
@@ -47,9 +47,9 @@ theorem ManyShort.walk (h : ManyShort b p A l s) (hn : Prior n) (hh : 2*A<n)
     obtain ⟨i',j',hij',hj'⟩ := ih hij ht₂ hs₂ hw (fun u hu=>⟨ho u hu,(hb' u hu).2⟩)
     exact ⟨i',j',hij',by rw [List.length_cons];omega⟩
 
-theorem ManyShort.end_plan (h : ManyShort b p A l s) (hn : Prior n) (hh : 2*A<n)
+theorem ManyShort.end_plan (h : ManyShort b p A l s m) (hn : Prior n) (hh : 2*A<n)
     (hd : HighAt A d) (hb : 0<b) (ha : 10^10≤A) :
-    ∃ i j, ManyPlan p A (manyBase b (Q 2 d)) s A i j ∧ j≤1830 := by
+    ∃ i j, ManyPlan p A (manyBase b (Q 2 d)) s A i j m ∧ j≤1830 := by
   let e := s++s.map (fun i=>p*i)
   let u := e.mergeSort (fun a b=>decide (a≤b))
   have h₁ : u.Pairwise (fun a b=>a≤b) := by

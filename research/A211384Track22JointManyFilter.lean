@@ -11,8 +11,8 @@ variable {x y z i j d b c k m p q u v t r n w : Nat}
 variable {A : Nat} {l : List Nat}
 
 theorem ManyData.raise (h : ManyData b p A l) (hb : b≤c) : ManyData c p A l :=
-  ⟨h.large,h.bound,h.order,h.nodup,fun _ hi=>Nat.le_trans (h.low _ hi) hb,
-    h.spaced,fun _ hi hh=>Nat.le_trans (h.extra _ hi hh) hb,h.separate,h.first,h.loss⟩
+  ⟨⟨h.large,h.bound,h.order,h.nodup,fun _ hi=>Nat.le_trans (h.low _ hi) hb,
+    h.spaced,fun _ hi hh=>Nat.le_trans (h.extra _ hi hh) hb,h.separate,h.first⟩,h.loss⟩
 
 theorem many_fee_reverse (p : Nat) (l : List Nat) : fee p l.reverse=fee p l := by
   induction l with

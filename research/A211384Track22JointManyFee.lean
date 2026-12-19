@@ -11,7 +11,7 @@ variable {A H : Nat} {l : List Nat}
 
 set_option exponentiation.threshold 12000
 
-theorem ManyLayout.fee_bound (h : ManyLayout b p A l) (hn : Prior n) (hh : 2*(p*A)<n)
+theorem ManyLayout.fee_bound (h : ManyLayout b p A l m) (hn : Prior n) (hh : 2*(p*A)<n)
     (hd : HighAt A d) (hp : 100000000000≤p.log2) (hb : 0<b)
     (hm : Q p A≤b*fee p l) : Q 2 d≤b^(100000000*2^(l.length+30)) := by
   obtain ⟨k,hk,h₁,h₂⟩ := many_block hp

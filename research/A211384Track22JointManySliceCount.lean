@@ -9,12 +9,12 @@ variable {x y z i j d b c k m p q u v t r n w : Nat}
 
 variable {A : Nat} {l s : List Nat}
 
-theorem ManyData.first_extra (h : ManyData b p A l) (ha : x≤A) (hp : p%3=1) :
+theorem ManyRowData.first_extra (h : ManyRowData b p A l) (ha : x≤A) (hp : p%3=1) :
     1≤(manyOnes (manySlice p A l x)).length := by
   apply List.length_pos_of_mem (a:=A)
   exact many_ones_mem.mpr ⟨many_slice_mem.mpr ⟨many_rows_first ..,ha⟩,h.first hp⟩
 
-theorem ManyData.four_extra (h : ManyData b p A l) (e f x : Nat)
+theorem ManyRowData.four_extra (h : ManyRowData b p A l) (e f x : Nat)
     (he : ∀ i∈manyRows p A l, i≠e → i≠p*e → i≠f → i≠p*f → i%3=1) :
     (manySlice p A l x).length≤(manyOnes (manySlice p A l x)).length+4 := by
   apply many_loss_count (h.slice_nodup x) [e,p*e,f,p*f]
@@ -39,7 +39,7 @@ theorem many_pair_extra (hp : 1<p) (x : Nat) (h : ∀ i∈l, i%3=1 ∨ (p*i)%3=1
     split <;> split <;> split <;> try simp only [List.length_cons]
     all_goals omega
 
-theorem ManyData.pair_extra (h : ManyData b p A l) (x : Nat)
+theorem ManyRowData.pair_extra (h : ManyRowData b p A l) (x : Nat)
     (he : ∀ i∈l, i%3=1 ∨ (p*i)%3=1) :
     manyCount 1 l x≤(manyOnes (manySlice p A l x)).length := by
   rw [manyOnes,manySlice,List.filter_filter,manyRows,List.filter_cons]
@@ -51,7 +51,7 @@ theorem ManyData.pair_extra (h : ManyData b p A l) (x : Nat)
   exact hv
 
 end A211384Rounding
-#print axioms A211384Rounding.ManyData.first_extra
-#print axioms A211384Rounding.ManyData.four_extra
+#print axioms A211384Rounding.ManyRowData.first_extra
+#print axioms A211384Rounding.ManyRowData.four_extra
 #print axioms A211384Rounding.many_pair_extra
-#print axioms A211384Rounding.ManyData.pair_extra
+#print axioms A211384Rounding.ManyRowData.pair_extra

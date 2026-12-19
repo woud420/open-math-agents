@@ -16,7 +16,7 @@ theorem ManyCharge.cap (h : ManyCharge A H x y f g) (hh : 0<H) (he : H≤H')
     (Nat.mul_le_mul_left _ (Nat.le_trans (Nat.pow_le_pow_right hh hf)
       (Nat.pow_le_pow_left he _))))⟩
 
-theorem ManyShort.charge (h : ManyShort b p A l s) (hn : Prior n) (hh : 2*A<n)
+theorem ManyShort.charge (h : ManyShort b p A l s m) (hn : Prior n) (hh : 2*A<n)
     (hd : HighAt A d) (hb : 0<b) (hk : 1000000≤k) (hu : p<2^(10000*(k+1)+100)) :
     ManyCharge A (manyBase b (Q 2 d)) (fee p s) 1 (9971*manyScale*k) 1830 := by
   have hw : 0<manyBase b (Q 2 d) := Nat.mul_pos (Nat.pow_pos hb) (q_pos
@@ -39,10 +39,10 @@ theorem ManyShort.charge (h : ManyShort b p A l s) (hn : Prior n) (hh : 2*A<n)
   exact ⟨[],by simp,by simp,by rw [fee_nil,Nat.one_pow,Nat.one_mul,Nat.mul_one]
                                exact Nat.pow_pos hw⟩
 
-theorem ManyLayout.short (h : ManyLayout b p A l) (hn : Prior n) (hh : 2*A<n)
+theorem ManyLayout.short (h : ManyLayout b p A l m) (hn : Prior n) (hh : 2*A<n)
     (hd : HighAt A d) (hb : 0<b) (hp : 0<p) (hk : 1000000≤k) (hu : p<2^(10000*(k+1)+100)) :
     ManyCharge A (manyBase b (Q 2 d)) (fee p (l.take 30)) 1 (9971*manyScale*k) 1830 := by
-  have hs : ManyShort b p A l (l.take 30) :=
+  have hs : ManyShort b p A l (l.take 30) m :=
     ⟨h,hp,⟨_,(List.take_append_drop ..).symm⟩,by rw [List.length_take];omega⟩
   exact hs.charge hn hh hd hb hk hu
 

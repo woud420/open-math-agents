@@ -34,7 +34,7 @@ theorem many_scaled_long (hb : 0<H) (hk : 1000000≤k)
   rw [show (14:Nat)+16=30 by decide,←show manyScale=2^30 from rfl] at he
   exact Nat.le_trans he (Nat.pow_le_pow_right hb hf)
 
-theorem ManyLayout.long (h : ManyLayout b p A l) (hn : Prior n) (hh : 2*A<n)
+theorem ManyLayout.long (h : ManyLayout b p A l m) (hn : Prior n) (hh : 2*A<n)
     (hd : HighAt A d) (hb : 0<b) (hp : 0<p) (hk : 1000000≤k)
     (hu : p<2^(10000*(k+1)+100)) :
     ManyCharge A (manyLarge b (Q 2 d) l.length) (fee p (l.drop 30)) 1 (3*manyScale*k) 0 := by
@@ -47,7 +47,7 @@ theorem ManyLayout.long (h : ManyLayout b p A l) (hn : Prior n) (hh : 2*A<n)
   rw [List.drop_eq_nil_of_le (by omega : l.length≤30),fee_nil,Nat.one_pow]
   exact Nat.pow_pos hH
 
-theorem ManyLayout.combined (h : ManyLayout b p A l) (hn : Prior n) (hh : 2*A<n)
+theorem ManyLayout.combined (h : ManyLayout b p A l m) (hn : Prior n) (hh : 2*A<n)
     (hd : HighAt A d) (hb : 0<b) (hp : 0<p) (hk : 1000000≤k)
     (hu : p<2^(10000*(k+1)+100)) :
     ManyCharge A (manyLarge b (Q 2 d) l.length) (fee p l) 1 (9974*manyScale*k) 1830 := by

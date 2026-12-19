@@ -20,7 +20,7 @@ theorem many_slice_mem : i∈manySlice p A l x ↔ i∈manyRows p A l ∧ x≤i 
 theorem many_ones_mem : i∈manyOnes s ↔ i∈s ∧ i%3=1 := by
   simp only [manyOnes,List.mem_filter,decide_eq_true_eq]
 
-theorem ManyData.slice_size (_h : ManyData b p A l)
+theorem ManyRowData.slice_size (_h : ManyRowData b p A l)
     (ha : x≤A) (hi : i≤manyCount p l x) (hj : j≤manyCount 1 l x) :
     i+j+1≤(manySlice p A l x).length := by
   simp only [manySlice,manyRows,List.filter_cons,decide_eq_true_eq,ha,if_true,
@@ -29,11 +29,11 @@ theorem ManyData.slice_size (_h : ManyData b p A l)
   simp only [manyCount,Nat.one_mul] at hi hj
   omega
 
-theorem ManyData.slice_nodup (h : ManyData b p A l) (x : Nat) :
+theorem ManyRowData.slice_nodup (h : ManyRowData b p A l) (x : Nat) :
     (manySlice p A l x).Nodup :=
   h.nodup.sublist List.filter_sublist
 
-theorem ManyData.slice_high (h : ManyData b p A l) (hi : i∈manySlice p A l x) : i≤A := by
+theorem ManyRowData.slice_high (h : ManyRowData b p A l) (hi : i∈manySlice p A l x) : i≤A := by
   have hc := (many_slice_mem.mp hi).1
   rcases List.mem_cons.mp hc with he|he
   · exact Nat.le_of_eq he
@@ -42,7 +42,7 @@ theorem ManyData.slice_high (h : ManyData b p A l) (hi : i∈manySlice p A l x) 
     exact (h.bound _ hj).2
   exact Nat.le_trans (Nat.le_mul_of_pos_left i (by have := h.large;omega)) (h.bound _ hf).2
 
-theorem ManyData.space (h : ManyData b p A l) (hi : i∈manySlice p A l x)
+theorem ManyRowData.space (h : ManyRowData b p A l) (hi : i∈manySlice p A l x)
     (hj : j∈manySlice p A l x) (hne : i≠j) : 2*i≤j ∨ 2*j≤i := by
   have hi' := (many_slice_mem.mp hi).1
   have hj' := (many_slice_mem.mp hj).1
@@ -50,7 +50,7 @@ theorem ManyData.space (h : ManyData b p A l) (hi : i∈manySlice p A l x)
   · exact .inl (h.spaced _ hi' _ hj' ht)
   exact .inr (h.spaced _ hj' _ hi' ht)
 
-theorem ManyData.full_space (h : ManyData b p A l) (x : Nat) :
+theorem ManyRowData.full_space (h : ManyRowData b p A l) (x : Nat) :
     FiveSpaced (manySlice p A l x ++ (manyOnes (manySlice p A l x)).map (fun i=>(i-1)/3)) := by
   rw [FiveSpaced,List.pairwise_append,List.pairwise_map]
   have ht := h.slice_nodup x
@@ -70,8 +70,8 @@ theorem ManyData.full_space (h : ManyData b p A l) (x : Nat) :
 end A211384Rounding
 #print axioms A211384Rounding.many_slice_mem
 #print axioms A211384Rounding.many_ones_mem
-#print axioms A211384Rounding.ManyData.slice_size
-#print axioms A211384Rounding.ManyData.slice_nodup
-#print axioms A211384Rounding.ManyData.slice_high
-#print axioms A211384Rounding.ManyData.space
-#print axioms A211384Rounding.ManyData.full_space
+#print axioms A211384Rounding.ManyRowData.slice_size
+#print axioms A211384Rounding.ManyRowData.slice_nodup
+#print axioms A211384Rounding.ManyRowData.slice_high
+#print axioms A211384Rounding.ManyRowData.space
+#print axioms A211384Rounding.ManyRowData.full_space
