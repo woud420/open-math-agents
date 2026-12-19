@@ -2,7 +2,7 @@ import A211384Track22BoundedPart
 import A211384Track22RectCost
 import A211384Track22EvenLowReset
 import A211384Track22FourOddTwoLeast
-import A211384Track22JointFamily
+import A211384Track22JointTailOdd
 import A211384Super
 
 /-!
@@ -233,6 +233,16 @@ theorem bounded_peak_fifteen (k : ℕ) :
     ∃ w, ∀ p q z, Peak p q z → z≤k → 15∣z → p*q*z<w :=
   triple_growth.joint_fifteen k
 
+theorem bounded_peak_odd_reset (k : ℕ) :
+    ∃ w, ∀ p q z, Peak p q z → p≤q → 3≤z → z≤k → ¬2∣z → (3∣z ∨ 5∣z) →
+      share p q z (a (z-1)+2) → (test p q z).fits (proposal a z 1 z) → p*q*z<w :=
+  above_two.joint_odd_reset k
+
+theorem bounded_binary_odd_endpoint (b c : ℕ) :
+    ∃ w, ∀ q z, Peak 2 q z → Q 2 z≤b → ¬2∣q*z → (3∣q*z ∨ 5∣q*z) →
+      a (q*z)≤c*modulus (q*z) → q*z<w :=
+  above_two.joint_odd b c
+
 end A211384Rounding
 #print axioms A211384Rounding.triple_growth
 #print axioms A211384Rounding.eventual_three_factors
@@ -272,3 +282,5 @@ end A211384Rounding
 #print axioms A211384Rounding.eventual_three_support_least
 #print axioms A211384Rounding.bounded_peak_nonsparse
 #print axioms A211384Rounding.bounded_peak_fifteen
+#print axioms A211384Rounding.bounded_peak_odd_reset
+#print axioms A211384Rounding.bounded_binary_odd_endpoint
