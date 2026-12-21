@@ -1,0 +1,52 @@
+import A211384Track22FiniteGreedyOriginWidePayPatternPower
+
+/-!
+# Descent from insufficient repeated powers at grouped subproducts
+-/
+namespace A211384Rounding
+
+variable {x y z i j d b c k m p q u v t r n w s : Nat}
+
+variable {K : Finset Nat}
+
+theorem Peak.origin_pattern_power (h : Peak p p z) (hz : 27≤z)
+    (hs : (test p p z).oneSided (a (z-1)+2)) (hf : (test p p z).fits (a (z-1)+2))
+    (hh : a (z-1)<2*(slots p p z+1))
+    (hz' : p<z) (ha : 24*(i*i)≤p) (hi : 0< i)
+    (hr : ∀ r∈K,1<r ∧ 3*d≤p*r ∧ r<d)
+    (he : ∀ r∈K,∀ s∈K,r≠s → Nat.Coprime r s)
+    (hd : (∏ r∈K,r)∣d) (hl : p≤d) (hv : d∣z)
+    (hb : 0<b) (hw : 0<w)
+    (hc : (a (z-1)*w^((p*p).log2+1))^(residual (Q d (p*p*(z/d))) b).primeFactors.card*b≤
+      a (z-1)^i)
+    (hm : (m+1)^(residual (Q d (p*p*(z/d))) b).primeFactors.card<2^K.card-1) :
+    OriginPatternPower K (p*p*z) (p*p*(z/d)) z b w m := by
+  have hp := h.pair.left.large
+  have o := h.origin_pay_face hz hs hf hh hz' ha hi hr he hd hl hv
+  have h₁ : p*p*z/(p*p*(z/d))=d := by
+    have hx : 0<p*p*(z/d) := Nat.zero_lt_of_lt o.large
+    have h₂ : p*p*z=d*(p*p*(z/d)) := by rw [Nat.mul_left_comm,Nat.mul_div_cancel' hv]
+    rw [h₂,Nat.mul_div_cancel _ hx]
+  apply o.power h.before (by positivity) h.base (origin_tall_depth (by omega) (by omega)) hb hw
+  · rw [h₁];exact hc
+  rw [h₁];exact hm
+
+theorem Peak.origin_pattern_descent (h : Peak p p z) (hz : 27≤z)
+    (hs : (test p p z).oneSided (a (z-1)+2)) (hn : ¬Nat.Prime z)
+    (hh : a (z-1)<2*(slots p p z+1))
+    (hz' : p<z) (ha : 24*(i*i)≤p) (hi : 0< i)
+    (hr : ∀ r∈K,1<r ∧ 3*d≤p*r ∧ r<d)
+    (he : ∀ r∈K,∀ s∈K,r≠s → Nat.Coprime r s)
+    (hd : (∏ r∈K,r)∣d) (hl : p≤d) (hv : d∣z)
+    (hb : 0<b) (hw : 0<w)
+    (hc : (a (z-1)*w^((p*p).log2+1))^(residual (Q d (p*p*(z/d))) b).primeFactors.card*b≤
+      a (z-1)^i)
+    (hm : (m+1)^(residual (Q d (p*p*(z/d))) b).primeFactors.card<2^K.card-1)
+    (hu : ¬OriginPatternPower K (p*p*z) (p*p*(z/d)) z b w m) :
+    FailedComposite p p z ∧ Earlier (p*p*z) :=
+  h.test_descent (by omega) hn (fun hf=>hu
+    (h.origin_pattern_power hz hs hf hh hz' ha hi hr he hd hl hv hb hw hc hm))
+
+end A211384Rounding
+#print axioms A211384Rounding.Peak.origin_pattern_power
+#print axioms A211384Rounding.Peak.origin_pattern_descent
