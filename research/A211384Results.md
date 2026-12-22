@@ -15729,6 +15729,47 @@ do
 done
 ```
 
+### Estimates on both sides of a first ternary decrease
+
+At a first failure with x = y = 3z, write U = Q₃(z),
+D = U−Q₃(3z), K = M(3z)/a(z), W = a(9z)−a(9z−3).
+Then
+
+    W + D a(3z) ≤ U (a(3z)−a(3z−1)),     W ≤ (K−D)a(3z).
+    a(3z−j) a(3z+j) < a(3z) (a(3z)−D a(z))     for 1 ≤ j ≤ z.
+
+For the second estimate on products, compare at 9z−1 using
+(3z−j)(3z+j) < 9z². In particular K² ≤ U implies
+a(3z+1)−a(3z) < M(3z). See [ActualCeiling](A211384Track22ActualCeiling.lean)
+and [ActualPrime](A211384Track22ActualPrime.lean).
+
+For every b with z < b < 3z/2 we have Q₂(b) < Q₂(3b)
+and Q₂(b) ≤ Q₂(3b+1), with equality in the latter requiring
+a(3b+1)−a(3b) > a(b). If 2b+1 = 3z, put S(t) = a(2t)−a(2t−2).
+Then S(3b+1) + D a(3z) < U S(b+1). When the doubling quotient
+stays constant from b to b+1 and from 3b to 3b+1 this gives
+
+    a(3b+1)−a(3b) < Q₃(b) (a(b+1)−a(b)).
+
+See [ActualThree](A211384Track22ActualThree.lean) and
+[ActualUse](A211384Track22ActualUse.lean).
+
+[ActualCover](A211384Track22ActualCover.lean) gives a direct descent
+test. For a composite t ≥ 26 put B = a(pt)−a(p(t−1)) with p > 0.
+If B ≤ a(t−1), Qₚ(t) M(t) < a(t−1)+B and B < 2 Qₚ(t), then t
+gives a unit step. The first two inequalities force Qₚ(t−1) = Qₚ(t).
+The interval estimates above do not yet force these conditions.
+
+After ActualUsual and the core modules, run
+
+```sh
+for suffix in Ceiling Enough Prime Cover Three Use
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
