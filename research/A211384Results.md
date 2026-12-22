@@ -15506,6 +15506,75 @@ in this base range when h≤2 and Φ is prime, subject to the numerical
 computation. The computation is separate from the Lean proof. It
 does not check all composite indices up to the cube of the limit.
 
+### Losses on four specified prime-power chains
+
+Write Q_b(x) = a(bx)/a(x), R_b(j) = Q_b(b^j). Suppose b ≥ 2, i ≥ 1 and
+
+    c a(b^(i+1)) < R_b(i)^(i−1).
+
+Then for any x,y ≥ b^i with a(xy) ≤ c a(x) a(y), some j ≥ i has
+b^(j+2) ≤ xy and R_b(j+1) < R_b(j). In fact j+1 is strictly below
+⌊log_b x⌋ + ⌊log_b y⌋. Only comparisons on the single sequence of
+powers of b enter the proof. Without such a fall, first compare
+the i−1 ratios after i to R_b(i), then increase one exponent at a time.
+
+[ActualSpike](A211384Track22ActualSpike.lean) proves this for
+arbitrary b. [ActualRow](A211384Track22ActualRow.lean) checks a
+table through 4096 by the greedy recurrence, using the prime
+divisors of each index to recover the exact modulus. The hints
+and values are verified in Lean. [ActualGreedy](A211384Track22ActualGreedy.lean)
+gets the following coefficients.
+
+| b | i | c |
+| --- | --- | --- |
+| 2 | 11 | 100702177629666409238885694962316 |
+| 3 | 5 | 321726 |
+| 3 | 6 | 196307048788 |
+| 5 | 4 | 10182802539 |
+| 7 | 3 | 37 |
+
+Suppose p ≥ 2048 is prime, the step at p² is one and
+a(p²) = X((X−1)H+1) where X = a(p). Every row with H ≤ c
+forces a decrease strictly before p². In particular H ≤ 37 forces
+all four chains. See [ActualHigh](A211384Track22ActualHigh.lean)
+for the statement on the original sequence. No factorization
+hypothesis on X or a(p²) is needed.
+
+For a fall through a threshold C consider its last crossing at i,
+where Q_p(i−1) ≥ C and all values from i to y are below C.
+[ActualWindow](A211384Track22ActualWindow.lean) bounds y−i by
+the spacing of earlier multiples at a first decrease. On scanning
+backward from y, cap the running maximum at U. If it increases
+by δ to C on including i−1, i ≥ 3, then
+
+    δ a(i) + a(p) ≤ C(a(i)−a(i−1)).
+
+When no earlier bad step exists one can also replace a(p) by
+the cost of rounding forward from C a(i−1) at each of the p scaled
+steps, requiring increments at least two on eligible composites.
+[ActualLift](A211384Track22ActualLift.lean) sums the increases
+without counting a given step twice.
+
+For a prime p ≥ 7 with a(p²) = a(p)² and no earlier bad index,
+[ActualLimits](A211384Track22ActualLimits.lean) gives
+4Q_(3u)(4u) < 3Q_(3u)(4) whenever p < 4u and 12u² < p².
+For a first return j to a(jp) = a(j)a(p) as in FirstReturn,
+[ActualReach](A211384Track22ActualReach.lean) and
+[ActualFall](A211384Track22ActualFall.lean) give a proper divisor
+z ≥ 4 with z² ≤ 3j such that for v = j/z and every s with sz < p
+one has Q_v((p−s)z) < Q_v(z). These comparisons still need a
+descent from a quotient decrease to a composite unit step.
+
+After FinitePowerProductUnit and the core modules, run
+
+```sh
+for suffix in Scale Window Pair Level Power Barrier Lift Fall Reach Pace Limits Contact Path Center Reduce Align Spike Close Tight Row Greedy Next High
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
