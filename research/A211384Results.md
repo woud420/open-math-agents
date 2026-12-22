@@ -15463,6 +15463,35 @@ do
 done
 ```
 
+### Last multipliers without the cyclotomic hypothesis
+
+Let p≥7 be prime, X=a(p) and Q(p,p^k)=X+h. Suppose p^(k+1)
+is a unit step. There is **no assumption** of minimality or
+primality of any sequence value or of p²+p+1.
+
+* h+1 is coprime to X−1. In particular h is never 2 modulo 3.
+* Odd h requires even X, p ≡ 11 mod 12 and odd exponent k+1.
+  For even exponent, h is either 0 or 4 modulo 6.
+* At h=1 the jump at p^k is X/2 modulo X−1.
+  At the cube this gives **2(a(p²)−a(p²−1))=X**. Hence
+  2a(p²−1)=X(2Q(p,p)−1). Since 216 divides a(p²−1), we get
+  16 | X even when p²+p+1 is composite.
+
+See [ProductParity](A211384Track22FinitePowerProductParity.lean),
+[ProductHalf](A211384Track22FinitePowerProductHalf.lean) and
+[ProductUnit](A211384Track22FinitePowerProductUnit.lean).
+These are necessary conditions, leaving the unrestricted case open.
+
+After FinitePowerProductLock and the core modules, run
+
+```sh
+for suffix in ProductParity ProductHalf ProductUnit
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
