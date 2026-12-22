@@ -15029,6 +15029,56 @@ do
 done
 ```
 
+### Extra powers from the prime indices alone
+
+Use the same notation with n positive and odd and a(n) = r^s for
+a prime r. If n = x ∏ L for a strictly increasing list L of k ≥ 1
+primes in [P,2P], then
+
+    E(n) ≥ E(x) + ⌊(k−1)/2⌋.
+
+There is no restriction on the terms at these primes. More generally
+for p ≤ q < t prime and n = pqtx, let c divide q−1 and t−1.
+If t ≤ cp then E(n) exceeds E(px) or E(tx). Otherwise Q(c,px)
+divides both a(q)−1 and a(t)−1. Since a(q) divides a(t), this gives
+Q(c,px)a(q) < a(t). Multiply by a(px) and use a(tpx) = a(p)a(tx)
+to obtain a(cpx) < a(tx), a contradiction. See
+[QuotientComparison](A211384Track22FinitePowerQuotientComparison.lean),
+[ShortPrimes](A211384Track22FinitePowerShortPrimes.lean) and
+[ShortPrimesList](A211384Track22FinitePowerShortPrimesList.lean).
+
+There is a second criterion for p < q with n = pqx. Put m = q mod (p−1),
+e = w(p), f = w(q), j = e(⌊f/e⌋+1). If E(n) = E(x) then
+
+    a(n−mx) = r^(s−j) (r^j−1).
+
+This extends the terminal location to all exponent ratios, including
+multiples. For two prime pairs whose deletion preserves excess, a
+strictly smaller distance mx forces a strictly larger j. In particular,
+for n = pqty and p < q < t prime, E(n) exceeds E(qy) or E(ty) whenever
+(q mod (p−1)) t ≤ (t mod (p−1)) q. See
+[QuotientPosition](A211384Track22FinitePowerQuotientPosition.lean),
+[QuotientOrder](A211384Track22FinitePowerQuotientOrder.lean) and
+[QuotientResidue](A211384Track22FinitePowerQuotientResidue.lean).
+
+For any prime divisor t of n, if t−1 divides n−mx, then w(t) must
+divide j. This is impossible for t=q or for a(t) ≥ a(q)², since
+f < j < 2f. Thus q−1 dividing (p−m)x suffices for E(n) > E(x).
+See [QuotientAvoid](A211384Track22FinitePowerQuotientAvoid.lean)
+and [QuotientObstruction](A211384Track22FinitePowerQuotientObstruction.lean).
+The criteria give exponent growth. They do not establish a smaller
+counterexample on their own.
+
+After FinitePowerExponentFloor and the core modules, run
+
+```sh
+for suffix in QuotientPosition QuotientOrder QuotientAvoid QuotientObstruction QuotientResidue QuotientComparison ShortPrimes ShortPrimesList
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
