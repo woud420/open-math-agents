@@ -14910,6 +14910,72 @@ do
 done
 ```
 
+### Exact products with a prime-power term force a prime square
+
+[PowerExclude](A211384Track22FinitePowerExclude.lean), theorem
+`ExactFactors.classification`, eliminates the alternative with
+at least 38 primes in Reflect19Progression. Let n be an odd
+composite with a unit increment and no earlier composite unit
+increment except 10 and 25. Suppose
+
+* p−1 divides n−1 for each prime factor p,
+* a(xy) = a(x)a(y) whenever xy divides n, and
+* a(n) = r^s for a prime r.
+
+Then **n = p² and a(n) = a(p)²** for some prime p.
+This proves descent for all other composite indices under the
+three hypotheses. It leaves the square case and does not assert
+that every least counterexample satisfies the hypotheses.
+
+Write a(p) = r^e. Each e divides s by the congruence at p−1.
+If pq is a proper divisor with p ≤ q prime and a(q) = r^f, then
+e cannot divide f. Otherwise a(p−1) divides a(q−1), forcing
+a unit increment at pq. [PowerEarlier](A211384Track22FinitePowerEarlier.lean)
+checks both exceptional indices and repeated factors.
+
+For p < q write n = pqy. Let m = q mod (p−1). The interval
+from (q−1)py to n spans a(p)a(y) in value. At n−my the term
+is a multiple of a(p−1)a(y). The increase from there to n must be
+
+    r^(f mod e) a(y) = r^(s−e(⌊f/e⌋+1)).
+
+Indeed it is positive, at most (a(p)−1)a(y), and its residue is
+fixed modulo that same quantity. See
+[PowerAdvances](A211384Track22FinitePowerAdvances.lean),
+[PowerCarry](A211384Track22FinitePowerCarry.lean) and
+[PowerOrder](A211384Track22FinitePowerOrder.lean).
+
+For any three prime factors p < q < t, fix p and apply this identity
+to q and t. The two lengths are distinct since (q mod (p−1))/q
+and (t mod (p−1))/t are nonzero fractions with different prime
+denominators. Strict growth now forces the two floors to differ.
+If a(t) = r^g, then **2e ≤ g**.
+See [PowerCollision](A211384Track22FinitePowerCollision.lean).
+
+Pairing exponents in decreasing order gives s < 4G for the
+maximum exponent G. Since G divides s and G < s, the multiplier
+is a prime b equal to 2 or 3. Every other exponent divides bG
+but does not divide G, hence has more copies of b than G.
+Their sum (b−1)G cannot have that property. See
+[PowerList](A211384Track22FinitePowerList.lean) and
+[PowerBudget](A211384Track22FinitePowerBudget.lean).
+
+Separately [PowerSpacing](A211384Track22FinitePowerSpacing.lean)
+proves 2x < y for any two divisors x < y satisfying a(x) ∣ a(y)
+under the first two hypotheses alone, without minimality.
+[PowerPacking](A211384Track22FinitePowerPacking.lean) deduces
+2^τ(n) ≤ n+1 for a prime-power term, also without minimality.
+
+After FinitePowerUniversal and the core modules, run
+
+```sh
+for suffix in Spacing Packing Advances Carry Order Earlier Collision List Budget Exclude
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
