@@ -15180,6 +15180,68 @@ do
 done
 ```
 
+### Comparing every divisor before a prime-square unit step
+
+Let p be an odd prime, X=a(p), Y=X−1. At any unit step at p²
+we have a(p(p−1))=YXc, a(p²−1)=Y(XH+1) for 1≤c≤H. No bound
+on the width or restriction on the prime factors of the terms
+is needed in the following test. For **every** mj=p−1 put
+
+    k = Q_j(p),     D = a(j(p+1))−a(jp),
+    u = Q_m(jp),    v = Q_m(j(p+1)).
+
+Then vk ≤ YH. For T=YH−vk we have
+
+    vD = Y+XT,     Y(HD−k) = T(kX+D).
+    g a(j(p+1)) divides (HD−k)(k+D) for every g dividing k and D.
+
+Both k and D are multiples of a(j). Thus either k=HD and vD=Y
+or **Y a(j) k < (HD−k)(k+D)**. In the latter case H=1 gives
+D² > k²+Y a(j) k ≥ X a(j)². In fact D²−k² is then a multiple
+of a(j)a(j(p+1)). See [BandSplit](A211384Track22FinitePowerBandSplit.lean),
+[BalanceDifference](A211384Track22FinitePowerBalanceDifference.lean),
+[BalanceGap](A211384Track22FinitePowerBalanceGap.lean) and
+[BalanceCancellation](A211384Track22FinitePowerBalanceCancellation.lean).
+
+### Individual jumps when c equals H
+
+Write V=Q₂((p²−1)/2). If V does not divide H+1, **every even m**
+with mj=p−1 forces a jump in (jp,j(p+1)] at some t with
+
+    a(j)² < H(a(t)−a(t−1)),     a(t) ≤ v M(t).
+
+These intervals are disjoint for distinct j. Indeed Q_m is
+nonincreasing there. Its last value is divisible by V, which divides
+XH+1. Constancy would also give V | Y. At the last strict drop we
+have a(t−1) < v(a(t)−a(t−1)). See [SquareBand](A211384Track22FinitePowerSquareBand.lean),
+[SquareFalls](A211384Track22FinitePowerSquareFalls.lean) and
+[SquareBill](A211384Track22FinitePowerSquareBill.lean).
+
+Even without the restriction on V, if Q_m stays constant with value
+C on [jp,j(p+1)] then H a(j) divides Q_j(p). At H=1 this gives
+Y=C Q_j(p) and a(j(p+1))=Q_j(p)(X+1). For each ld=j, either
+the corresponding quotient at scale ml is also constant, or
+
+    C Q_d(p)² < a(t)−a(t−1)    for some dp < t ≤ d(p+1).
+
+The strict branch is compulsory if a(p+1)/gcd(a(p+1),X+1)
+does not divide Q_d(p). See [BandFlat](A211384Track22FinitePowerBandFlat.lean),
+[BandChain](A211384Track22FinitePowerBandChain.lean),
+[BandSharp](A211384Track22FinitePowerBandSharp.lean) and
+[BandStrict](A211384Track22FinitePowerBandStrict.lean).
+The estimates allow multiple large jumps and do not exclude all
+prime-square unit steps.
+
+After FinitePowerSquareSpread and the core modules, run
+
+```sh
+for suffix in BandFall BandCost BandSupport SquareBand SquareFalls SquareBill BandFlat BandLeft BandRight BandAnchors BandAmplify BandSharp BandStrict BandChain BandEnd BandPeak BandSplit BalanceDifference BalanceUnit BalanceGap BalanceCancellation
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
