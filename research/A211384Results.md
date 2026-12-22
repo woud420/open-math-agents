@@ -15770,6 +15770,58 @@ do
 done
 ```
 
+### Two required multiples strictly between neighboring products
+
+Let p be an odd prime, 1 < t < p, p+1 < 2t, X = a(p), U = a(t−1),
+V = a(t). Suppose a(p²) = X², gcd(U,X) = 1 and (X−V) gcd(V,X) ≤ V.
+Put L = lcm(V,X−1), H = lcm(U,a(p+1)). Then
+
+    (⌊UX/L⌋ + 1)L < ⌊(VX−1)/H⌋ H.
+
+Indeed the indices (t−1)p, t(p−1), (t−1)(p+1), tp occur in this
+order. Their outside terms bound the inside terms strictly between UX
+and VX. The inside terms are multiples of L and H respectively.
+See [ActualWindowCap](A211384Track22ActualWindowCap.lean), including
+a version that charges the distances between the four indices.
+
+There is also a direct descent test. Assume 26 ≤ t, t+1 < p and t
+composite. Keep the exact square, the ordering and gcd(U,X) = 1.
+Write d = X−U, J = V−U. If (d J)² ≤ U then **t gives a unit step**.
+The inner multiples have the forms V(X−k) and U(X+i), with
+1 ≤ k,i ≤ J. Reduction modulo X−1 gives (X−1) | (d−J−1)(k−1).
+Also a(p+1) divides X²−1 and U(X+i), hence divides (d²−1)(i²−1).
+The bounds give k = i = 1 and the order of the multiples forces J = 1.
+One may replace J by M(t) in the size condition.
+See [ActualFloorCap](A211384Track22ActualFloorCap.lean).
+
+For any exact square, with no coprimality condition,
+Qᵢ(p−1) ≤ Qᵢ(p) < Qᵢ₊₁(p−1) for 1 ≤ i < p−1.
+For vd = p−1 and j dividing p+1 the factor
+
+    Qⱼ(d)/gcd(Qⱼ(d),Qᵥ(d))
+
+divides X+1. Thus its gcd with X−1 divides two. For j = 2, v > 2
+this only tests terms strictly below p.
+See [ActualLarge](A211384Track22ActualLarge.lean)
+and [ActualFinal](A211384Track22ActualFinal.lean).
+
+Running `python3 window211384.py 1000000` gives 78,473 primes from
+101 through one million. The window inequality excludes 78,430,
+the residue X ≡ 1 modulo 54 excludes four more and the test at j = 2
+excludes the last 39. This is a numerical comparison of the tests
+inside a previously covered range. It does not extend the certified
+range or eliminate arbitrary prime-square unit steps.
+
+After ActualUse and the core modules, run
+
+```sh
+for suffix in Direct Full Stretch Exit FloorCap RatioCap WindowCap Large Final
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
