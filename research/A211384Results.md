@@ -15629,6 +15629,53 @@ do
 done
 ```
 
+### Controlling the jump at a doubling crossing
+
+Suppose x,y ≥ 257 and a(xy) ≤ 2^56 a(x) a(y). There are r,t with
+1664 < t ≤ r, r+1 < 2t and 2r < xy such that t is composite and
+
+    Q₂(t−1) > Q₂(t),    a(t)−a(t−1) > 2^45,    M(t) > 2^46.
+
+If t is a product of two primes, **the smaller prime is 2 or 3**.
+More generally, for 5 ≤ p ≤ q and pq ≤ r, both M(t) and twice
+the jump at t are strictly larger than a(p)a(q).
+See [ActualSeed](A211384Track22ActualSeed.lean) and
+[ActualInside](A211384Track22ActualInside.lean). These conclusions
+apply to a unit step at p², p prime ≥ 257, with H ≤ 2^56. The
+crossing is itself a large jump. Finding an earlier composite unit
+step remains open.
+
+Take E(0),…,E(3) = 9,11,13,16 and E(k+4) = 2 E(k). Write
+D(x) = min { k | x ≤ E(k) } and W(x) = 2^35 a(x). Among indices
+from 257 through xy let r be the first maximizing W(r)^(1/D(r)).
+Write F for that maximum. Lean uses only integer powers.
+The verified table gives F > 8 and r > 3328. If 2r ≥ xy then
+D(x)+D(y)+11 ≤ D(xy) ≤ D(r)+4 gives
+
+    W(r) ≤ W(xy) ≤ 8^7 W(x) W(y) < F^D(r),
+
+a contradiction. Compare Q₂ at ⌈r/2⌉ and r with F^4. The first
+strictly exceeds F^4 by minimality of r, the second is at most
+F^4. Take t one after the last exceedance. Greedy rounding gives
+
+    a(t) ≤ Q₂(t) min(M(t), 2(a(t)−a(t−1))).
+
+Since a(r) ≤ a(2t), the minimum multiplied by 2^35 is at least
+F^(D(r)−8). [ActualPay](A211384Track22ActualPay.lean) verifies
+D(pq) ≥ D(q)+8+k with a(p) ≤ 8^k for 5 ≤ p ≤ 256, q ≥ 257
+and a suitable positive k. For p,q ≥ 257 the product inequality
+on D suffices, while both small factors are covered by a(256)².
+
+After ActualEdge and the core modules, run
+
+```sh
+for suffix in Rank Degree Compare Record Band Separation Maximal Reachable Pay Inside Seed
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
