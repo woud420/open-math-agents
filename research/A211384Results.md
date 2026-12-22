@@ -14976,6 +14976,59 @@ do
 done
 ```
 
+### Extra powers from a short exponent range
+
+Let n be positive and odd with a(n) = r^s, r prime.
+For x dividing n put w(x) = logᵣ a(x) and write
+
+    E(x) = w(x) − ∑ w(p),
+
+summing over prime factors of x with multiplicities. Then E is
+nonnegative and nondecreasing under divisibility.
+See [PowerExcess](A211384Track22FinitePowerExcess.lean).
+
+Take distinct prime factors p < q < t with a(t) < a(p)² and
+write n = pqtx. Then E(n) exceeds E(qx) or E(tx), so
+
+    r a(p)a(q)a(t)a(x) divides a(n).
+
+More generally let L be a strictly increasing list of k primes,
+n = x ∏ L and suppose w(t) < 2w(p) for all p,t in L. Then
+
+    E(n) ≥ E(x) + ⌊(k−1)/2⌋       for k ≥ 1.
+
+The cofactor x can contain the same primes. These results have
+**no unit-step, alignment or minimality hypothesis**.
+
+For the proof, if E(n) = E(tx), the increase over the last
+(q mod (p−1))tx positions equals r^(s−2w(p)). The same formula
+with q,t exchanged holds if E(n) = E(qx). The lengths differ,
+so at least one deletion of two primes lowers E. Repeat on the
+remaining list. See [PowerTerminal](A211384Track22FinitePowerTerminal.lean),
+[PowerTripleGrowth](A211384Track22FinitePowerTripleGrowth.lean)
+and [PowerGroups](A211384Track22FinitePowerGroups.lean).
+
+At a unit step, a(d) divides r^E(n)−1 whenever d divides every p−1.
+At a least counterexample with p−1 dividing n−1 for each p and n
+not a prime square, E(n) is positive, so r^E(n) ≥ a(d)+1.
+See [PowerExponentFloor](A211384Track22FinitePowerExponentFloor.lean).
+
+Independently, if E(n)=0 and no earlier composite unit step occurs
+except 10 and 25, s < 4w(t) at the largest prime factor t of n > 1.
+[PowerEdges](A211384Track22FinitePowerEdges.lean) and
+[PowerUnaligned](A211384Track22FinitePowerUnaligned.lean) prove
+the bound without requiring any alignment or a unit step at n.
+
+After FinitePowerExclude and the core modules, run
+
+```sh
+for suffix in Edges Unaligned Excess Terminal TripleGrowth Groups ExponentFloor
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
