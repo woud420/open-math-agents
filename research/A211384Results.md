@@ -14824,6 +14824,45 @@ do
 done
 ```
 
+### Repeating a divisor and excluding equality at the cube
+
+Suppose n has a unit step and a(n) is a prime power. If d ≥ 3,
+d−1 divides n−1 and x d^i divides n with x positive, then
+
+    a(x) a(d)^i ∣ a(x d^i).
+
+Apply the predecessor test at every multiplication in
+[PowerRepeat](A211384Track22FinitePowerRepeat.lean). In particular,
+for n=p^k and X=a(p) with p prime, p≥7, if a(p²)=g X² with
+jump g dividing X and a(n)=X^(k+1), then g^i ≤ X whenever
+k=(2j+1)i and j,i≥1.
+
+At a first exception n=p⁹ with **a(p⁹)=X¹⁰=r^s** for a prime r,
+[PowerNinthEnd](A211384Track22FinitePowerNinthEnd.lean) gives
+
+    1 < g,    a(p²) = g X²,    r g X³ ∣ a(p³),    (r g)³ ∣ X.
+
+In particular r⁶ divides X. The extra factor r comes from excluding
+a(p³)=g X³. In that case [PowerShort](A211384Track22FinitePowerShort.lean)
+forces h = a(p³)−a(p³−1) = (g−y)X+y with 1≤y≤g. Put B=g X³−h.
+Now g³ divides X by the repeated divisor test, so write X=E g³.
+As B divides X¹⁰−1, we have E h³=z B+1 with z positive.
+The case y=g gives a contradiction modulo g. Otherwise
+z<E g(g−y), whence 1<E y³+zy<X. Yet this expression is 1 modulo X.
+See [PowerNinth](A211384Track22FinitePowerNinth.lean) and
+[PowerNinthStep](A211384Track22FinitePowerNinthStep.lean).
+The conclusion allows larger cube terms and larger ninth powers.
+
+After FinitePowerFirst and the core modules, run
+
+```sh
+for suffix in Repeat Short Ninth NinthStep NinthEnd
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
