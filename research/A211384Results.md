@@ -15141,6 +15141,45 @@ do
 done
 ```
 
+### Two constraints on large terms before an exact square
+
+Let p ≥ 7 be prime and a(p²) = X² with X = a(p). For an odd prime
+t < p with 2a(t)a(t−1) ≥ X², coprimality of consecutive values
+forces a(t(t−1)) = a(t)a(t−1). Hence Q(2,t−1) ≤ Q(2,t).
+
+Now suppose X is prime. For every odd prime s ≤ p with X+1 < 2a(s)
+we have Q(2,s) | X−1 and Q(2,s−1) | X+1. In particular **any**
+two such primes s and t satisfy gcd(Q(2,s),Q(2,t−1)) | 2. If s < p
+and 4a(s) ≥ 3X+4, the rise Q(2,s−1) < Q(2,s) is strict and
+lcm(B,Q(2,s)) ≤ X−a(s) for B from the preceding section.
+See [SquareConvexity](A211384Track22FinitePowerSquareConvexity.lean),
+[SquareFour](A211384Track22FinitePowerSquareFour.lean) and
+[SquareSpread](A211384Track22FinitePowerSquareSpread.lean).
+
+Suppose s,t,p are odd primes in arithmetic progression with positive
+difference i, i² < t and 2a(s) > X+1. Put U = X−a(t), V = a(t)−a(s).
+Comparing the exact product at t(t−1) with the values at (s−1)p
+and sp yields
+
+    V ≤ U,     U−V = floor(U(U+1)/X),     B | U−V.
+
+If i > 1 and (i+1)² < t, comparison with s(p−1) and (s−1)(p+1)
+also gives X−a(s) < U(U+1) mod X < a(s)−1. These restrictions
+permit U = V and do not guarantee a progression of high terms.
+See [SquareMiddle](A211384Track22FinitePowerSquareMiddle.lean),
+[SquareRound](A211384Track22FinitePowerSquareRound.lean) and
+[SquareProgression](A211384Track22FinitePowerSquareProgression.lean).
+
+After FinitePowerSquareEarlier and the core modules, run
+
+```sh
+for suffix in SquareMiddle SquareRound SquareProgression SquareConvexity SquareFour SquareSpread
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
