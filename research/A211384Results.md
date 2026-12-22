@@ -15079,6 +15079,68 @@ do
 done
 ```
 
+### Simultaneous losses before an exact square
+
+Let p ≥ 7 be prime with X = a(p) prime and a(p²) = X². Assume
+there is no earlier composite unit step except 10 and 25. For
+0 < i < p write R(i) = a(ip)/(Xa(i)), an integer by coprimality.
+Then R(3) > 1. Indeed, equality would give a(3p) = 4X and
+a(3(p−1)) = 4(X−1). Divisibility by three at 3p−1 then forces a
+unit step at 3p. Also R(p−1) = 1.
+
+Let j be the first i ≥ 3 with R(i) = 1.
+[FirstReturn](A211384Track22FinitePowerFirstReturn.lean),
+[ReturnSupport](A211384Track22FinitePowerReturnSupport.lean),
+[ReturnCycle](A211384Track22FinitePowerReturnCycle.lean) and
+[SquareReturn](A211384Track22FinitePowerSquareReturn.lean) prove
+
+* a(j) = M(j) > 2a(j−1).
+* For **every** prime v dividing j, writing z=j/v gives z ≥ 3 and
+  Q(v,z) = R(z) Q(v,pz) ≥ 2 Q(v,pz).
+* Every prime r dividing R(z) is absent from Q(w,j/w) for some
+  different prime divisor w of j. Otherwise r a(d) would divide
+  a(j) for every proper divisor d, contradicting a(j) = M(j).
+
+In particular j has at least two distinct prime factors. These
+simultaneous quotient decreases are necessary for this branch,
+and do not themselves imply another unit step.
+
+### The common gap at earlier primes
+
+Continue to assume p and X prime with a(p²) = X². Put
+
+    B = lcm(Q(2,p), a(2(p+1))/gcd(a(2(p+1)), X+1)).
+
+For any collection of k odd primes s < p with X+1 < 2a(s),
+**2kB < X−1**. For each such s, B divides X−a(s) and
+
+    a(p+1) divides (X−a(s)) (a(p+1)−X−1).
+
+No minimality hypothesis is needed. Indeed a(ip) = Xa(i) for
+every i < p with 2a(i) ≥ X. The interval from (s−1)p to sp has
+width X in value. The two interior terms at (s−1)(p+1) and
+s(p−1) are forced to equal (a(s)−1)(X+1) and a(s)(X−1).
+Thus B divides each a(s)−1, including X−1 by the square endpoint.
+See [SquarePlateau](A211384Track22FinitePowerSquarePlateau.lean),
+[SquareNeighbor](A211384Track22FinitePowerSquareNeighbor.lean)
+and [SquareGaps](A211384Track22FinitePowerSquareGaps.lean).
+
+For arbitrary X the same gap divisibility holds at s if a(s−1)
+is coprime to X and X−a(s) ≤ a(s)/gcd(a(s),X). The latter follows
+from (X−a(s))² ≤ a(s). For X a power of a prime r, it suffices
+that X−a(s)+1 < r. See [SquareUpper](A211384Track22FinitePowerSquareUpper.lean)
+and [SquareEarlier](A211384Track22FinitePowerSquareEarlier.lean).
+
+After FinitePowerShortPrimesList and the core modules, run
+
+```sh
+for suffix in FirstReturn ReturnSupport ReturnCycle SquareReturn SquarePlateau SquareNeighbor SquareGaps SquareUpper SquareEarlier
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
