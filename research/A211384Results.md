@@ -14863,6 +14863,53 @@ do
 done
 ```
 
+### Quotients at every proper divisor of an exact product
+
+[PowerCrossings](A211384Track22FinitePowerCrossings.lean) considers
+p ≥ 3 prime, x positive and a(x) coprime to a(p−1). If x < y,
+a(y) divides a(px) and 0 < px mod y ≤ x, then
+a(px) ≥ (a(p)+1)a(x). The last multiple of y before px lies
+at or after (p−1)x and costs at least a(y) more. If px and y
+divide n, y ≤ px and a(n) is a power of a prime r, the same
+remainder test gives r a(p)a(x) dividing a(px) without assuming
+coprimality or a unit step.
+
+Write Q(c,x) = a(cx)/a(x). Assume n is odd and positive, its
+increment is one, each prime p dividing n has p−1 dividing n−1
+and a(uv) = a(u)a(v) whenever uv divides n. Then
+
+* If px divides n, p is prime and c divides p−1, then
+  a(c) divides Q(c,x) and Q(c,x) divides a(p−1).
+  Also Q(c,x) divides Q(c,z) whenever x divides z and z divides n.
+* If n = xy and y > 1, then Q(c,x) divides a(x)−1 for every
+  common divisor c of the p−1 for primes p dividing y.
+  In particular **Q(2,x) divides a(x)−1 for every proper divisor x**.
+* For every proper prime divisor q, Q(2,q) divides a(p−1) for
+  **all** primes p dividing n, including q itself.
+
+[PowerCommon](A211384Track22FinitePowerCommon.lean) first forces
+equality at (p−1)x. In [PowerOmitted](A211384Track22FinitePowerOmitted.lean)
+all omitted prime terms are one modulo Q(c,x), so a(y) and a(n)
+are both one modulo that quotient. These conclusions do not
+require a(n) to be a prime power.
+
+[PowerUniversal](A211384Track22FinitePowerUniversal.lean) also
+gives a test without the exact product assumption. If p ≥ 3 is prime,
+x > 0, a(x) is coprime to a(p−1) and c divides p−1, put
+D = Q(c,x)/gcd(Q(c,x),a(p−1)). Then Q(p,x) ≥ D(a(p)−1)+1.
+The factor D must divide the multiplier of a(p−1)a(x) at (p−1)x.
+This permits large multipliers and does not imply descent by itself.
+
+After FinitePowerNinthEnd and the core modules, run
+
+```sh
+for suffix in Crossings Common Omitted Universal
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
