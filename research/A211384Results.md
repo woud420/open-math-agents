@@ -14755,6 +14755,75 @@ do
 done
 ```
 
+### A lower bound for every unit step at a power
+
+Write X=a(p) with p prime. Let b,i,d be positive integers with
+4b² ≤ p, put h = 2^d and suppose (i+1)h ≤ k+1. If the step at p^k
+is a unit, then
+
+    b^(2(h−1)) a(p^i)^h X^(k+1−(i+1)h) < a(p^k).
+
+There is no assumption on the prime factors of the terms.
+At k=(i+1)h−1 this even holds without the unit step. A prime q
+between x and 2x gives coprime terms at q−1 and q. Their product
+divides a(q(q−1)), so a(x)² < a(4x²). Apply this with x=b p^i,
+iterate at 2i+1 and use the unit step to handle the remaining
+exponents. See [PowerAll](A211384Track22FinitePowerAll.lean).
+
+### The square jump in a prime-power term
+
+Let p ≥ 7 be prime and k ≥ 3. Suppose p^k is the least composite
+unit step other than 10 and 25, and a(p^k) is a prime power.
+Then k=2i+1. For g=a(p²)−a(p²−1) there are integers m≥2 and z with
+
+    1 < g,   g ∣ X,   a(p²) = g X^m,   a(p^k) = X^z,
+    z ≥ mi+2.
+
+The bound improves to **z ≥ mi+3** if k ≥ 5 and g=X, or if k
+is composite and g² > X. [PowerFirst](A211384Track22FinitePowerFirst.lean)
+states the alternative in the original array notation. It leaves
+larger exponents open.
+
+* [PowerPeriod](A211384Track22FinitePowerPeriod.lean) obtains g by
+  reducing modulo X−1, allowing the full jump X. The predecessor
+  equals g(X^m−1). The factor X^m−1 is coprime to the term at each divisor of p^k.
+  Thus attaching a pair of copies of p to a multiple of p increases
+  its term by a factor at least X^m. See
+  [PowerHalfGain](A211384Track22FinitePowerHalfGain.lean).
+* At p⁵ the prime comparison gives a(p⁵)>a(p²)². Iterating in pairs
+  yields a(p^(2i+1)) > g² X^(mi) for i ≥ 2 even without a unit step.
+  See [PowerStrict](A211384Track22FinitePowerStrict.lean).
+  For composite k, split at a proper divisor 2j+1. Its predecessor
+  p^(2j+1)−1 divides p^k−1. The two factors of the index then give
+  a(p^k) ≥ g² X^(mi) by [PowerSplit](A211384Track22FinitePowerSplit.lean).
+
+Two further consequences of the same comparisons apply to composite
+bases. If a(d)=gR and a(d−1)=g(R−1) with d,R>1 and g>0, then equality
+a(d^k)=gR^k forces the term gR^j and jump g at every d^j for 1≤j≤k.
+See [PowerSquare](A211384Track22FinitePowerSquare.lean) and
+[PowerTower](A211384Track22FinitePowerTower.lean). If x,d≥3 and
+a(xd)=r^s with r prime, then r^j a(xd) ≤ a(x)a(d) forces r^j
+to divide both jumps and every a(i) with 0<i<d and r a(i)≥a(d),
+and likewise on the x side. See [PowerLoss](A211384Track22FinitePowerLoss.lean)
+and [PowerTest](A211384Track22FinitePowerTest.lean).
+
+Independently, let p,b>1, b=(p−1)T+1 and H=pT+1. If pb gives a
+unit step, J=a(b)−a(b−1)>1 and J a(pb) ≤ a(T)a(b), then H is
+composite and a(H)−a(H−1)>J. Both indices immediately before
+b and H are multiples of T. Comparing the two endpoint products
+modulo a(T) gives the strict inequality in
+[PowerGeometric](A211384Track22FinitePowerGeometric.lean).
+
+After FiniteOrbitEven and the core modules, run
+
+```sh
+for suffix in Loss Test Square Tower Period HalfGain Split Geometric Strict All First
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
