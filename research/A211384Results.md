@@ -15395,6 +15395,74 @@ do
 done
 ```
 
+### A descent test using values through twice the base prime
+
+Write X=a(p), Φ=p²+p+1 and Q(j,i)=a(ji)/a(i). Let p≥7 be prime
+and suppose p³ is a unit step with Q(p,p²)=X+h for h≤2. When Φ
+is prime, **any failed condition** below gives a smaller composite
+unit step other than 10 and 25.
+
+    h=1,    p ≡ 11 mod 12,    16 | X,    27 | X−1,
+    2a(p+1) | X(X−1),
+    Q(2,p−1) < Q(2,p),        gcd(Q(2,p−1),Q(2,p))=1,
+    Q(2,p) | X−1,              Q(2,p−1) | (X−2)(X/4).
+
+See [ProductLock](A211384Track22FinitePowerProductLock.lean),
+theorem `cube_early_descent`. No prime factorization of a sequence
+value is assumed. The simultaneous conditions remain open.
+
+Here is the argument assuming no earlier exception. Write
+B=Q(p,p), XZ=a(p(p+1)). The congruence at p−1 rules out h=2
+even without the hypothesis on Φ. Now h=1, so the equations in
+the preceding section force
+
+    4B=X²−3X+4,      4Z=X(X−1),      2J=X,     a(p²−1)=(X−2)Z.
+
+Since 24 divides p²−1, the last term is a multiple of a(24)=216.
+This forces 16 | X and 27 | X−1. The overlap multiplier at
+p(p−1) must equal one. See
+[ProductSmall](A211384Track22FinitePowerProductSmall.lean).
+The square multiplier B is coprime to both X and X−1.
+For each j | p−1 we get Q(j,p) | Q(j,p²) | X−1, whereas for
+i | p+1 we have Q(i,p−1) | (X−2)(X/4). See
+[ProductScaled](A211384Track22FinitePowerProductScaled.lean)
+and [ProductCenter](A211384Track22FinitePowerProductCenter.lean).
+
+### Simultaneous quotient decreases
+
+Under the same hypotheses with no earlier exception, take
+cj=p−1, c,j>1. Write S=jp², L=jp(p+1), R=jΦ. Then
+
+    Q(c,S) > Q(c,L) > Q(c,R).
+
+The endpoint quotients divide X−1 and the middle one divides X−2.
+Each interval (S,L] and (L,R] contains a strict decrease with
+a(t−1)<Q(c,t)(a(t)−a(t−1)). The complementary quotients
+x=Q(j,p²), y=Q(j,p(p+1)), z=Q(j,Φ) satisfy
+
+    x<y<z,    y(x−1) ≤ (X−2)(y−x),    z(y+1) ≤ (X−1)(z−y).
+
+For j=2 we have 6 | z−x. If 2Φ−1 is also prime, z≤y+2 and
+z(y+1)≤2(X−1). See
+[ProductOne](A211384Track22FinitePowerProductOne.lean) and
+[ProductFinal](A211384Track22FinitePowerProductFinal.lean).
+
+For arbitrary h>0 with h²≤X and **no condition on Φ**, if
+X(X+h)J≤a(L), then a(R)−a(L)>J+a(L)/(X(X+h)).
+[ProductGap](A211384Track22FinitePowerProductGap.lean) uses
+the absolute discrepancy at both ends of the interval, which
+works for either order of the two jumps.
+
+After FinitePowerProductLoss and the core modules, run
+
+```sh
+for suffix in ProductDouble ProductFourth ProductGap ProductStrict ProductDrop ProductCone ProductSecond ProductAll ProductEight ProductSmall ProductLimit ProductOne ProductClose ProductPrice ProductFinal ProductSplit ProductScaled ProductCenter ProductLock
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
