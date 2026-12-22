@@ -15575,6 +15575,60 @@ do
 done
 ```
 
+### A composite crossing forced by a small product
+
+Let C = 495654760199175120533965127. For 2048 ≤ x ≤ y with
+a(xy) ≤ C a(x) a(y), there are j ≥ 12 and a composite t with
+
+    2^(j−1) < t < 2^j,     2^(j+1) ≤ xy,
+    Q₂(t−1) > R₂(j) ≥ Q₂(s)  for every t ≤ s ≤ 2^j,
+    R₂(j) < R₂(j−1),       R₂(j)² < a(t) ≤ R₂(j) M(t),
+    C M(t) > 200000^(j−5),   M(t) > 25824426653.
+
+If t is a product of two primes then **its smaller prime is 2, 3,
+5 or 7**. The jump at t is strictly larger than one. In particular
+a prime-square unit step at p² with p ≥ 2048 and H ≤ C gives all
+these conditions with 2t < p². See [ActualEdge](A211384Track22ActualEdge.lean).
+The statement does not assume a minimal counterexample or rule out
+the simultaneous conditions.
+
+Write W(k) = C a(2^k). Up to a first failure at j of
+
+    W(k) ≤ R₂(k)^(k−3),    k ≥ 11,
+
+the quantities W(k)^(1/(k−3)) are nondecreasing.
+[ActualMirror](A211384Track22ActualMirror.lean) finds that failure
+by comparing the ratios after ⌊log₂ y⌋ with the earlier ones.
+[ActualFloor](A211384Track22ActualFloor.lean) takes the last
+crossing of R₂(j)+1. It is strictly before 2^j by greedy rounding at
+that power. This gives W(j) ≤ R₂(j)² C M(t).
+For p ≤ q with pq=t and p ≥ 1024, the two exponents
+k=1+⌊log₂ p⌋, l=1+⌊log₂ q⌋ have k+l ≤ j+1. Comparing W(k) and
+W(l) with W(j) gives a(p)a(q) < M(t), impossible for two primes.
+[ActualTarget](A211384Track22ActualTarget.lean) uses the same
+argument for one large factor and bounds the smaller one by a
+power of 200000. [ActualTop](A211384Track22ActualTop.lean)
+handles the final eight ranges with j ≤ 15 by the certified table.
+
+Two independent variants work at any base. With l=⌊log_b x⌋ and
+r=⌊log_b y⌋, l ≥ 2, the small product condition with coefficient c
+gives R_b(j)^(l−1) < c a(x) for some r < j < l+r.
+[ActualPeak](A211384Track22ActualPeak.lean) compares this with
+the maximum U of R_b(k) over i ≤ k ≤ l, 2 ≤ i ≤ l. If
+c a(b^i) ≤ U^(i−2) then a later ratio falls below U.
+[ActualMeet](A211384Track22ActualMeet.lean) gives a composite
+crossing for i ≥ 3, c a(b^i) ≤ R_b(i)^(i−2), c ≤ a(b^i)^(i−3).
+
+After ActualHigh and the core modules, run
+
+```sh
+for suffix in Flat Late Peak Short Long Force Meet Test Mirror Floor Budget Loss Target Rise Block End Top Link Edge
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
