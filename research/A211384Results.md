@@ -15242,6 +15242,41 @@ do
 done
 ```
 
+### Descent using two divisors on opposite sides of the step
+
+Assume n > 1, a(n) = a(n−1)+1. Let jx divide n and y divide n−1
+with z < x and jx < y. Put
+
+    X=a(x),   F=X−a(z),    k=a(jx)/X,   D=a(y)−a(jx),
+    L=a(n)/X, v=a(n−1)/a(y), T=L−vk.
+
+Then T>0 and XT=vD+1. For **any** split L=Ha(z)+r with
+nonnegative H and r,
+
+    HD(D+kF) + a(y)kT = k(Dr+k) + a(y)HD.
+
+If HD(D+kF) and k(Dr+k) differ by less than a(y), then HD=kT.
+Since D and T are coprime, D divides k, so D divides both a(jx)
+and a(y). These divide consecutive terms, hence D=1 and jx=y−1.
+For composite y ≥ 26 this gives a smaller counterexample.
+There is no condition on the divisors of x−1. Existence of a
+suitable pair satisfying the strict bound remains open.
+
+See [BalanceDivisor](A211384Track22FinitePowerBalanceDivisor.lean),
+[BalanceGrid](A211384Track22FinitePowerBalanceGrid.lean),
+[BalanceSupply](A211384Track22FinitePowerBalanceSupply.lean)
+and [BalanceFinal](A211384Track22FinitePowerBalanceFinal.lean).
+
+After FinitePowerBalanceCancellation and the core modules, run
+
+```sh
+for suffix in BalanceDivisor BalanceGrid BalanceSupply BalanceFinal
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
