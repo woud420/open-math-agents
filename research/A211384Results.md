@@ -15334,6 +15334,67 @@ do
 done
 ```
 
+### Descent tests around a prime cube
+
+Write Q(m,x)=a(mx)/a(x). Suppose p≥7 is prime, p³ is a unit step
+and no earlier composite has a unit step except 10 and 25.
+Let X=a(p), Q(p,p²)=X+h and assume **h²≤X**. Then
+
+    Q(p,p²−1)=X,    4 Q(p,3) ≥ 5X.
+
+In particular there is an earlier strict decrease from Q(p,x)
+to Q(p,rx) with 3 | x, r prime and rx | p²−1. This decrease
+alone does not imply a smaller counterexample. Write
+J=a(p²)−a(p²−1). The key inputs are (X+h)J ≡ 1 mod X−1
+and X | dJ for d=Q(p,p²−1)−X. For h>0, if d>0 then
+(h+1)J=X and d=h+1, contradicting strict increase. See
+[ProductTransfer](A211384Track22FinitePowerProductTransfer.lean)
+and [ProductDescent](A211384Track22FinitePowerProductDescent.lean).
+
+If Φ=p²+p+1 is **prime**, then h>0. Put δ=a(p+1)−X. We get
+
+    h(h+1)a(p²) < X³,    a(p(p−1)) ≤ X(X−1)(h²+1),
+    h < δ,                 a(p+1) ≤ (δ+1)h(δ+1−h).
+
+No prime power hypothesis on any term is needed. In fact these
+inequalities only require a unit step at Φ. Write a(p²)=XB,
+a(Φ−1)=XZ, T=Z−B. The quotients Q(p−1,Φ) and Q(p−1,Φ−1)
+are X−1 and X−1−h respectively. Hence
+
+    hT+1=J,     (X−1)T+1=(h+1)B,     a(p+1) | (h+1)Z.
+
+For (h+1)J=β(X−1)+1 we have 1≤β≤h and a(p+1) divides the
+positive integer (δ+1)(βδ−h(β−1)). See
+[ProductUpper](A211384Track22FinitePowerProductUpper.lean)
+and [ProductLoss](A211384Track22FinitePowerProductLoss.lean)
+for the explicit descent statements. The tests leave large multipliers,
+composite Φ and large jumps open.
+
+### A test for arbitrary odd products
+
+Let p,z≥3 be odd with z composite and z≥26. Suppose pz is a unit
+step. Put L=p(z−1)/2, R=(pz−1)/2, U=a(z−1), J=a(z)−U,
+D=a(R)−a(L), q=Q(p,z), w=Q(p,z−1), v=Q(2,L), b=Q(2,R).
+If D≤J, each of the following implies a smaller counterexample.
+
+* wb≤vq.
+* q(qJ−bD−1)≤U.
+* qJ≤U and either q≤w or b≤v.
+
+See [ProductTower](A211384Track22FinitePowerProductTower.lean),
+which also allows scales other than 2. No existence claim for a
+factorization meeting these inequalities is made.
+
+After FinitePowerCubeEnd and the core modules, run
+
+```sh
+for suffix in ProductChain ProductDivisors ProductPrime ProductOdd ProductSquare ProductRoot ProductInitial ProductMultiple ProductStep ProductJoint ProductTower ProductTransfer ProductPower ProductFloor ProductDescent ProductEnd ProductHigher ProductBounds ProductSharp ProductUpper ProductFixed ProductCover ProductThrice ProductLoss
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
