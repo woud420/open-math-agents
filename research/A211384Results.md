@@ -15492,6 +15492,20 @@ do
 done
 ```
 
+### Numerical check of the cube neighbor condition
+
+Run `python3 cube211384.py 1200000` from this directory. Among the
+92,935 primes from 7 through 1,200,000, exactly 60 satisfy both
+16 | a(p) and 27 | a(p)−1. **None** of the 92,935 satisfy
+
+    2a(p+1) | a(p)(a(p)−1).
+
+The check uses terms only through 1,200,001. By the necessary
+condition in `cube_early_descent`, this rules out a first exception
+in this base range when h≤2 and Φ is prime, subject to the numerical
+computation. The computation is separate from the Lean proof. It
+does not check all composite indices up to the cube of the limit.
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
