@@ -15676,6 +15676,59 @@ do
 done
 ```
 
+### First failure of the comparison at arbitrary integer indices
+
+If a prime quotient decreases below N, there are n < N, z > 1 and x,y
+with
+
+    2z ≤ x < 4z,     3z ≤ y < 9z,     n = ⌊xy/z⌋,     6z ≤ n < 36z,
+    a(x)a(y) > a(n)a(z).
+
+[ActualWhole](A211384Track22ActualWhole.lean) takes the least possible
+n, then the largest z, with the lower bounds on x and y. For x ≥ 4z,
+compare a(2z)a(y) with a(2y)a(z). One choice gives a smaller n and the
+other replaces z by 2z. The analogous split uses 3z when y ≥ 9z.
+If the chosen x and y have the form pz,qz with ordered primes p ≤ q,
+then only (2,3), (2,5), (2,7) and (3,3) are possible. The construction
+does **not** ensure this form. In particular these restrictions do not
+apply directly to a first failure among prime comparisons alone.
+
+For x = 2z and y > 3z, n = 2y. Put D = Q₂(z)−Q₂(y) > 0 and
+J = a(y)−a(y−1). Then Q₂(y−1) ≥ Q₂(z) and
+
+    D a(y) a(z) < J a(2z),      D a(z) < J ≤ M(y),
+    D a(z)² < M(y) a(b)         for 2z ≤ 3b and 1 < b ≤ z.
+
+The first estimate uses the integer cost of the drop. The last uses
+Q₃(b) ≤ Q₃(2z) and a(6z) ≤ a(n). See
+[ActualUniversal](A211384Track22ActualUniversal.lean).
+If y = pq with primes p,q and q ≥ 540, either p is 2 or 3 or else
+p is 5 or 7, y < 4z and
+
+    Q₂(q) ≤ Q₂(y),     0 < D < a(p) ≤ 13.
+
+In the latter case a(4q) ≥ 24 a(2q) gives Q₂(q)M(y) ≤ a(y).
+See [ActualProduct](A211384Track22ActualProduct.lean) and
+[ActualDisplace](A211384Track22ActualDisplace.lean).
+
+At x = y = 3z the drop Q₃(z)−Q₃(3z) is strictly between 0 and
+K = M(3z)/a(z). This rules out every z = 3^k. When Q₃(z) ≥ K(K+1)
+the drop Q₃(3z−1)−Q₃(3z) is at most K. For prime z ≥ 150
+the two bounds are 3 and 4 respectively. See
+[ActualUsual](A211384Track22ActualUsual.lean).
+A proof that a failed comparison implies a composite unit step
+before N is still needed.
+
+After ActualSeed and the core modules, run
+
+```sh
+for suffix in Initial Advance Whole Log Shorter Cutoff Proper Product Constraint Universal Displace Small Usual
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
