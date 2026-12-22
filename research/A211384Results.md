@@ -15277,6 +15277,63 @@ do
 done
 ```
 
+### A cube and the jump at the cyclotomic factor
+
+Let p ≥ 7 be prime. Assume p³ is a unit step with no earlier
+composite unit step except 10 and 25. Put X=a(p), Φ=p²+p+1 and
+D=a(Φ)−a(Φ−1).
+
+**When a(p³) is a prime power**, write a(p²)=gX^m, a(p³)=X^z as in
+PowerFirst. If D ≤ g then **2z ≥ 3m+2**, with 2z ≥ 3m+3 when g=X.
+In particular when X and Φ are both prime, a(p³)² ≥ a(p²)³.
+See [CubePrime](A211384Track22FinitePowerCubePrime.lean).
+
+Write k=z−m−1, S=X^k, C=X^m, XZ=a(Φ−1), b=a(p³−1)/a(Φ).
+For k<m there are positive integers t,u such that
+
+    bD+1=Xt,    bZ+t=CS,    a(p³−p)=Xu(C−1),    u≤S,    Z | u(C−1).
+
+It follows that Z divides u|S−t|, and XS² ≤ gC forces t ≥ S
+and then D>g. If t>S we get g(XS²+gC)<XS²D. At t=S we have
+u=S, b divides X^gcd(m,k+1)−1, and gcd(a(p+1),X−1) divides mD.
+See [CubeThreshold](A211384Track22FinitePowerCubeThreshold.lean)
+and [CubeGrowth](A211384Track22FinitePowerCubeGrowth.lean).
+
+**For arbitrary terms**, suppose a(p³)=X a(p²). Comparing the multiples
+of p(p−1) at p³−p² and p³−p gives
+
+    a(p(p−1))=X(X−1)u,   u | X,   Xu | a(p²),
+    a(p²)=a(p²−1)+X,     a(p³)=a(p³−p)+X².
+
+In fact u divides the square jump even without a unit step when
+a(p²) is coprime to X−1. See [CubeGcd](A211384Track22FinitePowerCubeGcd.lean).
+For v=a(p³−p)/a(Φ−1) we have 1 ≤ b ≤ v < X and
+
+    bD+1=X²+(v−b)a(Φ−1).
+
+Thus **D>X**, Φ is composite and M(Φ)>X. If D≤X+Q_p(p)
+then b=v, bD=X²−1 and either D=X+1 or (D−X)(D−X+1)>X.
+[CubeStrict](A211384Track22FinitePowerCubeStrict.lean) proves both bounds.
+
+At D=X+1 there is a positive H with 3 | H, a(p+1) | XH,
+a(p²)=X((X−1)H+1) and a(Φ−1)=X²H. For every i in [p²,Φ]
+we have a((p−1)i)=(X−1)a(i). If a(p²)=X^(m+1), then 3 | m
+and if also 3 | p−1 then 4 | m+2. See
+[CubeIdentity](A211384Track22FinitePowerCubeIdentity.lean),
+[CubeCofactor](A211384Track22FinitePowerCubeCofactor.lean)
+and [CubeEnd](A211384Track22FinitePowerCubeEnd.lean).
+These tests leave the large jumps and multipliers open.
+
+After FinitePowerBalanceFinal and the core modules, run
+
+```sh
+for suffix in CubeBridge CubeBalance CubeWindow CubeThreshold CubeAlignment CubeRoot CubePrime CubeGrowth CubeEqual CubeTerms CubeGcd CubeTests CubeNext CubeStrict CubeIdentity CubeCofactor CubeEnd
+do
+  f=A211384Track22FinitePower$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
