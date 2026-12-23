@@ -15822,6 +15822,64 @@ do
 done
 ```
 
+### Both predecessor quotients at the first comparison on scale six
+
+Assume FirstTilt n z (2z) (3z), so n = 6z. Put X = a(z), U = Q₂(z),
+V = Q₃(z), R = Q₂(3z−1), d = U−Q₂(3z), e = V−Q₃(2z).
+Both d,e are positive and dV = eU. For every b with 1 < b < z,
+
+    Q₂(b) ≤ min(Q₂(3z−2), R),    Q₃(b) ≤ Q₃(2z−1).
+
+If R ≥ U then e < K₃(z). If Q₃(2z−1) ≥ V then d < K₂(z).
+Here Kᵢ(z) = M(iz)/X. See [ActualSix](A211384Track22ActualSix.lean)
+and [ActualSixLoss](A211384Track22ActualSixLoss.lean).
+
+Suppose now z is prime, z ≥ 150 and R ≥ U. Then X is odd and
+
+    (d,e) ∈ {(1,2), (1,3), (2,3)},    R ∈ {U,U+1}.
+
+For 1 < b < z with 2z ≤ 3b we have
+(U−3)X < (V−e)a(b). In particular 7X < 23a(b), strengthened
+to 21X < 46a(b) for V = 2U and 7X < 11a(b) for 2V = 3U.
+See [ActualSixGrid](A211384Track22ActualSixGrid.lean),
+[ActualSixEnd](A211384Track22ActualSixEnd.lean) and
+[ActualSixForce](A211384Track22ActualSixForce.lean).
+
+For **R = U+1** only (d,e) = (1,2) is possible. Write Y = X−1.
+The integer r = a(3z−1)+4X−a(3z) satisfies
+
+    r ≡ 4 mod 6,    a(n)−a(n−2)+(U+1)r = 4X,    U+1 < X.
+
+Indeed 4 divides 6z−2, so a(6z−2) is even. Since U is even,
+a(3z−1) must also be even. The factor three at 3z−1 supplies
+the other residue. See [ActualSixFlat](A211384Track22ActualSixFlat.lean).
+
+The rise V−Q₃(z−1) is at least three. Equality implies r = 4,
+12 divides Y, U+6 ≤ Y ≤ 2U−12 and
+
+    a(3z−1)−a(3z−3) = 2U−Y,    a(n)−a(n−2) = 4(Y−U).
+
+In this case either the earlier comparison at 6(z−1) is an
+equality in both quotients or 2z−1 is composite with jump at
+least U−3. The proof uses the short interval to order the doubling
+quotients and divisibility to cancel the two possible small differences.
+If 2z−1 and 3z−2 are both prime, Q₂(z−1) = U−1 and
+a(n−3)−a(n−4) = a(2z). See
+[ActualSixSmall](A211384Track22ActualSixSmall.lean),
+[ActualSixRange](A211384Track22ActualSixRange.lean) and
+[ActualSixCost](A211384Track22ActualSixCost.lean).
+Neither an equality nor a large jump yet forces a unit step.
+
+After ActualFinal and the core modules, run
+
+```sh
+for suffix in Six SixLoss SixBill SixGrid SixEnd SixPrevious SixRise SixFlat SixMod SixForce SixPrime SixSmall SixBand SixRange SixNear SixPair SixCost
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
