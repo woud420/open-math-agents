@@ -16262,6 +16262,58 @@ do
 done
 ```
 
+### Half-index drops and a uniform bound on separated moduli
+
+Let `Below p x w b` mean that the term at `p(x+w−1)` is below
+`(b+1)a(x)`. Suppose `Miss n 2 x w b` and `Below 2 x w b`, with
+`x=2r+1 ≥ 5` prime. Then
+
+    Q₂(2r) ≤ Q₂(x) ≤ Q₂(2r+2) ≤ b < min(Q₂(r),Q₂(r+1)).
+
+The even-term gap `d = a(2r+2)−a(2r)` is divisible by three and
+at most `2w`. If `2w ≤ b`, then `Q₂(r+1) < Q₂(r)` and
+`a(r+1) < Q₂(r) M(r+1)`. If also `r+1` is prime, there is a
+positive integer t with
+
+    Q₂(r) = t a(r+1) + d,    Q₂(r+1) = t a(r) + d > 3b.
+
+In particular `a(2r) > a(r)²`.
+
+[Force](A211384Track22RecoverForce.lean) applies to **any**
+`a(2r) > a(r)²` with `Prior n` and `2^37 ≤ r < n`. Some
+`r < j ≤ 2r` has
+
+    2r (a(j)−a(j−1)) > a(r)²
+
+and prime divisors `p < s < u < ps`, with p the least prime
+divisor of j. [Trace](A211384Track22RecoverTrace.lean) combines
+the two results, locating the large jump strictly before x.
+
+Indeed write `j=pi` and let k count distinct prime divisors
+of i other than p. Without such a pair s,u the intervals
+`[i/s,pi/s]` have disjoint interiors. The modulus is bounded by
+`a(i)` times the product of the corresponding p-quotients.
+The table gives `Q₃(980) ≥ 3^16`. Applying this comparison at
+multiples of 980 across every gap in the union yields
+
+    (r+1470)^16 ∏ Qₚ(i/s) ≤ (4413 (3p)^k)^16 a(r).
+
+Separation also gives `p^(1+k(k+1)/2) ≤ j ≤ 2r`. For `r ≥ 2^37`
+this implies `2 (4413 (3p)^k)^16 ≤ r^15` by induction for k ≥ 9
+and a finite check below 9. Consequently `2r M(j) ≤ a(r)²` for all
+separated j. This contradicts the large jump. Overlapping contributions
+and the existence of a smaller unit step remain unresolved.
+
+After RecoverExact, FiniteOrbitSpanMust, FiniteScaleWidth, FiniteHalfSum and the core modules, run
+
+```sh
+for suffix in Adjacent Price Ident Gap Cover Delete Packing Size Cut Force Trace
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
