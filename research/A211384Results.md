@@ -16045,6 +16045,54 @@ do
 done
 ```
 
+### Two earlier tests at the first failure with scales two and three
+
+Assume FirstTilt n z (2z) (3z) with prime z ≥ 150. Put U = Q₂(z),
+Y = a(z−1). In the case Q₂(3z−1) > U and Q₃(z−1)+3 = Q₃(z),
+let r = (z−1)/2, s = (3z−1)/2, A = Q₂(r), B = Q₂(s−1), C = Q₂(s),
+W = a(s−1), J = a(s)−W and T = a(2s)−a(2s−2). Then
+
+    T = 2U−Y,     12 | T,     12 ≤ T ≤ Y−12,
+    C ≤ B,        (B−C)W+T = CJ,     3B < U.
+
+In particular **J = 1 iff C = B and B+Y = 2U**. At composite s,
+if (B−1)M(s) < W+T, either T < 2B or B not dividing T suffices for
+descent. In the flat case C = B one has 2YJ < W and
+B(W−YJ) = Y(Y−3). See [SixHalfStep](A211384Track22ActualSixHalfStep.lean)
+through [SixHalfCarry](A211384Track22ActualSixHalfCarry.lean).
+
+At the earlier base r we have A ≤ B, B Q₃(r) = A(2U−3) and 6A < Q₃(r).
+Thus every power of two dividing B divides A, even if C < B.
+If C = B then B/gcd(B,A) divides Y−3. If s is prime then 4 divides A,
+16 divides Y and 12 divides B. See
+[SixHalfLevel](A211384Track22ActualSixHalfLevel.lean) and
+[SixHalfBound](A211384Track22ActualSixHalfBound.lean).
+
+For prime s the pitch M(4s)/a(2s) divides both 2 and the odd number
+U+1. Hence U a(3z−1) ≤ a(n−3) by greedy rounding. Assume in addition
+that 2z−1 is prime. Then Q₂(z−1) = U−1 with **no primality
+assumption on t = 3z−2**. Write G = a(n−3)−a(n−4). Then
+
+    G + U(a(t)−a(t−1)) = U(Y+2) + (U−Q₂(t))a(t).
+
+If Q₂(t) = U−1, the jump at t is divisible by three and G > a(t)+2U.
+Otherwise Q₂(t) = U and G ≤ a(2z) < a(t). The step at t is one
+exactly when G = a(2z). At composite t the interval
+UY < G ≤ a(t)+2U forces a smaller counterexample. See
+[SixHalfPrice](A211384Track22ActualSixHalfPrice.lean) through
+[SixHalfFirst](A211384Track22ActualSixHalfFirst.lean). No proof forces
+either descent test at a general quotient decrease.
+
+After ActualRecoverLevels and the core modules, run
+
+```sh
+for suffix in SixHalf SixHalfStep SixHalfFlat SixHalfDrop SixHalfPrime SixHalfFactor SixHalfWidth SixHalfCarry SixHalfExtra SixHalfLevel SixHalfBound SixHalfPrice SixHalfLast SixHalfEarlier SixHalfShort SixHalfRule SixHalfFirst
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
