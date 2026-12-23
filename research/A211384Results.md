@@ -15993,6 +15993,58 @@ do
 done
 ```
 
+### Recovering the lost levels before the next odd multiple
+
+At a Peak p q z let U = Qₚ(z), N = pqz. For every x with 0 < x,
+x + 2z ≤ qz and Qₚ(x) < U there is an odd multiple uz strictly between
+x and x + 2z with Qₚ(uz) ≥ U. Every level b with Qₚ(x) ≤ b < U
+therefore has a recovery Qₚ(i−1) ≤ b < Qₚ(i) in (x,uz].
+For p = 2, z prime ≥ 5, q ≥ 2z and a largest-base Peak we may
+take x = q. Then Q₂(q−1) ≤ Q₂(q) ≤ U−3 and 3 divides both Q₂(q)
+and U. See [ActualRecoverLeft](A211384Track22ActualRecoverLeft.lean).
+
+At i ≥ 3 let A = Qₚ(i−1), K = M(pi)/a(i), F = a(pi−1)−a(p(i−1))
+and J = a(i)−a(i−1). If K divides a recovered level b, then
+
+    (b−A) a(i−1) + b J ≤ F.
+
+Indeed the preceding multiple b a(i) cannot exceed a(pi−1).
+If i is composite with 26 ≤ i < N, replacing J by 2 and violating
+this inequality gives a smaller counterexample at i.
+For p = 2, b > A forces 2i−1 to have at least two distinct prime
+factors. Under Prior N with 196000 ≤ i < N, if 2i−1 = rs for
+primes r ≤ s then r = 3 and a(i) < 4a(s). See
+[ActualRecoverGrid](A211384Track22ActualRecoverGrid.lean) through
+[ActualRecoverPrime](A211384Track22ActualRecoverPrime.lean).
+
+Suppose there is no earlier counterexample. Let e = 2 at composites
+in [26,N) and 1 elsewhere. Put
+
+    B = A + K + ⌊max(0,F−Ae)/a(i)⌋ − [F < Ae],
+    C(i) = max(0,K⌊B/K⌋−A),     D(i) = max(0,A−Qₚ(i)).
+
+Then Qₚ(i) + D(i) ≤ A + C(i). In particular a rise is impossible
+if K divides A and F < Ae. Summing for x ≥ 2 gives
+
+    U + ∑ D(i) ≤ Qₚ(x) + ∑ C(i)    over x < i ≤ uz.
+
+For q ≥ 2z, a largest-base Peak and p or z odd, a violation at
+x = qd for **any** proper divisor d of z, at every multiple of z
+in (x,x+2z), gives a smaller counterexample. There are at most two
+such multiples. See [ActualRecoverLimit](A211384Track22ActualRecoverLimit.lean)
+through [ActualRecoverLevels](A211384Track22ActualRecoverLevels.lean).
+There is no proof that any interval must violate the bound.
+
+After ActualShiftOne and the core modules, run
+
+```sh
+for suffix in RecoverGrid RecoverStart RecoverPrime RecoverLeft RecoverLimit RecoverJoint RecoverDivisor RecoverLevels
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
