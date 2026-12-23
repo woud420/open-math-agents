@@ -16901,6 +16901,56 @@ do
 done
 ```
 
+### A forced earlier fall at prime endpoints
+
+At the first contact choose x,y maximizing a(x)a(y) with the same n,z.
+[Optimal](A211384Track22RecoverOptimal.lean) makes this choice possible
+whenever Prior fails. Suppose x≤y are primes and x≥3z. Then x<y<4z.
+Write 2s=y−1. If s≥25 and there is no earlier exception,
+
+    Q₂(s+1) < Q₂(s) < Q₂(3s) ≤ bothBounds(n,2,s+1,Q₂(s+1),2s−1).
+
+Thus a bound at most Q₂(s) already suffices for descent, by
+[OptimalBound](A211384Track22RecoverOptimalBound.lean).
+This gives a fixed recovery interval and the exact starting quotient.
+It does not yet force that bound or the prime endpoint hypotheses.
+
+Here is how to force the initial fall. Set X=a(x−1), A=a(s),
+U=Q₂(s), C=UA and J=a(2s+2)−C. Comparing x−1,y+1 gives
+
+    (J−1)X ≤ C+1,    X≥A+2,    J≤U.
+
+Without a fall, J=U and a(s+1)=A+1. In particular (U−1)X≤C+1.
+Take b=⌊s/3⌋. For x≥3z+4 we have z<2b, b<z and
+(y−1)²<(n+1)2b. The earlier comparison at 2s gives Q₂(b)<U.
+Maximality of z at n therefore requires
+
+    C²a(z) < (X+1)(C+1)Q₂(b)a(b) ≤ (C+U)(C+1)a(b).
+
+Since 3a(b)≤A and a(b)+1≤a(z), the right side is at most C²a(z).
+See [OptimalCancel](A211384Track22RecoverOptimalCancel.lean).
+Offset one above 3z contradicts the required increment at a free
+endpoint, and 3z and 3z+3 are composite. At x=3z+2 the same
+argument works when 3 divides s. Otherwise 3 divides s+1, since
+y=2s+1 is prime. Then the unit step gives an earlier exception.
+
+For twins y=x+2 there is more. Comparing x+1,y−1 gives
+(x+1)²=(n+1)z. One has 3z<x+1<4z, so z cannot be squarefree.
+The central term satisfies a(x+1)≥2a(x−1), with equality or a reset
+to M(x+1), and 5a(z)<3a(z+1). The strict doubling decrease needs
+no exclusion of earlier exceptions or size threshold in this case.
+See [OptimalDrop](A211384Track22RecoverOptimalDrop.lean).
+
+After RecoverThirdEnd and RecoverGatePeak and the core modules, run
+
+```sh
+for suffix in Optimal OptimalShift OptimalGap OptimalOdd OptimalTwin OptimalUpper OptimalPair OptimalBase OptimalCenter OptimalHalf OptimalExact OptimalFlat OptimalSplit OptimalCancel OptimalDrop OptimalReturn OptimalWider OptimalPath OptimalFit OptimalOffset OptimalLast OptimalBound
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
