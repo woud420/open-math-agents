@@ -16503,6 +16503,54 @@ do
 done
 ```
 
+### Moving the base of a first failed comparison forward
+
+Let FirstTilt n z x y hold. If b > z, 3b ≤ y and
+2b ≤ u ≤ xb/z, then a(u) a(z) < a(x) a(b). The symmetric statement
+uses 2b ≤ x and 3b ≤ v ≤ yb/z. These follow by maximality of the
+base even when the new product still rounds to n.
+See [FrontShift](A211384Track22RecoverFrontShift.lean).
+
+For x=2z and y ≥ 3(z+1), put U=Q₂(z), R=Q₂(y), D=U−R. Then
+
+    Q₂(b) ≤ R < U ≤ Q₂(t)    for z < b ≤ y/3,   3z ≤ t < y.
+    D a(z)² < a(2z) M(z+1),   D a(y) a(z) < M(y) a(2z).
+
+Thus the first failure involves two separate drops and a recovery.
+When z+1 is prime, D a(z)+3 ≤ R and a(2z)>a(z)². In this case
+[FrontFour](A211384Track22RecoverFrontFour.lean) applies the preceding
+four-prime result at the first quadratic failure u ≤ z if u meets
+the size cutoff. At y ≥ 6z, the whole interval from z+1 through
+2z has doubling quotients strictly below U. The tripling analogue
+of the two intervals holds at y=3z, x ≥ 2(z+1).
+
+Suppose now x=2z, y=3q and q is prime. For z ≥ 75,
+[FrontEight](A211384Track22RecoverFrontEight.lean) gives **3q < 8z**.
+Otherwise D a(3z) < 4a(2z) by tripling at q, and D a(4z) < 4a(q)
+by doubling at 4z. Since q < 3z, this contradicts 24a(2z) ≤ a(4z).
+
+Write b=⌈2z/3⌉. For z ≥ 6 and q ≥ 2b the sharper conclusions are
+
+    Q₂(q) ≤ R,   U < Q₃(q) ≤ Q₃(2q),   D a(z) < 4a(b),   1 ≤ D ≤ 3.
+    4 ∤ a(q).   If a(q) is even, Q₂(3q−1) = U = R+1.
+
+Indeed Q₃(q) ≥ Q₃(b) > U. A modulus at most a(q) would preclude
+the drop. When a(q) is even, M(3q) ≤ 2a(q). The cost of the *full*
+drop from Q₂(3q−1) then bounds it strictly below two.
+See [FrontExact](A211384Track22RecoverFrontExact.lean) and
+[FrontParity](A211384Track22RecoverFrontParity.lean). General
+composite endpoints and the existence of a unit step remain open.
+
+After RecoverInnerFirst, ActualSmall, ActualSixGrid and the core modules, run
+
+```sh
+for suffix in Front FrontStep FrontPrice FrontFour FrontShift FrontDouble FrontThird FrontSlow FrontEight FrontBill FrontExact FrontParity
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
