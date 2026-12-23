@@ -17003,6 +17003,42 @@ do
 done
 ```
 
+### Costs on both sides of a central half index
+
+At a maximizing twin pair x,x+2 with midpoint x+1=6b, b>2,
+suppose 3b has no prime divisor outside two and three. Then
+
+    a(6b−2)=Q₂(b)a(3b),     Q₂(3b)=2Q₂(b),
+    Q₂(3b−1)>Q₂(b),         a(6b+2)=a(6b)+3.
+
+Using Q₂(3b+1)<Q₂(3b) and the two exact products gives
+
+    a(b) ≤ a(3b)−a(3b−1),    a(b) < 2(a(3b+1)−a(3b)).
+
+In particular 3b+1 is composite. For b≥4419, neither a product
+of two primes nor any prime power is possible there.
+
+Indeed 3b+1 is odd. A divisor five would give 10 dividing 6b+2.
+Since gcd(a(6b),a(6b+2)) divides three, the computed terms at 64,
+729 and 10 preclude either 64 or 729 dividing 3b. This would force
+3b≤32·243. Thus the least prime factor is at least seven.
+A prime power now has modulus at most a(b)/2. If 3b+1=pq with
+7≤p≤q primes, earlier comparisons and the doubling quotients
+at 128 and 192 give 2a(p)a(q)<a(b), also too small for the jump.
+See [SmoothFive](A211384Track22RecoverSmoothFive.lean) and
+[SmoothPower](A211384Track22RecoverSmoothPower.lean).
+More factors and the other midpoint cases remain open.
+
+After RecoverScaleMultiplier and the core modules, run
+
+```sh
+for suffix in SmoothTwin SmoothCost SmoothCommon SmoothShort SmoothSemi SmoothSize SmoothFive SmoothPower
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
