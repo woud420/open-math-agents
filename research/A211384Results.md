@@ -16721,6 +16721,52 @@ do
 done
 ```
 
+### Charging several intervals against the same final block
+
+Suppose FirstTilt n z (2z) y with y > 3z. Write U=Q₂(z), R=Q₂(y),
+D=U−R, d=Q₂(y−1)−R and J=a(n)−a(n−1). The entire last drop obeys
+
+    0 < D ≤ d,    d a(z) < a(y)−a(y−1).
+
+Use d a(y−1) < R (a(y)−a(y−1)) and a(y−1) ≥ U a(z).
+In particular d < c whenever M(y) ≤ c a(q), q ≤ z.
+Thus gcd(Q₂(y),Q₂(t)) < c at both t=z and t=y−1. This also
+bounds the gcd of any two divisors obtained from factorizations
+of the indices by [GridCommon](A211384Track22RecoverGridCommon.lean).
+
+If y=rq for r in {3,5,7} and q an odd prime, then
+
+    K₂(y) = Q₂(q)/gcd(Q₂(q),Qᵣ(q)).
+
+This uses Q₂(r)=3 dividing Q₂(q) and coprimality with a(r).
+At y=7q with q prime ≥ 540, we get 13 ∤ a(q) and d ≤ 12.
+Either Q₂(q) ≤ 12 gcd(Q₂(q),Q₇(q)), or R is U rounded down to a
+multiple of K₂(y) and the residues of U and Q₂(y−1) modulo K₂(y)
+are exactly D and d.
+
+For 1 < b ≤ z, u ≥ 2z, v ≥ 3b and uv < nb,
+[GridJoint](A211384Track22RecoverGridJoint.lean) gives
+
+    (a(u)−a(2z))a(v) + (D a(z)+R(a(z)−a(b)))a(y) + J a(b)
+      ≤ a(2z)(a(y)−a(v)).
+
+Apply the comparison at n−1 with base b. At y=7q the choice
+b=z−k, u=2z+k, v=y−6k works for every 1 ≤ k ≤ q/3. With no
+earlier counterexample, [GridSeven](A211384Track22RecoverGridSeven.lean)
+bounds the two earlier increments from below by sums of fees
+and the final increment from above by the sum of its 6k moduli.
+It remains open whether any one of these bounds must fail.
+
+After RecoverNarrowLast and the core modules, run
+
+```sh
+for suffix in GridPitch GridSmall GridBill GridResidue GridChoice GridCommon GridSlope GridSlack GridWindow GridBack GridFour GridJoint GridSeven
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
