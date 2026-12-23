@@ -17081,6 +17081,55 @@ do
 done
 ```
 
+### A large recovery and a small final loss at three times a prime
+
+Consider a first contact with x=2z, y=3q, q prime, 6≤z and
+4z≤3q. Write U=Q₂(z), R=Q₂(3q), S=Q₂(3q−1). Then
+
+    Q₂(q) < R ≤ U < S,    S−R ≤ 3,    U−R ≤ 2.
+
+For a strict loss R<U the term a(q) is odd. If z is also prime,
+12 divides Q₃(q) and three divides the final increment at 3q.
+Indeed 3 divides U but cannot divide R. Use the two factorizations
+of a(6q) to obtain 3 dividing Q₃(q).
+
+The important lower bound here is U a(q) < a(3q−1). With b=⌈2z/3⌉
+and 2b<q, compare Q₃(b) to Q₃(q−1), using both a(b)<a(z)
+and a(q−1)=a(q)−1. For the remaining case 4z=3q−1 use base
+(q−1)/2 with factors q−1 and 2z. The whole drop thus costs
+less than M(3q)/a(q). See [TriDirect](A211384Track22RecoverTriDirect.lean)
+and [TriResidue](A211384Track22RecoverTriResidue.lean).
+
+If z≥8838, even a tie requires
+
+    723 Q₂(q) < Q₃(q),    180 Q₂(q) < R.
+
+Choose b even near 2q/3, at least 8838, and d=min(b/2,⌊z/2⌋).
+Compare at b using 2q−1,3b and at d using b,2z. This gives
+
+    a(2q−1)² < a(n)a(b),     Q₂(d) U a(b) < a(3q).
+
+Eliminating a(b) and using a(2q)−a(2q−1)≤3a(q) gives
+Q₂(d)(Q₂(q)−3)² < Q₃(q)². Now Q₂(d)≥2¹⁹. For 3z<2q
+we can instead compare at b=⌈2q/3⌉>z with 2q and 3b,
+giving 724 Q₂(q)<Q₃(q).
+
+For every t in [3z,3q) the bound propagated from q must exceed
+180 Q₂(q) in the absence of a smaller counterexample. This does
+not give an upper bound on the actual recovery below that factor.
+See [TriLimit](A211384Track22RecoverTriLimit.lean) and
+[TriReturn](A211384Track22RecoverTriReturn.lean).
+
+After RecoverRangeCapacity and the core modules, run
+
+```sh
+for suffix in TriEnd TriEven TriPrice TriTight TriHalf TriLift TriFull TriFrame TriRate TriFloor TriSlide TriShift TriLimit TriReturn TriDirect TriResidue
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
