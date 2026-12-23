@@ -16661,6 +16661,66 @@ do
 done
 ```
 
+### Two large recoveries at the same earlier composite
+
+Suppose FirstTilt n z (2z) y, y>3z, q≤z and M(y)≤b a(q).
+Write D=Q₂(z)−Q₂(y)>0. Then
+
+    D a(z) a(y) < b a(q) a(2z).
+
+For q≥150 and b≤24 this forces z<2q and y<4z. For the entire
+last drop d=Q₂(y−1)−Q₂(y), we also get
+
+    d a(z) a(y) < b a(q) a(2z) + d b a(q) a(z).
+
+At y=7q with q prime, q≥540, we have 7q/4<z<2q and b=13
+is admissible. The intervals (z,2q] and (3q,2z] each contain
+a composite j with a jump greater than the term at the right
+endpoint divided by three times the interval length. The proof
+uses Q₂(q) a(3q) ≤ a(6q). See [NarrowCross](A211384Track22RecoverNarrowCross.lean).
+
+In the first interval we can insist on **simultaneous decreases**
+of Q₂ and Q₃. Let S be the sum of jumps at those indices in
+(z,t], with z≤t, 2t≤3z, 3t≤y. Put V(i)=a(2i)a(3i).
+If at least one quotient does not decrease at i, then
+V(i−1)a(i)≤V(i)a(i−1). Therefore
+
+    V(z) a(t) ≤ V(t) (a(z)+S),      V(t) a(2z) ≤ V(z) a(y),
+    D a(z) a(t) < b a(q) (a(z)+S).
+
+For t=2q this gives a(2q)<29S. Removing all i with 58a(i)<a(2q)
+costs at most a(2q)/58 in the sum. If q≥4419, then
+[NarrowReturn](A211384Track22RecoverNarrowReturn.lean) gives a
+composite i in (z,2q] where both quotients decrease and
+
+    a(2q) ≤ 58a(i),    a(2q) < 58(2q−z)(a(i)−a(i−1)),
+    695 max(Q₂(i), Q₃(i)) < Q₂(z) ≤ min(Q₂(3z), Q₃(2z)).
+
+Here Q₂(q)≥2^19 from the comparison at 1473. Each path must recover
+at 6z, where a(6z) is at least Q₂(z)a(3z) rounded **up** to a
+multiple of M(6z). [NarrowLast](A211384Track22RecoverNarrowLast.lean)
+gives an earlier counterexample if at each such i the smaller
+of the two propagated upper bounds on a(6z) misses this threshold.
+The argument still permits both recoveries to succeed.
+
+There are also tests on shorter scales. Put
+Shrink(u,v,x) for a(⌊vx/u⌋)a(u)<a(v)a(x). At 7q we must have
+Shrink(48,84,x) for x=q and x=2z and Shrink(13,22,x) for one of
+them. At 5q with the same hypotheses on q we need Shrink(37,58,x)
+at one of the two. At 3q with q prime, z≥6 and 2⌈2z/3⌉≤q, we need
+Shrink(115,140,⌈2z/3⌉). These are rational comparisons with first
+scale below two, outside the hypotheses on FirstTilt.
+
+After RecoverPulseTest and the core modules, run
+
+```sh
+for suffix in Narrow NarrowBill NarrowPair NarrowSeeds NarrowGrowth NarrowLate NarrowCross NarrowJoint NarrowSum NarrowMass NarrowLarge NarrowDrops NarrowTop NarrowFactor NarrowReturn NarrowForce NarrowCeiling NarrowLast
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
