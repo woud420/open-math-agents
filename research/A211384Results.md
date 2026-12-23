@@ -15880,6 +15880,55 @@ do
 done
 ```
 
+### Final crossings of all intermediate quotient levels
+
+First, in the scale-six case with z prime, z ≥ 150 and R > U as above,
+[ActualSixMove](A211384Track22ActualSixMove.lean) proves U+6 ≤ a(z−1).
+If also Q₃(2z−1) > V then 2z−1 cannot be prime.
+
+Return to a Peak p q z, with p < q and q ≥ 5. For **every** integer c
+with Qₚ(qz) < c ≤ Qₚ(z), take the last i ≤ qz where the quotient
+crosses from at least c to below c. Then i > (q−2)z, or i > (q−1)z
+for odd p. Put J(i) = a(i)−a(i−1). If puz ≤ i and u is positive,
+with u odd when p = 2, then
+
+    J(i) > a(uz),    J(i) > Q₂(puz)a(uz) if 2puz ≤ i.
+
+The first inequality also holds with a(⌊i/k⌋) on the right, for k = 7
+when p = 2 and k = 2p otherwise. Thus for fixed p and sufficiently
+large qz, any factorization i = rs into primes r ≤ s has r < 16k.
+For q ≥ 2(2p+1)² and z sufficiently large in terms of p, we get
+r ≤ 2p by applying the second inequality. See
+[ActualShiftCost](A211384Track22ActualShiftCost.lean) through
+[ActualShiftBox](A211384Track22ActualShiftBox.lean).
+
+For fixed p, prime z, q ≥ 2p and sufficiently large pqz we also have
+Qₚ(qz−1) ≤ Qₚ(qz), so i < qz. Indeed a(pz)a(q) < a(qz) gives
+Qₚ(z)M(qz) ≤ a(qz), precluding the endpoint drop. The endpoint
+conclusion holds explicitly for p = 2, q ≥ 5, z ≥ 313, and for
+p = 3, q ≥ 7, z ≥ 175. See
+[ActualShiftThreshold](A211384Track22ActualShiftThreshold.lean) through
+[ActualShiftPair](A211384Track22ActualShiftPair.lean).
+
+Finally, for q ≥ 31 and qz ≥ 420000, without requiring z prime,
+[ActualShiftMain](A211384Track22ActualShiftMain.lean) gives
+
+* p = 2 implies J(i) > a(⌊5i/12⌋) and r ∈ {2,3} if i = rs.
+* p = 3 implies J(i) > a(⌊3i/10⌋) and r ∈ {2,3,5} if i = rs.
+
+These are necessary conditions on a first quotient loss. They do
+not preclude crossings at indices with three or more prime factors.
+
+After ActualSixCost and the core modules, run
+
+```sh
+for suffix in SixMove ShiftCost ShiftInterval ShiftInterior ShiftLate ShiftPrime ShiftBox ShiftThreshold ShiftFour ShiftFixed ShiftPair ShiftMain
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
