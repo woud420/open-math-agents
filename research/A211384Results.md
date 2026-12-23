@@ -16364,6 +16364,55 @@ do
 done
 ```
 
+### Summing all even moduli with two distinct odd prime factors
+
+Suppose `Prior n`, `w < n`, `2^17 ≤ ⌊log₂ w⌋`, and `a(2w)/a(w)²`
+is a record among indices from 2 through w. Then
+[Total](A211384Track22RecoverTotal.lean) gives
+
+    8 ∑ M(2x) ≤ a(2w)
+
+over **all** x ≤ w with exactly two distinct odd prime divisors.
+This includes repeated prime factors and internal overlap of the two
+intervals. The record hypothesis holds at the least w ≥ 2 with
+`a(w)² < a(2w)`. The cutoff on w is large.
+
+Indeed for 1 < i ≤ w the record property gives
+`Q₂(i)² a(w) ≤ Q₂(w) a(2i)`. Let `L=2^k` be the first power of two
+above ⌊log₂ w⌋. Write r > s for the two odd primes and i = x/r.
+Then 5i ≤ w. A doubling record at or below w/32, transported to an odd
+multiple between 2i and w/2, gives `(2L)^16 a(2i) ≤ a(w)`.
+For `r ≥ 4416(2L)` use the interval estimate at 2i and w instead.
+Combining the two cases gives
+
+    (8 L³ r³)² a(2i) ≤ a(w),    8 L³ r³ M(2x) ≤ a(2w).
+
+The second bound uses the record at i and x/s, and
+`M(2x) ≤ Q₂(i) Q₂(x/s) a(x)`. See
+[Weight](A211384Track22RecoverWeight.lean) and
+[Twice](A211384Track22RecoverTwice.lean). For fixed r and s
+there are at most L³ choices of x, by its exponents at 2,s,r.
+Sum over fewer than r choices of s and use
+`∑ 1/r² ≤ 1` over r ≥ 2, proved by telescoping in natural numbers.
+
+At a least quadratic failure in this range,
+[Initial](A211384Track22RecoverInitial.lean) forces a jump
+at j in (w,2w] with `a(2w) < 2w (a(j)−a(j−1))` and at least
+**three distinct odd prime factors**. There are primes p < s < r < ps
+dividing j with p its least prime factor. This follows by removing the
+entire family above before applying the separated modulus bound.
+A jump with more than two odd prime divisors remains possible.
+
+After RecoverDeep, FiniteSquareDilationHeight and the core modules, run
+
+```sh
+for suffix in PeakRatio Radius Weight Catalog Twice Ledger Column Total Outside Exception Initial
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
