@@ -16413,6 +16413,52 @@ do
 done
 ```
 
+### Reducing jumps with three prime factors to a shorter interval
+
+Keep the conditions on a first quadratic failure w from
+[Initial](A211384Track22RecoverInitial.lean).
+[OddChoice](A211384Track22RecoverOddChoice.lean) gives two possibilities.
+The jump in (w,2w] has at least four distinct prime factors, or there
+is an index 105t in that interval supported on 3, 5 and 7 with
+
+    a(w)² < 2w M(105t).
+
+To see this, write a remaining odd index as psrt with p < s < r < ps.
+The other factors of t may repeat these primes. Cancelling two shared
+divisors gives
+
+    M(psrt) a(st) a(rt) ≤ a(pst) a(prt) a(srt).
+
+With m = ⌊p/2⌋, compare the first two terms on the right to a(w) a(mrt)
+and then a(mrt) a(srt) to a(w) a(rt). The first comparison can use
+multipliers 3 and 3 or 2 and 3 except at (3,5,7). As psrt ≤ (st)⁴,
+the remaining a(st) covers the full weight 2w.
+
+At 105t take i = ⌈15t/4⌉. Three more product comparisons and the
+quadratic bounds at 7t and 14t give
+[a necessary inequality](A211384Track22RecoverOddThreshold.lean)
+
+    a(5t)² < (2w)³ a(2i).
+
+The [doubling record at 1473](A211384Track22RecoverOddGrowth.lean)
+gives y¹⁹ ≤ 11786¹⁹ a(y) for every positive y < n under Prior n.
+In particular 8w⁴ ≤ a(5t). By summing increments,
+[OddShift](A211384Track22RecoverOddShift.lean) forces some j with
+
+    5t < j,    4j ≤ 30t+6,    a(5t)² < 8w⁴ (a(j)−a(j−1)).
+
+This last inequality is weaker than a quadratic failure at 5t.
+
+After RecoverInitial, FiniteGreedyOriginThirteenChain, GridLaneSmall and the core modules, run
+
+```sh
+for suffix in OddFit OddGrid OddCancel OddSize OddStep OddLast OddProduct OddThreshold OddGrowth OddChoice OddSlice OddShift
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
