@@ -17039,6 +17039,48 @@ do
 done
 ```
 
+### The exact number of extra multiples at a forced recovery
+
+At a first contact with x=2z one has n=2y. For every z<b with
+3b≤y and every 3z≤t<y the doubling quotients satisfy
+
+    Q₂(b) < Q₂(y) ≤ Q₂(z) < Q₂(t).
+
+Both endpoints can be rounded using the allowed multiples of K₂
+at their own indices. Write R for the least multiple of K₂(t)
+strictly above Q₂(z). In the absence of a smaller counterexample
+the rounded start at b must still allow reaching R under both
+growth bounds. There is also an exact final constraint.
+
+Step backwards from a(n). At each step subtract the required
+increment and round down to a multiple of the preceding modulus.
+Let B count all increments and all remainders removed on reaching
+2t. There is an integer k≥0 with
+
+    Q₂(y)(a(y)−a(t)) = (R−Q₂(y))a(t) + B + k M(2t),
+    R ≤ Q₂(t) ≤ R + k K₂(t).
+
+In fact the forward scan from (R+j K₂(t))a(t) at 2t ends at or below
+a(n) exactly when j≤k. The argument works because a forward rounded
+step and a backward rounded step impose equivalent inequalities at
+positive starting multiples and divisible endpoints. This equivalence
+iterates over arbitrary intervals. When the endpoint is unrestricted
+it suffices to round it down first. See [RangeTransfer](A211384Track22RecoverRangeTransfer.lean)
+and [RangeCapacity](A211384Track22RecoverRangeCapacity.lean).
+
+These are two descriptions of the same constraint. They do not
+show that at least one interval violates it.
+
+After RecoverSmoothPower and the core modules, run
+
+```sh
+for suffix in RangeTie RangeReturn RangePrice RangeSharp RangeBack RangeResidue RangeMeet RangeBridge RangeExact RangeSlack RangeIdentity RangeDual RangeTransfer RangeCapacity
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
