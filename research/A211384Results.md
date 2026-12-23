@@ -16093,6 +16093,65 @@ do
 done
 ```
 
+### Testing earlier increments with one fixed divisor
+
+For arbitrary p,b > 0 and b ≤ x ≤ y suppose
+
+    Qₚ(y)(a(y)−a(b)) < a(b).
+
+Write A(x) and R(x) for the quotient and remainder of a(px) on division
+by a(b). Then A(x) = Qₚ(x), R(x) = A(x)(a(x)−a(b)) and
+E(x) = ⌊R(x)/A(x)⌋ = a(x)−a(b). In particular, a composite
+x ∈ [26,n) with b < x and E(x) ≤ E(x−1)+1 gives a smaller
+counterexample. If there is none, let e(x) = 2 on composites in
+[26,n) and 1 elsewhere. The nondecreasing quotients give
+
+    R(y) ≥ ∑ [A(x)e(x) + (A(x)−A(x−1))E(x−1)]   over b < x ≤ y.
+
+See [NeighborRange](A211384Track22ActualNeighborRange.lean) through
+[NeighborRepeat](A211384Track22ActualNeighborRepeat.lean).
+The bound is necessary. Its failure has not been deduced from a
+general decrease.
+
+Return to FirstTilt n z (2z) (3z) with prime z ≥ 150, U = Q₂(z),
+Y = a(z−1), Q₂(3z−1) > U and Q₃(z−1)+3 = Q₃(z). Put t = 3z−2,
+G = a(n−3)−a(n−4), D = a(n−2)−a(n−4) and W = a(t−1).
+The previous descent interval **no longer requires a prime midpoint**.
+If 2z−1 is prime and UY < G ≤ a(t)+2U then Q₂(z−1) = U−1,
+Q₂(t) = U, G = a(2z) and the step at t is one.
+See [SixHalfLower](A211384Track22ActualSixHalfLower.lean).
+
+Even if 2z−1 is composite, we have
+
+    Q₂(t) = U+1−⌊D/W⌋,
+    a(t) = W+1   iff   (U+1)(2U−Y) < D mod W + 2(U+1−⌊D/W⌋).
+
+This follows by taking b = t−1, y = t+1 in the short interval.
+The right hand side uses no term at t. See
+[NeighborTest](A211384Track22ActualNeighborTest.lean).
+
+Alternatively let B = Q₂(t), C = Q₃(2z−1) and g = gcd(C,B).
+Then 2U−3 ≤ C ≤ 2U+4. For g ≤ 2 the condition C | G+B(W+1)
+is equivalent to a unit step at t. In general it suffices that
+g(2U−Y−1) ≤ 2U−3. For prime (3z−1)/2 and z ≥ 225, g ≤ 10
+suffices, as holds whenever U ≤ B+3 and C ≠ 2B. See
+[NeighborOrder](A211384Track22ActualNeighborOrder.lean) through
+[NeighborTurn](A211384Track22ActualNeighborTurn.lean).
+[NeighborTotal](A211384Track22ActualNeighborTotal.lean) gives a
+two-residue test without a restriction on g, using the coprime
+quotients U+1 and U−1. These tests do not show that t must be
+composite or that either divisibility condition always holds.
+
+After ActualSixHalfFirst and the core modules, run
+
+```sh
+for suffix in SixHalfTerm SixHalfChain SixHalfClose SixHalfLower NeighborBalance NeighborDescent NeighborRise NeighborOrder NeighborDrop NeighborTurn NeighborTurnCost NeighborTotal NeighborSmall NeighborEqual NeighborTest NeighborRange NeighborCase NeighborRepeat
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
