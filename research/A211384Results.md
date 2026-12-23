@@ -16198,6 +16198,31 @@ do
 done
 ```
 
+### Using the actual overshoot at the crossing
+
+The upper sum in the preceding test has a limitation. It includes
+M(pi) for i = x+w, hence is at least a(i) when p,i > 1. Whenever
+a(i) > (b+1)E, the test based on the sum cannot succeed.
+[NeighborFinish](A211384Track22ActualNeighborFinish.lean) uses
+the actual overshoot instead. At the crossing above,
+
+    bL < a(x),    a(pi)−(b+1)a(x) < (b+1)E
+
+together force an earlier counterexample. The same conclusion
+holds at a largest-base Peak with the divisor conditions above and
+b = U−1. It remains to force these inequalities simultaneously
+or find a different obstruction to recovery.
+
+After ActualNeighborScale and the core modules, run
+
+```sh
+for suffix in NeighborFinish
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
