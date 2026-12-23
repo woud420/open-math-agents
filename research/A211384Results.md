@@ -16601,6 +16601,66 @@ do
 done
 ```
 
+### Arbitrarily large quotient gains with an exact unit test at any fixed index
+
+For every i>1 and all natural c,d, [PulseRead](A211384Track22RecoverPulseRead.lean)
+gives some integer scale p>d satisfying **both**
+
+    c Q_p(i−1) < Q_p(i),     ⌊a(pi−1)/Q_p(i)⌋ = a(i)−1.
+
+This does not require primality or prior quotient comparisons.
+[PulseTest](A211384Track22RecoverPulseTest.lean) shows that a(i)=a(i−1)+1
+if and only if *every* p>d with the indicated gain satisfies
+
+    a(pi−1) < Q_p(i) (a(i−1)+1).
+
+In particular this test for an earlier counterexample is never vacuous,
+even if c and d are large. A single scale satisfying the strict inequality
+does not imply a unit step without a bound on the last jump.
+
+Here is the stronger growth statement behind the test. For any fixed
+i>1, b>0, C≥0 there are arbitrarily large p with
+
+    C a(p(i−1)) < a(pi),     b (a(pi)−a(pi−1)) < a(pi).
+
+* If the second inequality fails at every sufficiently late multiple,
+  the greedy multiplier on that progression is eventually at most b and
+  the sequence at these multiples at least doubles every b steps.
+* In contrast, a global bound B on those multipliers implies
+  a(i^(2t)) ≤ 2^(D i^t) for some constant D. At positive x, every
+  multiplier on the progression divides B!. A divisibility induction
+  pays one factor of B! per level, at most ⌊log₂ x⌋+1. For x=i^k,
+  each remaining divisor j not divisible by i divides gcd(i,j)^k,
+  with gcd(i,j)≤i/2. Thus
+
+      a(i^k) ≤ 2^(B! i k) a(⌊i/2⌋^k)^i.
+
+  At large k=2t we have ⌊i/2⌋^k≤i^(k−4), giving the claimed bound
+  by induction. This contradicts doubling every b steps.
+* The first inequality holds on arbitrarily late blocks of any
+  prescribed length. Otherwise overlapping windows cover [x,2x] in
+  2i+2 steps with growth at most C per window, contradicting the
+  unboundedness of Q₂. If the two inequalities never hold together
+  on a tail, take a late block of bC consecutive scales satisfying
+  the first. Summing the large last jumps across that block gives
+  growth strictly greater than C. The next window contains the
+  entire block, forcing the first inequality to continue forever.
+  This contradicts the preceding two points.
+
+The proof is in [PulseFind](A211384Track22RecoverPulseFind.lean).
+The scales can exceed the original first loss. This still leaves the
+problem of forcing a violation on the required finite recovery interval.
+
+After RecoverGatePeak and the core modules, run
+
+```sh
+for suffix in Pulse PulseFace PulseDepth PulseUpper PulseCost PulseTail PulseChain PulseMesh PulseFind PulseRead PulseTest
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
