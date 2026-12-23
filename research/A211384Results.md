@@ -16951,6 +16951,58 @@ do
 done
 ```
 
+### Comparing shifts at a maximizing contact
+
+At BestTie n z x y, let 2z≤i<x, y≤t, it<(n+1)z.
+For z<b, 3b≤y and tz≤xb, we get
+
+    (a(t)−a(y))a(z) < (a(x)−a(i))a(b).
+
+Indeed a(i)a(t)≤a(x)a(y) by maximality and
+a(t)a(z)<a(x)a(b) by comparison at the larger base b.
+See [ScaleWindow](A211384Track22RecoverScaleWindow.lean) for
+descent when the lower bound from the step fees reaches this price.
+
+Here is a different test, allowing composite endpoints and
+an arbitrary integer scale p. In the same conditions on i,t take
+t=p(s+1) and ps≤y. Suppose b<z<pb, 3b≤s, 4a(b)≤a(s)
+and (ps)²<(n+1)pb. Then
+
+    Qₚ(b)(a(x)−a(i)) + a(y)−a(ps) ≤ Qₚ(s)
+
+forces Qₚ(s+1)<Qₚ(s). Otherwise the step to p(s+1) and maximality
+give Qₚ(b)a(i)≤a(y). The margin
+(a(s)+2)(a(s)+1)a(b)≤a(s)²a(z) now contradicts comparison at pb.
+See [ScaleInterval](A211384Track22RecoverScaleInterval.lean).
+
+For prime x≤y, y≥3(z+1) and (y+1)z≤x(z+1), use i=x−1, t=y+1,
+b=z+1. Thus if y+1≥26 is composite, there is either an earlier
+exception or a(z+1)=M(z+1)>2a(z). For twins x,y=x+2 the
+reset is compulsory using the residue modulo three alone.
+
+Before a first contact, every i≥300 with a(i)>2a(i−1) has at least
+three distinct prime divisors. At i=pqb with p,q distinct primes,
+q≥3 and b>1, two-prime support would make M(i)=L(p,q,b),
+contradicting strict comparison. Prime powers and products of
+two primes are treated separately. See [ScaleMany](A211384Track22RecoverScaleMany.lean).
+
+For twins with z≥299 this applies at z+1, and at x+1 unless
+a(x+1)=2a(x−1). Equality gives x≡3 mod 4 and a(x+3)=a(x+1)+3.
+If x+1=6b with b>2 supported on two and three, equality is necessary
+with multiplier two, gcd(Q₂(b),Q₃(b))=1 and a(x−1)=L(2,3,b).
+[ScaleMultiplier](A211384Track22RecoverScaleMultiplier.lean)
+does not exclude all such cases.
+
+After RecoverOptimalBound and the core modules, run
+
+```sh
+for suffix in ScaleGap ScaleStep ScaleForce ScaleInterval ScaleCeiling ScaleWindow ScaleDouble ScaleTwin ScaleFactors ScaleNormal ScaleCover ScaleThird ScaleMany ScaleCenter ScaleMultiplier
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
