@@ -16863,6 +16863,44 @@ do
 done
 ```
 
+### The tripling decrease controls the earlier jump multiplier
+
+Keep the prime-base hypotheses in FirstExclude, including z≥4419.
+Write U=Q₂(z), B=Q₂(z−1), D=U−B, C=Q₂(3(z−1)),
+F=Q₃(z−1)=2U−3, T=Q₃(2z−2) and S=Q₃(2z−1).
+[ThirdBand](A211384Track22RecoverThirdBand.lean) gives
+2U−2≤S≤2U+4, since (U−3)a(z)≤a(2z−1)
+and S a(2z−1)<(2U−2)U a(z).
+
+We have CF=TB and C>B. In particular
+
+    0 < (T−F)−2(C−B),    ((T−F)−2(C−B))F = (T−F)(2D−3).
+
+Combining this with U+3≤2D² and D≥512 gives
+U≤(T−F+4)(D−3). The jump at 2z−1 is at least (D−3)a(z).
+Thus the greedy multiplier at 2z−1 is at most **max(T−S,0)+11**,
+irrespective of the prime factors of 2z−1.
+
+When T≤S, the reduced ratio B/F is one of
+1/3, 1/5, 2/5, 1/7, 2/7, 3/7. In particular 7B<6U, so
+
+    8a(2z−2)<7a(2z−1),    8a(6z−6)<7a(6z−3).
+
+This forces a multiplier at most seven at 2z−1 and another at most
+22 at one of 6z−5, 6z−4, 6z−3. See
+[ThirdEnd](A211384Track22RecoverThirdEnd.lean). Neither these small
+multipliers nor a large tripling decrease yet imply a unit step.
+
+After RecoverFirstExclude and the core modules, run
+
+```sh
+for suffix in ThirdBand ThirdDigit ThirdChoice ThirdScale ThirdTransfer ThirdBlock ThirdRemainder ThirdLimit ThirdEnd
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
