@@ -16223,6 +16223,45 @@ do
 done
 ```
 
+### Exact quotient and short intervals in the actual overshoot test
+
+Write `J = a(x+w)-a(x)`, `L = accumulated modulus x w`, and
+`E = accumulated (fee n) x w`. Define `Miss n p x w b` to mean that
+`2 ≤ x`, the scaled path has reached `(b+1)a(x)`, and both
+`bL < a(x)` and `a(p(x+w))-(b+1)a(x) < (b+1)E` hold.
+The previous descent test gives `Earlier n` from these conditions.
+
+With `2 ≤ x` and `bL < a(x)`, `miss_iff` gives the exact equivalence
+to `Q p (x+w) = b+1` and `J < E`. Indeed the greedy upper bound
+gives `J ≤ L`, so the quotient is at least `b+1`. An additional quotient
+unit would contribute at least `a(x)+(b+2)w > 2(b+1)w` to the overshoot.
+Any miss has `1 ≤ w ≤ 30` by two multiples of a common index within a
+long interval, together with growth between them.
+
+Suppose also that `Prior n`, `p*x < n` and `Q p x ≤ b`.
+
+* For `4 ≤ p` and `6 ≤ x`, a miss requires `w=1`, an even start,
+  and a composite unit step at `x+1` with every prime divisor at least
+  `p`. In particular `p*p ≤ x+1`.
+* For `3 ≤ p` and `4 ≤ x`, an odd start requires a composite step
+  at `x` larger than `b` times the step at `x/2+1`.
+* For `2 ≤ p` and prime `x=2r+1 ≥ 5`, a miss requires `p=2`,
+  at least two steps and `Q 2 (2*r) ≤ Q 2 x ≤ b < Q 2 r`.
+  The repeated-doubling pair falls outside the prior comparisons.
+
+These are restrictions on the recovery method. The existence of a miss
+at a first quotient loss remains open.
+
+After ActualNeighborFinish and the core modules, run
+
+```sh
+for suffix in Span Long Limit Half Scale Factor Single Third Prime Exact
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
