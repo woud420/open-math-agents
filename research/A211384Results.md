@@ -16314,6 +16314,56 @@ do
 done
 ```
 
+### Exact position of the witness and a second descent at the third index
+
+Suppose `Miss n p x w b` with `x=2r+1 ≥ 13` and both x and
+r+1 prime. Then `x−1` is 0, 12 or 36 modulo 60. The terms at
+multiples of 2,3,4,6,12,15,20, together with the bound `w ≤ 30`,
+give `2 ≤ w ≤ 4` by [Twelve](A211384Track22RecoverTwelve.lean).
+Writing `A=a(x−1)`, we get
+
+    a(x)=A+1,    a(x+1)=A+3,    a(x+2)=A+4.
+
+Thus x+2 is a composite unit step, divisible by three. For
+`x ≥ 26`, [Locate](A211384Track22RecoverLocate.lean) gives
+`Earlier (x+3)`. These conclusions use neither Prior nor a bound
+on the starting quotient.
+
+At width two, if `26 ≤ x`, `x+2 < n`, x is prime, `3 ∣ x+2`
+and `bL < a(x)`, a miss is equivalent to all three conditions
+
+    Qₚ(x+2)=b+1,    M(x+1) ∣ A+3,    M(x+2) ∣ A+4.
+
+For `x−1=2r=3k`, with r+1 and k+1 prime and `x ≥ 73`,
+`Q₂(r) ≥ 3`, `Q₃(k) ≥ 4`, the two residues are equivalent to
+`a(r+1) ∣ Q₂(r)−3` and `a(k+1) ∣ Q₃(k)−4`. See
+[Test](A211384Track22RecoverTest.lean) and [Before](A211384Track22RecoverBefore.lean).
+
+Return to a binary miss with x and r+1 prime, `x ≥ 79`,
+`x+2 < n`, `Prior n`, and write `a(r)=cu`, `a(k)=cv`,
+`d=a(k+1)−a(k)`. There is a positive t such that
+
+    Q₂(r)=t a(r+1)+3,    Q₂(r+1)=t a(r)+3,    Q₃(k+1)<Q₃(k).
+    a(k+1) ∣ (du−2v)² + (t−1)du(du−v).
+
+Indeed `a(k+1)` divides `A+4=t cu(cu+1)+3cu+4`. Multiply by
+v² and substitute `cv ≡ −d` to get the nonnegative expression.
+If `t(du)² < a(k+1)`, the expression must vanish. Then d=t=1,
+`a(r)=2a(k)` and `a(x+2)=4a(k+1)²`. Hence `Earlier x` or k+1
+is prime with `Q₃(k+1)=4a(k+1)` and `Q₃(k)=4a(k)+8`.
+See [Deep](A211384Track22RecoverDeep.lean). Neither a miss at
+a first loss nor the strict size hypothesis is known in general.
+
+After RecoverTrace, InterpShiftTwentyNine and the core modules, run
+
+```sh
+for suffix in Residue Clock Twelve Locate Minimal Dual Test Before Square Positive Common Deep
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
