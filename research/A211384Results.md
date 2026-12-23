@@ -15929,6 +15929,70 @@ do
 done
 ```
 
+### Large composite drops at distinct divisors
+
+At a Peak p q z with largest base among all peaks at the same product,
+let U = Qₚ(z). If d divides z, d < q, and p or d is odd, then
+
+    Qₚ(qz/d) < U.
+
+For d > 1 delete one prime of d, using largest-base strictness in
+[WideChoice](A211384Track22WideChoice.lean), then project to the
+remaining divisor. When (p+2)d ≤ q there is a composite j with
+
+    z < j ≤ qz/d < j + t z,    Qₚ(j) < U ≤ Qₚ(j−1),
+    a(z) < a(j)−a(j−1) ≤ M(j),
+
+where t = 2 for p = 2 and t = 1 otherwise. The quotient stays below U
+from j through qz/d inclusive. The j are distinct for every pair of
+eligible divisors with product ≤ q. Thus **the number of such drops
+is at least the number of eligible d with d² ≤ q**. This also works
+for even z and p = 2, counting odd d. See
+[ActualShiftDrop](A211384Track22ActualShiftDrop.lean) and
+[ActualShiftOne](A211384Track22ActualShiftOne.lean).
+
+When q > z and p or z is odd, distinctness holds for all eligible d.
+The endpoints qx at x = z/d differ by at least tq, since x is odd
+in the binary case. For q ≥ (p+2)z this gives at least as many drops
+as divisors of z. See [ActualShiftLevel](A211384Track22ActualShiftLevel.lean)
+and [ActualShiftOdd](A211384Track22ActualShiftOdd.lean).
+
+Without largest-base maximality, let Qₚ(qz) < c ≤ U. At prime z
+the following earlier composite crossings of c have jump > a(z).
+
+* For p = 3, q ≥ 11 and z ≥ 175, one occurs at j with
+  2j < qz ≤ 2(j+z).
+* For p = 2, q ≥ 13, z ≥ 313 and 3 dividing qz−1, one occurs
+  at j with 3j < qz ≤ 3(j+2z).
+
+See [ActualShiftRepeat](A211384Track22ActualShiftRepeat.lean).
+For p = 2, q ≥ 13 and prime z ≥ 313, suppose no such crossing of c
+occurs through ⌊(qz−1)/2⌋. Then qz = 2s+1, 3 divides 2s−1,
+Q₂(2s) ≤ Q₂(qz) < c ≤ min(Q₂(2s−1),Q₂(s),Q₂(s−1)), and
+
+    c−Q₂(2s) < K₂(s),    (c−Q₂(2s)) Q₂(s) < c K₂(s).
+
+Here K₂(s) = M(2s)/a(s). Every odd divisor v > 1 of 2s leaves
+2s/v < 4z. For q > 8z this forces s = r 2ᵏ for one odd prime r,
+2ᵏ < 2z, and K₂(s) divides the numerator of Q₂(2ᵏ)/Qᵣ(2ᵏ) in
+lowest terms. In this range the jump at 2s exceeds a(z) and another
+jump exceeds a(z) either at s or at a strict doubling quotient drop
+in (s,2s). See [ActualShiftRoutes](A211384Track22ActualShiftRoutes.lean)
+through [ActualShiftChain](A211384Track22ActualShiftChain.lean).
+
+The large drops cannot be the smaller unit step needed for descent.
+A proof that they force a unit step at another index is still missing.
+
+After ActualShiftMain and the core modules, run
+
+```sh
+for suffix in ShiftReplay ShiftClose ShiftFall ShiftSmall ShiftRepeat ShiftRoutes ShiftRoots ShiftJump ShiftFloor ShiftChain ShiftPrimeCost ShiftLevel ShiftOdd ShiftDrop ShiftOne
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
