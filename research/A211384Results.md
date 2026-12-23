@@ -16551,6 +16551,56 @@ do
 done
 ```
 
+### Exact quotient thresholds and a combined bound along a recovery
+
+Put Kᵢ=M(pi)/a(i), Bᵢ=Kᵢ⌊b/Kᵢ⌋, F=a(pi−1)−a(p(i−1)).
+For p>1 and i≥3, the greedy recurrence gives
+
+    b < Q_p(i)  ↔  Bᵢ a(i) ≤ a(pi−1).
+
+At a crossing Q_p(i−1) ≤ b < Q_p(i) with i≥4 and no earlier
+counterexample below n, let e be the guaranteed fee at i. Then
+
+    (b mod Kᵢ₋₁) a(i−1) + Bᵢ e ≤ (b mod Kᵢ) a(i−1) + F.
+
+If F<a(i−1), F<2Bᵢ and the residue does not increase, the step at
+i is a unit and Q_p(i−1)=Bᵢ. This last conclusion needs no exclusion
+of earlier counterexamples. See [GateOrder](A211384Track22RecoverGateOrder.lean).
+
+Starting with an upper bound b at i−1, round the smaller of
+
+    Kᵢ (1 + ⌊(Bᵢ₋₁ a(i−1)+F)/(Kᵢ(a(i−1)+e))⌋)
+    b + riseCap(n,p,i) − fallSize(p,i)
+
+down to a multiple of Kᵢ at every step. The result bounds the
+actual quotient if there is no earlier counterexample. It is at most
+the estimate obtained from either method alone. [GatePeak](A211384Track22RecoverGatePeak.lean)
+applies this to the mandatory return to a multiple of z after deleting
+a divisor at a widest first loss. Showing that all available returns
+are too costly in some such interval is still open.
+
+There is also an exact test at the larger scales where the greedy
+multiplier at pi exceeds a(i). Here ⌊a(pi−1)/Q_p(i)⌋=a(i)−1.
+Taking b=Q_p(i)−1, we get
+
+    a(i)=a(i−1)+1  ↔  a(pi−1)<Bᵢ (a(i−1)+2).
+
+For each prime power i=r^s≥3 there are arbitrarily large scales
+p=r^t at which this test works. In fact Q₂(x) is unbounded on
+every tail by the finite dilation record estimate. Covering [x,2x]
+by two successive intervals between powers of r shows that the
+greedy multipliers on powers of r are also unbounded on every tail.
+
+After RecoverFrontParity, FiniteSquareDilationRecord, PrimeOrigin and the core modules, run
+
+```sh
+for suffix in Gate GatePair GateOrder GateReach GateEnd GateBoth GateCompare GateRecord GatePowers GateRead GateDetect GatePeak
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
