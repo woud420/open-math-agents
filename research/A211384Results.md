@@ -16817,6 +16817,52 @@ do
 done
 ```
 
+### Strict earlier growth from the first equality or crossing
+
+Choose the least i>12 with 1<z, 2z≤x, 3z≤y,
+xy<(i+1)z and a(i)a(z)≤a(x)a(y), then maximize z.
+[FirstSelect](A211384Track22RecoverFirstSelect.lean) supplies such
+a contact below any bound where Prior fails. The case at 12 is
+the initial equality with (z,x,y)=(2,4,6). The chosen contact has
+z>2, x<4z, y<9z. If x>2z then a(x)>a(2z)+a(z), and if y>3z
+then a(y)>a(3z)+a(z). This excludes both small increments of the
+preceding section at a first contact.
+
+For b>2, p≥2, q≥3 and pqb<i, strict comparison and divisibility give
+
+    Qₚ(b)Q_q(b)a(b) + lcm(a(pb),a(qb)) ≤ a(pqb).
+
+Starting there, scan the greedy recurrence up to i, charging
+at least two for each composite index from 26 through i−1.
+If some such scan exceeds a(x)a(y)/a(z), there was an earlier
+exception. [FirstSweepAny](A211384Track22RecoverFirstSweepAny.lean)
+gives a sufficient condition for descent. Existence of an
+overshooting scan remains open.
+
+At i=6z put U=Q₂(z), B=Q₂(z−1), D=U−B and R=Q₂(3(z−1)).
+Suppose z≥150 is prime, Q₂(3z)<U<Q₂(3z−1) and
+Q₃(z)−Q₃(z−1)=3. Then D≥3 and B<R≤U+1. The earlier
+quotient identity gives B ∣ (R−B)(2D−3), so U+3≤2D².
+For 2(k+3)²<U+3, the jump at 2z−1 must exceed k a(z)
+since the next step can add at most 3a(z).
+
+For z≥4419, U≥2¹⁹ gives k=509. A prime power has modulus
+at most a(z) there, and any product of two primes has modulus
+at most 56a(z) by the earlier comparisons. Both cases are
+excluded in [FirstExclude](A211384Track22RecoverFirstExclude.lean).
+The restriction to the given quotients and the possibility of
+more prime factors remain.
+
+After RecoverRimFloor, RecoverOddGrowth and ActualSixCost and the core modules, run
+
+```sh
+for suffix in FirstTie FirstSelect FirstPrior FirstBox FirstExtra FirstTiny FirstMargin FirstPrefix FirstSweep FirstSweepAny FirstCorner FirstStrict FirstDivisor FirstRoot FirstLeap FirstFew FirstExclude
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
