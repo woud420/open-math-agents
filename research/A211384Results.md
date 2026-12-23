@@ -16459,6 +16459,50 @@ do
 done
 ```
 
+### A necessary jump on four or more distinct primes
+
+Assume Prior n and let w < n be the first index above 1 with
+a(2w) > a(w)². For ⌊log₂ w⌋ ≥ 2¹⁷,
+[InnerFour](A211384Track22RecoverInnerFour.lean) forces indices
+y and j satisfying
+
+    w/21 ≤ y ≤ w,    y < j ≤ 2y,
+    a(y)² < 8w⁴ (a(j)−a(j−1)),
+
+where j has **at least four distinct prime factors**. Either
+y=w and the jump exceeds a(2w)/(2w), or 4j ≤ 6y+6.
+[InnerFirst](A211384Track22RecoverInnerFirst.lean) applies this to
+the least failure below any given failure.
+
+For the shorter interval from OddShift take y=5t. Write j=px with p
+its least prime factor and k the number of other distinct primes.
+When the intervals for these primes have disjoint interiors, the
+packing bound on k gives
+
+    (3p)^(16k) ≤ (3⁵)¹⁶ p^(8(1+k(k+1)/2)) ≤ (3⁵)¹⁶ (2y)⁸.
+
+This leaves room for the weight 8w⁴. With at most two other primes
+and an overlap, write j=psrd with p < s < r < ps. For odd p the
+previous comparison works even at (3,5,7), since then 63d ≤ y.
+For p=2 and s ≥ 5 use 6rd ≤ y to compare a(2sd) a(2rd) to a(y) a(rd).
+In each case M(j) a(sd) ≤ a(y)² and 8w⁴ ≤ a(sd).
+
+At j=30d, 18d ≤ y. Use a(6d)² ≤ a(y) a(2d) and
+a(10d) ≤ a(5d)² to obtain M(30d)² a(3d) ≤ a(y)⁴. Now
+w ≤ 210(3d) and the nineteenth power lower bound gives
+(8w⁴)² ≤ a(3d). This eliminates the remaining triple in the
+shorter interval. It does not exclude a jump on four primes.
+
+After RecoverOddShift and the core modules, run
+
+```sh
+for suffix in InnerSize InnerApart InnerOdd InnerThirty InnerWeight InnerClose InnerBound InnerFour InnerFirst
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
