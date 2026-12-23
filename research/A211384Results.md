@@ -16767,6 +16767,56 @@ do
 done
 ```
 
+### Exact quotients just beyond two and three times the base
+
+At FirstTilt n z x y put A=a(z), U=Q₂(z), V=Q₃(z),
+B=a(x)−a(2z), C=a(y)−a(3z). If x>2z and B≤A then Q₂(y)=U.
+If y>3z and C≤A then Q₃(x)=V. When both apply, a(6z)=UV A
+and Q₂(t)=U for every t between 3z and y.
+
+Whenever (UC+VB) A+BC ≤ a(2z) A we have
+
+    Q₂(t)=U for 3z ≤ t and 2t < n,
+    Q₃(t)=V for 2z ≤ t and 3t < n.
+
+Indeed a(n)<UV A+a(2z), and any larger quotient would give
+at least this value before n. See [RimFull](A211384Track22RecoverRimFull.lean).
+
+Suppose x=2z+1, y=3z+1 and B=C=1, as when both are prime.
+Then n=6z+5. Write J=a(3z+2)−a(3z+1). The terms at 6z+2,
+6z+3 and 6z+4 exceed UV A by exactly U, V and U(J+1).
+The total increase through n is at most U+V, so
+
+    UJ < V < U(J+1),    a(n)−a(n−1) ≤ V mod U.
+
+For z≥6 both quotients strictly increase at z. If D=a(z)−a(z−1),
+[RimLast](A211384Track22RecoverRimLast.lean) also gives
+
+    U D ≤ a(2z)−a(2z−1),     V D ≤ a(3z)−a(3z−1)+J.
+
+Compare the factors 2z−1,3z and 2z,3z−1 at base z−1 with
+upper indices 6z+3 and 6z+4. Consequently the greedy multipliers
+satisfy m(2z)D≤A and m(3z)(D−1)<A.
+
+For 2t=3z we have 3∣U, 4∣V, 3∣J+1 and J<Q₂(t).
+If Q₂(t+1)≥Q₂(t), comparing terms at 2t and 2t+2 forces
+a(t+1)=a(t)+1 and Q₂(t)=Q₂(t+1)=J+1.
+For z≥18 and t+1 composite this gives an earlier counterexample
+at t+1, in particular when z is 2 modulo 4.
+[RimDrop](A211384Track22RecoverRimDrop.lean) still permits
+a strict decrease. The two unit increments and the location of
+the failed comparison are also hypotheses here.
+
+After RecoverGridSeven and the core modules, run
+
+```sh
+for suffix in RimFlat RimBase RimLock RimLimit RimFull RimUnit RimEdges RimDigit RimBefore RimRise RimLast RimMult RimMod RimHalf RimDrop RimFloor
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
