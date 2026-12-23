@@ -16152,6 +16152,52 @@ do
 done
 ```
 
+### A fixed upper crossing for each recovered level
+
+At a Peak p q z write N = pqz, U = Qₚ(z). For 2 ≤ x, x+2z ≤ qz and
+Qₚ(x) ≤ b < U there is a **unique** w with 0 < w < 2z such that
+
+    a(p(x+w−1)) < (b+1)a(x) ≤ a(p(x+w)).
+
+The existence follows from recovery before the next odd multiple of z.
+If Qₚ(x+2z)(a(x+2z)−a(x)) < a(x), this w also locates the quotient
+crossing. A violation of the short interval remainder bound at that
+single w gives an earlier counterexample, by
+[NeighborFull](A211384Track22ActualNeighborFull.lean).
+
+Without any short interval or prime-gap hypothesis let M(i) be
+the greedy modulus, e(i) = 2 at composite i in [26,N) and 1 elsewhere.
+Write L and E for the sums of M and e over x < i ≤ x+w, respectively.
+If there is no earlier counterexample, either
+
+    a(x) ≤ bL
+
+or both of the following hold, with t = p(x+w−1),
+
+    (b+1)(a(x)+E) ≤ a(t+p),      (b+1)E < ∑ M(i)   over t < i ≤ t+p.
+
+Indeed a(x)+E ≤ a(x+w) ≤ a(x)+L. If a(x) > bL then
+b a(x+w) < (b+1)a(x) ≤ a(t+p). Divisibility at t+p forces the
+next multiple of a(x+w). The strict bound on the last p moduli
+then follows from a(t) < (b+1)a(x).
+
+For a largest-base Peak apply this at x = qz/d and b = U−1 for
+**every** divisor d of z with 1 < d, 2d ≤ q and p or d odd.
+[NeighborScale](A211384Track22ActualNeighborScale.lean) proves
+descent from a(x) > bL and ∑ M(i) ≤ (b+1)E at even one of these
+crossings. It remains open whether a crossing must break one of
+the necessary bounds. The divisor hypotheses need not cover all choices of p,q,z.
+
+After ActualNeighborRepeat and the core modules, run
+
+```sh
+for suffix in NeighborBoth NeighborFull NeighborWidth NeighborBudget NeighborLevel NeighborPrefix NeighborScale
+do
+  f=A211384Track22Actual$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
