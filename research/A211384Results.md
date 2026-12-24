@@ -17193,6 +17193,48 @@ do
 done
 ```
 
+### Only semiprimes with an earlier quotient rise need to be counted
+
+Keep the same first contact with x=2z, y=3q, q prime and 4z≤3q.
+In (z,q] let L count the drops at products i=rs of two distinct
+primes r<s for which Qᵣ(s−1)<Qᵣ(s). For fixed c,k and sufficiently
+large z, at least one of the following holds.
+
+* Some such product has Q₂(⌊i/2⌋)<32L.
+* More than k drops occur at ShiftTriple indices.
+* At a ShiftTriple drop, c Q₂(i)<Q₂(i−1) and c a(i−1)<a(i)=M(i),
+  with at least three distinct prime factors of i.
+
+The first possibility forces L to exceed any fixed bound for large
+enough z. In particular, the earlier rises are necessary even if
+there are arbitrarily many semiprime drops of the other kind.
+See [HalfResult](A211384Track22RecoverHalfResult.lean).
+
+For a prime s and **any** integer 1<r<s, put i=rs. Then
+
+    Qₚ(i−1) Qᵣ(s−1) (a(s)−1) < Qₚ(i) Qᵣ(s) a(s)
+
+for p>0. If Qᵣ(s)≤Qᵣ(s−1), monotonicity and a(s)=a(s−1)+1
+give a(s)(a(i)−a(i−1))≤a(i). Normalize the running quotient
+by capping it at the initial value. For i>8838², the charge from
+this step is at most 1/a(s)≤1/(8s³) of that initial value.
+At most s products use the same s, so the total costs at most
+one eighth. The powers cost one quarter as before. Failure of
+the first alternative limits the remaining semiprimes to one
+eighth. Thus a factor of two still suffices on each piece without
+a ShiftTriple drop. See [HalfTotal](A211384Track22RecoverHalfTotal.lean)
+and [HalfPiece](A211384Track22RecoverHalfPiece.lean).
+
+After RecoverDownAlternatives and the core modules, run
+
+```sh
+for suffix in HalfLift HalfCap HalfRow HalfTotal HalfSplit HalfSum HalfPiece HalfRange HalfResult
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
