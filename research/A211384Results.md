@@ -17130,6 +17130,69 @@ do
 done
 ```
 
+### Removing every prime power from the count of earlier decreases
+
+For a first contact x=2z, y=3q with q prime, 4z≤3q and z≥8838,
+consider all indices i in (z,q] with Q₂(i)<Q₂(i−1). Even after
+discarding **every prime power**, at least eight such indices
+remain, or some remaining index satisfies
+
+    2Q₂(i)<Q₂(i−1),    2a(i−1)<a(i)=M(i),    ω(i)≥3.
+
+Also, either at least 37866 falls occur outside ShiftTriple,
+at least eight occur inside ShiftTriple, or one such large jump
+occurs inside ShiftTriple. This condition on i means i=rst for
+distinct primes r<s and an integer t>1. The third factor may
+be another copy of r or s.
+
+For the first assertion, rescale the quotient by a factor of two
+for every drop outside the discarded set. Cap the running result
+at Q₂(z). Unless there is a large jump, the capped result can
+decrease only at discarded indices. At i=pᵏ with p prime and k≥1,
+8p² M(i)≤a(i), using the doubling bound for small p and an
+earlier product for larger p. Thus the decrease in the capped
+result is at most Q₂(z)/(8p²). Each prime gives at most two
+indices because q<3z. Summing the inverse squares by telescoping
+leaves at least 3Q₂(z)/4 at the end. Seven factors of two cannot
+cover a loss by a factor exceeding 180. For the second assertion,
+every drop outside ShiftTriple costs at most Q₂(z)/131072 by
+the comparison at the half index. See [DownStrong](A211384Track22RecoverDownStrong.lean)
+and [DownMany](A211384Track22RecoverDownMany.lean).
+
+The factor 180 can be made arbitrarily large by taking z sufficiently
+large. Apply the two comparisons at 2q−1 with d≥z/3. The doubling
+record below d/3 can exceed any prescribed bound. Thus for any
+fixed c, the quotient must recover from Q₂(q) to more than
+c Q₂(q) at **every** t in [3z,3q], including the last endpoint.
+
+Let P count drops at products of two distinct primes in (z,q].
+For any fixed c,k and all sufficiently large z, at least one holds.
+
+* Q₂(⌊i/2⌋)<16P at some such semiprime drop i.
+* More than k drops occur at ShiftTriple indices.
+* At a ShiftTriple drop, c Q₂(i)<Q₂(i−1) and c a(i−1)<a(i)=M(i),
+  with at least three distinct prime factors of i.
+
+Indeed cut the interval at each ShiftTriple drop. On each remaining
+piece, all prime powers together cost at most one quarter of the
+initial quotient, as above. Failure of the first alternative bounds
+the total charge from the semiprimes by another quarter. Thus the
+total possible factor is at most 2(2c)ᵏ for c≥2. In particular P
+must exceed any fixed threshold if both other alternatives fail.
+See [DownUniform](A211384Track22RecoverDownUniform.lean) and
+[DownAlternatives](A211384Track22RecoverDownAlternatives.lean).
+Unbounded counts or jumps are still possible in this argument.
+
+After RecoverTriResidue, FiniteEndSmallStart, InterpShiftSemi and the core modules, run
+
+```sh
+for suffix in DownCount DownEight DownPower DownWeighted DownCap DownSum DownBase DownRow DownStrong DownTriple DownMany DownRecord DownUniform DownChoice DownPieces DownArbitrary DownSplit DownTwo DownRange DownAlternatives
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
