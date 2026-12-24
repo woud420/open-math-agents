@@ -17290,6 +17290,54 @@ do
 done
 ```
 
+### A composite jump that requires simultaneous rises and a large recovery
+
+At the strict loss of the preceding section take q≥2z,
+b=⌈2z/3⌉ and 2b≤t≤3z/2. Let S be the sum of Δa(i) over
+z<i≤t with Q₂(i)<Q₂(i−1). Then
+
+    a(2z)a(t) ≤ a(2t)(a(z)+S),    a(t) < 2(a(z)+S).
+
+The first inequality holds at every scale in place of two.
+Track the reciprocal quotient over one step and charge the
+actual increment only where the quotient falls. The second
+uses a(2t)≤a(3z)<2a(2z). For z≥6630 the doubling record at b
+gives 262144a(z)<a(t). Thus a(t)<3S.
+
+Suppose z≥8838². Remove all prime powers and all products
+i=rs with 1<r<s, s prime, Qᵣ(s)≤Qᵣ(s−1). Prime powers cost
+at most a(t)/4 by summing over the prime bases. Products of the
+specified kind cost at most a(t)/8 since a(s)≥8s³ and there are
+at most s products for each s. The remaining sum still exceeds
+a(t)/9. Discarding terms with 18a(i)<a(t) costs at most a(t)/18
+by telescoping. In particular some remaining composite i satisfies
+
+    Q₂(i)<Q₂(i−1),    a(t)≤18a(i),    a(t)<18(t−z)Δa(i),
+    a(i)/M(i)<18(t−z),    Q₂(b)Q₂(i)<72Q₂(z).
+
+At every i=rs with 1<r, s an odd prime, the prime step gives
+Δa(i)≤max(0,Qᵣ(s)−Qᵣ(s−1))a(s)+Qᵣ(s). Thus
+
+    Qᵣ(s) < 36(t−z)(Qᵣ(s)−Qᵣ(s−1))
+
+whenever a(s)≥36(t−z). This holds simultaneously for all
+prime divisors s with 18z≤s³, and for each fixed k, for all
+s with i≤sᵏ once z is sufficiently large. For any fixed c the
+same i also satisfies c Q₂(i)<Q₂(z)<Q₂(v) for every 3z≤v<3q.
+Without a smaller exception, both growth bounds starting at i
+must allow this return. [JumpRequired](A211384Track22RecoverJumpRequired.lean)
+does not establish a violation.
+
+After RecoverSlowCount and FiniteRatioPower and the core modules, run
+
+```sh
+for suffix in JumpCover JumpTop JumpMass JumpForce JumpPowers JumpQuiet JumpRest JumpSelect JumpResult JumpInner JumpDivisor JumpDegree JumpRecord JumpRequired
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
