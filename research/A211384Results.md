@@ -17338,6 +17338,49 @@ do
 done
 ```
 
+### A required recovery from a product with a third factor through base 174756
+
+Suppose FirstTie n z (2z) (3q), q prime, 2z≤q, Q₂(3q)<Q₂(z).
+Set b=⌈2z/3⌉. If 6630≤z≤174756, there is i in (z,2b] with
+two distinct prime factors and a further factor greater than one,
+possibly sharing a prime with the other two. It satisfies
+
+    4a(b)<Δa(i),    a(2b)≤18a(i),    Q₂(i)<Q₂(i−1),
+    7281 Q₂(i)<Q₂(z)<Q₂(v)     for every 3z≤v<3q.
+
+The conclusion also holds without the upper cutoff whenever
+9(2b−z)+5≤Q₂(b). The proof uses a direct sum. If every drop
+with 18a(i)≥a(2b) costs at most 4a(b), then
+
+    18S ≤ 72(2b−z)a(b)+a(2b).
+
+But a(2b)<2(a(z)+S) and a(z)<2a(b), giving
+Q₂(b)<9(2b−z)+5. The known lower bound at 1473 contradicts
+this for the indicated range. All prime powers and products of
+two primes have modulus at most 4a(b) in this interval, forcing
+the third factor. [CostFinal](A211384Track22RecoverCostFinal.lean)
+also shows that without an earlier exception both growth bounds
+must allow **every** one of the indicated recoveries from this i.
+
+There is a second test at any b with 2z≤3b and 4b≤3z. Set
+k=24(2b−z). In the absence of an earlier exception, if no
+ShortJump with a third factor allows all those recoveries,
+then Q₂(b)<k and a(z)<2b k^(3⌊log₂ b⌋). Indeed every Q₂(d)
+for 4d≤b+2 is then bounded by k by strict earlier comparison.
+See [CostRange](A211384Track22RecoverCostRange.lean).
+The argument does not exclude a large jump at a product with
+a third factor. Nor does it force a violation of the growth bounds.
+
+After RecoverJumpRequired and FiniteSquareTripling and the core modules, run
+
+```sh
+for suffix in CostSemi CostPrefix CostShort CostReturn CostRange CostSum CostBig CostFinal
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
