@@ -17381,6 +17381,33 @@ do
 done
 ```
 
+### What is still needed for descent from a quotient decrease
+
+[CostDescent](A211384Track22RecoverCostDescent.lean) proves that
+a failure of Prior N forces Earlier N under two explicit hypotheses.
+
+1. Every first contact below N without an earlier exception falls
+   into the strict loss case of CostFinal, including its size or
+   record hypothesis.
+2. For each candidate jump from that theorem, at least one
+   v in [3z,3q) has combined growth bound at most Q₂(z).
+
+Both hypotheses are open. The first is deliberately strong.
+Treating the other first contacts separately would also suffice.
+Even this conditional theorem starts with a quotient decrease.
+To finish by descent one must separately treat a putative first
+exception for which Prior continues to hold.
+
+After RecoverCostFinal and the core modules, run
+
+```sh
+for suffix in CostDescent
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
