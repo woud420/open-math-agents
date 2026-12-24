@@ -17235,6 +17235,61 @@ do
 done
 ```
 
+### Two intervals of large recoveries and a prime count at a strict loss
+
+At FirstTie n z (2z) (3q) with q prime, 4z≤3q and z≥6, suppose
+R=Q₂(3q) is strictly smaller than U=Q₂(z). Put b=⌈2z/3⌉.
+Then a(q) is odd, 4 divides Q₃(q), and
+
+    2a(q)<a(3q)−a(3q−1),    Q₃(q)≤2U,    a(z)<2a(b).
+
+Indeed Q₂(3q−1) is strictly above U. The full drop costs at
+least two units, so a(3q−1)<2R a(q). Adding at most 4a(q)
+and using divisibility by four gives Q₃(q)≤2U. Compare Q₃(b)
+with Q₃(q), or use base (q−1)/2 if 4z=3q−1. See
+[SlowCharge](A211384Track22RecoverSlowCharge.lean) and
+[SlowBase](A211384Track22RecoverSlowBase.lean).
+
+Now take 2z≤q. Also a(3z)<2a(2z) and a(⌊3q/2⌋)<2a(q).
+For z≥6630 there is a large jump at a composite in each of
+(z,2b] and (⌊3q/2⌋,4z], as quantified by
+[SlowFour](A211384Track22RecoverSlowFour.lean). The doubling
+quotient has to fall far below U on two intervals.
+
+* For 2b≤i and 2i≤3z, we have Q₂(b)Q₂(i)<4U.
+  Thus 131072 Q₂(i)<U when z≥6630. For 4i≤3q in place of
+  2i≤3z the right side becomes 8U.
+* For 2z≤i≤q and z≥8838 we have 181 Q₂(i)<U. In particular
+  181 a(4z)a(z)<a(2z)². Here Q₂(i)<2Q₂(q), by the slow
+  growth between 2z and q, and 724 Q₂(q)<Q₃(q).
+
+For any fixed c and all sufficiently large z, every i in
+[2b,⌊3q/4⌋] or [2z,q] and every t in [3z,3q) must satisfy
+c Q₂(i)<U<Q₂(t). A bound of c Q₂(i) or less for even one
+of these returns forces an earlier exception. See
+[SlowUniform](A211384Track22RecoverSlowUniform.lean).
+
+There is also a constraint on the two slow intervals themselves.
+For b<p≤l≤3z/4 with p prime and p≡7 mod 9, set s=(4p−1)/3.
+The step at s costs at least two since s≡9 mod 12. The step
+at p costs one and a(s)<2a(p). Thus Q₄ must rise at p or Q₃
+must fall at s, since 4(p−1)=3(s−1) and 3s<4p. For z≥40
+each such prime costs more than a(b) in the sum of increments at
+scale four plus Q₃(q)−1 times the increments at s. Summing gives
+fewer than 4U such primes. The exact sum in
+[SlowSum](A211384Track22RecoverSlowSum.lean) allows applying the
+test on a shorter prefix. The costs can still fit the bounds.
+
+After RecoverHalfResult and the core modules, run
+
+```sh
+for suffix in SlowCharge SlowBase SlowBand SlowLong SlowReturn SlowFour SlowLow SlowUniform SlowPrime SlowMark SlowSum SlowCount
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
