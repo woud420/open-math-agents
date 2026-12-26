@@ -17752,6 +17752,62 @@ do
 done
 ```
 
+### Nearly linear records for the doubling and tripling quotients
+
+Write K=⌊log₂ w⌋ and L=⌊log₂ K⌋+1. For every sufficiently
+large w, there are p in {2,3} and i>1 with
+
+    p i ≤ 2w,       Qₚ(i) > 2^(K−80000L).
+
+This is unconditional. [ScaleRecord](A211384Track22RecoverScaleRecord.lean)
+excludes a simultaneous cap on both quotients. The theorem
+does not specify which of the two quotients sets the record.
+
+The argument transports the interval [p−1,p] at a prime
+p through integer dilations and contractions. A small record
+bounds the number of changes in the two quotients. Away from
+those changes we can compare the relative increment at a
+well-placed composite t to the relative increment at p.
+The prime step is 1, the chosen composite step is at least
+2, and the height estimate lets us arrange a(t)<2a(p).
+These facts contradict the comparison.
+
+* [ScaleLog](A211384Track22RecoverScaleLog.lean) gives a
+  lower bound on the separation of u log 2 and v log 3.
+  The integral approach was inspired by W. Zudilin's
+  [essay on irrationality measures of logarithms](https://www.math.ru.nl/~wzudilin/PS/pi.pdf).
+  Here one polynomial changes sign at 3 between the two
+  integration intervals. The coefficients at the logarithms
+  cancel in a suitable combination, and the two integral
+  contributions reinforce one another.
+* [ScaleWord](A211384Track22RecoverScaleWord.lean) and
+  [ScalePass](A211384Track22RecoverScalePass.lean) implement
+  approximate ratios with bounded intermediate scales. A
+  large initial dilation absorbs all the rounding errors.
+* [StripBlocks](A211384Track22RecoverStripBlocks.lean)
+  counts the integers missed by all the ratios. Each ratio
+  uses a separate prime denominator for its rational
+  approximation. Pairwise residue counts control the
+  second moment, including the ends of incomplete periods.
+* [StripBudget](A211384Track22RecoverStripBudget.lean)
+  compares the total losses to a lower bound for the number
+  of primes. All estimates hold at once for large enough w.
+
+After RecoverChainUpper and its predecessors, run
+
+```sh
+for suffix in ScaleDen ScalePoly ScaleWeight ScaleMean ScaleMass \
+    ScaleForm ScaleLog ScaleWord ScaleChange ScaleMove \
+    ScaleRound ScaleOrder ScalePass ScaleFit ScalePrice \
+    ScaleStrip ScaleSample ScaleChoose StripCount StripError \
+    StripMoment StripBlocks StripPrice StripSupply StripBudget \
+    ScaleRecord
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
