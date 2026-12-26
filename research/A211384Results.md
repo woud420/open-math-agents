@@ -17639,6 +17639,69 @@ do
 done
 ```
 
+### How many tripling recoveries are required
+
+Write U=Q₂(z), K=⌊log₂ z⌋+1. Here SlowLoss means a first
+contact at (n,z,2z,3q) with q prime, 6630≤z, 2z≤q and
+Q₂(3q)<U. Under these hypotheses:
+
+* For fixed m≥4353 and sufficiently large z, every paid
+  fall in (z,2b], ⌈2z/3⌉≤b≤3z/4, outside ShiftTriple
+  has the form r·s for primes r<s with r<3·2^m. In the
+  absence of paid ShiftTriple indices, one r occurs in a
+  family S satisfying Q₂(b)<144·3·2^m·|S| and
+  b<(144·3·2^m·|S|)^4352. See
+  [PowerGate](A211384Track22RecoverPowerGate.lean) and
+  [PowerCrowd](A211384Track22RecoverPowerCrowd.lean).
+* Fix C>0, M a positive multiple of 9 and c coprime to M
+  with c≡7 mod 9. For all sufficiently large z with U≤Cz
+  there is a set T of primes p≡c mod M, 7z/10<p≤11z/15,
+  with z<120φ(M)|T|K. Every p in T supplies the following
+  pair of indices and forced recovery. See
+  [MarkResult](A211384Track22RecoverMarkResult.lean).
+
+      s=(4p−1)/3,  t=(2p+1)/3,  s+1=2t,
+      U ≤ Q₃(s) < Q₃(s−1) < 2U,
+      a(i−1) < Q₃(s)·(a(i)−a(i−1))  for i=s,t,
+      Q₃(s−1) < Q₃(v)   whenever 2s−2 ≤ v and 3v<n.
+
+  In the absence of an earlier counterexample, bothBounds
+  from s to v must also exceed Q₃(s−1). Taking M=3465,
+  c=2194 ensures 15 divides s and 77 divides t, so both
+  indices have at least three prime factors counted with
+  multiplicity and at least two distinct prime divisors.
+  See [MarkExplicit](A211384Track22RecoverMarkExplicit.lean).
+
+For the count, Q₂(p)Q₂(2p)<4U. There is a similar bound
+for Q₂(t)Q₂(⌈2z/3⌉). The polynomial record makes each
+factor exceed any fixed polynomial in K for large z.
+An increase in Q₄ at p requires an increase in one of the
+two doubling factors. Count these and the increases in
+Q₂ at t by charging disjoint intervals of growth. Each
+loss count is at most the corresponding quotient cap
+times ⌊log₂ a(3z)⌋+1, which is at most 10K² for U≤z².
+The prime number theorem for the fixed progression then
+leaves enough p to apply [MarkPair](A211384Track22RecoverMarkPair.lean).
+This argument does not show that any recovery is impossible.
+
+MarkCircle, MarkSmooth, MarkAux, MarkWiener, MarkCheb and
+MarkPNT include Apache-2.0 code adapted from Mathlib v4.36.0
+(commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842). They
+backport the required result to the Lean 4.33.1 environment.
+The individual files give source paths and authors.
+
+After RecoverPowerIndex, build in this order.
+
+```sh
+for suffix in PowerRepeat PowerGate PowerCrowd MarkHalf MarkCap MarkCharge \
+  MarkSelect MarkPair MarkCircle MarkSmooth MarkAux MarkWiener MarkCheb \
+  MarkPNT MarkPopulation MarkDensity MarkHeight MarkFilter MarkFew MarkResult MarkExplicit
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
