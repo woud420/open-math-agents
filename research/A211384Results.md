@@ -17534,6 +17534,59 @@ do
 done
 ```
 
+### Keeping the prime support of the close fraction fixed
+
+For L ≥ 1024 put F=2^(8L), G=2^(2097152 L),
+Y=2^4097 and M=2^(2^⌊3L/4⌋). There are positive integers
+A,B ≤ M supported on primes ≤ Y satisfying
+
+    1 + 1/G ≤ A/B ≤ 1 + 2/F.
+
+The key is a lower bound for a linear form in 32 logarithms.
+Let 2^4096 ≤ b ≤ 2^4097−33, let n>0 be even, and take integers
+uⱼ with |uⱼ| ≤ 2^n for 0 ≤ j < 32, at least one nonzero.
+[LogSeparate](A211384Track22RecoverLogSeparate.lean) proves
+
+    |Σⱼ uⱼ log((b+j+1)/(b+j))| ≥ 2^(−540000 n).
+
+Use the integer polynomial P whose jth factor is
+((X−b−j)(X−b−j−1))^eⱼ with eⱼ=n+1 for negative uⱼ and n
+otherwise. On each open interval (b+j,b+j+1), uⱼP is
+nonnegative. Sum the endpoint differences of an antiderivative
+of P(X)/X^(n+1), weighting by uⱼ, and multiply by the least
+common multiple D of 1 through 128n. The mean value theorem on
+the whole intervals gives an upper bound of 1/2. On the middle
+half of any interval with nonzero weight, each linear factor
+has absolute value ≥1/4. This gives a lower bound of
+2^(−9000 n−1) for the scaled sum.
+
+At each endpoint v, (X−v)^n divides P. Consequently v^n
+divides v^i times coefficient i, which clears the negative
+powers in the rational part of the antiderivative after
+multiplication by D. The scaled sum equals an integer plus the
+linear form times D times coefficient n. The latter multiplier
+has absolute value ≤ 2^(530000 n), giving the separation.
+
+Set b=2^4096, n=2L and E=2^⌊L/2⌋. Cluster the integers
+
+    ∏ⱼ (b+j+1)^vⱼ (b+j)^(E−vⱼ),    0 ≤ vⱼ < E.
+
+Two different vectors land in one multiplicative interval of
+relative width 1/F. The separation estimate applied to their
+difference gives the other inequality after ordering them. See
+[LogAnchor](A211384Track22RecoverLogAnchor.lean).
+
+After RecoverRoughCount and the core modules, run
+
+```sh
+for suffix in LogPrimitive LogClear LogBlock LogSign LogSize LogRate LogMean \
+  LogTotal LogSeparate LogBox LogVector LogAnchor
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
