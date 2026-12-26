@@ -17587,6 +17587,58 @@ do
 done
 ```
 
+### A fixed exponent for the doubling record
+
+For every w with ⌊log₂ w⌋ ≥ 2^1025 there is a d with
+
+    2 < d,    3d ≤ w,    w < Q₂(d)^4352.
+
+This is unconditional. Given FirstTie n z x y and 2w<n, it also
+implies w < Q₂(w)^4352 by the strict earlier comparison.
+See [PowerIndex](A211384Track22RecoverPowerIndex.lean).
+
+Here is the sharper estimate used to get it. For k≥2^1024
+take L=⌊log₂ k⌋, t=2^(⌊3L/4⌋+2). Then some d>1 satisfies
+
+    d ≤ 2^(4120+k+t),    Q₂(d)^4121 > 2^(k−t−8L).
+
+Use the previous close fraction A/B. For the supplementary
+fractions take a pool of g=2^26 primes above 2^4097 and at
+most 2^4121. Put E=2^⌊L/4⌋, H=4194304 L, D=12k, J=24G,
+R=DJ. Cluster products ∏ p^(H vₚ), 0≤vₚ<E, at relative
+width 2^(−H). There are more than ((gE+1)R)² vectors in
+one cluster. Fix one pivot and form the coordinatewise
+positive and negative parts of the differences with the
+pivot. Together the two parts recover the original vector,
+so their union has more than (gE+1)R distinct members.
+Use either part as denominator and the opposite part as
+numerator, multiplying the resulting ratio by A/B. Both
+orientations satisfy the required bounds by
+[PowerScale](A211384Track22RecoverPowerScale.lean).
+
+Choose R denominator vectors of equal total. For any two
+different ones v,w some prime p has wₚ>vₚ. The period for
+w is md with d=p^H≥R. The period for v divides mc for c
+the product of its non-p factors from the pool. Also d is
+coprime to c and to the numerator for w. This more general
+form of [StepPair](A211384Track22RecoverStepPair.lean)
+allows the same second moment bound even for shared
+primes. All periods divide 12B ∏ p^(HE). The size and
+price checks are in [PowerSize](A211384Track22RecoverPowerSize.lean)
+and [PowerRecord](A211384Track22RecoverPowerRecord.lean).
+
+Build with the updated RecoverStepPair and RecoverStepProducts
+in the earlier sequence. After RecoverLogAnchor, run
+
+```sh
+for suffix in PowerDiff PowerSelect PowerSpace PowerScale PowerPlan PowerBudget \
+  PowerSupply PowerSize PowerRecord PowerIndex
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)

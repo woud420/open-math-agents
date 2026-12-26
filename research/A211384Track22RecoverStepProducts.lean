@@ -58,7 +58,7 @@ theorem StepPool.space (h : StepPool P Y b) (hu : U ⊆ P) (hv : V ⊆ P)
     Spaced (x*stepProd H U) z (12*(y*stepProd H V)) r := by
   have hc := h.own hi (stepSmooth.small (by decide : 0 < 12) h.base)
   have ht := (h.good _ hi).1.two_le
-  refine ⟨p^H,hr.trans (Nat.pow_le_pow_left ht _),hd.trans (Nat.dvd_mul_left ..),?_⟩
+  apply Spaced.of_dvd (hr.trans (Nat.pow_le_pow_left ht _)) (hd.trans (Nat.dvd_mul_left ..))
   exact (((h.own hi ha).mul_right (h.coprime hu hi hl H)).mul_right
     (hc.mul_right ((h.own hi hb).mul_right (h.coprime hv hi hj H)))).pow_left H
 
