@@ -17487,6 +17487,53 @@ do
 done
 ```
 
+### A small prime factor and a count of the large semiprime jumps
+
+Consider the strict loss case of StepReturn with z ≥ 8838²,
+b ≥ ⌈2z/3⌉ and 4b ≤ 3z. Select all i in (z,2b] with
+
+    Q₂(i) < Q₂(i−1),    18a(i) ≥ a(2b),    18z Δa(i) > a(2b)
+
+after removing prime powers and QuietProduct indices. Write P
+for this set. By [RoughSum](A211384Track22RecoverRoughSum.lean),
+36 times the sum of the jumps over P exceeds a(2b). Indeed the
+discarded small terms telescope to at most a(2b)/18, while the
+discarded small jumps cost at most a(2b)/36. Before these two
+removals the sum exceeds a(2b)/9.
+
+If no i in P is a ShiftTriple then
+
+    144 |P| > Q₂(b),    5184 Q₂(z) > Q₂(b)².
+
+Every index in P has the form i=rs for primes r<s, with
+Qᵣ(s−1)<Qᵣ(s), Q₂(b) ≤ 72 Q₂(i) and Q₂(b)Q₂(i) < 72 Q₂(z).
+The lower bound follows from the modulus and multiplier bound
+at a fall. The upper bound uses a(2i)<2a(2z) and a(z)<2a(b).
+See [RoughPaid](A211384Track22RecoverRoughPaid.lean) and
+[RoughCount](A211384Track22RecoverRoughCount.lean).
+
+Take k=⌊32⌊log₂ z⌋/33⌋ with k≥2^512, and use L,h,E as in
+StepReturn. Then (144 |P|)^(13h+1) > 2^E and r < 3·2^(14h)
+at **every** such product. Otherwise take d=2^(14h). The earlier
+comparison gives a(r)a(s) ≤ a(⌊i/d⌋)a(d). Iterating the new
+doubling bound from ⌊i/d⌋ through d⌊i/d⌋ gives enough growth
+to pay for 18z a(d), using a(d)<2^(d²). This would imply
+18z M(i) ≤ a(i), contrary to selection. See
+[RoughScale](A211384Track22RecoverRoughScale.lean),
+[RoughBits](A211384Track22RecoverRoughBits.lean) and
+[RoughJump](A211384Track22RecoverRoughJump.lean).
+The argument permits many products with the same small prime.
+
+After RecoverStepReturn and the core modules, run
+
+```sh
+for suffix in RoughScale RoughBits RoughJump RoughSum RoughPaid RoughCount
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
