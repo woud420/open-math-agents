@@ -17408,6 +17408,85 @@ do
 done
 ```
 
+### A larger unconditional doubling record
+
+Write L=⌊log₂ k⌋ and h=⌊log₂ L⌋+1. For every k≥2^512 there is
+an integer d>1 with
+
+    d ≤ 2^C,    Q₂(d)^(13h+1) > 2^E,
+    C = k + 2^⌊L/2⌋ + 13h,    E = k − 2^⌊L/2⌋ − 8L.
+
+[StepRecord](A211384Track22RecoverStepRecord.lean) proves this
+without a first counterexample or a quotient hypothesis. Compared
+with the earlier record, the exponent on Q₂ loses one logarithm.
+The cutoff is much larger.
+
+Suppose Q₂≤r up to 2^C. Put m=13h. If p is a prime up to 2^(m+1),
+doubling repeatedly bounds Qₚ by r^(m+1) on a shorter prefix.
+If Qᵤ changes across an adjacent pair, factor u and use a change
+at a single prime on some scaled interval. This bounds the
+number of changes for each smooth u by
+
+    τ(u) r^(m+1) (1 + ⌊log₂ a(2^(C−m))⌋).
+
+Here τ counts positive divisors. The full size of u does not
+enter the exponent on r. See [StepCount](A211384Track22RecoverStepCount.lean).
+
+Consider ratios K/L′ a little above one. For a prime p≥3, if
+the step at t=⌊Kp/L′⌋ fits inside the scaled prime step and
+t≡9 mod 12, either a(t)≥2a(p) or one of the two quotients
+changes. The extra growth costs a doubling on a short interval.
+To find enough fits, use J((Kp+3L′) mod 12L′)<12L′. Count this
+test over a complete period with a weight that can itself be
+another test. For at least DJ ratios, assume each denominator
+contains a divisor at least DJ coprime to its numerator and
+to 12 times any specified other denominator. The divisor can
+depend on the pair. Cauchy–Schwarz bounds the fraction of
+inputs missing every test by 3/(D+2). See
+[StepWeight](A211384Track22RecoverStepWeight.lean) and
+[StepMiss](A211384Track22RecoverStepMiss.lean).
+
+To construct the ratios, put n=⌊L/h⌋. The (n+1)st difference
+of log near 2^(10h) supplies a smooth fraction just above one.
+The mean value theorem gives its logarithm as n! divided by
+a product of n+1 consecutive real numbers. Multiply by ratios
+of products of 20L distinct primes raised to the power 14L.
+Select a short interval of such products and use the largest
+as the common numerator. Group denominators by their intersection
+with that numerator. Each pair retains a prime power for the
+weighted count. Choose the input length to be a multiple of
+all periods, and compare the number of fits with the elementary
+lower bound for the prime count. See
+[StepLog](A211384Track22RecoverStepLog.lean),
+[StepSelect](A211384Track22RecoverStepSelect.lean) and
+[StepPlan](A211384Track22RecoverStepPlan.lean).
+
+Under Prior n, for 2^(4k)≤x<n we now have 2^(k²)≤a(x)^(13h+1).
+Before a first contact, every b≥3·2^C with 2b<n satisfies the
+record inequality at b. In the strict loss case with q≥2z,
+z≥5·2^C and 2⌈2z/3⌉≤t≤3z/2, a RestJump i in (z,t] satisfies
+
+    2^E Q₂(i)^(13h+1) < (72 Q₂(z))^(13h+1).
+
+If there is no earlier exception, the same strict inequality
+holds with the combined growth bound from i to **any** v in
+[3z,3q) in place of Q₂(z). The same jump forces a rise at
+each prime factor s≥2^(4k′) with (18z)^(13h′+1)≤2^(k′²),
+where k′≥2^512 and h′ is defined from k′ as above. See
+[StepGrowth](A211384Track22RecoverStepGrowth.lean) and
+[StepReturn](A211384Track22RecoverStepReturn.lean). These bounds
+still allow the quotient to recover enough to meet every test.
+
+After RecoverCostDescent and the core modules, run
+
+```sh
+for suffix in StepFactor StepCount StepFit StepResidue StepBlock StepTranslate StepWeight StepPair StepMoment StepMiss StepCover StepPrice StepLog StepBounds StepAnchor StepCluster StepProducts StepSelect StepFamily StepPeriod StepPlan StepBudget StepBits StepSupply StepFitBits StepRecord StepGrowth StepReturn
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
