@@ -17702,6 +17702,56 @@ do
 done
 ```
 
+### Composite chains reaching almost to the square root
+
+For every SlowLoss, even without the linear bound on U,
+
+    Q₂(i) ≤ ⌊√(4U)⌋     for 2<i≤z/4.
+
+Take j=max(3i,⌈2z/3⌉). Both Q₂(j) and Q₂(2j) strictly
+exceed Q₂(i), while their product is below 4U by the
+two slow intervals. See [ChainRoot](A211384Track22RecoverChainRoot.lean).
+
+Under the hypotheses on C,M,c and U from MarkResult,
+fix any natural e. For all sufficiently large z, take
+
+    k = ⌊e ⌊log₂ z⌋/(2e+1)⌋,    iⱼ = ⌈s/2ʲ⌉.
+
+There is a set of primes as in MarkResult, now of size
+greater than z/(240φ(M)K), such that for every p in the
+set and **every** j from 0 to k, iⱼ is composite with
+
+    a(iⱼ−1) < Q₃(s)·(a(iⱼ)−a(iⱼ−1)),    m(iⱼ) ≤ Q₃(s).
+
+Here m denotes the greedy multiplier. A rise in Q₂ at
+iⱼ can interrupt the transfer to this step. The total
+number of s lost to such interruptions after the first
+halving is at most
+
+    (2^(k+1)−1) ⌊√(4U)⌋ (⌊log₂ a(3z)⌋+1).
+
+Each rise affects at most 2ʲ inputs at level j. This is
+small enough to retain the displayed count. The lower
+bound of degree 19 excludes prime indices on each retained
+chain. See [ChainResult](A211384Track22RecoverChainResult.lean).
+
+Without assuming U≤Cz, [ChainUpper](A211384Track22RecoverChainUpper.lean)
+gives the same conclusion for M=3465, c=2194 or else an
+i in (z,2z] satisfying ShiftTriple, with increment above
+4a(z) and the required Q₂ recovery to every v in [3z,3q).
+Indeed, without such a large jump every step on (z,2z]
+is at most 4a(z), so U≤4z+1. Neither branch is excluded.
+
+After RecoverMarkExplicit, run
+
+```sh
+for suffix in ChainBase ChainRoot ChainCount ChainJump ChainDepth ChainResult ChainUpper
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
