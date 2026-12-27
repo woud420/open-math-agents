@@ -17879,6 +17879,99 @@ do
 done
 ```
 
+### A quadratic bit length and superpolynomial exceptional factors
+
+Suppose Prior N holds. For fixed natural c,k,m and positive l with
+3ᵐ < kˡ, all sufficiently large z, k < p and pz ≤ N, we have
+
+    c zᵐ < Qₚ(z)ˡ.
+
+Use [PriorStrip](A211384Track22RecoverPriorStrip.lean) to transport
+a tripling record to any multiple of its index. Taking an odd
+multiple just above z gives Qₖ(i) ≤ Qₚ(z) if 2ki ≤ z.
+Repeat both comparisons and amplify the strict inequality on the
+scales. See [PriorSharpen](A211384Track22RecoverPriorSharpen.lean).
+In particular if 3ᵐ+1 < p, Qₚ(z) exceeds any fixed multiple of zᵐ.
+
+For all sufficiently large x ≤ N,
+
+    2^⌊log₂ x⌋² < a(x)³².
+
+Take i = ⌊(⌊log₂ x⌋−1)/3⌋. A tripling record with Q₃(d)²>2ⁱ at
+d≤2ⁱ can be used i times starting at the first multiple of d
+above or equal to 2ⁱ. This proves [PriorHeight](A211384Track22RecoverPriorHeight.lean).
+Hence for any fixed m, z^(m ω(z)) < a(⌊√z⌋) for all sufficiently
+large z ≤ N by [PriorRoot](A211384Track22RecoverPriorRoot.lean).
+
+At a Peak with the one-sided test passing at Y+2, Y=a(z−1)
+and Y<2(J+1) where J=slots, take p≥3. For any fixed m and
+sufficiently large z, some prime r dividing z satisfies
+
+    r≠p,    r≤p^rootIndex(p,z),    zᵐ<Fₚ(r).
+
+Apply the root packet argument to the product of all the indicated
+Fₚ(r). See [PriorExcess](A211384Track22RecoverPriorExcess.lean).
+
+### Simultaneous lower bounds without a cutoff on the side primes
+
+Retain the Peak and test hypotheses above, now allowing p=2.
+Fix m and take z sufficiently large, 0<c≤z^(m ω(z)).
+In the notation of FiniteJointLossOrigin, take 3≤b≤⌊log₂(z)/5120⌋.
+The same pair of earlier multipliers and prime power w>b
+can be chosen with the following stronger conditions at every
+prime r dividing z/i and s dividing z/j.
+
+    zᵐ < R(r),    zᵐ < C(s),    (rs)ᵐ < V(r,s),    w | V(r,s).
+
+Indeed put in the common divisor all rows, columns and cells at
+or below the respective thresholds. Their product is bounded by
+z^(4m ω(z)), since the product of the primes on either side is at
+most z. After c and the factors outside the two ranges are also
+included, the residual common factors at all pairs cannot divide
+any one positive integer B with B⁵¹²≤z. Apply this with B=lcm(1,…,b).
+See [PriorPowerShare](A211384Track22RecoverPriorPowerShare.lean)
+and [PriorSupply](A211384Track22RecoverPriorSupply.lean).
+
+More generally, if they all divide a positive B≤zᵏ, then some
+prime r dividing z satisfies
+
+    r < 2^(1024k),    ⌊log₂ z⌋ < 1024k 2^(1024k) vᵣ(z).
+
+Replace the chain length 2⌊log₂ z⌋−1 by 2Ω(z)−1. The large primes
+contribute at most ⌊log₂ z⌋/(1024k) to Ω(z) when k is positive.
+See [PriorDepthTest](A211384Track22RecoverPriorDepthTest.lean).
+
+Finally write Iₚ for jointStepLcm(p,z), T for the gcd of the
+requirement with lcm(multiplier(pqz),lossDiv(p,q,z)), and
+H=1+⌊log₂⌊log₂(z−1)⌋⌋. Uniformly for all p≤q, for sufficiently
+large z at a passing high-slot Peak,
+
+    zᴴ < gcd(Iₚ,T)^200000000,    z < gcd(Iₚ,I_q,T)^128.
+
+The first bound uses p < 32(2⌊log₂(z−1)⌋+6)², since otherwise
+the square upper and lower bounds at z contradict each other.
+Take k=3H in the exact joint allocation and apply the quadratic
+bit length to its bound on the smaller side alone.
+The second bound also holds whenever Y<16 requirement(p,q,z),
+in either orientation. These are bounds on common multiples
+formed from earlier steps. A single shared prime power need
+not account for the whole bound. See
+[PriorRevenue](A211384Track22RecoverPriorRevenue.lean)
+and [PriorFull](A211384Track22RecoverPriorFull.lean).
+These necessary conditions leave the general descent open.
+
+After RecoverShoreRange and the FiniteJointLoss modules, run
+
+```sh
+for suffix in PriorStrip PriorPower PriorScale PriorSharpen PriorFactor \
+    PriorHeight PriorRoot PriorExcess PriorCosts PriorBudget PriorPowerShare \
+    PriorGrid PriorSupply PriorDepth PriorChain PriorDepthTest PriorAxes PriorRevenue PriorFull
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
