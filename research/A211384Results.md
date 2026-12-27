@@ -17808,6 +17808,77 @@ do
 done
 ```
 
+### Excluding linear growth in every sufficiently large slow loss
+
+For any fixed natural c, at a first contact (n,z,x,y)
+and all sufficiently large t we have
+
+    c t³ < Q₂(t)⁵    if 2t<n,
+    c tᵐ < Q₃(t)ᵐ⁺¹  if 3t<n, for each fixed natural m.
+
+By [ScaleTransfer](A211384Track22RecoverScaleTransfer.lean)
+and [ScalePower](A211384Track22RecoverScalePower.lean), take
+a doubling or tripling record on a fixed initial fraction of
+the prefix. Compare five triplings with eight doublings and
+use strict growth at earlier comparisons. More generally
+one can use any 3ᵘ≤pᵛ for p≥2 to transfer the record to Qₚ.
+
+In particular, at SlowLoss and for all sufficiently large z,
+
+    c z⁶ < Q₂(z)⁵,    c z < Q₂(z).
+
+Apply the square-root upper bound to Q₂(⌊z/4⌋). This eliminates
+the entire linear alternative in ChainUpper. There must be an
+i in (z,2z] satisfying ShiftTriple with increment above c a(z),
+Q₂(i)<Q₂(3q), and the recovery required at every v in [3z,3q).
+See [ScaleSlow](A211384Track22RecoverScaleSlow.lean) and
+[ScaleSurge](A211384Track22RecoverScaleSurge.lean).
+
+For ⌈2z/3⌉≤b≤3z/4, each selected fall in paidFalls z (2b)
+outside ShiftTriple now has i=2s for a prime s>2 with
+Q₂(s−1)<Q₂(s). Two doublings dominate a linear factor, which
+eliminates factorizations with smaller prime at least five.
+At 3s the same argument uses a(2s)≤a(z)<2a(b), comparing
+the two doubling quotients at s and b. In particular, if no
+selected fall satisfies ShiftTriple, their count N satisfies
+
+    Q₂(b) < 144 N,    c z³ < N⁵.
+
+See [ScalePaid](A211384Track22RecoverScalePaid.lean).
+
+### A superlinear recovery at a large fall when 3q≥7z
+
+Write j=⌊q/12⌋. It suffices to have 4z²<(3q+1)·3j, which
+holds throughout 3q≥7z. At SlowLoss with z sufficiently
+large, for every fixed natural c there is an i satisfying
+
+    z < i ≤ 9j,        ShiftTriple i,       a(9j) ≤ 6a(i),
+    c a(z) < a(i)−a(i−1),    Q₂(i)<Q₂(i−1),    c z Q₂(i)<Q₂(z).
+
+For all 3z≤v<3q, Q₂(v)>Q₂(z). With no earlier counterexample,
+the combined bound starting at i must also exceed Q₂(z).
+
+Indeed a(z)<4a(3j) by comparing 2z twice over base 3j.
+Then a(z)²<16a(9j)a(j) by comparing 3j twice over j.
+Since 4j≤z, two doublings from j show that a(9j)/a(z)
+exceeds any fixed multiple of z. Meanwhile a(18j)<4a(2z).
+Charge growth to the actual falls and separate off those
+with 6a(i)<a(9j). The remaining sum gives the asserted i.
+See [ShoreJump](A211384Track22RecoverShoreJump.lean) and
+[ShoreRange](A211384Track22RecoverShoreRange.lean).
+This does not yet exclude such a recovery.
+
+After RecoverScaleRecord, run
+
+```sh
+for suffix in ScaleMargin ScaleTransfer ScalePower ScaleSlow ScaleSurge \
+    ScaleFour ScaleSmall ScalePaid ShoreBase ShoreMass ShorePeak ShoreJump ShoreRange
+do
+  f=A211384Track22Recover$suffix
+  lean --root="$src" -o "$f.olean" "$src/$f.lean" || exit 1
+done
+```
+
 ### Large jumps through five million
 
 [EdgeGrid](A211384EdgeGrid.lean) and [EdgeMarks](A211384EdgeMarks.lean)
